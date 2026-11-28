@@ -52,6 +52,7 @@ Read this README, then work in the repo. Commit each change with a clear message
 
 ## Changelog
 
+- Nov 28 2026: data released to prod. docs/data.json now matches docs/uat/data.json: 12,498 recipes, 9,579 of 11,534 dishes with a recipe, 1,085 comparisons (wave 3 plus the 417 under-30 recipes from data/wave2-u30). docs/index.html was not changed; UAT still holds page changes that are not in prod.
 - Nov 28 2026 (UAT only): wave 3. docs/uat/data.json gains 1,068 recipes (849 bring popular dishes scoring 50+ to three recipes; 219 are second recipes for dishes scoring 30 to 49) and 525 new side-by-side comparisons (1,085 in all). Rows are in data/wave3/; scripts and worker briefs in pipeline/wave3/ (apply with `python3 pipeline/wave3/apply_to_uat.py`). Prod data.json is unchanged.
 - Nov 28 2026: v34 to v37 released to prod. docs/index.html now matches docs/uat/index.html.
 - v37 (Nov 27 2026, UAT only): calmer dish panel and phone screen. Each recipe is one row: cook, time and the one thing that sets it apart; the whole row opens the recipe. The comparison table sits behind "Compare side by side". Add a recipe link, Add your own tweak and the recipe-search sites are quiet text links. Phones: the toolbar steps aside once you are inside the plate (a Filter chip stays when a filter is on); search is an icon that opens the field; the view button is icon-only.
