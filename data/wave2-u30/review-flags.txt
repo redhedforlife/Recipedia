@@ -1,0 +1,26 @@
+b002 huimian: closest match is Ningxia lamb broad-noodle soup, not strictly Hui-style
+b002 pork ribs and rice cakes: recipe uses pounded pork tenderloin, not ribs
+b002/b005 Simple Chinese Food rows: cooks are user handles; spot-check before UAT
+b016 superior-stock-lobster: personal blog, cook first name only
+b016 tujia-jiangxiang-bing: loose match (doubanjiang sauce), handle as cook
+b015 sarapatel: cook name from the site's About page, not the recipe
+b015 changde-rice-noodles: cook/site from fetch summary, unverified (blogspot)
+b015 fuzhou-oyster-cakes: page calls it fried oyster cake; treated as Fuzhou style
+b025 coxa-creme: matched to a coxinha recipe (drumstick croquette); confirm mapping
+b022 tong-bat-lat: Nigella.com community recipe (untested), close but unconfirmed match
+b044 shwe-yin-aye: cook is a hotel (Melia Yangon), weak source
+b044 boulets-a-la-liegeoise: title from URL slug, tourism site
+b042 bolo-marta-rocha: page is Torta Martha Rocha (close)
+b042 hupi-kourou: Tencent News mei cai kou rou, close not exact
+b062 jowar-roti: ingredient list not confirmed in fetch (Tarla Dalal)
+b062 pon: chili not confirmed; ckbk Phia Sing page
+b060 kolcha: page is mutaki (walnut-cardamom cookie), near match on name
+b057 saloona: chicken version, tomato base unconfirmed
+b057 gored-gored: raw beef not stated on page
+b065 tortano: page is Casatiello, treated as same bread (unverified)
+b070 seswaa: G Adventures (tour company) as source
+b070 breudher: Moose Jaw Today (local news) as source
+b070 chairo: Cocina Boliviana, no named cook, borderline
+b077 pistolette: baked not fried, differs from description
+b074 taas: mutton not goat, beaten rice unconfirmed
+b074 gandinga: title from URL slug (ckbk book page)
