@@ -485,6 +485,12 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pkey span:nth-child(3){display:none}
   .foot{left:12px;right:12px}
   .foot .hint{max-width:calc(100% - 52px)} /* clear of the zoom button beside it */
+  /* Your kitchen on a phone: the how-to line moves under the header, the kitchen button hides (you are already there,
+     and the header's back link returns to it), and the recenter button joins the one row left at the bottom */
+  .top>.hint{order:6;flex:1 0 100%;margin:14px -96px 0 0;font-size:12.5px}
+  body.ishome #favbtn{display:none}
+  body.ishome .foot{right:64px}
+  body.ishome .zoom{bottom:calc(16px + var(--inset) + env(safe-area-inset-bottom,0px))}
   .zoom{bottom:calc(16px + 44px + var(--inset) + env(safe-area-inset-bottom,0px))}
   .zoom button{width:36px;height:36px}
   .key{gap:6px}
@@ -1111,7 +1117,15 @@ function describe(s = S) {
   return `${s.lens.type === 'book' ? mainTitle(s.lens.ref.title) : s.lens.type === 'sub' ? subLensTitle(s.lens.ref) : s.lens.ref.name}. ${s.members.size} dishes lit.`;
 }
 const subLensTitle = l => `${l.name} · ${l.family.name}`; // "Corn · Vegetable dishes"
+function placeHint() { // phone, Your kitchen: the how-to line sits under the header; elsewhere it sits above the toolbar
+  if (typeof hint === 'undefined') return;
+  const up = HOME && mobile(), home = up ? TOPEL : FOOT;
+  if (hint.parentElement === home) return;
+  if (up) TOPEL.appendChild(hint); else FOOT.insertBefore(hint, FOOT.firstChild);
+  measureChrome(); if (typeof booted !== 'undefined' && booted) applyInsets();
+}
 function syncHomeHint() { // Your kitchen keeps its how-to line up, and words it for where you are
+  placeHint();
   if (!HOME || typeof hint === 'undefined') return;
   const t = hintText('start'), was = hint.hidden || hint.classList.contains('gone');
   if (hint.textContent !== t) hint.textContent = t;
@@ -3602,12 +3616,12 @@ function syncDeep() {
 }
 FCHIP.onclick = () => FBTN.click();
 new MutationObserver(() => syncDeep()).observe(FBTN, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true });
-addEventListener('resize', () => syncDeep());
+addEventListener('resize', () => { syncDeep(); placeHint(); });
 document.getElementById('pkeyx').onclick = () => { pkeyOff = true; try { localStorage.setItem('recipedia.keyhidden', '1'); } catch (e) {} track('Hid plate key'); syncKey(); };
 
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
-  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
+  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
