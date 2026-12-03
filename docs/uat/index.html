@@ -105,6 +105,16 @@ ul.tweaks li .by{display:block;font-size:12px;color:var(--graphite);margin-top:2
 .twf textarea{width:100%;box-sizing:border-box;min-height:70px;resize:vertical;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font:14px var(--sans);padding:8px 10px;margin:4px 0 6px}
 .twf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .twf .cnt{font-size:11.5px;color:var(--graphite);float:right}
+.weekly{margin:26px 0 6px;padding:14px 14px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.weekly h4{margin:0 0 4px;font:600 14px var(--sans);color:var(--ink)}
+.weekly p{margin:0 0 10px;font-size:13px;color:var(--graphite);line-height:1.45}
+.weekly .wrow{display:flex;gap:8px}
+.weekly .wrow .filter{flex:1;min-width:0;margin:0;height:36px;background:var(--card)}
+.weekly button{font:500 13px var(--sans);color:var(--card);background:var(--ink);border:0;border-radius:5px;padding:0 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.weekly button:disabled{opacity:.5;cursor:default}
+.weekly .wmsg{margin:8px 0 0}
+.weekly .wmsg:empty{display:none}
+@media (pointer:coarse){.weekly .wrow .filter{font-size:16px}}
 .twdone{font-size:13px;color:var(--graphite);margin:8px 0 2px}
 .raddf button[type=submit]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .rc .mine{grid-column:1/-1;font-size:12.5px;color:var(--graphite);margin-top:6px;display:flex;align-items:center;gap:8px}
@@ -3036,6 +3046,7 @@ function renderPanel(dir = 0) {
     const rest = cb.filter(b => !b.families.length && !b.tag);
     const list = [...sig.map(b => [b, 'Recipe in this book']), ...famB.map(b => [b, `Strong on ${d.family.name.toLowerCase()}`]), ...tagB.map(b => [b, `${esc(d.tag)} cooking`]), ...rest.slice(0, Math.max(0, 3 - sig.length - famB.length - tagB.length)).map(b => [b, ''])];
     h += `<p style="margin-top:22px"><a class="ext" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(d.name)}" target="_blank" rel="noopener noreferrer">Read about ${esc(d.name)} on Wikipedia ${ICON.ext}</a></p>`;
+    h += weeklyHtml();
   } else if (S.mode === 'lens') {
     const L = S.lens, CAP = 10;
     const ranked = (list, sub, title) => { list = F(list); return sec(title, list.length) + `<ul class="list">${foldList('lens', list, CAP).map((d, k) => dishRow(d, k + 1, sub(d))).join('')}</ul>` + moreRow('lens', list, CAP); };
@@ -3550,6 +3561,28 @@ P.addEventListener('click', e => {
   else el.innerHTML = tweaksInner(S.dish);
 });
 P.addEventListener('input', e => { if (e.target.id === 'twb') { const c = document.getElementById('twc'); if (c) c.textContent = `${e.target.value.length} / 280`; } });
+/* Weekly email: "one new dish a week", at the bottom of every dish. KIT_FORM is the subscribe address of the Kit form
+   (from Kit's embed code). Empty = not connected yet: prod shows nothing, UAT shows the box and says nothing was sent.
+   Once someone signs up on this device the box stays away. */
+const KIT_FORM = '';
+let weeklyDone = false; try { weeklyDone = localStorage.getItem('recipedia.weekly') === '1'; } catch (e) {}
+function weeklyHtml() {
+  if (weeklyDone || (!KIT_FORM && !UAT)) return '';
+  return `<form class="weekly" novalidate><h4>One new dish a week</h4><p>A dish you probably haven't cooked yet, with a good recipe for it. One email a week, nothing else.</p><div class="wrow"><input class="filter" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" aria-label="Email address"><button type="submit">Sign me up</button></div><p class="wmsg" role="status"></p></form>`;
+}
+P.addEventListener('submit', async e => {
+  const f = e.target.closest('.weekly'); if (!f) return; e.preventDefault();
+  const inp = f.elements.email_address, msg = f.querySelector('.wmsg'), btn = f.querySelector('button'), v = inp.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = `That email doesn't look right.`; inp.focus(); return; }
+  if (!KIT_FORM) { msg.textContent = 'UAT: not connected to the email service yet, so nothing was sent.'; return; }
+  btn.disabled = true; msg.textContent = 'Signing you up\u2026';
+  try {
+    await fetch(KIT_FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email_address: v }) });
+    weeklyDone = true; try { localStorage.setItem('recipedia.weekly', '1'); } catch (x) {}
+    f.innerHTML = `<h4>You're in</h4><p>Check your inbox to confirm your email. The first dish comes next week.</p>`;
+    track('Signed up for weekly email', { dish: S.dish && S.dish.name });
+  } catch (x) { btn.disabled = false; msg.textContent = 'That did not go through. Try again in a minute.'; }
+});
 P.addEventListener('submit', async e => {
   const f = e.target.closest('.twf'); if (!f) return; e.preventDefault();
   const d = S.dish, msg = f.querySelector('.raddm'), body = f.b.value.trim(), nm = f.nm.value.trim();
@@ -3628,10 +3661,10 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
 }
-let lastInset = -1, lastW = 0;
+let lastInset = -1, lastW = 0, arriving = false; // arriving: holding the whole plate before a shared link's fly-in
 new ResizeObserver(() => {
   applyInsets(); resize(); renderCrumbs();
-  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : targetFor()); }
+  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : arriving ? fitBox(plateBox, 16) : targetFor()); }
   lastInset = insetBottom; lastW = W;
 }).observe(stage);
 applyInsets(); resize(); lastInset = insetBottom; lastW = W;
@@ -3641,12 +3674,26 @@ Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => d
 document.fonts.ready.then(() => { draw(); renderCrumbs(); });
 lastHash = curHash();
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
-sel.call(zoom.transform, targetFor());
+/* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
+const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
+sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
+arriving = arrive;
+if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
 threadsStart(0);
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
+if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false });
+if (arrive && VIEW === 'plate') setTimeout(() => {
+  if (!arriving) return; arriving = false;
+  if (S.mode !== 'dish' || VIEW !== 'plate') return;
+  const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
+  const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
+  stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
+  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t);
+  track('Flew in from link', { dish: S.dish.name });
+}, 900);
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
 setTimeout(showCoach, 1200);

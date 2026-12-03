@@ -52,6 +52,7 @@ Read this README, then work in the repo. Commit each change with a clear message
 
 ## Changelog
 
+- v38 (Dec 3 2026, UAT only): shared-link fly-in and weekly email box. Opening a dish or recipe link (#d-..., #r-...) on the plate now shows the whole plate for a moment, then flies down to the dish (about 2 s, d3's smooth zoom); touching the map first goes straight there, and reduced-motion users jump as before. Event: Flew in from link. Every dish panel ends with a "One new dish a week" email box. It posts to the Kit form set in KIT_FORM (empty for now: prod hides the box, UAT shows it and says nothing was sent). After a signup the box stays away on that device. Event: Signed up for weekly email (no address is sent to PostHog).
 - Nov 28 2026: data released to prod. docs/data.json now matches docs/uat/data.json: 12,498 recipes, 9,579 of 11,534 dishes with a recipe, 1,085 comparisons (wave 3 plus the 417 under-30 recipes from data/wave2-u30). docs/index.html was not changed; UAT still holds page changes that are not in prod.
 - Nov 28 2026 (UAT only): wave 3. docs/uat/data.json gains 1,068 recipes (849 bring popular dishes scoring 50+ to three recipes; 219 are second recipes for dishes scoring 30 to 49) and 525 new side-by-side comparisons (1,085 in all). Rows are in data/wave3/; scripts and worker briefs in pipeline/wave3/ (apply with `python3 pipeline/wave3/apply_to_uat.py`). Prod data.json is unchanged.
 - Nov 28 2026: v34 to v37 released to prod. docs/index.html now matches docs/uat/index.html.
