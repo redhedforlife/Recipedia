@@ -3678,20 +3678,20 @@ setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'no
 const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
 sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
 arriving = arrive;
-if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
+if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
-threadsStart(0);
+threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
-if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); } // the fly-in is a plate thing; other views start where they always did
+if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false });
 if (arrive && VIEW === 'plate') setTimeout(() => {
   if (!arriving) return; arriving = false;
-  if (S.mode !== 'dish' || VIEW !== 'plate') return;
+  if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
   const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
   const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
   stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
-  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t);
+  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t); threadsStart(ms);
   track('Flew in from link', { dish: S.dish.name });
 }, 900);
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
