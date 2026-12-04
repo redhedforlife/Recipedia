@@ -105,6 +105,16 @@ ul.tweaks li .by{display:block;font-size:12px;color:var(--graphite);margin-top:2
 .twf textarea{width:100%;box-sizing:border-box;min-height:70px;resize:vertical;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font:14px var(--sans);padding:8px 10px;margin:4px 0 6px}
 .twf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .twf .cnt{font-size:11.5px;color:var(--graphite);float:right}
+.weekly{margin:26px 0 6px;padding:14px 14px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.weekly h4{margin:0 0 4px;font:600 14px var(--sans);color:var(--ink)}
+.weekly p{margin:0 0 10px;font-size:13px;color:var(--graphite);line-height:1.45}
+.weekly .wrow{display:flex;gap:8px}
+.weekly .wrow .filter{flex:1;min-width:0;margin:0;height:36px;background:var(--card)}
+.weekly button{font:500 13px var(--sans);color:var(--card);background:var(--ink);border:0;border-radius:5px;padding:0 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.weekly button:disabled{opacity:.5;cursor:default}
+.weekly .wmsg{margin:8px 0 0}
+.weekly .wmsg:empty{display:none}
+@media (pointer:coarse){.weekly .wrow .filter{font-size:16px}}
 .twdone{font-size:13px;color:var(--graphite);margin:8px 0 2px}
 .raddf button[type=submit]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .rc .mine{grid-column:1/-1;font-size:12.5px;color:var(--graphite);margin-top:6px;display:flex;align-items:center;gap:8px}
@@ -182,6 +192,8 @@ button.row .rk{font-family:var(--sans)}
 /* panel */
 .panel{background:var(--card);border-left:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
 .grab{display:none}
+.panel .spec .txt>*{transition:opacity .2s var(--ease)}
+.panel.peek .spec .txt>*:not(h2){opacity:0}
 .psearch{position:relative;padding:14px 24px 12px;border-bottom:1px solid var(--rule)}
 .psearch .i{position:absolute;left:36px;top:26px;color:var(--graphite);pointer-events:none}
 .search{width:100%;box-sizing:border-box;height:38px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);caret-color:var(--ink);font:14px var(--sans);padding:0 56px 0 34px;transition:border-color .15s}
@@ -316,7 +328,7 @@ h2.sm{font-size:28px}
 @media (max-width:760px){
   .app{display:block}
   .stage{position:absolute;inset:0}
-  .panel{position:fixed;left:0;right:0;bottom:0;height:88dvh;border-left:0;border-top:1px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(var(--shadow),.12);transform:translateY(calc(100% - var(--sheet,148px)));transition:transform .32s var(--ease);z-index:5}
+  .panel{position:fixed;left:0;right:0;bottom:0;height:88dvh;border-left:0;border-top:1px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(var(--shadow),.12);transform:translateY(calc(100% - var(--sheet,84px)));transition:transform .32s var(--ease);z-index:5}
   .panel.dragging{transition:none}
   .grab{display:block;height:22px;cursor:grab;touch-action:none;position:relative;flex:none;background:none;border:0;width:100%;padding:0}
   .grab::after{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--rule)}
@@ -482,6 +494,13 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pkey{flex-wrap:nowrap}
   .pkey span:nth-child(3){display:none}
   .foot{left:12px;right:12px}
+  .foot .hint{max-width:calc(100% - 52px)} /* clear of the zoom button beside it */
+  /* Your kitchen on a phone: the how-to line moves under the header, the kitchen button hides (you are already there,
+     and the header's back link returns to it), and the recenter button joins the one row left at the bottom */
+  .top>.hint{order:6;flex:1 0 100%;margin:14px -96px 0 0;font-size:12.5px}
+  body.ishome #favbtn{display:none}
+  body.ishome .foot{right:64px}
+  body.ishome .zoom{bottom:calc(16px + var(--inset) + env(safe-area-inset-bottom,0px))}
   .zoom{bottom:calc(16px + 44px + var(--inset) + env(safe-area-inset-bottom,0px))}
   .zoom button{width:36px;height:36px}
   .key{gap:6px}
@@ -533,7 +552,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
       <div class="hint" id="hint">Click to go one level in. Scroll or pinch to zoom.</div>
       <div class="pkey" id="pkey" hidden><span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><text x="0" y="8.5" font-size="9" fill="currentColor" font-family="var(--sans)">Aa</text><circle cx="13.5" cy="5.5" r="2" fill="currentColor"/></svg>has a recipe</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M-1 5L5-1M-1 11L11-1M5 13L13 5" stroke="currentColor" stroke-width=".9" stroke-opacity=".7"/></svg>more dishes inside</span><span><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x=".5" y="5.5" width="5" height="5" rx="1" fill="currentColor" fill-opacity=".35"/><rect x="6.5" y="1.5" width="7" height="9" rx="1.2" fill="currentColor" fill-opacity=".35"/></svg>bigger = better known</span><button type="button" id="pkeyx" aria-label="Hide this key"><svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
       <div class="key" id="key">
-        <button class="toggle act prime" id="favbtn" title="Pick 3 dishes you cook or love, and see what to try next"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><span class="lbl">Start from dishes you cook</span><span class="lbl-s">Dishes you cook</span></button>
+        <button class="toggle act prime" id="favbtn" title="Pick 3 dishes you cook or love, and see what to try next"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><span class="lbl">Your kitchen</span><span class="lbl-s">Your kitchen</span></button>
         <div class="sw"><button class="toggle act second" id="sbtn" title="Jump to a random dish that has a recipe"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><circle cx="5.8" cy="5.8" r=".9" fill="currentColor"/><circle cx="10.2" cy="10.2" r=".9" fill="currentColor"/><circle cx="10.2" cy="5.8" r=".9" fill="currentColor"/><circle cx="5.8" cy="10.2" r=".9" fill="currentColor"/></svg>Surprise me</button><button class="toggle act second scaret" id="scaret" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu" aria-label="Surprise me from one course" title="Pick a course"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5L8 6l3.5 3.5"/></svg></button><div class="smenu" id="smenu" role="menu" aria-label="Surprise me from" hidden></div></div>
         <button class="toggle act" id="fbtn" aria-haspopup="dialog" aria-expanded="false" title="Filter dishes by ingredient or difficulty"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg><span class="lblf">Filter</span><b class="fn" id="fn" hidden></b></button>
         <button class="quiet" id="aboutbtn" title="How to read the plate, and where the data comes from">About</button>
@@ -816,9 +835,11 @@ const easeEmph = (() => { // cubic-bezier(.16,1,.3,1) for camera flights
 
 let userZoom = false, settleTimer = 0, drag = [], inertiaRaf = 0;
 const zoom = d3.zoom().clickDistance(5)
-  .constrain(t => { // on the flat plate, the middle of the view always stays over the plate, so it can't be dragged away
+  .constrain(t => { // on the flat plate the view can't be dragged away from the plate, but every rim dish can still be brought into view
     if (VIEW3D || GALAXY || HOME || !W) return t;
-    const cx = W / 2, cy = insetTop + (H - insetTop - insetBottom) / 2, wx = (cx - t.x) / t.k, wy = (cy - t.y) / t.k, d = Math.hypot(wx, wy), lim = R * 0.85;
+    // zoomed out, the middle of the view stays within 85% of the plate; zoomed in, that loosens until the rim can pass the middle by 30% of the visible half, so edge dishes sit well inside the view even with the phone sheet up
+    const vis = H - insetTop - insetBottom, vh = Math.max(40, Math.min(W, vis) / 2), s = Math.min(1, k0 / t.k);
+    const cx = W / 2, cy = insetTop + vis / 2, wx = (cx - t.x) / t.k, wy = (cy - t.y) / t.k, d = Math.hypot(wx, wy), lim = R - 0.15 * R * s + 0.3 * vh / t.k * (1 - s);
     if (d <= lim) return t;
     const f = lim / d; return d3.zoomIdentity.translate(cx - wx * f * t.k, cy - wy * f * t.k).scale(t.k);
   })
@@ -987,7 +1008,7 @@ function syncPanel() {
   const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel) && !panelShut;
   if (document.body.classList.contains('nopanel') === !want) return;
   document.body.classList.toggle('nopanel', !want);
-  if (want && mobile() && typeof snap !== 'undefined') snap = 1; // on a phone the sheet opens half way, so the plate stays in view
+  if (want && mobile() && typeof snap !== 'undefined') snap = worldPanel ? 1 : 0; // on a phone the sheet opens small (About opens half way); drag or tap it to see more
   placeSearch();
   if (typeof booted !== 'undefined' && booted) { applyInsets(); resize(); lastInset = insetBottom; lastW = W; }
 }
@@ -1108,7 +1129,21 @@ function describe(s = S) {
   return `${s.lens.type === 'book' ? mainTitle(s.lens.ref.title) : s.lens.type === 'sub' ? subLensTitle(s.lens.ref) : s.lens.ref.name}. ${s.members.size} dishes lit.`;
 }
 const subLensTitle = l => `${l.name} · ${l.family.name}`; // "Corn · Vegetable dishes"
-function announce() { LIVE.textContent = describe(); canvas.setAttribute('aria-label', 'Recipedia map. ' + describe() + ' Arrow keys move between neighbors, Enter opens, Escape goes up a level.'); }
+function placeHint() { // phone, Your kitchen: the how-to line sits under the header; elsewhere it sits above the toolbar
+  if (typeof hint === 'undefined') return;
+  const up = HOME && mobile(), home = up ? TOPEL : FOOT;
+  if (hint.parentElement === home) return;
+  if (up) TOPEL.appendChild(hint); else FOOT.insertBefore(hint, FOOT.firstChild);
+  measureChrome(); if (typeof booted !== 'undefined' && booted) applyInsets();
+}
+function syncHomeHint() { // Your kitchen keeps its how-to line up, and words it for where you are
+  placeHint();
+  if (!HOME || typeof hint === 'undefined') return;
+  const t = hintText('start'), was = hint.hidden || hint.classList.contains('gone');
+  if (hint.textContent !== t) hint.textContent = t;
+  if (was) { hint.hidden = false; hint.classList.remove('gone'); measureChrome(); if (typeof booted !== 'undefined' && booted) applyInsets(); }
+}
+function announce() { syncHomeHint(); LIVE.textContent = describe(); canvas.setAttribute('aria-label', 'Recipedia map. ' + describe() + ' Arrow keys move between neighbors, Enter opens, Escape goes up a level.'); }
 
 /* ---------------- drawing ---------------- */
 let queued = false;
@@ -2201,7 +2236,7 @@ function setCook(d, on = !KITCHEN.has(d)) {
   kitV++; try { localStorage.setItem('recipedia.kitchen', JSON.stringify(kitchen().map(x => x.id))); } catch (e) {}
   const top = P.scrollTop; renderPanel(0); P.scrollTop = top;
   LIVE.textContent = on ? `${d.name} added to the dishes you cook.` : `${d.name} removed from the dishes you cook.`;
-  if (HOME) { hint.textContent = hintText('start'); fly(); }
+  if (HOME) { syncHomeHint(); fly(); }
   draw();
 }
 const COOKBTN = document.getElementById('cookbtn');
@@ -2919,7 +2954,7 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p><b>Start from dishes you cook</b> opens Your kitchen: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. <b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p><b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. <b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 function renderPanel(dir = 0) {
@@ -3013,6 +3048,7 @@ function renderPanel(dir = 0) {
     const rest = cb.filter(b => !b.families.length && !b.tag);
     const list = [...sig.map(b => [b, 'Recipe in this book']), ...famB.map(b => [b, `Strong on ${d.family.name.toLowerCase()}`]), ...tagB.map(b => [b, `${esc(d.tag)} cooking`]), ...rest.slice(0, Math.max(0, 3 - sig.length - famB.length - tagB.length)).map(b => [b, ''])];
     h += `<p style="margin-top:22px"><a class="ext" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(d.name)}" target="_blank" rel="noopener noreferrer">Read about ${esc(d.name)} on Wikipedia ${ICON.ext}</a></p>`;
+    h += weeklyHtml();
   } else if (S.mode === 'lens') {
     const L = S.lens, CAP = 10;
     const ranked = (list, sub, title) => { list = F(list); return sec(title, list.length) + `<ul class="list">${foldList('lens', list, CAP).map((d, k) => dishRow(d, k + 1, sub(d))).join('')}</ul>` + moreRow('lens', list, CAP); };
@@ -3064,6 +3100,7 @@ function renderPanel(dir = 0) {
   P.scrollTop = 0;
   syncCook();
   if (!reduceMotion) P.animate(dir ? [{ opacity: 0, transform: `translateX(${dir * 12}px)` }, { opacity: 1, transform: 'none' }] : [{ opacity: 0.4 }, { opacity: 1 }], { duration: dir ? 240 : 140, easing: 'cubic-bezier(.16,1,.3,1)' });
+  try { if (booted && mobile() && snap === 0 && !document.body.classList.contains('nopanel') && Math.abs(snaps()[0] - (parseFloat(PANEL.style.getPropertyValue('--sheet')) || 0)) > 1) { applyInsets(); resize(); lastInset = insetBottom; } } catch (e) {} // the small sheet fits the new title
   const flt = document.getElementById('flt');
   if (flt) flt.addEventListener('input', () => { const q = norm(flt.value.trim()); for (const li of document.querySelectorAll('#glist .row')) li.parentElement.hidden = !!q && !li.dataset.name.includes(q); for (const sc of document.querySelectorAll('#glist .subsec')) sc.hidden = !!q && !sc.querySelector('li:not([hidden])'); });
 }
@@ -3251,7 +3288,12 @@ addEventListener('keydown', e => {
 
 /* ---------------- phone: the panel is a bottom sheet with three resting heights ---------------- */
 const PANEL = document.getElementById('panel'), GRAB = document.getElementById('grab');
-const snaps = () => [148, Math.round(innerHeight * 0.5), Math.round(innerHeight * 0.88)];
+function peekH() { // the closed sheet shows only the handle and the title, so the map keeps the screen
+  const t = PANEL.querySelector('.spec h2, h2'); if (!t) return 84;
+  const top = PANEL.getBoundingClientRect().top, b = t.getBoundingClientRect().bottom;
+  return Math.round(Math.max(72, Math.min(132, b - top + 12)));
+}
+const snaps = () => [peekH(), Math.round(innerHeight * 0.5), Math.round(innerHeight * 0.88)];
 let snap = 0;
 function setSnap(i, recenter = true) {
   snap = i;
@@ -3278,6 +3320,7 @@ function setSnap(i, recenter = true) {
     setSnap(i < 0 ? 2 : i);
   };
   GRAB.addEventListener('pointerup', up); GRAB.addEventListener('pointercancel', up);
+  PANEL.addEventListener('click', e => { if (!mobile() || snap !== 0 || e.target.closest('#grab,#pclose')) return; e.preventDefault(); e.stopPropagation(); setSnap(1); track('Opened sheet', { how: 'tap' }); }, true);
 })();
 
 
@@ -3520,6 +3563,28 @@ P.addEventListener('click', e => {
   else el.innerHTML = tweaksInner(S.dish);
 });
 P.addEventListener('input', e => { if (e.target.id === 'twb') { const c = document.getElementById('twc'); if (c) c.textContent = `${e.target.value.length} / 280`; } });
+/* Weekly email: "one new dish a week", at the bottom of every dish. KIT_FORM is the subscribe address of the Kit form
+   (from Kit's embed code). Empty = not connected yet: prod shows nothing, UAT shows the box and says nothing was sent.
+   Once someone signs up on this device the box stays away. */
+const KIT_FORM = '';
+let weeklyDone = false; try { weeklyDone = localStorage.getItem('recipedia.weekly') === '1'; } catch (e) {}
+function weeklyHtml() {
+  if (weeklyDone || (!KIT_FORM && !UAT)) return '';
+  return `<form class="weekly" novalidate><h4>One new dish a week</h4><p>A dish you probably haven't cooked yet, with a good recipe for it. One email a week, nothing else.</p><div class="wrow"><input class="filter" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" aria-label="Email address"><button type="submit">Sign me up</button></div><p class="wmsg" role="status"></p></form>`;
+}
+P.addEventListener('submit', async e => {
+  const f = e.target.closest('.weekly'); if (!f) return; e.preventDefault();
+  const inp = f.elements.email_address, msg = f.querySelector('.wmsg'), btn = f.querySelector('button'), v = inp.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = `That email doesn't look right.`; inp.focus(); return; }
+  if (!KIT_FORM) { msg.textContent = 'UAT: not connected to the email service yet, so nothing was sent.'; return; }
+  btn.disabled = true; msg.textContent = 'Signing you up\u2026';
+  try {
+    await fetch(KIT_FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email_address: v }) });
+    weeklyDone = true; try { localStorage.setItem('recipedia.weekly', '1'); } catch (x) {}
+    f.innerHTML = `<h4>You're in</h4><p>Check your inbox to confirm your email. The first dish comes next week.</p>`;
+    track('Signed up for weekly email', { dish: S.dish && S.dish.name });
+  } catch (x) { btn.disabled = false; msg.textContent = 'That did not go through. Try again in a minute.'; }
+});
 P.addEventListener('submit', async e => {
   const f = e.target.closest('.twf'); if (!f) return; e.preventDefault();
   const d = S.dish, msg = f.querySelector('.raddm'), body = f.b.value.trim(), nm = f.nm.value.trim();
@@ -3545,7 +3610,9 @@ document.getElementById('zhome').onclick = () => goWorld();
 const hint = document.getElementById('hint');
 const touchOnly = matchMedia('(hover: none)').matches; // phones and tablets: tap and pinch, not click and scroll
 function hintText(v) {
-  if (v === 'start') return !KITCHEN.size ? (touchOnly ? 'Tap a dish you already cook.' : 'Click a dish you already cook.') : touchOnly ? 'Tap a dish to step to it.' : 'Click a dish to step to it.';
+  if (v === 'start') { const t = touchOnly ? 'Tap' : 'Click';
+    if (!KITCHEN.size) return `${t} a dish you already cook.`;
+    return S.mode === 'dish' ? `${t} a dish to keep going, or empty space to go back.` : `Your dishes sit in the middle. ${t} any to explore.`; }
   if (v === 'globe') return touchOnly ? 'Drag to spin the globe. Tap a cuisine to go in.' : 'Drag to spin the globe. Click a cuisine to go in.';
   if (v === 'galaxy') return touchOnly ? 'Pinch to fly in. Tap a star to open it.' : 'Scroll to fly in. Click a star to open it.';
   if (v === 'zoom') return touchOnly ? 'Pinch to zoom, and keep going: every dish opens onto a cousin.' : 'Scroll to zoom, and keep going: every dish opens onto a cousin.';
@@ -3553,7 +3620,7 @@ function hintText(v) {
 }
 hint.textContent = hintText('plate');
 let hinted = false;
-function hideHint() { hideCoach(); if (!hinted) { hinted = true; if (document.activeElement === canvas && canvas.matches(':focus-visible')) return; hint.classList.add('gone'); setTimeout(() => { hint.hidden = true; measureChrome(); }, 400); } }
+function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-to line stays */ if (!hinted) { hinted = true; if (document.activeElement === canvas && canvas.matches(':focus-visible')) return; hint.classList.add('gone'); setTimeout(() => { hint.hidden = true; measureChrome(); }, 400); } }
 /* Zoom coach: on a first visit, a small animation in the middle of the plate shows how to zoom (a scroll wheel on desktop,
    a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most. */
 const COACH = document.getElementById('coach'); let coachT = 0;
@@ -3584,21 +3651,22 @@ function syncDeep() {
 }
 FCHIP.onclick = () => FBTN.click();
 new MutationObserver(() => syncDeep()).observe(FBTN, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true });
-addEventListener('resize', () => syncDeep());
+addEventListener('resize', () => { syncDeep(); placeHint(); });
 document.getElementById('pkeyx').onclick = () => { pkeyOff = true; try { localStorage.setItem('recipedia.keyhidden', '1'); } catch (e) {} track('Hid plate key'); syncKey(); };
 
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
-  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
+  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
+  if (!mobile()) PANEL.classList.remove('peek');
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
-  else if (mobile()) { const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
+  else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
 }
-let lastInset = -1, lastW = 0;
+let lastInset = -1, lastW = 0, arriving = false; // arriving: holding the whole plate before a shared link's fly-in
 new ResizeObserver(() => {
   applyInsets(); resize(); renderCrumbs();
-  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : targetFor()); }
+  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : arriving ? fitBox(plateBox, 16) : targetFor()); }
   lastInset = insetBottom; lastW = W;
 }).observe(stage);
 applyInsets(); resize(); lastInset = insetBottom; lastW = W;
@@ -3608,12 +3676,26 @@ Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => d
 document.fonts.ready.then(() => { draw(); renderCrumbs(); });
 lastHash = curHash();
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
-sel.call(zoom.transform, targetFor());
+/* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
+const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
+sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
+arriving = arrive;
+if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
-threadsStart(0);
+threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
+if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false });
+if (arrive && VIEW === 'plate') setTimeout(() => {
+  if (!arriving) return; arriving = false;
+  if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
+  const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
+  const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
+  stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
+  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t); threadsStart(ms);
+  track('Flew in from link', { dish: S.dish.name });
+}, 900);
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
 setTimeout(showCoach, 1200);
