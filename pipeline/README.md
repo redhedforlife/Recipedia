@@ -1,0 +1,34 @@
+# Data pipeline
+
+data.json is built from the files in `data/source/`. Edit those files, rebuild, check UAT, then promote.
+Never edit data.json by hand or patch it with a one-off script: the next build would overwrite the change.
+
+## Source files (data/source/)
+
+| File | What |
+|---|---|
+| dishes.csv | One row per dish, in map order. `cuisine_id` and `family_id` pick the dish's area on the map; `sub_group` is a name from that family's `sub_groups`; `also_cooked_in` is cuisine ids joined by "; " |
+| recipes.csv | One row per recipe: dish_id, title, cook, source, url, note |
+| flavor-profiles.csv | One row per profiled dish. Words must be in profile-vocab.json; heat and richness 0-3, effort 1-3 |
+| dish-links.csv | Related dishes. `kind` is cousin, origin, sibling, pairs, version, variant, shares or cook |
+| comparisons.jsonl | One line per dish: the axes, then one entry per recipe url (values, minutes, serves, pick, basis) |
+| cookbooks.csv | Cookbooks. `cuisines` uses `general` for all-purpose books |
+| regions.csv, courses.csv, families.csv, cuisines.csv | Small lookup tables |
+| profile-vocab.json | Allowed profile words |
+| geometry.json | Map shapes, keyed by id. Do not edit: the tiler that made them is lost and cannot rebuild them |
+
+Multi-value cells are joined with "; ". The `dish`, `dish_a`, `dish_b` and `cuisine` columns in recipes, links and profiles are only for reading; the build goes by the ids.
+
+## Common jobs
+
+- **Edit a dish**: change its row in dishes.csv (name, description, popularity, sub_group and so on). A dish can only move to a cuisine/family pair that already has an area on the map. New dishes need a shape in geometry.json, which we can't make right now.
+- **Add recipes**: append rows to recipes.csv. From the old worker CSV (dish_id, cook, source, recipe_title, note, url), `recipe_title` goes in `title`. Keep the checks add_recipes.py did by hand: http(s) links only, no social or aggregator sites, and its cook-name fixes.
+- **Add profiles**: `python3 pipeline/add_profiles.py new.jsonl`. It skips dishes that already have one unless you add `--replace`. Try `--dry-run` first. Unknown words are rejected; `--add-vocab` accepts them.
+- **Rebuild UAT**: `python3 pipeline/build_data.py --uat`. It checks everything first and writes nothing if there is an error. It ends with the counts (dishes, recipes, dishes with a recipe, profiles, links, comparisons, cookbooks). `--check` validates without writing; `--out PATH` writes elsewhere.
+- **Promote to prod**: once UAT is approved, `python3 pipeline/build_data.py --prod` (or copy docs/uat/data.json to docs/data.json), then commit and push.
+
+If data.json is ever changed some other way, `python3 pipeline/export_sources.py` re-creates data/source/ from docs/uat/data.json. The export and build round-trip byte for byte.
+
+## Superseded
+
+`pipeline/add_recipes.py` and `pipeline/wave3/apply_to_uat.py` patched data.json in place. Don't use them any more: add rows to the source files and rebuild. The older CSVs in data/ (dishes.csv, recipes-original.csv, wave2-recipes.csv, wave3/) are history; data/source/ is the current data.

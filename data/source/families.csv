@@ -1,0 +1,43 @@
+family_id,name,course_id,sub_groups
+tacos,Tacos & tortillas,street,Meat tacos; Seafood tacos; Burritos & wraps; Enchiladas; Tostadas & flat; Quesadillas & folded; Rolled & fried; Other
+masa,Tamales & masa,street,Tamales; Arepas & pupusas; Masa boats & cakes; Masa snacks; Other
+sandwich,Sandwiches & burgers,street,Burgers; Hot dogs & sausages; Deli & cold cuts; Hot meat sandwiches; Fried & breaded; Grilled & pressed; Breakfast sandwiches; Seafood sandwiches; Wraps & rolls; Open-faced; Vegetarian; Other
+pizza,Pizza & flatbreads,street,Italian pizzas; American styles; Topped flatbreads; Folded & stuffed; Other
+pasta,Pasta,starch,Long pasta; Short pasta; Filled pasta; Baked pasta; Gnocchi; Fresh & hand-shaped; Other
+noodle,Noodles,starch,Noodle soups; Stir-fried noodles; Tossed & sauced; Cold noodles; Baked & casseroles; Rice noodles; Glass noodles; Other
+dumpling,Dumplings,starch,Boiled; Steamed; Pan-fried; Soup dumplings; Fried; Sweet dumplings; Other
+bun,Buns & bao,street,Steamed buns; Baked buns; Fried buns; Other
+pie,Savory pies & pastries,street,Meat pies; Pot pies; Hand pies & turnovers; Empanadas & samosas; Quiches & savory tarts; Filo & layered pies; Vegetable & cheese pies; Other
+rice,Rice dishes,starch,Fried rice; Pilaf & pulao; Biryani; Risotto; Paella & baked rice; Rice & beans; Rice with meat; Rice with seafood; Sticky & glutinous; Rice bowls; Rice cakes & balls; Other
+grain,Grains & porridges,starch,Porridges & congee; Polenta & grits; Couscous; Bulgur & wheat; Oats; Starch swallows; Other grains; Other
+soup,Soups,soups,Clear broths; Chicken; Meat; Fish & seafood; Bean & lentil; Vegetable; Cream & chowders; Cold soups; Dumpling soups; Sour & spicy; Other
+stew,Stews & braises,mains,Beef; Pork; Lamb & goat; Chicken & poultry; Fish & seafood; Offal; Game; Mixed meats; Beans & legumes; Vegetables; Chili; Casseroles & hotpots; Other
+curry,Curries,mains,Chicken; Lamb & goat; Beef; Pork; Fish & seafood; Vegetable; Paneer & egg; Other
+bbq,Barbecue & grills,mains,Beef; Pork; Ribs; Chicken; Lamb; Seafood; Whole animal; Mixed grill; Other
+skewer,Kebabs & skewers,mains,Beef; Lamb; Chicken; Pork; Minced kebabs; Seafood; Offal; Vegetable; Other
+roast,Roasts,mains,Beef; Pork; Poultry; Lamb; Whole animal; Game; Other
+fried,Fried dishes,mains,Fried chicken; Fried fish & seafood; Cutlets & schnitzels; Croquettes; Fritters; Battered & tempura; Fried meat; Fried vegetables; Other
+stirfry,Stir-fries,mains,Beef; Pork; Chicken; Seafood; Tofu & vegetables; Mixed; Other
+meatball,Meatballs & mince,mains,Meatballs; Meatloaf; Stuffed & rolled; Mince dishes; Other
+sausage,Sausages & cured meats,mains,Fresh sausages; Smoked sausages; Dry-cured sausages; Blood sausages; Hams; Bacon & cured pork; Cured & dried beef; Pates & terrines; Other
+seafood,Fish & seafood,mains,"Fish; Shrimp & prawns; Crab & lobster; Clams, mussels & oysters; Squid & octopus; Salted & dried fish; Fish cakes & balls; Mixed seafood; Other"
+raw,Raw & cured,soups,Ceviche; Tartare; Sashimi & crudo; Cured fish; Poke & bowls; Other
+sushi,Sushi,starch,Nigiri; Rolls; Hand rolls; Pressed & scattered; Sashimi; Other
+egg,Egg dishes,bakery,Omelets & frittatas; Scrambled; Poached & baked; Fried eggs; Stuffed & deviled; Egg breakfasts; Other
+veg,Vegetable dishes,sides,Potatoes; Sweet potatoes & yams; Corn; Greens; Cabbage & brassicas; Green beans & peas; Squash & pumpkin; Tomatoes; Eggplant; Mushrooms; Root vegetables; Okra; Onions & leeks; Peppers & chiles; Tofu & soy; Mixed vegetables; Other
+beans,Beans & lentils,sides,Lentils & dal; Black beans; White beans; Red & kidney beans; Chickpeas; Baked beans; Beans & rice; Soy & tofu; Mixed legumes; Other
+salad,Salads,soups,Leafy salads; Potato & pasta salads; Grain & bean salads; Slaws; Fruit salads; Meat & seafood salads; Vegetable salads; Noodle salads; Composed salads; Other
+dip,Dips & spreads,sides,Bean & legume dips; Cheese dips; Yogurt & dairy dips; Vegetable dips; Fish & meat spreads; Nut & seed spreads; Other
+sauce,Sauces & condiments,sides,Hot sauces & chile pastes; Salsas; Gravies; Mustards & ketchups; Mayonnaise & emulsions; Herb sauces; Chutneys & relishes; Dressings; Butter & cream sauces; Spice blends & pastes; Soy & fermented sauces; Sweet sauces; Other
+pickle,Pickles & ferments,sides,Cabbage & kimchi; Cucumber pickles; Fruit pickles; Vegetable pickles; Fermented pastes; Pickled fish & eggs; Other
+snack,Snacks & street food,street,Fried snacks; Chips & crunchy; Nuts & seeds; Stuffed & wrapped; Grilled street food; Corn snacks; Chaat & small plates; Meat snacks; Cheese snacks; Other
+plate,Platters & set meals,mains,Breakfast plates; Rice plates; Platters; Set meals; Other
+bread,Breads,bakery,Yeast loaves; Flatbreads; Quick breads; Rolls & buns; Sweet breads; Corn breads; Rye & whole grain; Steamed breads; Crackers & crispbreads; Bagels & pretzels; Other
+pancake,Pancakes & crepes,bakery,Crepes; Griddle pancakes; Savory pancakes; Waffles; Fermented pancakes; Potato pancakes; Other
+cake,Cakes,sweets,Sponge & layer cakes; Chocolate cakes; Fruit cakes; Cheesecakes; Pound & loaf cakes; Steamed & rice cakes; Syrup-soaked cakes; Coffee & tea cakes; Nut cakes; Yeast cakes; Other
+cookie,Cookies & bars,sweets,Drop cookies; Bar cookies; Shortbreads; Rolled & cut-out; Filled cookies; Spiced cookies; Nut cookies & macaroons; Wafers & thin cookies; Other
+pastry,Sweet pastries & pies,sweets,Fruit pies & tarts; Cream & custard pies; Nut pies & tarts; Laminated pastries; Choux pastries; Filo & syrup pastries; Turnovers & hand pies; Strudels & rolls; Cream-filled; Other
+custard,Puddings & custards,sweets,Baked custards; Rice puddings; Bread puddings; Steamed puddings; Gelatin & jellies; Mousses & creams; Tapioca & sago; Milk puddings; Fruit desserts; Other
+frieddough,Fried sweets & doughnuts,sweets,Doughnuts; Fritters & beignets; Churros & funnel cakes; Syrup-soaked; Twisted & knotted; Other
+frozen,Ice cream & frozen sweets,sweets,Ice creams & gelato; Sorbets & ices; Shaved ice; Frozen bars & pops; Frozen desserts; Other
+confection,Candy & confections,sweets,Chocolates; Caramel & toffee; Fudge; Brittles & nougat; Hard candy; Jellies & gummies; Marzipan & almond; Sesame & seed sweets; Milk sweets; Coconut sweets; Fruit sweets; Rice & mochi sweets; Other
