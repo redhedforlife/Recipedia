@@ -26,6 +26,7 @@
   --paper:#F4EFE6; --plate:#FAF7F1; --card:#FCFAF6; --ink:#1E1B16; --graphite:#665F54; --faint:#8F8677; --rule:#E2DACB; --hover:#EFE9DE; --sel:#E4D9C3; --edge:#8F8677;
   --na:#B04E27; --latam:#A0406C; --eu:#8C9A45; --mena:#93393F; --ssa:#2F4A7E; --sa:#C99A2B; --ea:#9C74B4; --sea:#1F6F74; --oce:#3E86A8;
   --wash:.2; --shadow:30,27,22;
+  --heat0:#EBDDB9; --heat1:#E3B043; --heat2:#CF6627; --heat3:#96241F; --rich0:#DCDEEC; --rich1:#A4AAD3; --rich2:#6269AA; --rich3:#2E3374; --eff1:#D7E6CF; --eff2:#86B590; --eff3:#2F6A47; --unrated:#F1ECE1;
   --serif:'Newsreader',Georgia,'Times New Roman',serif;
   --sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
@@ -33,10 +34,12 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529; --edge:#736B5F;
-  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark}}
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --heat0:#463B29; --heat1:#86601C; --heat2:#C9602D; --heat3:#EE5B4C; --rich0:#2B2D40; --rich1:#454B8A; --rich2:#7178C4; --rich3:#AAB0F0; --eff1:#263A2C; --eff2:#3A7049; --eff3:#74C08C; --unrated:#24211B;}}
 :root[data-theme="dark"]{
   --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529; --edge:#736B5F;
-  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark}
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --heat0:#463B29; --heat1:#86601C; --heat2:#C9602D; --heat3:#EE5B4C; --rich0:#2B2D40; --rich1:#454B8A; --rich2:#7178C4; --rich3:#AAB0F0; --eff1:#263A2C; --eff2:#3A7049; --eff3:#74C08C; --unrated:#24211B;}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 ::selection{background:var(--sel);color:var(--ink)}
@@ -414,6 +417,39 @@ body.nopanel .panel{visibility:hidden;overflow:hidden;border-left:0}
 .panel .psearch .kbd{right:68px}
 .pclose{top:18px}
 
+/* v40: color the plate by (View menu) and its key; v41: the kitchen count line under the wordmark */
+.vmenu .vch{font:italic 400 13.5px var(--serif);color:var(--graphite);padding:6px 10px 2px}
+.vmenu .vch[hidden],.vmenu .vcols[hidden],.vmenu .vsep[hidden]{display:none}
+.vmenu .vcols{display:flex;flex-direction:column;gap:1px}
+.vmenu .vcols button{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 8px;font:13px var(--sans)}
+.ramp{display:inline-flex;gap:1px;width:20px;flex:none;font-style:normal}
+.ramp i{flex:1;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(var(--shadow),.12)}
+.ramp.kit i:nth-child(1){background:color-mix(in srgb,var(--sea) 8%,transparent)}
+.ramp.kit i:nth-child(2){background:color-mix(in srgb,var(--sea) 30%,transparent)}
+.ramp.kit i:nth-child(3){background:color-mix(in srgb,var(--sea) 76%,transparent)}
+.ckey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;color:var(--graphite);background:color-mix(in srgb,var(--paper) 86%,transparent);border-radius:6px;padding:3px 4px 3px 2px;max-width:560px}
+.ckey[hidden]{display:none}
+.ckey em{font:italic 400 14px var(--serif);color:var(--ink);margin-right:2px}
+.ckey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ckey span i{width:11px;height:11px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(var(--shadow),.16)}
+.ckey .msg{white-space:normal}
+.ckey .go{background:none;border:0;padding:2px 0;font:12px var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;cursor:pointer}
+.ckey .go:hover{text-decoration-color:var(--ink)}
+.ckey .x{background:none;border:0;padding:4px;margin-left:-6px;color:var(--graphite);cursor:pointer;display:grid;place-items:center;border-radius:4px}
+.ckey .x:hover{color:var(--ink);background:var(--hover)}
+.kline{position:absolute;left:0;top:calc(100% + 4px);max-width:min(600px,calc(100vw - 40px));text-align:left;background:none;border:0;padding:2px 0;font:12.5px/1.4 var(--sans);color:var(--graphite);cursor:pointer}
+.kline[hidden]{display:none}
+.kline b{font-weight:500;color:var(--ink)}
+.kline:hover{color:var(--ink)}
+.kline:hover .k2{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+@media (max-width:760px){
+  .kline{top:50px;max-width:calc(100vw - 28px);font-size:12.5px} /* below the search and View buttons */
+  body.sopen .kline{display:none}
+  .vmenu .vcols button{padding:10px 10px 10px 8px}
+  .ckey{gap:3px 10px;max-width:calc(100% - 52px)}
+  .ckey span{gap:5px} /* clear of the zoom button beside it */
+  .ckey .x{padding:8px;margin:-6px -4px -6px -8px}
+}
 .uatbadge{position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:40;font:600 10.5px/1 var(--sans);letter-spacing:.02em;background:#B04E27;color:#fff;border-radius:0 0 8px 8px;padding:4px 10px 5px;pointer-events:none}
 
 /* v37: calmer dish panel; on phones the toolbar steps aside inside the plate and search is an icon */
@@ -532,6 +568,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     <div class="boot" id="boot" role="status">Loading the map</div>
     <header class="top">
       <button class="mark" id="home" title="Whole plate">Recipedia</button>
+      <button type="button" class="kline" id="kline" hidden></button>
       <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
       <div class="psearch">
       <svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></svg>
@@ -550,6 +587,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     </div>
     <div class="foot">
       <div class="hint" id="hint">Click to go one level in. Scroll or pinch to zoom.</div>
+      <div class="ckey" id="ckey" role="group" aria-label="Color key" hidden></div>
       <div class="pkey" id="pkey" hidden><span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><text x="0" y="8.5" font-size="9" fill="currentColor" font-family="var(--sans)">Aa</text><circle cx="13.5" cy="5.5" r="2" fill="currentColor"/></svg>has a recipe</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M-1 5L5-1M-1 11L11-1M5 13L13 5" stroke="currentColor" stroke-width=".9" stroke-opacity=".7"/></svg>more dishes inside</span><span><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x=".5" y="5.5" width="5" height="5" rx="1" fill="currentColor" fill-opacity=".35"/><rect x="6.5" y="1.5" width="7" height="9" rx="1.2" fill="currentColor" fill-opacity=".35"/></svg>bigger = better known</span><button type="button" id="pkeyx" aria-label="Hide this key"><svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
       <div class="key" id="key">
         <button class="toggle act prime" id="favbtn" title="Pick 3 dishes you cook or love, and see what to try next"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><span class="lbl">Your kitchen</span><span class="lbl-s">Your kitchen</span></button>
@@ -568,6 +606,9 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
         <button role="menuitemradio" aria-checked="true" data-v="plate"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2v8l6.4 4.8M10 10l-7 3.6"/></svg><b>The whole plate</b><span>Explore the world's cuisines.</span></button>
         <button role="menuitemradio" aria-checked="false" data-v="galaxy" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10c1.6-1.4 3.6 0 3.2 2-.5 2.8-4.5 3.6-6.6 1.4C4 10.9 5.3 6.5 9 5.6c4.8-1.2 8.6 3 7.4 7.6"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><b>Spiral galaxy</b><span>Every dish a star, one arm per region.</span></button>
         <button role="menuitemradio" aria-checked="false" data-v="globe" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2.6 7.2l5 1.6 2.4-6.6M8 8.8l-.6 9M7.6 8.8l9.8 1.4M12.6 10.6l-1.4 7.3"/></svg><b>Tiled globe</b><span>Cuisines tile the world.</span></button>
+        <div class="vsep vcol" role="separator"></div>
+        <div class="vch vcol" id="vch">Color the plate by</div>
+        <div class="vcols vcol" role="group" aria-labelledby="vch"><button role="menuitemradio" aria-checked="true" data-color="region"><i class="ramp" aria-hidden="true"><i style="background:var(--na)"></i><i style="background:var(--eu)"></i><i style="background:var(--ea)"></i><i style="background:var(--sea)"></i></i>Region</button><button role="menuitemradio" aria-checked="false" data-color="heat"><i class="ramp" aria-hidden="true"><i style="background:var(--heat0)"></i><i style="background:var(--heat1)"></i><i style="background:var(--heat2)"></i><i style="background:var(--heat3)"></i></i>Heat</button><button role="menuitemradio" aria-checked="false" data-color="rich"><i class="ramp" aria-hidden="true"><i style="background:var(--rich0)"></i><i style="background:var(--rich1)"></i><i style="background:var(--rich2)"></i><i style="background:var(--rich3)"></i></i>Richness</button><button role="menuitemradio" aria-checked="false" data-color="effort"><i class="ramp" aria-hidden="true"><i style="background:var(--eff1)"></i><i style="background:var(--eff2)"></i><i style="background:var(--eff3)"></i></i>Effort</button><button role="menuitemradio" aria-checked="false" data-color="kitchen"><i class="ramp kit" aria-hidden="true"><i></i><i></i><i></i></i>Your kitchen</button></div>
         <div class="vsep" role="separator"></div>
         <button role="menuitem" data-browse="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><b>Browse</b><span>Dish types, recipe websites and every cuisine.</span></button>
         <button role="menuitem" data-about="1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5"/><circle cx="10" cy="6.3" r=".6" fill="currentColor"/></svg><b>About Recipedia</b><span>How to read the plate, and where the data comes from.</span></button>
@@ -797,7 +838,7 @@ function rowSpan(poly, y) { let x0 = Infinity, x1 = -Infinity; for (let i = 0; i
 /* ---------------- theme ---------------- */
 const C = {};
 const rgbaCache = new Map(), hatchCache = new Map();
-function readTokens() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'plate', 'card', 'ink', 'graphite', 'faint', 'rule', 'hover', 'wash', ...regions.map(r => r.id)]) C[k] = cs.getPropertyValue('--' + k).trim(); C.wash = parseFloat(C.wash) || 0.2; rgbaCache.clear(); hatchCache.clear(); }
+function readTokens() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'plate', 'card', 'ink', 'graphite', 'faint', 'rule', 'hover', 'wash', 'unrated', ...regions.map(r => r.id), ...[0, 1, 2, 3].flatMap(i => ['heat' + i, 'rich' + i]), 'eff1', 'eff2', 'eff3']) C[k] = cs.getPropertyValue('--' + k).trim(); C.wash = parseFloat(C.wash) || 0.2; rgbaCache.clear(); hatchCache.clear(); if (typeof cmCache !== 'undefined') cmCache.clear(); }
 function rgba(hex, a) { const key = hex + a.toFixed(3); let v = rgbaCache.get(key); if (!v) { const n = parseInt(hex.slice(1), 16); v = `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; rgbaCache.set(key, v); } return v; }
 function hatch(hex) { // fine diagonal lines: the visual sign for "more dishes live here"
   let p = hatchCache.get(hex); if (p) return p;
@@ -809,6 +850,67 @@ function hatch(hex) { // fine diagonal lines: the visual sign for "more dishes l
 function hatchAt(hex, k) { const pat = hatch(hex); pat.setTransform(new DOMMatrix([1 / (k * DPR), 0, 0, 1 / (k * DPR), 0, 0])); return pat; }
 const regionColor = o => C[o.cuisine ? o.cuisine.region.id : o.region ? o.region.id : o.id];
 const rcVar = o => `var(--${o.cuisine ? o.cuisine.region.id : o.region.id})`;
+
+/* v40: color the plate by. Region is the default (the wash rule). Heat, Richness and Effort fill every tile from the dishes'
+   flavor profiles (RAW.P) on one ordered ramp each, a tile too small to show its dishes takes their popularity-weighted mean,
+   and a dish with no profile yet stays pale. v41: Your kitchen deepens each cuisine with how many of its dishes you cook. */
+const LENSES = {
+  region: { name: 'Region' },
+  heat: { name: 'Heat', key: 'heat', lo: 0, steps: ['Mild', 'Warm', 'Hot', 'Fiery'], tok: i => 'heat' + i },
+  rich: { name: 'Richness', key: 'rich', lo: 0, steps: ['Light', 'Some', 'Rich', 'Heavy'], tok: i => 'rich' + i },
+  effort: { name: 'Effort', key: 'effort', lo: 1, steps: ['Weeknight', 'Some time', 'A project'], tok: i => 'eff' + (i + 1) },
+  kitchen: { name: 'Your kitchen' },
+};
+const LENS_ORDER = ['region', 'heat', 'rich', 'effort', 'kitchen'];
+let COLOR = 'region'; // which lens colors the plate; kept in the hash (#...~by-heat) and on this device
+const cmCache = new Map(); // value -> fill, per lens and theme
+const colorOn = () => COLOR !== 'region' && VIEW === 'plate';
+const rampOn = () => colorOn() && COLOR !== 'kitchen';
+function rampAt(v) { // a value on the lens's scale to a color, between its steps
+  const L = LENSES[COLOR], key = COLOR + (Math.round(v * 40) / 40); let c = cmCache.get(key); if (c) return c;
+  const n = L.steps.length, t = Math.max(0, Math.min(n - 1, v - L.lo)), i = Math.min(n - 2, Math.floor(t));
+  c = d3.interpolateLab(C[L.tok(i)], C[L.tok(i + 1)])(t - i); c = d3.color(c).formatHex(); cmCache.set(key, c); return c;
+}
+const profVal = d => d.prof && d.prof[LENSES[COLOR].key] != null ? d.prof[LENSES[COLOR].key] : null;
+let aggFor = null, aggMemo = new Map(); // tile -> popularity-weighted mean of its rated dishes (null: none rated)
+function aggOf(o, list) {
+  if (aggFor !== COLOR) { aggFor = COLOR; aggMemo = new Map(); }
+  if (aggMemo.has(o)) return aggMemo.get(o);
+  let s = 0, w = 0; for (const d of list || o.dishes) { const v = profVal(d); if (v == null) continue; const x = dishW(d.score); s += v * x; w += x; }
+  const v = w ? s / w : null; aggMemo.set(o, v); return v;
+}
+const moreDishes = g => g.mlist || (g.mlist = g.dishes.filter(d => !d.compact));
+const dishFill = d => { const v = profVal(d); return v == null ? C.unrated : C[LENSES[COLOR].tok(v - LENSES[COLOR].lo)]; };
+const tileFill = (o, list) => { const v = aggOf(o, list); return v == null ? C.unrated : rampAt(v); };
+let anyUnrated = null; const hasUnrated = () => anyUnrated ?? (anyUnrated = dishes.some(d => !d.prof));
+// Your kitchen: none 5.5%, one dish 26%, rising to 76% at eight or more; dishes you cook are 95% tiles
+const kitchenA = n => !n ? 0.055 : 0.26 + 0.5 * (Math.min(n, 8) - 1) / 7;
+let kitCountV = -1, kitCount = new Map();
+function kitN(c) { if (kitCountV !== kitV) { kitCountV = kitV; kitCount = new Map(); for (const d of KITCHEN) kitCount.set(d.cuisine, (kitCount.get(d.cuisine) || 0) + 1); } return kitCount.get(c) || 0; }
+const dimHex = (hex, t) => { if (!t) return hex; const key = hex + '/' + t; let c = cmCache.get(key); if (!c) { c = hexMix(hex, C.plate, t); cmCache.set(key, c); } return c; }; // a tile stepping back, toward the plate
+// the color a label actually sits on, for the lettering rule (null: the plate's own wash, where the theme ink always reads)
+function labelBg(o, level) {
+  if (!colorOn() || !o) return null;
+  if (COLOR === 'kitchen') {
+    if (level === 'R') return null;
+    const cu = o.cuisine || (o.g && o.g.cuisine) || (o.kcs ? o : null); if (!cu) return null;
+    const mine = (level === 'd' || level === 'h' || level === 'H') && KITCHEN.has(o);
+    return hexMix(C.plate, regionColor(cu), mine ? 0.95 : kitchenA(kitN(cu)));
+  }
+  if (level === 'R') return null;
+  if (level === 'd' || level === 'h' || level === 'H') return dishFill(o);
+  if (o.isMore) return tileFill(o, moreDishes(o.g));
+  if (o.dishes) return tileFill(o);
+  return null;
+}
+let labInk = null; // set while a label on a colored tile is drawn: { ink, halo, bg }
+function pickInk(bg, need = 3) { // keep the theme's ink unless the other one reads clearly better on this tile
+  if (!bg) return null;
+  const Lb = lum(bg), cr = x => { const L = lum(x); return (Math.max(L, Lb) + 0.05) / (Math.min(L, Lb) + 0.05); };
+  const alt = lum(C.ink) < 0.2 ? C.plate : C.paper;
+  if (cr(C.ink) >= need || cr(C.ink) >= cr(alt)) return null;
+  return { ink: alt, halo: rgba(bg, 0.7), bg };
+}
 
 /* ---------------- canvas + camera ---------------- */
 const stage = document.getElementById('stage');
@@ -1041,6 +1143,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   draw();
   trackNav(auto, history);
   if (typeof fSync === 'function') fSync();
+  if (typeof syncColorUI === 'function') syncColorUI();
 }
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
@@ -1078,7 +1181,11 @@ function goBack() {
 }
 
 /* hash: plain tokens only (letters, digits, - . ~). Every navigation adds a history entry so Back and Forward work. */
-function hashFor(s = S) {
+// v40: the plate's color rides at the end of the hash (#by-heat, #c-thai~by-heat), so Back and shared links keep it
+const colorOfHash = h => { const m = /(?:^|~)by-(heat|rich|effort|kitchen)$/.exec(h || ''); return m ? m[1] : 'region'; };
+const stripColor = h => (h || '').replace(/(?:^|~)by-(?:heat|rich|effort|kitchen)$/, '');
+function hashFor(s = S) { const h = placeHash(s); return COLOR === 'region' ? h : (h ? h + '~' : '') + 'by-' + COLOR; }
+function placeHash(s) {
   if (s.mode === 'cuisine') return 'c-' + s.cuisine.id;
   if (s.mode === 'course') return 'k-' + s.cuisine.id + '.' + s.kc.course.id;
   if (s.mode === 'group') return 'g-' + s.cuisine.id + '.' + s.group.family.id;
@@ -1097,6 +1204,7 @@ function writeHash(how) {
 }
 const cuisineById = new Map(cuisines.map(c => [c.id, c])), dishById = new Map(dishes.map(d => [d.id, d])), famById = new Map(families.map(f => [f.id, f]));
 function parseHash(h) {
+  h = stripColor(h);
   if (!h) return { mode: 'world' };
   const i = h.indexOf('-'), p = h.slice(0, i), id = h.slice(i + 1);
   if (p === 'c' && cuisineById.has(id)) return { mode: 'cuisine', cuisine: cuisineById.get(id) };
@@ -1115,7 +1223,12 @@ function parseHash(h) {
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
-addEventListener('hashchange', () => { const h = curHash(); if (h === lastHash) return; lastHash = h; const s = parseHash(h); if (s) setState(s, { history: 'none' }); });
+addEventListener('hashchange', () => {
+  const h = curHash(); if (h === lastHash) return;
+  const same = stripColor(h) === stripColor(lastHash); lastHash = h;
+  setColor(colorOfHash(h), { history: 'none' }); if (same) return; // only the color changed: the camera stays put
+  const s = parseHash(h); if (s) setState(s, { history: 'none' });
+});
 
 /* one line for screen readers whenever the focus changes */
 const LIVE = document.getElementById('live');
@@ -1158,6 +1271,7 @@ function measureChrome() {
   insetTop = Math.max(56, TOPEL.getBoundingClientRect().bottom - sr.top + 8);
   blocked = [rel(document.getElementById('home')), rel(ZOOMEL), rel(document.getElementById('key')), rel(document.getElementById('viewsw'))];
   const pk = document.getElementById('pkey'); if (pk && !pk.hidden) blocked.push(rel(pk));
+  for (const id of ['ckey', 'kline']) { const el = document.getElementById(id); if (el && !el.hidden && el.offsetParent) blocked.push(rel(el)); }
   if (CRB.childElementCount) blocked.push(rel(CRB));
   const hn = document.getElementById('hint'); if (hn && !hn.hidden && !hn.classList.contains('gone')) blocked.push(rel(hn)); // the first-visit hint, while it shows
 }
@@ -1253,11 +1367,12 @@ function paint() {
   const calm = S.mode === 'world' || (S.mode === 'lens' && !lens);
   const focusC = calm || lens ? null : S.cuisine, focusK = S.kc, focusG = S.group, focusS = S.sub;
   const hov = hover && hover.ref;
+  const CM = colorOn() ? COLOR : null, RAMP = CM && CM !== 'kitchen'; // v40/v41: the plate colored by a lens instead of by region
   const lit = new Set();
   if (lens) lens.forEach(d => { if (!onlyRec || d.recipes.length) lit.add(d); });
   else if (onlyRec) withRecipes.forEach(d => lit.add(d));
   if (S.mode === 'dish') { S.dish.related.forEach(r => lit.add(r.dish)); if (S.recipe) S.recipe.who.recipes.forEach(r => lit.add(r.dish)); lit.delete(S.dish); }
-  litGroups = new Set([...lit].map(d => d.group)); if (focusG) litGroups.delete(focusG); // the focused family keeps its own top-5 or full layout
+  litGroups = new Set([...lit].map(d => d.group)); if (CM === 'kitchen') for (const d of KITCHEN) litGroups.add(d.group); if (focusG) litGroups.delete(focusG); // the focused family keeps its own top-5 or full layout
   if (!portalDepth) updateAutoFull(PT);
   // hover only tints what is already drawn; it never changes a family's layout
   if (hover && hover.type === 'dish' && S.mode !== 'dish' && hov.group !== focusG && geom(hov)) lit.add(hov);
@@ -1285,42 +1400,56 @@ function paint() {
   const mstate = new Map(); // families mid-morph between their top 5 and every dish
   for (const [g, m] of [...morphs]) { const raw = Math.min(1, (t - m.t0) / m.dur); if (raw >= 1) { morphs.delete(g); continue; } mstate.set(g, { m, raw, mp: easeOut(raw) }); more = true; }
   // draws one family's dishes at the given shading, top 5 or every dish, and the in-between morph
-  const drawDishes = (g, alphaOf, hatched) => {
+  const drawDishes = (g, alphaOf, hatched, dimOf) => {
     const col = regionColor(g), ms = mstate.get(g);
+    const fillD = RAMP ? d => dimHex(dishFill(d), dimOf ? dimOf(d) : 0) : d => rgba(col, alphaOf(d)), hcol = RAMP ? C.ink : col; // a lens fills each dish from its profile; the hatching goes neutral
     if (ms) { // top 5 reshape in place; the long tail grows from each cell's center in rank order while the hatching fades
       const { m, raw, mp } = ms;
-      if (g.more) { const ha = m.expanding ? 1 - mp : mp; ctx.globalAlpha = ha; ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
+      if (g.more) { const ha = m.expanding ? 1 - mp : mp; ctx.globalAlpha = ha * (RAMP ? 0.35 : 1); if (RAMP) { ctx.fillStyle = tileFill(g.more, moreDishes(g)); ctx.fill(g.more.path); } ctx.fillStyle = hatchAt(hcol, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
       for (const it of m.items) {
         ctx.strokeStyle = C.plate; ctx.lineWidth = 0.8 / k;
-        if (it.top) { const p = lerpPath(it.from, it.to, mp); ctx.fillStyle = rgba(col, alphaOf(it.d)); ctx.fill(p); ctx.stroke(p); continue; }
+        if (it.top) { const p = lerpPath(it.from, it.to, mp); ctx.fillStyle = fillD(it.d); ctx.fill(p); ctx.stroke(p); continue; }
         let q = easeOut((raw - it.delay) / 0.5); if (!m.expanding) q = 1 - easeOut((raw - (0.5 - it.delay)) / 0.5);
         if (q <= 0.01) continue;
         const sc = 0.35 + 0.65 * q; ctx.save(); ctx.translate(it.d.lx, it.d.ly); ctx.scale(sc, sc); ctx.translate(-it.d.lx, -it.d.ly);
-        ctx.globalAlpha = q; ctx.fillStyle = rgba(col, alphaOf(it.d)); ctx.fill(it.d.path); ctx.lineWidth = 0.8 / (k * sc); ctx.stroke(it.d.path); ctx.restore();
+        ctx.globalAlpha = q; ctx.fillStyle = fillD(it.d); ctx.fill(it.d.path); ctx.lineWidth = 0.8 / (k * sc); ctx.stroke(it.d.path); ctx.restore();
       }
       return;
     }
     const full = isFull(g);
-    for (const d of g.dishes) { const gd = full ? d : d.compact; if (!gd) continue; ctx.fillStyle = rgba(col, alphaOf(d)); ctx.fill(gd.path); }
-    if (!full && hatched) { ctx.fillStyle = rgba(col, hov === g.more ? 0.16 : 0.08); ctx.fill(g.more.path); ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); }
+    for (const d of g.dishes) { const gd = full ? d : d.compact; if (!gd) continue; ctx.fillStyle = fillD(d); ctx.fill(gd.path); }
+    if (!full && RAMP) { ctx.fillStyle = dimHex(tileFill(g.more, moreDishes(g)), dimOf ? dimOf(g.more) : 0); ctx.fill(g.more.path); if (hatched) { ctx.globalAlpha = 0.35; ctx.fillStyle = hatchAt(hcol, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; } }
+    else if (!full && hatched) { ctx.fillStyle = rgba(col, hov === g.more ? 0.16 : 0.08); ctx.fill(g.more.path); ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); }
   };
 
   ctx.save(); ctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
-  for (const c of cuisines) {
+  // how far a tile steps back toward the plate under a lens, by where the focus is
+  const dimC = c => (focusC && c !== focusC ? 0.55 : 0), dimG = g => dimC(g.cuisine) || (focusK && g.kc !== focusK ? 0.35 : 0) || (focusG && g !== focusG ? 0.3 : 0);
+  if (RAMP) for (const c of cuisines) { // every family takes the weighted mean of its dishes, so the whole plate reads from the first screen
+    if (!onScreen(c.bb)) continue;
+    if (px(c) < 4) { ctx.fillStyle = dimHex(tileFill(c), dimC(c)); ctx.fill(c.path); continue; }
+    for (const g of c.groups) { if (!onScreen(g.bb)) continue; ctx.fillStyle = dimHex(tileFill(g), dimG(g)); ctx.fill(g.path); }
+  }
+  else if (CM === 'kitchen') for (const c of cuisines) { // a cuisine deepens with each of its dishes you cook
+    if (!onScreen(c.bb)) continue;
+    const a = kitchenA(kitN(c)) * (focusC && c !== focusC ? 0.55 : 1);
+    ctx.fillStyle = rgba(regionColor(c), hov === c || (hover && hover.type === 'region' && hov === c.region) ? a + 0.08 : a); ctx.fill(c.path);
+  }
+  else for (const c of cuisines) {
     if (!onScreen(c.bb) || c === focusC) continue;
     const base = calm ? C.wash : C.wash * 0.38;
     ctx.fillStyle = rgba(regionColor(c), hov === c || (hover && hover.type === 'region' && hov === c.region) ? base + 0.12 : base); ctx.fill(c.path);
   }
   if (focusC) {
-    for (const kc of focusC.kcs) {
+    if (!CM) for (const kc of focusC.kcs) {
       if (kc === focusK) continue;
       ctx.fillStyle = rgba(regionColor(kc), (focusK ? C.wash * 0.5 : C.wash) + (hov === kc ? 0.12 : 0)); ctx.fill(kc.path);
     }
     if (focusK) for (const g of focusK.groups) {
       if (g === focusG) continue;
       const n = focusK.groups.length, rk = 1 - (g.rankK - 1) / Math.max(1, n - 1);
-      ctx.fillStyle = rgba(regionColor(g), (focusG ? 0.1 : 0.13 + 0.22 * rk) + (hov === g ? 0.12 : 0)); ctx.fill(g.path);
-      if (!focusG && !isFull(g) && px(g) > 46 && !mstate.has(g)) { ctx.globalAlpha = 0.55; ctx.fillStyle = hatchAt(regionColor(g), k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
+      if (!CM) { ctx.fillStyle = rgba(regionColor(g), (focusG ? 0.1 : 0.13 + 0.22 * rk) + (hov === g ? 0.12 : 0)); ctx.fill(g.path); }
+      if (!focusG && !isFull(g) && px(g) > 46 && !mstate.has(g)) { ctx.globalAlpha = RAMP ? 0.3 : 0.55; ctx.fillStyle = hatchAt(RAMP ? C.ink : regionColor(g), k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
     }
   }
   // inside any family big enough to read, dishes are shaded by popularity, so zooming in never lands on a flat field
@@ -1328,22 +1457,29 @@ function paint() {
     if (!onScreen(c.bb) || px(c) < 120 || lens || (focusC && c !== focusC)) continue;
     for (const g of c.groups) {
       if (g === focusG || px(g) < 40 || !onScreen(g.bb)) continue;
-      drawDishes(g, d => 0.03 + 0.12 * d.score / 100 + (hov === d ? 0.12 : 0) + (hov && hov === d.sub ? 0.08 : 0), false);
+      drawDishes(g, d => 0.03 + 0.12 * d.score / 100 + (hov === d ? 0.12 : 0) + (hov && hov === d.sub ? 0.08 : 0), false, () => dimG(g));
     }
   }
   if (focusG) {
     const col = regionColor(focusG);
     // in a focused sub-group, the rest of the family steps back
     const alphaOf = d => { let a = 0.12 + 0.36 * (d.score / 100); if (focusS && d.sub !== focusS) a *= 0.45; if (hov === d) a += 0.14; if (hov && hov === d.sub) a += 0.1; if (S.dish === d) a = 0.72; return a; };
-    if (mstate.has(focusG)) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(focusG.path); }
-    drawDishes(focusG, alphaOf, true);
+    if (mstate.has(focusG) && !RAMP) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(focusG.path); }
+    drawDishes(focusG, alphaOf, true, d => (focusS && d.sub !== focusS ? 0.45 : 0));
   }
-  if (onlyRec && !lens) { ctx.fillStyle = rgba(C.plate, 0.55); ctx.beginPath(); ctx.arc(0, 0, R * 1.005, 0, Math.PI * 2); ctx.fill(); }
+  if ((onlyRec && !lens) || (RAMP && lens)) { ctx.fillStyle = rgba(C.plate, RAMP ? 0.74 : 0.55); ctx.beginPath(); ctx.arc(0, 0, R * 1.005, 0, Math.PI * 2); ctx.fill(); } // under a lens the filter's dishes keep their color and the rest step back
   for (const d of lit) {
     const gd = geom(d); if (!gd || !onScreen(gd.bb)) continue;
+    if (RAMP) { // the fill is the data: a matching dish keeps it, a related or hovered one gets a line instead
+      if (!lens && !onlyRec) continue;
+      ctx.globalAlpha = sweep(d); ctx.fillStyle = dishFill(d); ctx.fill(gd.path);
+      if (lens) { ctx.strokeStyle = rgba(C.ink, 0.45); ctx.lineWidth = 1 / k; ctx.stroke(gd.path); }
+      ctx.globalAlpha = 1; continue;
+    }
     const a = (S.mode === 'dish' && !onlyRec ? 0.42 : 0.62) * sweep(d);
     ctx.fillStyle = rgba(regionColor(d), hov === d ? 0.85 : a); ctx.fill(gd.path);
   }
+  if (CM === 'kitchen') for (const d of KITCHEN) { const gd = geom(d); if (gd && onScreen(gd.bb)) { ctx.fillStyle = rgba(regionColor(d), 0.95); ctx.fill(gd.path); } } // the dishes you cook
   // recipe tiles split out of their dish from its center
   for (const d of nset) {
     if (!splitAt.has(d)) splitAt.set(d, portalDepth ? t - 1e4 : t); // seen through a window, recipe tiles are simply there
@@ -1352,7 +1488,7 @@ function paint() {
     recipeTiles(d).forEach((tl, i) => {
       let a = i % 2 ? 0.1 : 0;
       if (S.recipe === tl.r) a = 0.45; else if (hov === tl.r) a += 0.16;
-      if (a) { ctx.fillStyle = rgba(regionColor(d), a); ctx.fill(tl.path); }
+      if (a) { ctx.fillStyle = RAMP || (CM && KITCHEN.has(d)) ? rgba(lum(labelBg(d, 'd')) < 0.2 ? C.plate : C.ink, a * 0.45) : rgba(regionColor(d), a); ctx.fill(tl.path); }
     });
     ctx.strokeStyle = C.plate; ctx.lineWidth = 0.9 / k; for (const tl of recipeTiles(d)) ctx.stroke(tl.path);
     ctx.restore();
@@ -1391,7 +1527,7 @@ function paint() {
   if (lens) for (const d of lit) { // a lit dish too small to see as a cell still gets a mark
     const gd = geom(d); if (!gd || px(gd) >= 7 || !onScreen(gd.bb)) continue;
     const a = sweep(d); if (a <= 0) continue;
-    ctx.beginPath(); ctx.arc(T.applyX(gd.lx), T.applyY(gd.ly), 3, 0, 7); ctx.fillStyle = rgba(regionColor(d), 0.9 * a); ctx.fill(); ctx.strokeStyle = rgba(C.plate, 0.85 * a); ctx.lineWidth = 1; ctx.stroke(); // a thin ring keeps neighbours apart
+    ctx.beginPath(); ctx.arc(T.applyX(gd.lx), T.applyY(gd.ly), 3, 0, 7); ctx.fillStyle = RAMP ? rgba(dishFill(d), a) : rgba(regionColor(d), 0.9 * a); ctx.fill(); ctx.strokeStyle = RAMP ? rgba(C.ink, 0.5 * a) : rgba(C.plate, 0.85 * a); ctx.lineWidth = 1; ctx.stroke(); // a thin ring keeps neighbours apart
   }
   if (!portalDepth && k <= k0 * 2.4) drawRim(!calm);
   if (!portalDepth && threadsPaint(t, lit)) more = true; // related dishes: hairlines from the selected dish, and markers at the edge for those off screen
@@ -1470,6 +1606,7 @@ const lum = hex => { const n = parseInt(hex.slice(1), 16), f = v => { v /= 255; 
 const hexMix = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); return '#' + [16, 8, 0].map(sh => Math.round(((x >> sh) & 255) * (1 - t) + ((y >> sh) & 255) * t).toString(16).padStart(2, '0')).join(''); };
 const hueOwner = new WeakMap(); // tiles with no cuisine of their own (the hatched more-tile) borrow their family's hue
 function subInk(o) { // secondary lettering takes its tint from the tile's own hue and still reaches 4.5:1 on the tile
+  if (labBg) { const base = labInk ? labInk.ink : C.ink, Lb = lum(labBg); for (let t = 0.5; t >= 0; t -= 0.05) { const c = hexMix(base, C.graphite, t), L = lum(c); if ((Math.max(L, Lb) + 0.05) / (Math.min(L, Lb) + 0.05) >= 4.5) return c; } return base; } // under a lens: measured on the lens's own fill
   const hue = (() => { try { return regionColor(hueOwner.get(o) || o); } catch (e) { return null; } })();
   if (!hue) return C.graphite;
   const a = Math.min(0.9, 0.32 + 0.36 * ((o.score || 50) / 100)), bg = hexMix(C.plate, hue, a), Lb = lum(bg);
@@ -1484,11 +1621,17 @@ function inkOn(tint) { // pick dark or light lettering for a tile by the tile's 
   const cd = (L + 0.05) / (lum(dark) + 0.05), cl = (lum(light) + 0.05) / (L + 0.05), def = lum(C.ink) < 0.2 ? 'dark' : 'light';
   return def === 'dark' ? (cl > cd * 1.2 ? light : dark) : (cd > cl * 1.2 ? dark : light); // keep the theme's ink unless the other is clearly better
 }
-function halo(text, x, y, fill, w = 2.6) { ctx.lineJoin = 'round'; ctx.strokeStyle = rgba(C.plate, 0.78); ctx.lineWidth = w; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y); }
+let labBg = null; // the fill under the label being drawn, under a lens
+function swapInk(f) { // a label on a dark lens tile turns its ink over (keeping any dimming)
+  if (!labInk) return f; if (f === C.ink) return labInk.ink;
+  const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec(f); return m && rgba(C.ink, +m[4]) === f ? rgba(labInk.ink, +m[4]) : f;
+}
+function halo(text, x, y, fill, w = 2.6) { fill = swapInk(fill); ctx.lineJoin = 'round'; ctx.strokeStyle = labInk ? labInk.halo : rgba(C.plate, 0.78); ctx.lineWidth = w; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y); }
 function spacedWidth(text, sp) { let w = 0; for (const ch of text) w += ctx.measureText(ch).width + sp; return w - sp; }
 function spacedDraw(text, x, y, sp, fill) {
   let cx = x - spacedWidth(text, sp) / 2; ctx.textAlign = 'left';
-  for (const ch of text) { const cw = ctx.measureText(ch).width; ctx.lineJoin = 'round'; ctx.strokeStyle = rgba(C.plate, 0.75); ctx.lineWidth = 2.6; ctx.strokeText(ch, cx, y); ctx.fillStyle = fill; ctx.fillText(ch, cx, y); cx += cw + sp; }
+  fill = swapInk(fill);
+  for (const ch of text) { const cw = ctx.measureText(ch).width; ctx.lineJoin = 'round'; ctx.strokeStyle = labInk ? labInk.halo : rgba(C.plate, 0.75); ctx.lineWidth = labInk && labInk.w || 2.6; ctx.strokeText(ch, cx, y); ctx.fillStyle = fill; ctx.fillText(ch, cx, y); cx += cw + sp; }
   ctx.textAlign = 'center';
 }
 const onPlate = b => { const cx = T.applyX(0), cy = T.applyY(0), rr = R * T.k * 0.99; return [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].every(([px_, py_]) => Math.hypot(px_ - cx, py_ - cy) <= rr); }; // a label box wholly on the plate, clear of the rim names
@@ -1507,7 +1650,13 @@ function twoLine(o, x, y, r, title, titleFont, second, size, dim, onTint, split)
   else if (sw) { ctx.font = `400 ${ss}px ${FONT.sans}`; const si = subInk(o); halo(second, x, y1 + size / 2 + ss / 2 + 3, dim ? rgba(si, 0.6) : si, 1.6); }
   placed.push(box); return true;
 }
-function drawLabel(o, level, lit) {
+function drawLabel(o, level, lit) { // under a lens, each label picks its ink from the fill it sits on
+  const pb = labBg, pi = labInk;
+  labBg = colorOn() ? labelBg(o, level) : null; labInk = pickInk(labBg);
+  if (rampOn() && level === 'c') { labBg = null; labInk = { ink: C.ink, halo: rgba(C.plate, 0.92), w: 3.6 }; } // a cuisine name crosses many colors: it keeps the theme's ink on a firmer halo
+  try { return drawLabel0(o, level, lit); } finally { labBg = pb; labInk = pi; }
+}
+function drawLabel0(o, level, lit) {
   if (level === 'c') {
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = px(o), size = Math.max(9.5, Math.min(16, r * 0.27)), inLens = S.mode === 'lens';
     const n = inLens ? [...(S.members || [])].filter(d => d.cuisine === o && (!onlyRec || d.recipes.length)).length : 0;
@@ -1572,7 +1721,7 @@ function drawLabel(o, level, lit) {
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = o.lr * T.k, size = Math.max(10.5, Math.min(15, r * 0.23)), on = S.recipe === o.r;
     const a = o.r.author, src = o.r.source, person = !a.includes(src) && !src.includes(a), last = a.split(/\s+/).pop();
     const f = `${on ? 600 : 500} ${size}px ${FONT.sans}`, rr = o.r.dish === S.dish ? r * 1.05 : r, srcShown = r > 30 && !a.includes(src) && !src.includes(a) ? src : '';
-    const sel = o.r.dish === S.dish, idx = recipeTiles(o.r.dish).indexOf(o), tint = { hex: regionColor(o.r.dish), a: sel ? Math.min(1, 0.72 + (S.recipe === o.r ? 0.45 : idx % 2 ? 0.1 : 0)) : 0.3 + (idx % 2 ? 0.1 : 0) };
+    const sel = o.r.dish === S.dish, idx = recipeTiles(o.r.dish).indexOf(o), tint = colorOn() ? { hex: labelBg(o.r.dish, 'd'), a: 1 } : { hex: regionColor(o.r.dish), a: sel ? Math.min(1, 0.72 + (S.recipe === o.r ? 0.45 : idx % 2 ? 0.1 : 0)) : 0.3 + (idx % 2 ? 0.1 : 0) };
     const spots = [[0, 0], [0, 0.4], [0, -0.3], [0.25, 0.15], [-0.25, 0.15], [0, 0.75]].map(([fx, fy]) => [x + fx * r, y + fy * r]); // the centroid first, then nearby spots with more room
     const fits = (text, sub, sz, split) => { const ff = `${on ? 600 : 500} ${sz}px ${FONT.sans}`; for (const [sx, sy] of spots) if (twoLine(o, sx, sy, rr * 1.15, text, ff, sub, sz, false, tint, split)) return true; return false; };
     const words = a.split(/\s+/), cut = Math.ceil(words.length / 2), l1 = words.slice(0, cut).join(' '), l2 = words.slice(cut).join(' ');
@@ -1627,8 +1776,8 @@ function drawLabel(o, level, lit) {
   lines.forEach((l, i) => halo(l, x, top + lh / 2 + i * lh, fill, isLit || sel ? 3.6 : 2.6));
   if (has) { // the dot: this dish has recipes from named cooks
     const lw = ctx.measureText(lines[lines.length - 1]).width;
-    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.6, 0, 7); ctx.fillStyle = rgba(C.plate, 0.8); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.1, 0, 7); ctx.fillStyle = fill; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.6, 0, 7); ctx.fillStyle = labInk ? labInk.halo : rgba(C.plate, 0.8); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.1, 0, 7); ctx.fillStyle = swapInk(fill); ctx.fill();
   }
   if (by) { ctx.font = `400 ${ss}px ${FONT.sans}`; const si = subInk(o); halo(by, x, top + lines.length * lh + ss / 2 + 2, fill === C.ink ? si : rgba(si, 0.6), 1.6); }
   placed.push(box); return true;
@@ -2237,7 +2386,7 @@ function setCook(d, on = !KITCHEN.has(d)) {
   const top = P.scrollTop; renderPanel(0); P.scrollTop = top;
   LIVE.textContent = on ? `${d.name} added to the dishes you cook.` : `${d.name} removed from the dishes you cook.`;
   if (HOME) { syncHomeHint(); fly(); }
-  draw();
+  syncColorUI(); draw();
 }
 const COOKBTN = document.getElementById('cookbtn');
 COOKBTN.onclick = () => { if (S.dish) { track('Tapped I cook this', { dish: S.dish.name }); setCook(S.dish); } };
@@ -2501,16 +2650,16 @@ function setView(v, { save = true } = {}) {
   else { lastK = T.k; camTo((from === 'zoom' || from === 'plate') && T.k <= k0 * 60 ? T : targetFor()); } // plate and zoom share a camera; the plate cannot zoom as deep
   LIVE.textContent = VIEWS[v].live;
   hint.textContent = hintText(v); if (hint.hidden || hint.classList.contains('gone')) { hint.hidden = false; hint.classList.remove('gone'); hinted = false; }
-  measureChrome(); draw();
+  syncColorUI(); measureChrome(); draw();
 }
 function openViews(on) {
   VMENU.hidden = !on; VBTN.setAttribute('aria-expanded', String(on));
   if (on) (VMENU.querySelector('[aria-checked="true"]') || VMENU.querySelector('[data-v]')).focus();
 }
 VBTN.addEventListener('click', e => { e.stopPropagation(); openViews(VMENU.hidden); });
-VMENU.addEventListener('click', e => { if (e.target.closest('[data-about]')) { openViews(false); document.getElementById('aboutbtn').click(); return; } if (e.target.closest('[data-browse]')) { track('Opened browse'); openViews(false); aboutFirst = false; worldPanel = true; panelShut = false; if (S.mode !== 'world') goWorld(); else { syncPanel(); renderPanel(0); } return; } const x = e.target.closest('[data-x]'); if (x) { openViews(false); VBTN.focus(); exportCSV(x.dataset.x); return; } const b = e.target.closest('[data-v]'); if (!b) return; openViews(false); VBTN.focus(); setView(b.dataset.v); });
+VMENU.addEventListener('click', e => { const cb = e.target.closest('[data-color]'); if (cb) { openViews(false); VBTN.focus(); setColor(cb.dataset.color, { user: true }); return; } if (e.target.closest('[data-about]')) { openViews(false); document.getElementById('aboutbtn').click(); return; } if (e.target.closest('[data-browse]')) { track('Opened browse'); openViews(false); aboutFirst = false; worldPanel = true; panelShut = false; if (S.mode !== 'world') goWorld(); else { syncPanel(); renderPanel(0); } return; } const x = e.target.closest('[data-x]'); if (x) { openViews(false); VBTN.focus(); exportCSV(x.dataset.x); return; } const b = e.target.closest('[data-v]'); if (!b) return; openViews(false); VBTN.focus(); setView(b.dataset.v); });
 VMENU.addEventListener('keydown', e => {
-  const items = [...VMENU.querySelectorAll('button:not([hidden])')], i = items.indexOf(document.activeElement);
+  const items = [...VMENU.querySelectorAll('button:not([hidden])')].filter(b => b.offsetParent), i = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
   if (e.key === 'Escape') { e.preventDefault(); openViews(false); VBTN.focus(); }
   if (e.key === 'Tab') openViews(false);
@@ -3397,17 +3546,17 @@ if (HEAT) { // the controls and the numbers behind them
 /* ---------------- filter, surprise me, pick 3 favorites ---------------- */
 /* Filter: every pick narrows the dishes (all picks must match), and each option shows how many would be left.
    Ingredient and difficulty data come from RAW.P, which covers the most popular ~3,800 dishes. */
-const FPROT = { chicken: 'chicken', beef: 'beef', pork: 'pork', 'cured-pork': 'bacon-ham', sausage: 'sausage', lamb: 'lamb-goat', goat: 'lamb-goat', fish: 'fish', shrimp: 'shellfish', seafood: 'shellfish', egg: 'egg', cheese: 'cheese', legume: 'beans', tofu: 'tofu', duck: 'poultry', turkey: 'poultry', offal: 'offal', veg: 'meatless' };
+const FPROT = { chicken: 'chicken', beef: 'beef', pork: 'pork', 'cured-pork': 'bacon-ham', sausage: 'sausage', lamb: 'lamb-goat', goat: 'lamb-goat', fish: 'fish', shrimp: 'shellfish', seafood: 'shellfish', egg: 'egg', cheese: 'cheese', legume: 'beans', tofu: 'tofu', duck: 'poultry', turkey: 'poultry', offal: 'offal', game: 'game', veg: 'meatless' };
 const FGROUPS = [
   ['Difficulty', [['effort:1', 'Easy'], ['effort:2', 'Medium'], ['effort:3', 'A project']]],
-  ['Proteins', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['bacon-ham', 'Bacon & ham'], ['sausage', 'Sausage'], ['lamb-goat', 'Lamb & goat'], ['poultry', 'Duck & turkey'], ['fish', 'Fish'], ['shellfish', 'Shrimp & seafood'], ['egg', 'Eggs'], ['tofu', 'Tofu'], ['beans', 'Beans & lentils'], ['offal', 'Offal'], ['meatless', 'No meat or fish']]],
+  ['Proteins', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['bacon-ham', 'Bacon & ham'], ['sausage', 'Sausage'], ['lamb-goat', 'Lamb & goat'], ['poultry', 'Duck & turkey'], ['game', 'Game & other meats'], ['fish', 'Fish'], ['shellfish', 'Shrimp & seafood'], ['egg', 'Eggs'], ['tofu', 'Tofu'], ['beans', 'Beans & lentils'], ['offal', 'Offal'], ['meatless', 'No meat or fish']]],
   ['Vegetables & fruit', [['tomato', 'Tomato'], ['onion', 'Onion'], ['garlic', 'Garlic'], ['potato', 'Potato'], ['peppers', 'Bell peppers'], ['chili', 'Chiles'], ['greens', 'Leafy greens'], ['cabbage', 'Cabbage'], ['carrot', 'Carrot'], ['mushroom', 'Mushrooms'], ['eggplant', 'Eggplant'], ['corn', 'Corn'], ['root', 'Root vegetables'], ['beet', 'Beets'], ['scallion', 'Scallions'], ['avocado', 'Avocado'], ['olives', 'Olives'], ['plantain', 'Plantain'], ['coconut', 'Coconut'], ['lemon', 'Lemon'], ['lime', 'Lime'], ['fruit', 'Other fruit']]],
   ['Grains & breads', [['rice', 'Rice'], ['noodles', 'Noodles & pasta'], ['bread', 'Bread'], ['tortilla', 'Tortillas'], ['flatbread', 'Flatbread'], ['bun', 'Buns'], ['dough', 'Dough'], ['pastry', 'Pastry'], ['batter', 'Batter'], ['breadcrumb', 'Breadcrumbs'], ['grain', 'Other grains']]],
   ['Dairy', [['cheese', 'Cheese'], ['butter', 'Butter'], ['cream', 'Cream'], ['milk', 'Milk'], ['yogurt', 'Yogurt'], ['sour-cream', 'Sour cream']]],
   ['Sauces & seasonings', [['soy', 'Soy sauce'], ['fish-sauce', 'Fish sauce'], ['miso', 'Miso'], ['gochujang', 'Gochujang'], ['curry-paste', 'Curry paste'], ['shrimp-paste', 'Shrimp paste'], ['vinegar', 'Vinegar'], ['mustard', 'Mustard'], ['mayo', 'Mayo'], ['herbs', 'Fresh herbs'], ['herb-sauce', 'Herb sauce'], ['spice', 'Spices'], ['warm-spice', 'Warm spices'], ['cajun-spice', 'Cajun spice'], ['saffron', 'Saffron'], ['ginger', 'Ginger'], ['sesame', 'Sesame'], ['tamarind', 'Tamarind'], ['zaatar', "Za'atar"], ['trinity', 'Holy trinity'], ['broth', 'Broth'], ['gravy', 'Gravy'], ['roux', 'Roux'], ['wine', 'Wine'], ['beer', 'Beer'], ['olive-oil', 'Olive oil'], ['pickles', 'Pickles'], ['fermented', 'Fermented'], ['seaweed', 'Seaweed'], ['nuts', 'Nuts'], ['peanut', 'Peanuts']]],
   ['Sweet', [['sugar', 'Sugar'], ['honey', 'Honey'], ['chocolate', 'Chocolate'], ['vanilla', 'Vanilla'], ['caramel', 'Caramel'], ['jam', 'Jam'], ['coffee', 'Coffee'], ['tea', 'Tea']]],
 ];
-const FMEAT = new Set(['chicken', 'beef', 'pork', 'cured-pork', 'sausage', 'lamb', 'goat', 'fish', 'shrimp', 'seafood', 'duck', 'turkey', 'offal']);
+const FMEAT = new Set(['chicken', 'beef', 'pork', 'cured-pork', 'sausage', 'lamb', 'goat', 'fish', 'shrimp', 'seafood', 'duck', 'turkey', 'offal', 'game']);
 const FLABEL = new Map(FGROUPS.flatMap(([, o]) => o));
 const FTAGS = new Map(); // dish -> its filter keys
 for (const p of RAW.P || []) {
@@ -3638,9 +3787,66 @@ for (const ev of ['wheel', 'pointerdown', 'touchstart', 'keydown']) addEventList
 // keyboard users get the keys spelled out while the map has focus
 canvas.addEventListener('focus', () => { if (!canvas.matches(':focus-visible')) return; hint.textContent = 'Arrow keys move between neighbors. Enter opens, Esc goes up a level, + and \u2212 zoom.'; hint.hidden = false; hint.classList.remove('gone'); measureChrome(); });
 canvas.addEventListener('blur', () => { if (hinted) { hint.classList.add('gone'); hint.hidden = true; measureChrome(); } else hint.textContent = hintText(VIEW || 'plate'); });
+/* v40/v41: color the plate by. The switch lives in the View menu (the one control on every screen size), the key sits at the
+   bottom left in the plate key's place, and the choice is kept in the hash and on this device. */
+const CKEY = document.getElementById('ckey'), KLINE = document.getElementById('kline');
+const XICON = '<svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>';
+function setColor(c, { history = 'push', user = false } = {}) {
+  if (!LENSES[c]) c = 'region';
+  if (user) track('Colored plate by', { by: c });
+  if (c === COLOR) return syncColorUI();
+  COLOR = c; aggFor = null; hover = null; hideTip();
+  try { localStorage.setItem('recipedia.color', c); } catch (e) {}
+  if (history !== 'none') writeHash(history);
+  LIVE.textContent = c === 'region' ? 'The plate is colored by region.' : `The plate is colored by ${LENSES[c].name.toLowerCase()}.`;
+  syncColorUI(); draw();
+}
+function keyHTML() {
+  const L = LENSES[COLOR], x = `<button type="button" class="x" data-cx aria-label="Color by region again" title="Color by region again">${XICON}</button>`;
+  if (COLOR === 'kitchen') {
+    if (!KITCHEN.size) return `<em>Your kitchen</em><span class="msg">Mark dishes you cook and their cuisines fill in.</span><button type="button" class="go" data-cstart>Start from dishes you cook</button>${x}`;
+    return `<em>Your kitchen</em>${[[6, 'None'], [26, '1 dish'], [76, '8 or more']].map(([a, t]) => `<span><i style="background:color-mix(in srgb,var(--ink) ${a}%,transparent)"></i>${t}</span>`).join('')}${x}`;
+  }
+  return `<em>${L.name}</em>${L.steps.map((t, i) => `<span><i style="background:var(--${L.tok(i)})"></i>${t}</span>`).join('')}${hasUnrated() ? '<span><i style="background:var(--unrated)"></i>Not rated yet</span>' : ''}${x}`;
+}
+var colorUI = false, keyFor = ''; // var: setState may ask before this block has run
+function syncColorUI() {
+  if (!colorUI) return;
+  const plate = VIEW === 'plate';
+  VMENU.querySelectorAll('.vcol').forEach(el => { el.hidden = !plate; });
+  VMENU.querySelectorAll('[data-color]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.color === COLOR)));
+  const on = booted && colorOn(), sig = on ? COLOR + (COLOR === 'kitchen' ? KITCHEN.size > 0 : hasUnrated()) : '';
+  if (sig !== keyFor) { keyFor = sig; CKEY.hidden = !on; CKEY.innerHTML = on ? keyHTML() : ''; }
+  syncKitchenLine(); syncKey(); measureChrome(); if (booted && mobile()) applyInsets();
+}
+CKEY.addEventListener('click', e => {
+  if (e.target.closest('[data-cx]')) { setColor('region', { user: true }); canvas.focus({ preventScroll: true }); }
+  else if (e.target.closest('[data-cstart]')) document.getElementById('favbtn').click();
+});
+// v41: one line under the wordmark on the whole plate, once you cook something: how wide your cooking runs, and a region still to try
+function kitchenSentence() {
+  const n = KITCHEN.size; if (!n) return '';
+  const byC = new Map(), byR = new Map();
+  for (const d of KITCHEN) { byC.set(d.cuisine, (byC.get(d.cuisine) || 0) + 1); byR.set(d.cuisine.region, (byR.get(d.cuisine.region) || 0) + 1); }
+  let s = `You cook <b>${n.toLocaleString()}</b> ${n === 1 ? 'dish' : 'dishes'} from <b>${byC.size}</b> ${byC.size === 1 ? 'cuisine' : 'cuisines'}.`;
+  const size = o => o.cuisines ? o.cuisines.reduce((a, c) => a + c.dishes.length, 0) : o.dishes.length;
+  const r = regions.filter(r => !byR.has(r)).sort((a, b) => size(b) - size(a))[0]; // the largest region with nothing cooked
+  const c = r ? null : cuisines.filter(c => !byC.has(c)).sort((a, b) => b.dishes.length - a.dishes.length)[0]; // else the largest cuisine
+  if (r || c) s += ` <span class="k2">Nothing from ${esc(r ? RIM_SHORT[r.id] || r.name : c.name)}${c ? ' cooking' : ''} yet.</span>`;
+  return s;
+}
+var klineFor = '';
+function syncKitchenLine() {
+  const on = booted && VIEW === 'plate' && S.mode === 'world' && KITCHEN.size > 0;
+  const html = on ? kitchenSentence() : '';
+  if (html !== klineFor) { klineFor = html; KLINE.innerHTML = html; KLINE.setAttribute('aria-label', html.replace(/<[^>]+>/g, '') + (html ? ' Color the plate by your kitchen.' : '')); }
+  if (KLINE.hidden === !on) return; KLINE.hidden = !on;
+}
+KLINE.onclick = () => { track('Tapped kitchen count'); setColor('kitchen', { user: true }); };
+colorUI = true;
 // the plate key: shown once you are inside the plate, until hidden with its X
 const PKEY = document.getElementById('pkey'); let pkeyOff = false; try { pkeyOff = localStorage.getItem('recipedia.keyhidden') === '1'; } catch (e) {}
-function syncKey() { const on = !pkeyOff && booted && !HOME && !VIEW3D && !GALAXY && S.mode !== 'world'; if (PKEY.hidden === !on) return; PKEY.hidden = !on; measureChrome(); if (mobile()) applyInsets(); } // before the camera flies, so the map fits above it
+function syncKey() { const on = !pkeyOff && booted && !HOME && !VIEW3D && !GALAXY && S.mode !== 'world' && !colorOn(); /* a color key takes the plate key's place */ if (PKEY.hidden === !on) return; PKEY.hidden = !on; measureChrome(); if (mobile()) applyInsets(); } // before the camera flies, so the map fits above it
 // phones: inside the plate the toolbar steps aside for the map; a filter that is on stays visible as a chip
 const FCHIP = document.getElementById('fchip'), FBTN = document.getElementById('fbtn');
 function syncDeep() {
@@ -3656,7 +3862,7 @@ document.getElementById('pkeyx').onclick = () => { pkeyOff = true; try { localSt
 
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
-  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
+  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
@@ -3675,6 +3881,7 @@ const faces = ['600 12px "Schibsted Grotesk"', '500 12px "Schibsted Grotesk"', '
 Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => draw());
 document.fonts.ready.then(() => { draw(); renderCrumbs(); });
 lastHash = curHash();
+{ let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] ? c0 : 'region'; } // a link's color wins; else the one last used here
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
 /* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
 const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
@@ -3682,11 +3889,12 @@ sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
 arriving = arrive;
 if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
+if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
 threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
 if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
-setView(v0, { save: false });
+setView(v0, { save: false }); syncColorUI();
 if (arrive && VIEW === 'plate') setTimeout(() => {
   if (!arriving) return; arriving = false;
   if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
