@@ -464,6 +464,39 @@ body.nokitchen #favbtn,body.nokitchen #vmenu [data-v="start"],body.nokitchen [da
 .dyk b{font-weight:500}
 .dykl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s var(--ease)}
 .dykl.on{opacity:1}
+/* v45: a family tree through time, drawn over the plate */
+.tree{position:absolute;inset:0;z-index:2;background:var(--paper);overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
+.teras{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none;z-index:0}
+.treetop{z-index:1}
+.tree[hidden]{display:none}
+.tree:active{cursor:grabbing}
+.treein{position:absolute;left:0;top:0;transform-origin:0 0}
+.tedges{position:absolute;left:0;top:0;overflow:visible}
+.tedges path{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:1.3}
+.tedges path.alt{stroke-dasharray:5 4;stroke-opacity:.35}
+.tedges line{stroke:var(--rule);stroke-width:1}
+.tera{position:absolute;left:14px;transform:translateY(-50%);font:italic 400 13.5px/1.2 var(--serif);color:var(--graphite);white-space:nowrap}
+.tn{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:0 11px 0 7px;font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;text-align:left}
+.tn:hover{border-color:var(--graphite)}
+.tn.low{border-style:dashed;border-color:var(--graphite)}
+.tn.on{border:1.5px solid var(--ink);box-shadow:0 0 0 2px var(--plate)}
+.tn .g{display:grid;place-items:center;width:24px}
+.tn .tx{display:flex;flex-direction:column;line-height:1.2}
+.tn b{font:500 13px/1.25 var(--sans)}
+.tn .y{font:11px/1.3 var(--mono);color:var(--graphite)}
+.treetop{position:absolute;left:0;right:0;top:0;padding:calc(60px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--paper);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;box-shadow:0 8px 10px -6px var(--paper)}
+.treet{min-width:0}
+.treet p{margin:0}
+#treet em{display:block;font:italic 400 14px/1.3 var(--serif);color:var(--graphite)}
+#treet b{display:block;font:400 26px/1.15 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.treekey{margin-top:4px!important;font:12px/1.4 var(--sans);color:var(--graphite)}
+.treex{pointer-events:auto;flex:none}
+body.treeon .foot,body.treeon .zoom,body.treeon .dyk,body.treeon .dykl,body.treeon .under,body.treeon .coach,body.treeon .rgo,body.treeon .tip{display:none!important}
+.hist{margin:0 0 6px;font-size:14px;line-height:1.5}
+.hist .when{display:block;font:12px/1.4 var(--mono);color:var(--graphite);margin-bottom:2px}
+.histrel a{color:inherit}
+@media (max-width:760px){.tn{max-width:150px;padding:0 9px 0 6px;gap:6px}.tn .tx{min-width:0}.tn b,.tn .y{overflow:hidden;text-overflow:ellipsis}.tn b{font-size:12.5px}.tn .y{font-size:10.5px}
+  .treetop{padding:calc(56px + env(safe-area-inset-top,0px)) 14px 8px}#treet b{font-size:22px}.treekey{display:none}}
 /* v43: taste type */
 .tq{display:grid;gap:10px;margin-top:18px}
 .tqo{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
@@ -623,6 +656,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     <div class="tip" id="tip" hidden></div>
     <svg class="dykl" id="dykl" aria-hidden="true"></svg>
     <div class="dyk" id="dyk" hidden><button type="button" id="dykb"></button></div>
+    <div class="tree" id="tree" role="region" hidden><div class="teras" id="teras" aria-hidden="true"></div><div class="treein" id="treein"></div><div class="treetop" id="treetop"><div class="treet"><p id="treet"></p><p class="treekey">Solid line: came from · dashed line: also drew on · dashed box: date or line uncertain</p></div><button type="button" class="btn treex" id="treex">Back to the plate</button></div></div>
     <a class="rgo" id="rgo" target="_blank" rel="noopener noreferrer" hidden></a>
     <div class="coach" id="coach" aria-hidden="true" hidden>
       <svg class="cm" viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="9" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="32" y1="9" x2="32" y2="22" stroke="currentColor" stroke-width="1.6" opacity=".45"/><rect class="wheel" x="29.5" y="14" width="5" height="8" rx="2.5" fill="currentColor"/><path class="arr" d="M52 22 l4 -5 l4 5 M52 34 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -841,6 +875,13 @@ var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: rea
    and the taste type quiz are switched off for now. All their code stays; set these to true to bring them back. With the
    kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
 const KITCHEN_ON = false, QUIZ_ON = false;
+/* v45: dish histories (RAW.H): roughly when a dish appeared, how sure that is (0 high, 1 medium, 2 low), the dishes it came
+   from (the first is the main one) and one line on how. Written by cheaper models for six families as a pilot, then read. */
+for (const d of dishes) d.kids = [];
+for (const [i, year, when, conf, ps, story] of RAW.H || []) { const d = dishes[i]; if (d) d.hist = { year, when, conf, parents: ps.map(p => dishes[p]).filter(Boolean), story }; }
+for (const d of dishes) if (d.hist) for (const p of d.hist.parents) if (p.hist) p.kids.push(d);
+const hasTree = d => !!(d && d.hist && (d.hist.parents.length || d.kids.length));
+var treeOn = null, treeAsk = null; // the dish whose family tree is open; one a link asked for
 if (!KITCHEN_ON) document.body.classList.add('nokitchen');
 let litGroups = new Set();                       // families forced to full layout because a lit dish lives in their long tail
 const autoFull = new Set();                      // families big enough on screen to show every dish
@@ -1194,6 +1235,8 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   if (!diving && dives.length) clearDives(); // going anywhere else commits you to the frame you are in
   Object.assign(S, { cuisine: null, kc: null, group: null, sub: null, dish: null, recipe: null, lens: null, members: null }, next);
   if (S.mode !== 'world') QUIZ = null; // v43: going anywhere ends the taste questions
+  if (treeOn) treeOn = S.mode === 'dish' && hasTree(S.dish) ? S.dish : null; // v45: the tree follows the dish, and closes when you leave dishes that have one
+  if (treeAsk) { if (S.mode === 'dish' && S.dish === treeAsk) treeOn = treeAsk; treeAsk = null; }
   if (S.dish) { S.group = S.dish.group; S.sub = S.dish.sub; }
   if (S.sub) S.group = S.sub.g;
   if (S.group) S.kc = S.group.kc;
@@ -1213,6 +1256,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   if (typeof fSync === 'function') fSync();
   if (typeof syncColorUI === 'function') syncColorUI();
   try { dykHide(); } catch (e) {} // v43: a did-you-know caption goes as soon as you go anywhere
+  try { syncTree(); } catch (e) {}
 }
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
@@ -1259,7 +1303,7 @@ function placeHash(s) {
   if (s.mode === 'course') return 'k-' + s.cuisine.id + '.' + s.kc.course.id;
   if (s.mode === 'group') return 'g-' + s.cuisine.id + '.' + s.group.family.id;
   if (s.mode === 'sub') return 's-' + s.cuisine.id + '.' + s.group.family.id + '.' + s.sub.slug;
-  if (s.mode === 'dish') return s.recipe ? 'r-' + s.recipe.i : 'd-' + s.dish.id;
+  if (s.mode === 'dish') return s.recipe ? 'r-' + s.recipe.i : (treeOn && treeOn === s.dish ? 'h-' : 'd-') + s.dish.id; // v45: h- is the dish with its family tree open
   if (s.mode === 'lens' && s.lens.type === 'filter') return 'x-' + s.lens.ref.sel.join('+');
   if (s.mode === 'lens') return { taste: () => 'y-' + s.lens.ref.id, family: () => 'f-' + s.lens.ref.id, sub: () => 'v-' + s.lens.ref.id, author: () => 'a-' + s.lens.ref.id, site: () => 'w-' + s.lens.ref.id, book: () => 'b-' + s.lens.ref.i, tag: () => 't-' + s.lens.ref.cuisine.id + '.' + slug(s.lens.ref.name) }[s.lens.type]();
   return '';
@@ -1289,6 +1333,7 @@ function parseHash(h) {
   if (p === 'w' && sites.has(id)) return lens('site', sites.get(id));
   if (p === 'b' && books[+id]) return lens('book', books[+id]);
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
+  if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish && hasTree(s.dish)) treeAsk = s.dish; return s; } // v45: a family tree
   if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
@@ -1296,9 +1341,11 @@ function parseHash(h) {
 addEventListener('hashchange', () => {
   const h = curHash(); if (h === lastHash) return;
   if (stripColor(h) === 'y-quiz') { if (!QUIZ_ON) { setState({ mode: 'world' }, { history: 'replace' }); return; } lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openQuiz('link'); return; }
+  treeAsk = null; if (treeOn && !/^h-/.test(stripColor(h))) treeOn = null; // v45: Back from a family tree closes it
   const same = stripColor(h) === stripColor(lastHash); lastHash = h;
   setColor(colorOfHash(h), { history: 'none' }); if (same) return; // only the color changed: the camera stays put
   const s = parseHash(h); if (s) setState(s, { history: 'none' });
+  syncTree();
 });
 
 /* one line for screen readers whenever the focus changes */
@@ -3266,6 +3313,7 @@ function renderPanel(dir = 0) {
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
+    h += historySection(d); // v45: through time
     h += sec('Recipes', d.recipes.length || '');
     if (d.recipes.length) {
       const tbl = cmpTable(d);
@@ -4053,6 +4101,9 @@ function makeFacts() {
   if (fe) { const g = fe[0].groups.slice().sort((a, b) => b.weight - a.weight)[0]; out.push({ id: 'everywhere', html: `${B(fe[0].name)} turn up in ${fe[1]} of ${cuisines.length} cuisines, more than any other kind of dish.`, at: () => [g.lx, g.ly, g], go: () => goLens('family', fe[0]) }); }
   out.push({ id: 'cooks', html: `${recipes.length.toLocaleString()} recipes from ${authors.size.toLocaleString()} cooks and sites. Each one links to the page it came from.`, at: null, go: () => document.getElementById('aboutbtn').click() });
   if (TODAY) out.push({ id: 'today', html: `Today's dish is ${B(TODAY.name)}, from ${esc(TODAY.cuisine.name)} cooking. There is a new one every day.`, at: atD(TODAY), go: () => goDish(TODAY) });
+  { const desc = d => { const seen = new Set(), q = [d]; while (q.length) for (const k of q.shift().kids) if (!seen.has(k)) { seen.add(k); q.push(k); } return seen; }; // v45: the dish with the biggest family tree
+    const best = dishes.filter(d => d.kids.length).map(d => [d, desc(d)]).sort((a, b) => b[1].size - a[1].size)[0];
+    if (best && best[1].size >= 5) { const [d, ks] = best, l = [...ks].sort(byScore); out.push({ id: 'tree-' + d.id, html: `${B(d.name)} has a family tree: ${ks.size} dishes came from it, ${B(l[0].name)} and ${B(l[1].name)} among them.`, at: atD(d), go: () => openTree(d, 'did-you-know') }); } }
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
   const c0 = out.findIndex(f => f.id.startsWith('cousins')); if (c0 > 0) out.unshift(out.splice(c0, 1)[0]); // open with the most surprising kind
   return out;
@@ -4186,6 +4237,144 @@ document.addEventListener('click', e => {
   QUIZ.picks.push(d); QUIZ.step++;
   if (QUIZ.step < 3) { renderPanel(1); setTimeout(() => { const o = P.querySelector('.tqo'); if (o) o.focus({ preventScroll: true }); }, 60); return; }
   finishQuiz();
+}, true);
+
+/* ---------------- v45: a family tree through time ---------------- */
+/* For a dish with a history (RAW.H), the stage swaps the plate for its family tree: the dishes it came from below it, the
+   ones that came from it above, time running up the page in bands (the oldest at the bottom). A solid line is a dish's main
+   parent, a dashed one a second parent; a dashed box is a date or line marked uncertain. Tap a dish to move to it (its panel
+   opens beside the tree); pan and pinch like the plate. Its link is #h-<dish>; Escape, the close button or Back returns to
+   the plate. Only the families with histories have trees so far. */
+const TREE = document.getElementById('tree'), TREEIN = document.getElementById('treein'), TREET = document.getElementById('treet');
+const TREE_ROWH = 66, TREE_NODEH = 44, TREE_MAX = 48; let TREE_COLW = 188; // a phone uses narrower columns (set when drawn)
+const TREE_BANDS = [[-1e9, -1000, 'Before 1000 BCE'], [-1000, 1, '1000 BCE to 1 CE'], [1, 500, '1 to 500'], [500, 1000, '500 to 1000'], [1000, 1500, '1000 to 1500'],
+  [1500, 1700, '1500s and 1600s'], [1700, 1800, '1700s'], [1800, 1850, 'Early 1800s'], [1850, 1900, 'Late 1800s'], [1900, 1925, '1900 to 1925'],
+  [1925, 1950, '1925 to 1950'], [1950, 1975, '1950 to 1975'], [1975, 2000, '1975 to 2000'], [2000, 1e9, 'Since 2000']];
+const treeBand = y => TREE_BANDS.findIndex(([a, b]) => y >= a && y < b);
+let treeNodes = null, treePos = null, treeSize = null;
+function treeFamily(d) { // the dish's own line: every dish it came from, everything that came from it, and the other children of its ancestors
+  const set = new Set([d]), anc = [];
+  const up = x => { for (const p of x.hist.parents) if (p.hist && !set.has(p)) { set.add(p); anc.push(p); up(p); } };
+  const down = x => { for (const k of x.kids.slice().sort(byScore)) if (!set.has(k) && set.size < TREE_MAX) { set.add(k); down(k); } };
+  up(d); down(d);
+  for (const a of anc) for (const k of a.kids.slice().sort(byScore)) if (!set.has(k) && set.size < TREE_MAX) set.add(k);
+  return [...set];
+}
+function treeLayout(nodes) {
+  const set = new Set(nodes), inSet = n => n.hist.parents.filter(p => set.has(p));
+  const kids = new Map(nodes.map(n => [n, []])), tops = [];
+  for (const n of nodes) { const p = inSet(n)[0]; if (p) kids.get(p).push(n); else tops.push(n); }
+  const C = mobile() ? 3 : 5, byAge = (a, b) => a.hist.year - b.hist.year || b.score - a.score;
+  // columns: a dish with children of its own is a subtree; a parent's other children share one block, C to a row in each time band
+  const col = new Map(), extra = new Map(), W = new Map();
+  const split = n => { const ks = kids.get(n).slice().sort(byAge); return { subs: ks.filter(k => kids.get(k).length), leaves: ks.filter(k => !kids.get(k).length) }; };
+  const leafCols = leaves => { const per = new Map(); for (const k of leaves) { const b = treeBand(k.hist.year); per.set(b, (per.get(b) || 0) + 1); } return leaves.length ? Math.min(C, Math.max(...per.values())) : 0; };
+  const width = n => { if (W.has(n)) return W.get(n); const { subs, leaves } = split(n); const w = Math.max(1, leafCols(leaves) + subs.reduce((a, k) => a + width(k), 0)); W.set(n, w); return w; };
+  const place = (n, x0) => {
+    const { subs, leaves } = split(n), cols = leafCols(leaves); let x = x0;
+    if (cols) { const bands = new Map(); for (const k of leaves) { const b = treeBand(k.hist.year); if (!bands.has(b)) bands.set(b, []); bands.get(b).push(k); }
+      for (const l of bands.values()) l.forEach((k, i) => { const r = Math.floor(i / cols), inRow = Math.min(cols, l.length - r * cols); col.set(k, x + (i % cols) + (cols - inRow) / 2); extra.set(k, r); });
+      x += cols; }
+    for (const k of subs) { place(k, x); x += width(k); }
+    col.set(n, x0 + (width(n) - 1) / 2);
+  };
+  let x0 = 0; for (const t of tops.sort(byAge)) { place(t, x0); x0 += width(t) + 0.25; }
+  // rows: time bands from the bottom up, each as tall as its longest chain (plus the wrapped rows) inside it
+  const level = new Map(), lv = n => { if (level.has(n)) return level.get(n); level.set(n, 0); const b = treeBand(n.hist.year); let v = 0; for (const p of inSet(n)) if (treeBand(p.hist.year) === b) v = Math.max(v, lv(p) + 1); v += extra.get(n) || 0; level.set(n, v); return v; };
+  const bands = new Map(); for (const n of nodes) { const b = treeBand(n.hist.year); bands.set(b, Math.max(bands.get(b) ?? 0, lv(n) + 1)); }
+  const start = new Map(); let r = 0; for (const b of [...bands.keys()].sort((a, c) => a - c)) { start.set(b, r); r += bands.get(b); }
+  const rows = r, pos = new Map();
+  for (const n of nodes) pos.set(n, { x: col.get(n) * TREE_COLW, row: start.get(treeBand(n.hist.year)) + level.get(n) });
+  const byRow = new Map(); for (const p of pos.values()) { if (!byRow.has(p.row)) byRow.set(p.row, []); byRow.get(p.row).push(p); }
+  for (const l of byRow.values()) { l.sort((a, c) => a.x - c.x); for (let i = 1; i < l.length; i++) l[i].x = Math.max(l[i].x, l[i - 1].x + TREE_COLW * 0.96); } // nothing sits on another
+  for (const p of pos.values()) p.y = (rows - 1 - p.row) * TREE_ROWH; // time runs up
+  const labels = [...start].map(([b, s0]) => ({ text: TREE_BANDS[b][2], y: (rows - 1 - s0) * TREE_ROWH, top: (rows - s0 - bands.get(b)) * TREE_ROWH - TREE_ROWH / 2 }));
+  return { pos, labels, rows };
+}
+function drawTree(focus) {
+  TREE_COLW = mobile() ? 156 : 188;
+  const nodes = treeFamily(focus), { pos, labels, rows } = treeLayout(nodes);
+  const xs = [...pos.values()].map(p => p.x), ox = (mobile() ? 150 : 200) - Math.min(...xs), oy = TREE_NODEH; // room on the left for the era names
+  const w = Math.max(...xs) + ox + 140, hgt = (rows - 1) * TREE_ROWH + oy * 2;
+  for (const p of pos.values()) { p.x += ox; p.y += oy; }
+  let e = '';
+  for (const l of labels) e += `<line x1="0" x2="${w}" y1="${l.top + oy}" y2="${l.top + oy}"/>`;
+  for (const n of nodes) n.hist.parents.forEach((p, i) => {
+    if (!pos.has(p)) return; const a = pos.get(p), b = pos.get(n), y1 = a.y - TREE_NODEH / 2, y2 = b.y + TREE_NODEH / 2, my = (y1 + y2) / 2;
+    e += `<path d="M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2}"${i ? ' class="alt"' : ''}/>`;
+  });
+  treeLabels = labels.map(l => ({ text: l.text, y: l.y + oy }));
+  TERAS.innerHTML = treeLabels.map(l => `<span class="tera">${esc(l.text)}</span>`).join('');
+  const node = n => { const p = pos.get(n); return `<button type="button" class="tn${n === focus ? ' on' : ''}${n.hist.conf === 2 ? ' low' : ''}" data-tn="${n.id}" style="left:${p.x}px;top:${p.y}px" aria-label="${esc(n.name)}, ${esc(n.cuisine.name)}, ${esc(n.hist.when)}${n.hist.conf === 2 ? ', uncertain' : ''}"><span class="g">${glyph(n, 22, rcVar(n))}</span><span class="tx"><b>${esc(n.name)}</b><span class="y">${esc(n.hist.when)} · ${esc(n.cuisine.name)}</span></span></button>`; };
+  TREEIN.style.width = w + 'px'; TREEIN.style.height = hgt + 'px';
+  TREEIN.innerHTML = `<svg class="tedges" width="${w}" height="${hgt}" aria-hidden="true">${e}</svg>${nodes.map(node).join('')}`;
+  treeNodes = new Set(nodes); treePos = pos; treeSize = [w, hgt];
+}
+const TERAS = document.getElementById('teras'); let treeLabels = [];
+const treeZ = d3.zoom().scaleExtent([0.3, 1.8]).on('zoom', e => {
+  const t = e.transform; TREEIN.style.transform = `translate(${t.x}px,${t.y}px) scale(${t.k})`;
+  [...TERAS.children].forEach((el, i) => { el.style.top = (t.y + treeLabels[i].y * t.k) + 'px'; }); // the era names stay at the left edge
+});
+TREE.addEventListener('scroll', () => { TREE.scrollLeft = 0; TREE.scrollTop = 0; }); // focusing a dish must not scroll the tree under its title
+d3.select(TREE).call(treeZ).on('dblclick.zoom', null);
+function treeView() { // the part of the stage the tree can use: under its title, above the phone's sheet
+  const r = TREE.getBoundingClientRect(), tb = document.getElementById('treetop').getBoundingClientRect();
+  const top = tb.bottom - r.top + 6, sheet = mobile() && !document.body.classList.contains('nopanel') ? parseFloat(getComputedStyle(stage).getPropertyValue('--inset')) || 0 : 0;
+  return { w: r.width, top, h: Math.max(160, r.height - top - sheet - 12) };
+}
+function focusTree(d, move) {
+  const p = treePos && treePos.get(d); if (!p) return;
+  const v = treeView(), [tw, th] = treeSize;
+  let k, cx, cy;
+  if (move) { k = d3.zoomTransform(TREE).k; cx = p.x; cy = p.y; }
+  else { k = Math.min(1, v.w / (tw + 24), v.h / (th + 24)); if (k >= 0.55) { cx = tw / 2; cy = th / 2; } else { k = mobile() ? 0.75 : 0.85; cx = p.x; cy = p.y; } }
+  const t = d3.zoomIdentity.translate(v.w / 2 - cx * k, v.top + v.h / 2 - cy * k).scale(k);
+  (move && !reduceMotion ? d3.select(TREE).transition().duration(520).ease(d3.easeCubicOut) : d3.select(TREE)).call(treeZ.transform, t);
+}
+var treeShown = null;
+function syncTree() {
+  document.body.classList.toggle('treeon', !!treeOn); TREE.hidden = !treeOn;
+  if (!treeOn) { treeShown = null; treeNodes = null; return; }
+  TREET.innerHTML = `<em>Family tree</em><b>${esc(treeOn.name)}</b>`;
+  TREE.setAttribute('aria-label', `Family tree of ${treeOn.name}`);
+  if (treeShown === treeOn) return;
+  const moving = !!treeShown && treeNodes && treeNodes.has(treeOn);
+  drawTree(treeOn); requestAnimationFrame(() => focusTree(treeOn, false));
+  if (moving) TREEIN.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: reduceMotion ? 0 : 260, easing: 'ease-out' });
+  treeShown = treeOn;
+}
+function openTree(d, from) {
+  if (!hasTree(d)) return;
+  track('Opened family tree', { dish: d.name, from });
+  if (S.mode !== 'dish' || S.dish !== d) { treeAsk = d; goDish(d); return; }
+  treeOn = d; writeHash('push'); syncTree(); renderPanel(0);
+}
+function closeTree() { if (!treeOn) return; treeOn = null; writeHash('push'); syncTree(); renderPanel(0); try { canvas.focus({ preventScroll: true }); } catch (e) {} }
+TREEIN.addEventListener('click', e => {
+  const b = e.target.closest('[data-tn]'); if (!b) return;
+  const d = dishById.get(b.dataset.tn); if (!d) return;
+  if (d === S.dish) { if (mobile() && snap === 0) setSnap(1); return; }
+  track('Moved in family tree', { from: S.dish && S.dish.name, to: d.name }); goDish(d);
+});
+document.getElementById('treex').onclick = () => { track('Closed family tree'); closeTree(); };
+document.addEventListener('keydown', e => { if (treeOn && e.key === 'Escape' && !e.target.closest('input,textarea')) { e.preventDefault(); e.stopPropagation(); closeTree(); } }, true);
+addEventListener('resize', () => { if (treeOn) focusTree(treeOn, false); });
+function historySection(d) { // in the dish panel: when it began, how, where it came from and what came from it
+  const hs = d.hist; if (!hs) return '';
+  const link = x => `<a href="${hD(x)}" data-d="${x.id}">${esc(x.name)}</a>`, kids = d.kids.slice().sort(byScore);
+  let h = sec('Through time') + `<p class="hist"><span class="when">${esc(hs.when)}${hs.conf === 2 ? ' · uncertain' : ''}</span>${esc(hs.story)}</p>`;
+  const bits = [];
+  if (hs.parents.length) bits.push(`Came from ${hs.parents.map(link).join(' and ')}`);
+  if (kids.length) bits.push(`Led to ${kids.slice(0, 3).map(link).join(', ')}${kids.length > 3 ? ` and ${kids.length - 3} more` : ''}`);
+  if (bits.length) h += `<p class="meta histrel">${bits.join(' · ')}</p>`;
+  if (hasTree(d)) h += `<div class="actions" style="margin-top:8px">${treeOn === d ? `<button type="button" class="linkbtn" data-treex>Back to the plate ${ICON.fwd}</button>` : `<button type="button" class="btn" data-tree="${d.id}">See its family tree</button>`}</div>`;
+  return h;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tree],[data-treex]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if ('treex' in b.dataset) { track('Closed family tree'); return closeTree(); }
+  const d = dishById.get(b.dataset.tree); if (d) openTree(d, 'panel');
 }, true);
 
 let booted = false;

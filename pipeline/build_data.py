@@ -24,6 +24,8 @@ BASIS = {'page', 'note'}
 PROFILE_COLS = ['dish_id', 'dish', 'cuisine', 'form', 'base', 'protein', 'flavor', 'technique',
                 'heat_0_3', 'richness_0_3', 'effort_1_3']
 SCALES = {'heat_0_3': (0, 3), 'richness_0_3': (0, 3), 'effort_1_3': (1, 3)}
+HISTORY_COLS = ['dish_id', 'dish', 'year', 'when', 'confidence', 'parents', 'story']  # dish-history.csv (optional)
+CONFIDENCE = ['high', 'medium', 'low']
 
 
 class Problems:
@@ -327,6 +329,39 @@ def load_sources(src, pr):
             nums.append(v)
         d['P'].append([x, r['form'], *lists, *nums])
 
+    # H: dish histories for the family tree (optional file). [dish, year, when, confidence 0-2, [parent dishes], story]
+    d['H'] = []
+    hp = P('dish-history.csv')
+    if os.path.exists(hp):
+        rows, hist = read_csv(hp, HISTORY_COLS), {}
+        for n, r in rows:
+            w = f'dish-history.csv line {n} ({r["dish_id"]})'
+            x = dish_ref(r['dish_id'], r['dish'], w)
+            if r['dish_id'] in hist:
+                pr.err(f'{w}: second history for this dish')
+            if r['confidence'] not in CONFIDENCE:
+                pr.err(f'{w}: confidence {r["confidence"]!r} must be high, medium or low')
+            if not r['when'].strip() or not r['story'].strip():
+                pr.err(f'{w}: when and story must not be empty')
+            if len(r['story']) > 160:
+                pr.warn(f'{w}: story is {len(r["story"])} characters')
+            hist[r['dish_id']] = (n, r, x, to_int(r['year'], w, pr), split(r['parents']))
+        for did, (n, r, x, year, ps) in hist.items():
+            w = f'dish-history.csv line {n} ({did})'
+            if len(ps) > 2:
+                pr.err(f'{w}: more than 2 parents')
+            for p in ps:
+                if p not in hist:
+                    pr.err(f'{w}: parent {p!r} has no history row')
+                elif hist[p][3] is not None and year is not None and hist[p][3] > year:
+                    pr.err(f'{w}: older ({year}) than its parent {p} ({hist[p][3]})')
+            def loops(i, seen):
+                return i in seen or any(loops(p, seen | {i}) for p in hist.get(i, (0, 0, 0, 0, []))[4])
+            if loops(did, set()):
+                pr.err(f'{w}: its parents loop back to it')
+            d['H'].append([x, year, r['when'], CONFIDENCE.index(r['confidence']) if r['confidence'] in CONFIDENCE else 2,
+                           [hist[p][2] for p in ps if p in hist], r['story']])
+
     # X
     d['X'] = {}
     with open(P('comparisons.jsonl'), encoding='utf-8') as f:
@@ -361,7 +396,7 @@ def load_sources(src, pr):
             d['X'][did] = {'a': axes, 'r': rows}
 
     # same key order as the app's data.json
-    return {k: d[k] for k in ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X']}
+    return {k: d[k] for k in ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H']}
 
 
 def main():
@@ -392,7 +427,7 @@ def main():
     with_recipe = len({r[0] for r in d['Rc']})
     print(f'dishes {len(d["D"]):,} | recipes {len(d["Rc"]):,} | dishes with a recipe {with_recipe:,} | '
           f'profiles {len(d["P"]):,} | links {len(d["L"]):,} | comparisons {len(d["X"]):,} | '
-          f'cookbooks {len(d["B"]):,} | warnings {len(pr.warnings)}')
+          f'cookbooks {len(d["B"]):,} | histories {len(d["H"]):,} | warnings {len(pr.warnings)}')
     if a.check:
         return
     out = a.out or os.path.join(ROOT, 'docs', 'uat' if a.uat else '', 'data.json')

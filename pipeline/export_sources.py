@@ -65,8 +65,8 @@ def main():
     a = ap.parse_args()
     with open(a.src, encoding='utf-8') as f:
         d = json.load(f)
-    expected = ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X']
-    if list(d) != expected:
+    expected = ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H']
+    if list(d) not in (expected, expected[:-1]):  # H (dish histories) arrived in v45
         raise SystemExit(f'unexpected keys {list(d)}; update export/build for the new shape')
     os.makedirs(a.dst, exist_ok=True)
     P = lambda *p: os.path.join(a.dst, *p)
@@ -124,6 +124,10 @@ def main():
         prof_rows.append([D[di][0], D[di][1], cuisine_of[D[di][0]], form, join(base), join(prot), join(flav),
                           join(tech), heat, rich, effort])
     write_csv(P('flavor-profiles.csv'), PROFILE_COLS, prof_rows)
+    if d.get('H'):  # v45: dish histories for the family tree
+        write_csv(P('dish-history.csv'), ['dish_id', 'dish', 'year', 'when', 'confidence', 'parents', 'story'],
+                  [[D[di][0], D[di][1], year, when, ['high', 'medium', 'low'][conf], join([D[p][0] for p in ps]), story]
+                   for di, year, when, conf, ps, story in d['H']])
     with open(P('profile-vocab.json'), 'w', encoding='utf-8') as f:
         json.dump({k: sorted(v) for k, v in vocab.items()}, f, ensure_ascii=False, indent=1)
         f.write('\n')
