@@ -443,6 +443,8 @@ body.nopanel .panel{visibility:hidden;overflow:hidden;border-left:0}
 .kline b{font-weight:500;color:var(--ink)}
 .kline:hover{color:var(--ink)}
 .kline:hover .k2{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+/* v44: Your kitchen switched off (see KITCHEN_ON): its toolbar button, View menu item, coloring and count line hide */
+body.nokitchen #favbtn,body.nokitchen #vmenu [data-v="start"],body.nokitchen [data-color="kitchen"],body.nokitchen #kline{display:none!important}
 /* v43: the lines under the wordmark (today's dish, then your kitchen) */
 .under{position:absolute;left:0;top:calc(100% + 4px);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:min(600px,calc(100vw - 40px))}
 .under .kline{position:static}
@@ -835,6 +837,11 @@ const TODAY = (() => {
   return pool[(day * step) % pool.length];
 })();
 var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: read by functions that can run before their own blocks
+/* v44 (Dec 5 2026): Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its count line)
+   and the taste type quiz are switched off for now. All their code stays; set these to true to bring them back. With the
+   kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
+const KITCHEN_ON = false, QUIZ_ON = false;
+if (!KITCHEN_ON) document.body.classList.add('nokitchen');
 let litGroups = new Set();                       // families forced to full layout because a lit dish lives in their long tail
 const autoFull = new Set();                      // families big enough on screen to show every dish
 // a family shows every dish when it is big enough on screen, when it holds the selected dish, or when a lit dish lives in its long tail
@@ -921,7 +928,7 @@ const LENSES = {
   effort: { name: 'Effort', key: 'effort', lo: 1, steps: ['Weeknight', 'Some time', 'A project'], tok: i => 'eff' + (i + 1) },
   kitchen: { name: 'Your kitchen' },
 };
-const LENS_ORDER = ['region', 'heat', 'rich', 'effort', 'kitchen'];
+const LENS_ORDER = ['region', 'heat', 'rich', 'effort', ...(KITCHEN_ON ? ['kitchen'] : [])];
 let COLOR = 'region'; // which lens colors the plate; kept in the hash (#...~by-heat) and on this device
 const cmCache = new Map(); // value -> fill, per lens and theme
 const colorOn = () => COLOR !== 'region' && VIEW === 'plate';
@@ -1282,13 +1289,13 @@ function parseHash(h) {
   if (p === 'w' && sites.has(id)) return lens('site', sites.get(id));
   if (p === 'b' && books[+id]) return lens('book', books[+id]);
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
-  if (p === 'y') { if (id === 'quiz') return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
+  if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
 addEventListener('hashchange', () => {
   const h = curHash(); if (h === lastHash) return;
-  if (stripColor(h) === 'y-quiz') { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openQuiz('link'); return; }
+  if (stripColor(h) === 'y-quiz') { if (!QUIZ_ON) { setState({ mode: 'world' }, { history: 'replace' }); return; } lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openQuiz('link'); return; }
   const same = stripColor(h) === stripColor(lastHash); lastHash = h;
   setColor(colorOfHash(h), { history: 'none' }); if (same) return; // only the color changed: the camera stays put
   const s = parseHash(h); if (s) setState(s, { history: 'none' });
@@ -2463,7 +2470,7 @@ function makeSuggest(dishes, P) {
    are remembered on this device. Inside a cuisine, course or family the rings show what there is nearest to your cooking. */
 const SG = makeSuggest(dishes, RAW.P);
 const KITCHEN = new Set(); let kitV = 0;
-try { for (const id of JSON.parse(localStorage.getItem('recipedia.kitchen') || '[]')) { const d = dishById.get(id); if (d) KITCHEN.add(d); } } catch (e) {}
+if (KITCHEN_ON) try { for (const id of JSON.parse(localStorage.getItem('recipedia.kitchen') || '[]')) { const d = dishById.get(id); if (d) KITCHEN.add(d); } } catch (e) {}
 const kitchen = () => [...KITCHEN];
 const STARTERS = (() => { const seen = new Set(), out = []; for (const d of dishRank) { if (seen.has(d.cuisine) || !d.recipes.length) continue; seen.add(d.cuisine); out.push(d); if (out.length === 14) break; } return out; })(); // one well-known dish from each of the best-known cuisines
 function setCook(d, on = !KITCHEN.has(d)) {
@@ -2700,7 +2707,7 @@ const VIEWS = {
   galaxy: { name: 'Night sky', short: 'Night sky', live: 'Night sky. Every dish is a star. Scroll to fly in, click a star to open it.' },
   globe: { name: 'Tiled globe', short: 'Globe', live: 'Globe view. Drag to spin, scroll to zoom.' },
 };
-const ON_VIEWS = new Set(['start', 'plate', 'galaxy']); // infinite zoom and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back. v43: the galaxy is back, as the Night sky
+const ON_VIEWS = new Set([...(KITCHEN_ON ? ['start'] : []), 'plate', 'galaxy']); // infinite zoom and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back. v43: the galaxy is back, as the Night sky
 let wantView = null;
 const VBTN = document.getElementById('vbtn'), VMENU = document.getElementById('vmenu');
 function markView(v) {
@@ -3191,7 +3198,7 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p><b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. <b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark. Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks. The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 function renderPanel(dir = 0) {
@@ -3256,7 +3263,7 @@ function renderPanel(dir = 0) {
     const d = S.dish, gd = geom(d) || d, tiles = d.recipes.length > 1 ? recipeTiles(d) : [];
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
-    inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
+    if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
     h += sec('Recipes', d.recipes.length || '');
@@ -3886,6 +3893,7 @@ canvas.addEventListener('blur', () => { if (hinted) { hint.classList.add('gone')
 const CKEY = document.getElementById('ckey'), KLINE = document.getElementById('kline');
 const XICON = '<svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>';
 function setColor(c, { history = 'push', user = false } = {}) {
+  if (c === 'kitchen' && !KITCHEN_ON) c = 'region'; // v44: the kitchen coloring is off with the kitchen
   if (!LENSES[c]) c = 'region';
   if (user) track('Colored plate by', { by: c });
   if (c === COLOR) return syncColorUI();
@@ -4143,7 +4151,7 @@ function quizPanel() {
   return head('var(--graphite)', `<p class="todayk">Your taste type · ${q.step + 1} of 3</p><h2>${esc(ax.ask)}</h2>`) + `<div class="tq">${two.map(opt).join('')}</div><div class="tqbar" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i <= q.step ? 'on' : ''}"></i>`).join('')}</div><div class="actions" style="margin-top:10px"><button type="button" class="linkbtn" data-tqx>Not now</button></div>`;
 }
 function openQuiz(from) {
-  if (!dishes.some(d => d.prof)) return;
+  if (!QUIZ_ON || !dishes.some(d => d.prof)) return;
   QUIZ = { step: 0, pairs: quizPairs(), picks: [], from };
   dykHide(); closeSurprise(); if (!FSHEET.hidden) fOpen(false);
   if (S.mode !== 'world') goWorld();
@@ -4201,7 +4209,7 @@ const faces = ['600 12px "Schibsted Grotesk"', '500 12px "Schibsted Grotesk"', '
 Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => draw());
 document.fonts.ready.then(() => { draw(); renderCrumbs(); });
 lastHash = curHash();
-{ let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] ? c0 : 'region'; } // a link's color wins; else the one last used here
+{ let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] && (KITCHEN_ON || c0 !== 'kitchen') ? c0 : 'region'; } // a link's color wins; else the one last used here
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
 /* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
 const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
@@ -4218,7 +4226,8 @@ setView(v0, { save: false }); syncColorUI();
 if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 900);
 { // v43: a first visit opens with the plate setting itself and a flight to today's dish (?intro shows it again); #y-quiz opens the taste questions
   let seen = true; try { seen = !!localStorage.getItem('recipedia.seen'); localStorage.setItem('recipedia.seen', '1'); } catch (e) {}
-  const force = /[?&]intro\b/.test(location.search), quizLink = stripColor(lastHash) === 'y-quiz';
+  const force = /[?&]intro\b/.test(location.search), quizLink = QUIZ_ON && stripColor(lastHash) === 'y-quiz';
+  if (!QUIZ_ON && /^y-/.test(stripColor(lastHash))) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } // v44: quiz links land on the plate while the quiz is off
   if (quizLink) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => openQuiz('link'), 250); }
   else if ((force || !seen) && TODAY && !arrive && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
 }
