@@ -4020,7 +4020,7 @@ function startIntro() {
     // a touch before the flight leaves the camera where it is; one during it stops the camera there (d3's own interrupt), and the tap picks what is under it
     for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; threadsStart(0); } }, { passive: true, capture: true, once: true });
     setTimeout(() => flyInNow('Saw opener'), 380);
-  }, 120 + end + 280 + 320);
+  }, 120 + end + 280 + 820); // v44: half a second longer on the finished plate before the flight
 }
 
 /* v43: did you know. On the whole plate, once nobody has touched anything for a while, a caption tells one thing the data

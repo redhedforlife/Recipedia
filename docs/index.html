@@ -26,6 +26,7 @@
   --paper:#F4EFE6; --plate:#FAF7F1; --card:#FCFAF6; --ink:#1E1B16; --graphite:#665F54; --faint:#8F8677; --rule:#E2DACB; --hover:#EFE9DE; --sel:#E4D9C3; --edge:#8F8677;
   --na:#B04E27; --latam:#A0406C; --eu:#8C9A45; --mena:#93393F; --ssa:#2F4A7E; --sa:#C99A2B; --ea:#9C74B4; --sea:#1F6F74; --oce:#3E86A8;
   --wash:.2; --shadow:30,27,22;
+  --heat0:#EBDDB9; --heat1:#E3B043; --heat2:#CF6627; --heat3:#96241F; --rich0:#DCDEEC; --rich1:#A4AAD3; --rich2:#6269AA; --rich3:#2E3374; --eff1:#D7E6CF; --eff2:#86B590; --eff3:#2F6A47; --unrated:#F1ECE1;
   --serif:'Newsreader',Georgia,'Times New Roman',serif;
   --sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
@@ -33,10 +34,12 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529; --edge:#736B5F;
-  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark}}
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --heat0:#463B29; --heat1:#86601C; --heat2:#C9602D; --heat3:#EE5B4C; --rich0:#2B2D40; --rich1:#454B8A; --rich2:#7178C4; --rich3:#AAB0F0; --eff1:#263A2C; --eff2:#3A7049; --eff3:#74C08C; --unrated:#24211B;}}
 :root[data-theme="dark"]{
   --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529; --edge:#736B5F;
-  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark}
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --heat0:#463B29; --heat1:#86601C; --heat2:#C9602D; --heat3:#EE5B4C; --rich0:#2B2D40; --rich1:#454B8A; --rich2:#7178C4; --rich3:#AAB0F0; --eff1:#263A2C; --eff2:#3A7049; --eff3:#74C08C; --unrated:#24211B;}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 ::selection{background:var(--sel);color:var(--ink)}
@@ -194,6 +197,7 @@ button.row .rk{font-family:var(--sans)}
 .grab{display:none}
 .panel .spec .txt>*{transition:opacity .2s var(--ease)}
 .panel.peek .spec .txt>*:not(h2){opacity:0}
+.panel.peek .spec .txt>.todayk{opacity:1} /* v43: why this dish, even in the small sheet */
 .psearch{position:relative;padding:14px 24px 12px;border-bottom:1px solid var(--rule)}
 .psearch .i{position:absolute;left:36px;top:26px;color:var(--graphite);pointer-events:none}
 .search{width:100%;box-sizing:border-box;height:38px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);caret-color:var(--ink);font:14px var(--sans);padding:0 56px 0 34px;transition:border-color .15s}
@@ -414,6 +418,80 @@ body.nopanel .panel{visibility:hidden;overflow:hidden;border-left:0}
 .panel .psearch .kbd{right:68px}
 .pclose{top:18px}
 
+/* v40: color the plate by (View menu) and its key; v41: the kitchen count line under the wordmark */
+.vmenu .vch{font:italic 400 13.5px var(--serif);color:var(--graphite);padding:6px 10px 2px}
+.vmenu .vch[hidden],.vmenu .vcols[hidden],.vmenu .vsep[hidden]{display:none}
+.vmenu .vcols{display:flex;flex-direction:column;gap:1px}
+.vmenu .vcols button{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 8px;font:13px var(--sans)}
+.ramp{display:inline-flex;gap:1px;width:20px;flex:none;font-style:normal}
+.ramp i{flex:1;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(var(--shadow),.12)}
+.ramp.kit i:nth-child(1){background:color-mix(in srgb,var(--sea) 8%,transparent)}
+.ramp.kit i:nth-child(2){background:color-mix(in srgb,var(--sea) 30%,transparent)}
+.ramp.kit i:nth-child(3){background:color-mix(in srgb,var(--sea) 76%,transparent)}
+.ckey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;color:var(--graphite);background:color-mix(in srgb,var(--paper) 86%,transparent);border-radius:6px;padding:3px 4px 3px 2px;max-width:560px}
+.ckey[hidden]{display:none}
+.ckey em{font:italic 400 14px var(--serif);color:var(--ink);margin-right:2px}
+.ckey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ckey span i{width:11px;height:11px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(var(--shadow),.16)}
+.ckey .msg{white-space:normal}
+.ckey .go{background:none;border:0;padding:2px 0;font:12px var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;cursor:pointer}
+.ckey .go:hover{text-decoration-color:var(--ink)}
+.ckey .x{background:none;border:0;padding:4px;margin-left:-6px;color:var(--graphite);cursor:pointer;display:grid;place-items:center;border-radius:4px}
+.ckey .x:hover{color:var(--ink);background:var(--hover)}
+.kline{position:absolute;left:0;top:calc(100% + 4px);max-width:min(600px,calc(100vw - 40px));text-align:left;background:none;border:0;padding:2px 0;font:12.5px/1.4 var(--sans);color:var(--graphite);cursor:pointer}
+.kline[hidden]{display:none}
+.kline b{font-weight:500;color:var(--ink)}
+.kline:hover{color:var(--ink)}
+.kline:hover .k2{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+/* v44: Your kitchen switched off (see KITCHEN_ON): its toolbar button, View menu item, coloring and count line hide */
+body.nokitchen #favbtn,body.nokitchen #vmenu [data-v="start"],body.nokitchen [data-color="kitchen"],body.nokitchen #kline{display:none!important}
+/* v43: the lines under the wordmark (today's dish, then your kitchen) */
+.under{position:absolute;left:0;top:calc(100% + 4px);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:min(600px,calc(100vw - 40px))}
+.under .kline{position:static}
+.tline{text-align:left;background:none;border:0;padding:2px 0;font:12.5px/1.4 var(--sans);color:var(--graphite);cursor:pointer;display:inline-flex;align-items:baseline;gap:6px}
+.tline[hidden]{display:none}
+.tline em{font:italic 400 13.5px/1.2 var(--serif)}
+.tline b{font-weight:500;color:var(--ink)}
+.tline:hover b{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.todayk{margin:0 0 3px;font:italic 400 14px/1.3 var(--serif);color:var(--graphite)}
+/* v43: did you know: a caption over the idle plate, with a hairline to what it is about */
+.dyk{position:absolute;left:50%;bottom:calc(92px + var(--inset) + env(safe-area-inset-bottom,0px));transform:translate(-50%,6px);z-index:4;width:max-content;max-width:min(380px,calc(100% - 40px));opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none}
+.dyk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.dyk[hidden]{display:none}
+.dyk button{display:block;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:8px;box-shadow:0 6px 18px rgba(var(--shadow),.12);padding:9px 13px 10px;font:13px/1.45 var(--sans);color:var(--ink);cursor:pointer}
+.dyk button:hover{border-color:var(--graphite)}
+.dyk em{display:block;font:italic 400 13.5px/1.25 var(--serif);color:var(--graphite);margin-bottom:2px}
+.dyk b{font-weight:500}
+.dykl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s var(--ease)}
+.dykl.on{opacity:1}
+/* v43: taste type */
+.tq{display:grid;gap:10px;margin-top:18px}
+.tqo{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
+.tqo:hover{border-color:var(--graphite);background:var(--paper)}
+.tqo .g{grid-row:1 / span 2;display:grid;place-items:center}
+.tqo .nm{font:400 17.5px/1.2 var(--serif)}
+.tqo .sub{font-size:12.5px;color:var(--graphite);line-height:1.4}
+.tqbar{display:flex;gap:4px;margin-top:16px}
+.tqbar i{flex:1;height:3px;border-radius:2px;background:var(--rule)}
+.tqbar i.on{background:var(--ink)}
+.tqcard{margin:18px 0 4px;padding:14px 14px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.tqcard h4{margin:0 0 4px;font:600 14px var(--sans);color:var(--ink)}
+.tqcard p{margin:0 0 10px;font-size:13px;color:var(--graphite);line-height:1.45}
+.btn.ink{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn.ink:hover{opacity:.92}
+.tacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+@media (prefers-reduced-motion:reduce){.dyk,.dykl{transition:none}}
+@media (max-width:760px){
+  .kline{top:50px;max-width:calc(100vw - 28px);font-size:12.5px} /* below the search and View buttons */
+  body.sopen .kline{display:none}
+  .under{top:50px;max-width:calc(100vw - 28px)}
+  body.sopen .under{display:none}
+  .dyk{bottom:calc(84px + var(--inset) + env(safe-area-inset-bottom,0px))}
+  .vmenu .vcols button{padding:10px 10px 10px 8px}
+  .ckey{gap:3px 10px;max-width:calc(100% - 52px)}
+  .ckey span{gap:5px} /* clear of the zoom button beside it */
+  .ckey .x{padding:8px;margin:-6px -4px -6px -8px}
+}
 .uatbadge{position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:40;font:600 10.5px/1 var(--sans);letter-spacing:.02em;background:#B04E27;color:#fff;border-radius:0 0 8px 8px;padding:4px 10px 5px;pointer-events:none}
 
 /* v37: calmer dish panel; on phones the toolbar steps aside inside the plate and search is an icon */
@@ -532,6 +610,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     <div class="boot" id="boot" role="status">Loading the map</div>
     <header class="top">
       <button class="mark" id="home" title="Whole plate">Recipedia</button>
+      <div class="under" id="under"><button type="button" class="tline" id="tline" hidden></button><button type="button" class="kline" id="kline" hidden></button></div>
       <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
       <div class="psearch">
       <svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></svg>
@@ -542,6 +621,8 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     </header>
     <canvas id="map" tabindex="0" role="application" aria-roledescription="map" aria-label="Recipedia map. Arrow keys move between neighbors, Enter opens, Escape goes up a level, plus and minus zoom."></canvas>
     <div class="tip" id="tip" hidden></div>
+    <svg class="dykl" id="dykl" aria-hidden="true"></svg>
+    <div class="dyk" id="dyk" hidden><button type="button" id="dykb"></button></div>
     <a class="rgo" id="rgo" target="_blank" rel="noopener noreferrer" hidden></a>
     <div class="coach" id="coach" aria-hidden="true" hidden>
       <svg class="cm" viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="9" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="32" y1="9" x2="32" y2="22" stroke="currentColor" stroke-width="1.6" opacity=".45"/><rect class="wheel" x="29.5" y="14" width="5" height="8" rx="2.5" fill="currentColor"/><path class="arr" d="M52 22 l4 -5 l4 5 M52 34 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -550,6 +631,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     </div>
     <div class="foot">
       <div class="hint" id="hint">Click to go one level in. Scroll or pinch to zoom.</div>
+      <div class="ckey" id="ckey" role="group" aria-label="Color key" hidden></div>
       <div class="pkey" id="pkey" hidden><span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><text x="0" y="8.5" font-size="9" fill="currentColor" font-family="var(--sans)">Aa</text><circle cx="13.5" cy="5.5" r="2" fill="currentColor"/></svg>has a recipe</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M-1 5L5-1M-1 11L11-1M5 13L13 5" stroke="currentColor" stroke-width=".9" stroke-opacity=".7"/></svg>more dishes inside</span><span><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x=".5" y="5.5" width="5" height="5" rx="1" fill="currentColor" fill-opacity=".35"/><rect x="6.5" y="1.5" width="7" height="9" rx="1.2" fill="currentColor" fill-opacity=".35"/></svg>bigger = better known</span><button type="button" id="pkeyx" aria-label="Hide this key"><svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
       <div class="key" id="key">
         <button class="toggle act prime" id="favbtn" title="Pick 3 dishes you cook or love, and see what to try next"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><span class="lbl">Your kitchen</span><span class="lbl-s">Your kitchen</span></button>
@@ -566,8 +648,11 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
         <button role="menuitemradio" aria-checked="false" data-v="start"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><b>Your kitchen</b><span>Find your next dish, from what you cook today.</span></button>
         <button role="menuitemradio" aria-checked="false" data-v="zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="11" cy="12" r="4.4"/><circle cx="11.6" cy="13.2" r="1.8"/></svg><b>Infinite zoom</b><span>Keep zooming. Every dish opens onto a cousin.</span></button>
         <button role="menuitemradio" aria-checked="true" data-v="plate"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2v8l6.4 4.8M10 10l-7 3.6"/></svg><b>The whole plate</b><span>Explore the world's cuisines.</span></button>
-        <button role="menuitemradio" aria-checked="false" data-v="galaxy" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10c1.6-1.4 3.6 0 3.2 2-.5 2.8-4.5 3.6-6.6 1.4C4 10.9 5.3 6.5 9 5.6c4.8-1.2 8.6 3 7.4 7.6"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><b>Spiral galaxy</b><span>Every dish a star, one arm per region.</span></button>
+        <button role="menuitemradio" aria-checked="false" data-v="galaxy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10c1.6-1.4 3.6 0 3.2 2-.5 2.8-4.5 3.6-6.6 1.4C4 10.9 5.3 6.5 9 5.6c4.8-1.2 8.6 3 7.4 7.6"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><b>Night sky</b><span>Every dish a star, one arm per region.</span></button>
         <button role="menuitemradio" aria-checked="false" data-v="globe" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2.6 7.2l5 1.6 2.4-6.6M8 8.8l-.6 9M7.6 8.8l9.8 1.4M12.6 10.6l-1.4 7.3"/></svg><b>Tiled globe</b><span>Cuisines tile the world.</span></button>
+        <div class="vsep vcol" role="separator"></div>
+        <div class="vch vcol" id="vch">Color the plate by</div>
+        <div class="vcols vcol" role="group" aria-labelledby="vch"><button role="menuitemradio" aria-checked="true" data-color="region"><i class="ramp" aria-hidden="true"><i style="background:var(--na)"></i><i style="background:var(--eu)"></i><i style="background:var(--ea)"></i><i style="background:var(--sea)"></i></i>Region</button><button role="menuitemradio" aria-checked="false" data-color="heat"><i class="ramp" aria-hidden="true"><i style="background:var(--heat0)"></i><i style="background:var(--heat1)"></i><i style="background:var(--heat2)"></i><i style="background:var(--heat3)"></i></i>Heat</button><button role="menuitemradio" aria-checked="false" data-color="rich"><i class="ramp" aria-hidden="true"><i style="background:var(--rich0)"></i><i style="background:var(--rich1)"></i><i style="background:var(--rich2)"></i><i style="background:var(--rich3)"></i></i>Richness</button><button role="menuitemradio" aria-checked="false" data-color="effort"><i class="ramp" aria-hidden="true"><i style="background:var(--eff1)"></i><i style="background:var(--eff2)"></i><i style="background:var(--eff3)"></i></i>Effort</button><button role="menuitemradio" aria-checked="false" data-color="kitchen"><i class="ramp kit" aria-hidden="true"><i></i><i></i><i></i></i>Your kitchen</button></div>
         <div class="vsep" role="separator"></div>
         <button role="menuitem" data-browse="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><b>Browse</b><span>Dish types, recipe websites and every cuisine.</span></button>
         <button role="menuitem" data-about="1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5"/><circle cx="10" cy="6.3" r=".6" fill="currentColor"/></svg><b>About Recipedia</b><span>How to read the plate, and where the data comes from.</span></button>
@@ -740,6 +825,23 @@ function cmpTable(d) { // wide screens: the same facts as one table, a row per r
   return `<table class="cmpt"><thead><tr><th scope="col">Cook</th>${c.a.map(a => `<th scope="col">${esc(a)}</th>`).join('')}<th scope="col" class="t">Time</th></tr></thead><tbody>${rows.map(r => { const v = c.r[r.url]; return `<tr><th scope="row"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.author)}</a></th>${c.a.map((a, i) => `<td>${cell(v[i])}</td>`).join('')}<td class="t">${cmpTime(v[n]) || ''}</td></tr>`; }).join('')}</tbody></table>`;
 }
 const withRecipes = new Set(dishes.filter(d => d.recipes.length));
+/* v43: today's dish. One a day, the same for everyone on a calendar day, walked through the well-known dishes that have a
+   recipe in a fixed shuffled order (a step that shares no factor with the pool's size visits every dish before any comes
+   back). It opens a first visit, sits under the wordmark after that, and is marked in its own panel. Surprise me stays the
+   random one, as many times as you like. */
+const TODAY = (() => {
+  const pool = dishes.filter(d => d.recipes.length && d.score >= 60 && d.course.id !== 'sides').sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  if (!pool.length) return null;
+  const t = new Date(), day = Math.round(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a; let step = 7919; while (gcd(step, pool.length) !== 1) step += 2;
+  return pool[(day * step) % pool.length];
+})();
+var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: read by functions that can run before their own blocks
+/* v44 (Dec 5 2026): Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its count line)
+   and the taste type quiz are switched off for now. All their code stays; set these to true to bring them back. With the
+   kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
+const KITCHEN_ON = false, QUIZ_ON = false;
+if (!KITCHEN_ON) document.body.classList.add('nokitchen');
 let litGroups = new Set();                       // families forced to full layout because a lit dish lives in their long tail
 const autoFull = new Set();                      // families big enough on screen to show every dish
 // a family shows every dish when it is big enough on screen, when it holds the selected dish, or when a lit dish lives in its long tail
@@ -797,7 +899,7 @@ function rowSpan(poly, y) { let x0 = Infinity, x1 = -Infinity; for (let i = 0; i
 /* ---------------- theme ---------------- */
 const C = {};
 const rgbaCache = new Map(), hatchCache = new Map();
-function readTokens() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'plate', 'card', 'ink', 'graphite', 'faint', 'rule', 'hover', 'wash', ...regions.map(r => r.id)]) C[k] = cs.getPropertyValue('--' + k).trim(); C.wash = parseFloat(C.wash) || 0.2; rgbaCache.clear(); hatchCache.clear(); }
+function readTokens() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'plate', 'card', 'ink', 'graphite', 'faint', 'rule', 'hover', 'wash', 'unrated', ...regions.map(r => r.id), ...[0, 1, 2, 3].flatMap(i => ['heat' + i, 'rich' + i]), 'eff1', 'eff2', 'eff3']) C[k] = cs.getPropertyValue('--' + k).trim(); C.wash = parseFloat(C.wash) || 0.2; rgbaCache.clear(); hatchCache.clear(); if (typeof cmCache !== 'undefined') cmCache.clear(); }
 function rgba(hex, a) { const key = hex + a.toFixed(3); let v = rgbaCache.get(key); if (!v) { const n = parseInt(hex.slice(1), 16); v = `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; rgbaCache.set(key, v); } return v; }
 function hatch(hex) { // fine diagonal lines: the visual sign for "more dishes live here"
   let p = hatchCache.get(hex); if (p) return p;
@@ -809,6 +911,73 @@ function hatch(hex) { // fine diagonal lines: the visual sign for "more dishes l
 function hatchAt(hex, k) { const pat = hatch(hex); pat.setTransform(new DOMMatrix([1 / (k * DPR), 0, 0, 1 / (k * DPR), 0, 0])); return pat; }
 const regionColor = o => C[o.cuisine ? o.cuisine.region.id : o.region ? o.region.id : o.id];
 const rcVar = o => `var(--${o.cuisine ? o.cuisine.region.id : o.region.id})`;
+
+/* v42: a glyph per dish family (single-line drawings on a 48 x 48 box, stroke only). Drawn above family names at course zoom,
+   and on the dish's tile in the dish panel's header. */
+const GLYPHS = {"g":{"noodles":["M7 25H41","M7 25C7 34 14 39.5 24 39.5S41 34 41 25","M19 42H29","M29 6L21 21","M35 7.5L24.5 21","M20.5 18c-2 2.4 2 4.6 0 7","M24 19c-2 2.2 2 4.2 0 6"],"dumpling":["M6 32C10 37 38 37 42 32","M6 32C7 24 12 18 16 16.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4 0.5C36 18 41 24 42 32","M18.5 17.5l1.2 5","M24 16.5v5.5","M29.5 17.5l-1.2 5"],"taco":["M39.55 19.2 L39.77 20.91 L39.8 22.64 L39.64 24.36 L39.32 26.05 L38.81 27.7 L38.14 29.29 L37.3 30.8 L36.31 32.22 L35.17 33.52 L33.91 34.7 L32.53 35.74 L31.05 36.63 L29.49 37.36 L27.85 37.92 L26.17 38.31 L24.46 38.52 L22.73 38.55 L21.01 38.4 L19.31 38.07 L17.66 37.57 L16.07 36.89 L14.56 36.05 L13.15 35.06 L11.84 33.93 L10.67 32.67 L9.63 31.29 L8.74 29.81 L8.01 28.24 L7.44 26.61 L7.06 24.93","M7.06 24.93 L39.55 19.2","M6.67 22.76 L7.1 21.99 L7.53 21.29 L7.99 20.72 L8.48 20.32 L9 20.12 L9.56 20.13 L10.16 20.34 L10.78 20.72 L11.43 21.23 L12.09 21.8 L12.51 21.04 L12.95 20.34 L13.41 19.77 L13.89 19.36 L14.42 19.16 L14.98 19.17 L15.57 19.38 L16.2 19.77 L16.85 20.28 L17.51 20.85 L17.93 20.08 L18.37 19.38 L18.82 18.81 L19.31 18.41 L19.83 18.21 L20.39 18.22 L20.99 18.43 L21.62 18.81 L22.26 19.32 L22.92 19.89 L23.35 19.13 L23.78 18.43 L24.24 17.85 L24.73 17.45 L25.25 17.25 L25.81 17.26 L26.41 17.47 L27.03 17.86 L27.68 18.37 L28.34 18.94 L28.76 18.17 L29.2 17.47 L29.66 16.9 L30.14 16.5 L30.67 16.3 L31.23 16.31 L31.82 16.52 L32.45 16.9 L33.1 17.41 L33.76 17.98 L34.18 17.22 L34.62 16.52 L35.07 15.94 L35.56 15.54 L36.08 15.34 L36.64 15.35 L37.24 15.56 L37.86 15.95 L38.51 16.45 L39.17 17.03"],"burger":["M9 21C9 11 39 11 39 21Z","M8 25q2-2 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0","M9 29.5H39","M9 33.5H39c0 3.5-1.8 4.5-4.5 4.5H13.5C10.8 38 9 37 9 33.5Z"],"pizza":["M9 12.5L24 42L39 12.5","M8 12.5Q24 5 40 12.5","M11 16.5Q24 10.5 37 16.5","M17.8 22a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M26.3 24a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M21.5 32a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],"pie":["M38.05 24.37 L24 20 L24.65 28.33 L23.82 28.39 L22.99 28.25 L22.22 27.96 L21.51 27.65 L20.8 27.47 L20.02 27.46 L19.13 27.59 L18.18 27.75 L17.25 27.81 L16.45 27.68 L15.86 27.37 L15.43 26.96 L15.02 26.58 L14.48 26.31 L13.72 26.2 L12.76 26.18 L11.74 26.16 L10.88 26.03 L10.33 25.74 L10.11 25.33 L10.08 24.88 L10.01 24.47 L9.67 24.16 L9 23.94 L8.09 23.77 L7.2 23.56 L6.6 23.27 L6.43 22.9 L6.64 22.48 L7.01 22.06 L7.25 21.68 L7.12 21.34 L6.62 21.03 L5.92 20.71 L5.32 20.36 L5.1 19.99 L5.36 19.62 L5.97 19.27 L6.67 18.95 L7.15 18.63 L7.24 18.3 L6.99 17.91 L6.62 17.49 L6.42 17.07 L6.63 16.7 L7.27 16.42 L8.17 16.22 L9.06 16.04 L9.71 15.82 L10.02 15.5 L10.08 15.08 L10.12 14.63 L10.36 14.23 L10.94 13.96 L11.82 13.84 L12.84 13.82 L13.79 13.79 L14.53 13.67 L15.05 13.4 L15.46 13.01 L15.9 12.6 L16.51 12.3 L17.32 12.19 L18.25 12.26 L19.2 12.42 L20.08 12.55 L20.85 12.52 L21.56 12.33 L22.28 12.02 L23.05 11.74 L23.88 11.6 L24.72 11.68 L25.51 11.93 L26.24 12.25 L26.94 12.48 L27.69 12.56 L28.54 12.47 L29.48 12.3 L30.43 12.19 L31.28 12.25 L31.95 12.5 L32.43 12.89 L32.83 13.3 L33.3 13.61 L33.98 13.77 L34.88 13.81 L35.9 13.82 L36.84 13.91 L37.51 14.14 L37.84 14.51 L37.91 14.96 L37.94 15.39 L38.17 15.74 L38.72 15.99 L39.57 16.17 L40.5 16.36 L41.23 16.62 L41.56 16.96 L41.47 17.37 L41.12 17.79 L40.8 18.19 L40.78 18.54 L41.16 18.86 L41.83 19.18 L42.5 19.52 L42.87 19.88 L42.79 20.25 L42.27 20.61 L41.57 20.94 L40.98 21.25 L40.75 21.58 L40.89 21.95 L41.26 22.36 L41.54 22.78 L41.5 23.17 L41 23.49 L40.17 23.71 L39.24 23.89 L38.48 24.09 L38.05 24.37","M6 20 L9 29.5 L9.06 30.07 L9.23 30.63 L9.51 31.18 L9.9 31.72 L10.41 32.25 L11.01 32.75 L11.71 33.23 L12.51 33.68 L13.39 34.1 L14.36 34.48 L15.4 34.82 L16.5 35.13 L17.66 35.39 L18.87 35.61 L20.12 35.78 L21.4 35.9 L22.69 35.98 L24 36 L24.52 36","M24.65 28.33 L24.52 36","M38.05 24.37 L36.29 33.23","M36.29 33.23 L36.99 32.75 L37.59 32.25 L38.1 31.72 L38.49 31.18 L38.77 30.63 L38.94 30.07 L39 29.5 L42 20","M24 20 L24 29.5","M24.52 36 L24 29.5 L36.29 33.23"],"ricebowl":["M7 27H41","M7 27C7 35 14 40 24 40S41 35 41 27","M19 42.5H29","M10.5 27C12 16 36 16 37.5 27","M19 21.5l1.6-1","M25.5 20l1.8 0.6","M22 24.5l1.8-0.4","M29.5 24l1.4 1"],"pot":["M7 23H41","M10 23V35c0 3 2 5 5 5H33c3 0 5-2 5-5V23","M10 27H6.5","M38 27H41.5","M19 18c-2-2 2-4 0-6s2-4 0-6","M27 18c-2-2 2-4 0-6s2-4 0-6"],"skewer":["M19.18 27.4L20.6 28.82A2 2 0 0 1 20.6 31.65L15.65 36.6A2 2 0 0 1 12.82 36.6L11.4 35.18A2 2 0 0 1 11.4 32.35L16.35 27.4A2 2 0 0 1 19.18 27.4Z","M20.4 24a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0","M35.18 11.4L36.6 12.82A2 2 0 0 1 36.6 15.65L31.65 20.6A2 2 0 0 1 28.82 20.6L27.4 19.18A2 2 0 0 1 27.4 16.35L32.35 11.4A2 2 0 0 1 35.18 11.4Z","M7 41L11.8 36.2","M36.2 11.8L41 7","M20.2 27.8L21.5 26.5","M26.5 21.5L27.8 20.2"],"drumstick":["M24.5 30.5C17.5 35 7 30 7 19.5C7 12 12 7 19.5 7C30 7 35 17.5 30.5 24.5","M24.5 30.5L30.5 36.5","M30.5 24.5L36.5 30.5","M30.5 36.5C29.5 40.5 33.5 43 35.5 40C37.5 41.5 41.5 37.5 40 35.5C43 33.5 40.5 29.5 36.5 30.5"],"wok":["M5 25H34","M5 25C5 32 12 36 19.5 36S34 32 34 25","M33.5 27.5L43 23.5","M14 19q1-2 3-2","M20 15q2-1 3.5 0","M24 19.5q1.5-1.5 3-1"],"sausage":["M10 19C18 25 30 25 38 19C42 17 44 22 41 25.5C32 34 16 34 7 25.5C4 22 6 17 10 19Z","M14 24.5C20 28 28 28 34 24.5","M7.5 21.5l-3-2.5","M40.5 21.5l3-2.5"],"fish":["M7 24C13 14 28 13 35 24C28 35 13 34 7 24Z","M35 24L42 17.5V30.5Z","M12.3 22.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0","M19 18.5q-3 5.5 0 11"],"sushi":["M7 27C7 21 15 19 25 19C35 19 41 21 41 26C41 29 38 29.5 35 29H10C8 29 7 28.5 7 27Z","M10 29V34C10 36.5 12 37.5 14 37.5H34C36 37.5 38 36.5 38 34V29","M19 20Q21.5 24 20 28.5","M28 19.5Q30.5 24 29 28.5"],"egg":["M24 8C32 8 34 13 38 16C43 20 42 30 36 35C31 40 21 41 15 37C8 33 5 26 8 19C10 13 16 8 24 8Z","M16 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0","M18.8 22.5q0.8-2.4 3.2-3"],"pod":["M7 39C10 26 22 14 39 11C37 26 24 37 7 39Z","M39 11q2-2.5 0-5","M13 31a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M19.5 25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M26 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"],"salad":["M6 26H42","M6 26C6 34 13 39.5 24 39.5S42 34 42 26","M19 42H29","M12 26C10 20 12 15 17 12C19 17 18 22 15 26","M22 26C21 19 25 14 31 12C31 18 29 23 26 26","M30.7 22a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0"],"jar":["M15 7.5H33a1.5 1.5 0 0 1 1.5 1.5V12H13.5V9A1.5 1.5 0 0 1 15 7.5Z","M15 12V15C11 16 10 18 10 21V37C10 39.5 12 41 14.5 41H33.5C36 41 38 39.5 38 37V21C38 18 37 16 33 15V12","M10 23q3.5-2 7 0t7 0t7 0t7 0","M19 37C17 33 18 29 22 27C24 31 23 35 19 37Z"],"cone":["M11 18L24 42L37 18Z","M18.5 18L16.5 8","M24 18V6","M29.5 18L32 9","M15 23.5H33"],"plate":["M13 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0","M17 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0","M6.5 8V14c0 2.3 1.1 3.3 2.5 3.3s2.5-1 2.5-3.3V8","M9 8V12.5","M9 17.3V40","M39 40V8c2.6 3.3 2.8 8.5 2.8 12.5H39"],"loaf":["M8 36C6 34 6 27 9 22C12 17 18 15 24 15C30 15 36 17 39 22C42 27 42 34 40 36Z","M15 25q3-4 7-5","M22 27q3-4 7-5","M29 28q3-3.5 6.5-4.5"],"pancakes":["M10 20H38a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5H10a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 1 0-5Z","M10 25H38","M10 30H38","M19.5 17H28.5V20H19.5Z","M33 25V29a1.3 1.3 0 0 0 2.6 0V25"],"cake":["M8 25L38 15L41 27Z","M8 25V36L41 38V27","M38 15V18","M8 30.5L41 32.5","M30.8 17.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0"],"cookie":["M39.04 18.53A16 16 0 1 1 32 10.14","M32 10.14A4 4 0 0 0 35.52 14.34A4 4 0 0 0 39.04 18.53","M15.7 19a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M23.7 31a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M15.4 29a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0","M27.9 22a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"],"coupe":["M8 25H40","M8 25C8 32 15 35 24 35S40 32 40 25","M24 35V41","M17 42H31","M12 25C12 14 36 14 36 25","M21.4 11.6a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0","M25.3 9.2q1-2 3-3"],"doughnut":["M7 25A17 12 0 1 0 41 25A17 12 0 1 0 7 25","M16.5 22.5A7.5 3.8 0 0 0 31.5 22.5","M18.5 23.9A6 3 0 0 1 29.5 23.9","M7.34 24.5 L7.36 24.87 L7.4 25.26 L7.48 25.65 L7.59 26.07 L7.73 26.49 L7.91 26.91 L8.11 27.31 L8.34 27.69 L8.61 28.03 L8.9 28.34 L9.22 28.61 L9.57 28.86 L9.95 29.12 L10.35 29.39 L10.78 29.7 L11.24 30.04 L11.72 30.42 L12.22 30.82 L12.74 31.22 L13.29 31.59 L13.86 31.91 L14.44 32.16 L15.05 32.33 L15.67 32.42 L16.31 32.46 L16.96 32.47 L17.62 32.49 L18.3 32.53 L18.99 32.63 L19.69 32.78 L20.39 32.99 L21.11 33.23 L21.83 33.47 L22.55 33.67 L23.27 33.81 L24 33.86 L24.73 33.81 L25.45 33.67 L26.17 33.47 L26.89 33.23 L27.61 32.99 L28.31 32.78 L29.01 32.63 L29.7 32.53 L30.38 32.49 L31.04 32.47 L31.69 32.46 L32.33 32.42 L32.95 32.33 L33.56 32.16 L34.14 31.91 L34.71 31.59 L35.26 31.22 L35.78 30.82 L36.28 30.42 L36.76 30.04 L37.22 29.7 L37.65 29.39 L38.05 29.12 L38.43 28.86 L38.78 28.61 L39.1 28.34 L39.39 28.03 L39.66 27.69 L39.89 27.31 L40.09 26.91 L40.27 26.49 L40.41 26.07 L40.52 25.65 L40.6 25.26 L40.64 24.87 L40.66 24.5","M11.5 22.5l1.2 1.3","M34 26.5l1.7-0.4","M28 16.2l1.6 0.6"]},"f":{"tacos":"taco","masa":"taco","sandwich":"burger","pizza":"pizza","pasta":"noodles","noodle":"noodles","dumpling":"dumpling","bun":"dumpling","pie":"pie","pastry":"pie","rice":"ricebowl","grain":"ricebowl","soup":"pot","stew":"pot","curry":"pot","bbq":"skewer","skewer":"skewer","roast":"drumstick","fried":"drumstick","stirfry":"wok","meatball":"sausage","sausage":"sausage","seafood":"fish","raw":"sushi","sushi":"sushi","egg":"egg","veg":"pod","beans":"pod","salad":"salad","dip":"jar","sauce":"jar","pickle":"jar","snack":"cone","plate":"plate","bread":"loaf","pancake":"pancakes","cake":"cake","cookie":"cookie","confection":"cookie","custard":"coupe","frozen":"coupe","frieddough":"doughnut"}};
+const glyphKey = fam => GLYPHS.f[fam.id] || null, glyphPaths = new Map();
+const glyphPath = k => { let p = glyphPaths.get(k); if (!p) { p = GLYPHS.g[k].map(d => new Path2D(d)); glyphPaths.set(k, p); } return p; };
+let glyphSeen = false;
+/* v40: color the plate by. Region is the default (the wash rule). Heat, Richness and Effort fill every tile from the dishes'
+   flavor profiles (RAW.P) on one ordered ramp each, a tile too small to show its dishes takes their popularity-weighted mean,
+   and a dish with no profile yet stays pale. v41: Your kitchen deepens each cuisine with how many of its dishes you cook. */
+const LENSES = {
+  region: { name: 'Region' },
+  heat: { name: 'Heat', key: 'heat', lo: 0, steps: ['Mild', 'Warm', 'Hot', 'Fiery'], tok: i => 'heat' + i },
+  rich: { name: 'Richness', key: 'rich', lo: 0, steps: ['Light', 'Some', 'Rich', 'Heavy'], tok: i => 'rich' + i },
+  effort: { name: 'Effort', key: 'effort', lo: 1, steps: ['Weeknight', 'Some time', 'A project'], tok: i => 'eff' + (i + 1) },
+  kitchen: { name: 'Your kitchen' },
+};
+const LENS_ORDER = ['region', 'heat', 'rich', 'effort', ...(KITCHEN_ON ? ['kitchen'] : [])];
+let COLOR = 'region'; // which lens colors the plate; kept in the hash (#...~by-heat) and on this device
+const cmCache = new Map(); // value -> fill, per lens and theme
+const colorOn = () => COLOR !== 'region' && VIEW === 'plate';
+const rampOn = () => colorOn() && COLOR !== 'kitchen';
+function rampAt(v) { // a value on the lens's scale to a color, between its steps
+  const L = LENSES[COLOR], key = COLOR + (Math.round(v * 40) / 40); let c = cmCache.get(key); if (c) return c;
+  const n = L.steps.length, t = Math.max(0, Math.min(n - 1, v - L.lo)), i = Math.min(n - 2, Math.floor(t));
+  c = d3.interpolateLab(C[L.tok(i)], C[L.tok(i + 1)])(t - i); c = d3.color(c).formatHex(); cmCache.set(key, c); return c;
+}
+const profVal = d => d.prof && d.prof[LENSES[COLOR].key] != null ? d.prof[LENSES[COLOR].key] : null;
+let aggFor = null, aggMemo = new Map(); // tile -> popularity-weighted mean of its rated dishes (null: none rated)
+function aggOf(o, list) {
+  if (aggFor !== COLOR) { aggFor = COLOR; aggMemo = new Map(); }
+  if (aggMemo.has(o)) return aggMemo.get(o);
+  let s = 0, w = 0; for (const d of list || o.dishes) { const v = profVal(d); if (v == null) continue; const x = dishW(d.score); s += v * x; w += x; }
+  const v = w ? s / w : null; aggMemo.set(o, v); return v;
+}
+const moreDishes = g => g.mlist || (g.mlist = g.dishes.filter(d => !d.compact));
+const dishFill = d => { const v = profVal(d); return v == null ? C.unrated : C[LENSES[COLOR].tok(v - LENSES[COLOR].lo)]; };
+const tileFill = (o, list) => { const v = aggOf(o, list); return v == null ? C.unrated : rampAt(v); };
+let anyUnrated = null; const hasUnrated = () => anyUnrated ?? (anyUnrated = dishes.some(d => !d.prof));
+// Your kitchen: none 5.5%, one dish 26%, rising to 76% at eight or more; dishes you cook are 95% tiles
+const kitchenA = n => !n ? 0.055 : 0.26 + 0.5 * (Math.min(n, 8) - 1) / 7;
+let kitCountV = -1, kitCount = new Map();
+function kitN(c) { if (kitCountV !== kitV) { kitCountV = kitV; kitCount = new Map(); for (const d of KITCHEN) kitCount.set(d.cuisine, (kitCount.get(d.cuisine) || 0) + 1); } return kitCount.get(c) || 0; }
+const dimHex = (hex, t) => { if (!t) return hex; const key = hex + '/' + t; let c = cmCache.get(key); if (!c) { c = hexMix(hex, C.plate, t); cmCache.set(key, c); } return c; }; // a tile stepping back, toward the plate
+// the color a label actually sits on, for the lettering rule (null: the plate's own wash, where the theme ink always reads)
+function labelBg(o, level) {
+  if (!colorOn() || !o) return null;
+  if (COLOR === 'kitchen') {
+    if (level === 'R') return null;
+    const cu = o.cuisine || (o.g && o.g.cuisine) || (o.kcs ? o : null); if (!cu) return null;
+    const mine = (level === 'd' || level === 'h' || level === 'H') && KITCHEN.has(o);
+    return hexMix(C.plate, regionColor(cu), mine ? 0.95 : kitchenA(kitN(cu)));
+  }
+  if (level === 'R') return null;
+  if (level === 'd' || level === 'h' || level === 'H') return dishFill(o);
+  if (o.isMore) return tileFill(o, moreDishes(o.g));
+  if (o.dishes) return tileFill(o);
+  return null;
+}
+let labInk = null; // set while a label on a colored tile is drawn: { ink, halo, bg }
+function pickInk(bg, need = 3) { // keep the theme's ink unless the other one reads clearly better on this tile
+  if (!bg) return null;
+  const Lb = lum(bg), cr = x => { const L = lum(x); return (Math.max(L, Lb) + 0.05) / (Math.min(L, Lb) + 0.05); };
+  const alt = lum(C.ink) < 0.2 ? C.plate : C.paper;
+  if (cr(C.ink) >= need || cr(C.ink) >= cr(alt)) return null;
+  return { ink: alt, halo: rgba(bg, 0.7), bg };
+}
 
 /* ---------------- canvas + camera ---------------- */
 const stage = document.getElementById('stage');
@@ -1005,7 +1174,7 @@ const depthOf = s => s.mode === 'world' ? 0 : s.mode === 'lens' || s.mode === 'c
 let fList = false; // the filter's list panel, opened from the filter
 let panelShut = false, worldPanel = false, openDish = null, aboutFirst = false; // aboutFirst: the About button puts the about text at the top // the panel opens for a dish you picked, never for one you only zoomed onto
 function syncPanel() {
-  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel) && !panelShut;
+  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut;
   if (document.body.classList.contains('nopanel') === !want) return;
   document.body.classList.toggle('nopanel', !want);
   if (want && mobile() && typeof snap !== 'undefined') snap = worldPanel ? 1 : 0; // on a phone the sheet opens small (About opens half way); drag or tap it to see more
@@ -1024,6 +1193,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   const before = depthOf(S), prevGroup = S.group;
   if (!diving && dives.length) clearDives(); // going anywhere else commits you to the frame you are in
   Object.assign(S, { cuisine: null, kc: null, group: null, sub: null, dish: null, recipe: null, lens: null, members: null }, next);
+  if (S.mode !== 'world') QUIZ = null; // v43: going anywhere ends the taste questions
   if (S.dish) { S.group = S.dish.group; S.sub = S.dish.sub; }
   if (S.sub) S.group = S.sub.g;
   if (S.group) S.kc = S.group.kc;
@@ -1041,6 +1211,8 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   draw();
   trackNav(auto, history);
   if (typeof fSync === 'function') fSync();
+  if (typeof syncColorUI === 'function') syncColorUI();
+  try { dykHide(); } catch (e) {} // v43: a did-you-know caption goes as soon as you go anywhere
 }
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
@@ -1063,7 +1235,7 @@ const goCourse = k => setState({ mode: 'course', kc: k });
 const goGroup = g => setState({ mode: 'group', group: g });
 const goSub = s => setState({ mode: 'sub', sub: s });
 const goDish = (d, r = null) => setState({ mode: 'dish', dish: d, recipe: r });
-const lensMembers = (type, ref) => type === 'filter' ? ref.dishes : type === 'family' || type === 'sub' ? ref.dishes : type === 'author' || type === 'site' ? ref.recipes.map(r => r.dish) : type === 'tag' ? ref.dishes : ref.dishes.length ? ref.dishes : ref.cuisines.flatMap(c => c.dishes.slice(0, 12));
+const lensMembers = (type, ref) => type === 'taste' || type === 'filter' ? ref.dishes : type === 'family' || type === 'sub' ? ref.dishes : type === 'author' || type === 'site' ? ref.recipes.map(r => r.dish) : type === 'tag' ? ref.dishes : ref.dishes.length ? ref.dishes : ref.cuisines.flatMap(c => c.dishes.slice(0, 12));
 const goLens = (type, ref) => setState({ mode: 'lens', lens: { type, ref }, members: new Set(lensMembers(type, ref)) });
 function goBack() {
   if (HOME && S.mode !== 'world') return S.mode === 'dish' && TRAIL.length > 1 ? goDish(TRAIL[TRAIL.length - 2].d) : goWorld(); // in the start view, back retraces your path, then returns to your kitchen
@@ -1078,14 +1250,18 @@ function goBack() {
 }
 
 /* hash: plain tokens only (letters, digits, - . ~). Every navigation adds a history entry so Back and Forward work. */
-function hashFor(s = S) {
+// v40: the plate's color rides at the end of the hash (#by-heat, #c-thai~by-heat), so Back and shared links keep it
+const colorOfHash = h => { const m = /(?:^|~)by-(heat|rich|effort|kitchen)$/.exec(h || ''); return m ? m[1] : 'region'; };
+const stripColor = h => (h || '').replace(/(?:^|~)by-(?:heat|rich|effort|kitchen)$/, '');
+function hashFor(s = S) { const h = placeHash(s); return COLOR === 'region' ? h : (h ? h + '~' : '') + 'by-' + COLOR; }
+function placeHash(s) {
   if (s.mode === 'cuisine') return 'c-' + s.cuisine.id;
   if (s.mode === 'course') return 'k-' + s.cuisine.id + '.' + s.kc.course.id;
   if (s.mode === 'group') return 'g-' + s.cuisine.id + '.' + s.group.family.id;
   if (s.mode === 'sub') return 's-' + s.cuisine.id + '.' + s.group.family.id + '.' + s.sub.slug;
   if (s.mode === 'dish') return s.recipe ? 'r-' + s.recipe.i : 'd-' + s.dish.id;
   if (s.mode === 'lens' && s.lens.type === 'filter') return 'x-' + s.lens.ref.sel.join('+');
-  if (s.mode === 'lens') return { family: () => 'f-' + s.lens.ref.id, sub: () => 'v-' + s.lens.ref.id, author: () => 'a-' + s.lens.ref.id, site: () => 'w-' + s.lens.ref.id, book: () => 'b-' + s.lens.ref.i, tag: () => 't-' + s.lens.ref.cuisine.id + '.' + slug(s.lens.ref.name) }[s.lens.type]();
+  if (s.mode === 'lens') return { taste: () => 'y-' + s.lens.ref.id, family: () => 'f-' + s.lens.ref.id, sub: () => 'v-' + s.lens.ref.id, author: () => 'a-' + s.lens.ref.id, site: () => 'w-' + s.lens.ref.id, book: () => 'b-' + s.lens.ref.i, tag: () => 't-' + s.lens.ref.cuisine.id + '.' + slug(s.lens.ref.name) }[s.lens.type]();
   return '';
 }
 let lastHash = null;
@@ -1097,6 +1273,7 @@ function writeHash(how) {
 }
 const cuisineById = new Map(cuisines.map(c => [c.id, c])), dishById = new Map(dishes.map(d => [d.id, d])), famById = new Map(families.map(f => [f.id, f]));
 function parseHash(h) {
+  h = stripColor(h);
   if (!h) return { mode: 'world' };
   const i = h.indexOf('-'), p = h.slice(0, i), id = h.slice(i + 1);
   if (p === 'c' && cuisineById.has(id)) return { mode: 'cuisine', cuisine: cuisineById.get(id) };
@@ -1112,10 +1289,17 @@ function parseHash(h) {
   if (p === 'w' && sites.has(id)) return lens('site', sites.get(id));
   if (p === 'b' && books[+id]) return lens('book', books[+id]);
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
+  if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
-addEventListener('hashchange', () => { const h = curHash(); if (h === lastHash) return; lastHash = h; const s = parseHash(h); if (s) setState(s, { history: 'none' }); });
+addEventListener('hashchange', () => {
+  const h = curHash(); if (h === lastHash) return;
+  if (stripColor(h) === 'y-quiz') { if (!QUIZ_ON) { setState({ mode: 'world' }, { history: 'replace' }); return; } lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openQuiz('link'); return; }
+  const same = stripColor(h) === stripColor(lastHash); lastHash = h;
+  setColor(colorOfHash(h), { history: 'none' }); if (same) return; // only the color changed: the camera stays put
+  const s = parseHash(h); if (s) setState(s, { history: 'none' });
+});
 
 /* one line for screen readers whenever the focus changes */
 const LIVE = document.getElementById('live');
@@ -1158,6 +1342,7 @@ function measureChrome() {
   insetTop = Math.max(56, TOPEL.getBoundingClientRect().bottom - sr.top + 8);
   blocked = [rel(document.getElementById('home')), rel(ZOOMEL), rel(document.getElementById('key')), rel(document.getElementById('viewsw'))];
   const pk = document.getElementById('pkey'); if (pk && !pk.hidden) blocked.push(rel(pk));
+  for (const id of ['ckey', 'kline']) { const el = document.getElementById(id); if (el && !el.hidden && el.offsetParent) blocked.push(rel(el)); }
   if (CRB.childElementCount) blocked.push(rel(CRB));
   const hn = document.getElementById('hint'); if (hn && !hn.hidden && !hn.classList.contains('gone')) blocked.push(rel(hn)); // the first-visit hint, while it shows
 }
@@ -1253,11 +1438,12 @@ function paint() {
   const calm = S.mode === 'world' || (S.mode === 'lens' && !lens);
   const focusC = calm || lens ? null : S.cuisine, focusK = S.kc, focusG = S.group, focusS = S.sub;
   const hov = hover && hover.ref;
+  const CM = colorOn() ? COLOR : null, RAMP = CM && CM !== 'kitchen'; // v40/v41: the plate colored by a lens instead of by region
   const lit = new Set();
   if (lens) lens.forEach(d => { if (!onlyRec || d.recipes.length) lit.add(d); });
   else if (onlyRec) withRecipes.forEach(d => lit.add(d));
   if (S.mode === 'dish') { S.dish.related.forEach(r => lit.add(r.dish)); if (S.recipe) S.recipe.who.recipes.forEach(r => lit.add(r.dish)); lit.delete(S.dish); }
-  litGroups = new Set([...lit].map(d => d.group)); if (focusG) litGroups.delete(focusG); // the focused family keeps its own top-5 or full layout
+  litGroups = new Set([...lit].map(d => d.group)); if (CM === 'kitchen') for (const d of KITCHEN) litGroups.add(d.group); if (focusG) litGroups.delete(focusG); // the focused family keeps its own top-5 or full layout
   if (!portalDepth) updateAutoFull(PT);
   // hover only tints what is already drawn; it never changes a family's layout
   if (hover && hover.type === 'dish' && S.mode !== 'dish' && hov.group !== focusG && geom(hov)) lit.add(hov);
@@ -1285,42 +1471,56 @@ function paint() {
   const mstate = new Map(); // families mid-morph between their top 5 and every dish
   for (const [g, m] of [...morphs]) { const raw = Math.min(1, (t - m.t0) / m.dur); if (raw >= 1) { morphs.delete(g); continue; } mstate.set(g, { m, raw, mp: easeOut(raw) }); more = true; }
   // draws one family's dishes at the given shading, top 5 or every dish, and the in-between morph
-  const drawDishes = (g, alphaOf, hatched) => {
+  const drawDishes = (g, alphaOf, hatched, dimOf) => {
     const col = regionColor(g), ms = mstate.get(g);
+    const fillD = RAMP ? d => dimHex(dishFill(d), dimOf ? dimOf(d) : 0) : d => rgba(col, alphaOf(d)), hcol = RAMP ? C.ink : col; // a lens fills each dish from its profile; the hatching goes neutral
     if (ms) { // top 5 reshape in place; the long tail grows from each cell's center in rank order while the hatching fades
       const { m, raw, mp } = ms;
-      if (g.more) { const ha = m.expanding ? 1 - mp : mp; ctx.globalAlpha = ha; ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
+      if (g.more) { const ha = m.expanding ? 1 - mp : mp; ctx.globalAlpha = ha * (RAMP ? 0.35 : 1); if (RAMP) { ctx.fillStyle = tileFill(g.more, moreDishes(g)); ctx.fill(g.more.path); } ctx.fillStyle = hatchAt(hcol, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
       for (const it of m.items) {
         ctx.strokeStyle = C.plate; ctx.lineWidth = 0.8 / k;
-        if (it.top) { const p = lerpPath(it.from, it.to, mp); ctx.fillStyle = rgba(col, alphaOf(it.d)); ctx.fill(p); ctx.stroke(p); continue; }
+        if (it.top) { const p = lerpPath(it.from, it.to, mp); ctx.fillStyle = fillD(it.d); ctx.fill(p); ctx.stroke(p); continue; }
         let q = easeOut((raw - it.delay) / 0.5); if (!m.expanding) q = 1 - easeOut((raw - (0.5 - it.delay)) / 0.5);
         if (q <= 0.01) continue;
         const sc = 0.35 + 0.65 * q; ctx.save(); ctx.translate(it.d.lx, it.d.ly); ctx.scale(sc, sc); ctx.translate(-it.d.lx, -it.d.ly);
-        ctx.globalAlpha = q; ctx.fillStyle = rgba(col, alphaOf(it.d)); ctx.fill(it.d.path); ctx.lineWidth = 0.8 / (k * sc); ctx.stroke(it.d.path); ctx.restore();
+        ctx.globalAlpha = q; ctx.fillStyle = fillD(it.d); ctx.fill(it.d.path); ctx.lineWidth = 0.8 / (k * sc); ctx.stroke(it.d.path); ctx.restore();
       }
       return;
     }
     const full = isFull(g);
-    for (const d of g.dishes) { const gd = full ? d : d.compact; if (!gd) continue; ctx.fillStyle = rgba(col, alphaOf(d)); ctx.fill(gd.path); }
-    if (!full && hatched) { ctx.fillStyle = rgba(col, hov === g.more ? 0.16 : 0.08); ctx.fill(g.more.path); ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); }
+    for (const d of g.dishes) { const gd = full ? d : d.compact; if (!gd) continue; ctx.fillStyle = fillD(d); ctx.fill(gd.path); }
+    if (!full && RAMP) { ctx.fillStyle = dimHex(tileFill(g.more, moreDishes(g)), dimOf ? dimOf(g.more) : 0); ctx.fill(g.more.path); if (hatched) { ctx.globalAlpha = 0.35; ctx.fillStyle = hatchAt(hcol, k); ctx.fill(g.more.path); ctx.globalAlpha = 1; } }
+    else if (!full && hatched) { ctx.fillStyle = rgba(col, hov === g.more ? 0.16 : 0.08); ctx.fill(g.more.path); ctx.fillStyle = hatchAt(col, k); ctx.fill(g.more.path); }
   };
 
   ctx.save(); ctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
-  for (const c of cuisines) {
+  // how far a tile steps back toward the plate under a lens, by where the focus is
+  const dimC = c => (focusC && c !== focusC ? 0.55 : 0), dimG = g => dimC(g.cuisine) || (focusK && g.kc !== focusK ? 0.35 : 0) || (focusG && g !== focusG ? 0.3 : 0);
+  if (RAMP) for (const c of cuisines) { // every family takes the weighted mean of its dishes, so the whole plate reads from the first screen
+    if (!onScreen(c.bb)) continue;
+    if (px(c) < 4) { ctx.fillStyle = dimHex(tileFill(c), dimC(c)); ctx.fill(c.path); continue; }
+    for (const g of c.groups) { if (!onScreen(g.bb)) continue; ctx.fillStyle = dimHex(tileFill(g), dimG(g)); ctx.fill(g.path); }
+  }
+  else if (CM === 'kitchen') for (const c of cuisines) { // a cuisine deepens with each of its dishes you cook
+    if (!onScreen(c.bb)) continue;
+    const a = kitchenA(kitN(c)) * (focusC && c !== focusC ? 0.55 : 1);
+    ctx.fillStyle = rgba(regionColor(c), hov === c || (hover && hover.type === 'region' && hov === c.region) ? a + 0.08 : a); ctx.fill(c.path);
+  }
+  else for (const c of cuisines) {
     if (!onScreen(c.bb) || c === focusC) continue;
     const base = calm ? C.wash : C.wash * 0.38;
     ctx.fillStyle = rgba(regionColor(c), hov === c || (hover && hover.type === 'region' && hov === c.region) ? base + 0.12 : base); ctx.fill(c.path);
   }
   if (focusC) {
-    for (const kc of focusC.kcs) {
+    if (!CM) for (const kc of focusC.kcs) {
       if (kc === focusK) continue;
       ctx.fillStyle = rgba(regionColor(kc), (focusK ? C.wash * 0.5 : C.wash) + (hov === kc ? 0.12 : 0)); ctx.fill(kc.path);
     }
     if (focusK) for (const g of focusK.groups) {
       if (g === focusG) continue;
       const n = focusK.groups.length, rk = 1 - (g.rankK - 1) / Math.max(1, n - 1);
-      ctx.fillStyle = rgba(regionColor(g), (focusG ? 0.1 : 0.13 + 0.22 * rk) + (hov === g ? 0.12 : 0)); ctx.fill(g.path);
-      if (!focusG && !isFull(g) && px(g) > 46 && !mstate.has(g)) { ctx.globalAlpha = 0.55; ctx.fillStyle = hatchAt(regionColor(g), k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
+      if (!CM) { ctx.fillStyle = rgba(regionColor(g), (focusG ? 0.1 : 0.13 + 0.22 * rk) + (hov === g ? 0.12 : 0)); ctx.fill(g.path); }
+      if (!focusG && !isFull(g) && px(g) > 46 && !mstate.has(g)) { ctx.globalAlpha = RAMP ? 0.3 : 0.55; ctx.fillStyle = hatchAt(RAMP ? C.ink : regionColor(g), k); ctx.fill(g.more.path); ctx.globalAlpha = 1; }
     }
   }
   // inside any family big enough to read, dishes are shaded by popularity, so zooming in never lands on a flat field
@@ -1328,22 +1528,29 @@ function paint() {
     if (!onScreen(c.bb) || px(c) < 120 || lens || (focusC && c !== focusC)) continue;
     for (const g of c.groups) {
       if (g === focusG || px(g) < 40 || !onScreen(g.bb)) continue;
-      drawDishes(g, d => 0.03 + 0.12 * d.score / 100 + (hov === d ? 0.12 : 0) + (hov && hov === d.sub ? 0.08 : 0), false);
+      drawDishes(g, d => 0.03 + 0.12 * d.score / 100 + (hov === d ? 0.12 : 0) + (hov && hov === d.sub ? 0.08 : 0), false, () => dimG(g));
     }
   }
   if (focusG) {
     const col = regionColor(focusG);
     // in a focused sub-group, the rest of the family steps back
     const alphaOf = d => { let a = 0.12 + 0.36 * (d.score / 100); if (focusS && d.sub !== focusS) a *= 0.45; if (hov === d) a += 0.14; if (hov && hov === d.sub) a += 0.1; if (S.dish === d) a = 0.72; return a; };
-    if (mstate.has(focusG)) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(focusG.path); }
-    drawDishes(focusG, alphaOf, true);
+    if (mstate.has(focusG) && !RAMP) { ctx.fillStyle = rgba(col, 0.1); ctx.fill(focusG.path); }
+    drawDishes(focusG, alphaOf, true, d => (focusS && d.sub !== focusS ? 0.45 : 0));
   }
-  if (onlyRec && !lens) { ctx.fillStyle = rgba(C.plate, 0.55); ctx.beginPath(); ctx.arc(0, 0, R * 1.005, 0, Math.PI * 2); ctx.fill(); }
+  if ((onlyRec && !lens) || (RAMP && lens)) { ctx.fillStyle = rgba(C.plate, RAMP ? 0.74 : 0.55); ctx.beginPath(); ctx.arc(0, 0, R * 1.005, 0, Math.PI * 2); ctx.fill(); } // under a lens the filter's dishes keep their color and the rest step back
   for (const d of lit) {
     const gd = geom(d); if (!gd || !onScreen(gd.bb)) continue;
+    if (RAMP) { // the fill is the data: a matching dish keeps it, a related or hovered one gets a line instead
+      if (!lens && !onlyRec) continue;
+      ctx.globalAlpha = sweep(d); ctx.fillStyle = dishFill(d); ctx.fill(gd.path);
+      if (lens) { ctx.strokeStyle = rgba(C.ink, 0.45); ctx.lineWidth = 1 / k; ctx.stroke(gd.path); }
+      ctx.globalAlpha = 1; continue;
+    }
     const a = (S.mode === 'dish' && !onlyRec ? 0.42 : 0.62) * sweep(d);
     ctx.fillStyle = rgba(regionColor(d), hov === d ? 0.85 : a); ctx.fill(gd.path);
   }
+  if (CM === 'kitchen') for (const d of KITCHEN) { const gd = geom(d); if (gd && onScreen(gd.bb)) { ctx.fillStyle = rgba(regionColor(d), 0.95); ctx.fill(gd.path); } } // the dishes you cook
   // recipe tiles split out of their dish from its center
   for (const d of nset) {
     if (!splitAt.has(d)) splitAt.set(d, portalDepth ? t - 1e4 : t); // seen through a window, recipe tiles are simply there
@@ -1352,7 +1559,7 @@ function paint() {
     recipeTiles(d).forEach((tl, i) => {
       let a = i % 2 ? 0.1 : 0;
       if (S.recipe === tl.r) a = 0.45; else if (hov === tl.r) a += 0.16;
-      if (a) { ctx.fillStyle = rgba(regionColor(d), a); ctx.fill(tl.path); }
+      if (a) { ctx.fillStyle = RAMP || (CM && KITCHEN.has(d)) ? rgba(lum(labelBg(d, 'd')) < 0.2 ? C.plate : C.ink, a * 0.45) : rgba(regionColor(d), a); ctx.fill(tl.path); }
     });
     ctx.strokeStyle = C.plate; ctx.lineWidth = 0.9 / k; for (const tl of recipeTiles(d)) ctx.stroke(tl.path);
     ctx.restore();
@@ -1387,13 +1594,15 @@ function paint() {
     const shape = ty === 'dish' ? (geom(hov) || (hov.group.more && !isFull(hov.group) ? hov.group.more : hov.group)) : ty === 'recipe' ? (nset.has(hov.dish) ? tileOf(hov) : geom(hov.dish)) : ty === 'region' ? hov : ['group', 'sub', 'course', 'cuisine', 'more'].includes(ty) ? hov : null;
     if (shape) { ctx.strokeStyle = rgba(C.ink, ty === 'region' ? 0.6 : 0.5); ctx.lineWidth = (ty === 'region' ? 2 : 1.2) / k; ctx.stroke(shape.path); }
   }
+  if (INTRO && !portalDepth && introTiles(t, k)) more = true; // v43: a first visit, the tiles set in around the rim
   ctx.restore();
   if (lens) for (const d of lit) { // a lit dish too small to see as a cell still gets a mark
     const gd = geom(d); if (!gd || px(gd) >= 7 || !onScreen(gd.bb)) continue;
     const a = sweep(d); if (a <= 0) continue;
-    ctx.beginPath(); ctx.arc(T.applyX(gd.lx), T.applyY(gd.ly), 3, 0, 7); ctx.fillStyle = rgba(regionColor(d), 0.9 * a); ctx.fill(); ctx.strokeStyle = rgba(C.plate, 0.85 * a); ctx.lineWidth = 1; ctx.stroke(); // a thin ring keeps neighbours apart
+    ctx.beginPath(); ctx.arc(T.applyX(gd.lx), T.applyY(gd.ly), 3, 0, 7); ctx.fillStyle = RAMP ? rgba(dishFill(d), a) : rgba(regionColor(d), 0.9 * a); ctx.fill(); ctx.strokeStyle = RAMP ? rgba(C.ink, 0.5 * a) : rgba(C.plate, 0.85 * a); ctx.lineWidth = 1; ctx.stroke(); // a thin ring keeps neighbours apart
   }
-  if (!portalDepth && k <= k0 * 2.4) drawRim(!calm);
+  const ia = INTRO && !portalDepth ? introLabelA(t) : 1; if (ia < 1) more = true; // v43: names wait until the tiles are set
+  ctx.globalAlpha = ia; if (ia > 0 && !portalDepth && k <= k0 * 2.4) drawRim(!calm); ctx.globalAlpha = 1;
   if (!portalDepth && threadsPaint(t, lit)) more = true; // related dishes: hairlines from the selected dish, and markers at the edge for those off screen
 
   // labels: one level at a time, chosen by rank, sized to their cell, never overlapping
@@ -1441,7 +1650,7 @@ function paint() {
   }
   moreTiles.forEach(g => { if (!mstate.has(g)) want(g, 'm', g === focusG ? 3400 : 1400); });
   cands.sort((a, b) => b.prio - a.prio);
-  let budget = 80;
+  let budget = ia > 0 ? 80 : 0; ctx.globalAlpha = ia;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const perC = new Map(); // in the lens, names spread across the plate: each cuisine's top member (top two where it has many) gets a try, and no lower one takes its place
   if (lens) dotObstacles(lit, d => { const gd = geom(d); if (!gd || !onScreen(gd.bb)) return null; const r = px(gd); return r < 14 ? [T.applyX(gd.lx), T.applyY(gd.ly), r] : null; });
@@ -1451,7 +1660,7 @@ function paint() {
     if (lens && level === 'd' && lit.has(o) && o !== S.dish) { const c = o.cuisine, n = perC.get(c) || 0; if (n >= ((lensCount.get(c) || 0) >= 8 ? 2 : 1)) continue; perC.set(c, n + 1); if (drawLabel(o, level, lit)) budget--; continue; }
     if (drawLabel(o, level, lit)) budget--;
   }
-  ownBox = null;
+  ownBox = null; ctx.globalAlpha = 1;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   if (PT && PT.sr > 3 && paintPortal(PT)) more = true;
   placeRgo();
@@ -1470,6 +1679,7 @@ const lum = hex => { const n = parseInt(hex.slice(1), 16), f = v => { v /= 255; 
 const hexMix = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); return '#' + [16, 8, 0].map(sh => Math.round(((x >> sh) & 255) * (1 - t) + ((y >> sh) & 255) * t).toString(16).padStart(2, '0')).join(''); };
 const hueOwner = new WeakMap(); // tiles with no cuisine of their own (the hatched more-tile) borrow their family's hue
 function subInk(o) { // secondary lettering takes its tint from the tile's own hue and still reaches 4.5:1 on the tile
+  if (labBg) { const base = labInk ? labInk.ink : C.ink, Lb = lum(labBg); for (let t = 0.5; t >= 0; t -= 0.05) { const c = hexMix(base, C.graphite, t), L = lum(c); if ((Math.max(L, Lb) + 0.05) / (Math.min(L, Lb) + 0.05) >= 4.5) return c; } return base; } // under a lens: measured on the lens's own fill
   const hue = (() => { try { return regionColor(hueOwner.get(o) || o); } catch (e) { return null; } })();
   if (!hue) return C.graphite;
   const a = Math.min(0.9, 0.32 + 0.36 * ((o.score || 50) / 100)), bg = hexMix(C.plate, hue, a), Lb = lum(bg);
@@ -1484,11 +1694,17 @@ function inkOn(tint) { // pick dark or light lettering for a tile by the tile's 
   const cd = (L + 0.05) / (lum(dark) + 0.05), cl = (lum(light) + 0.05) / (L + 0.05), def = lum(C.ink) < 0.2 ? 'dark' : 'light';
   return def === 'dark' ? (cl > cd * 1.2 ? light : dark) : (cd > cl * 1.2 ? dark : light); // keep the theme's ink unless the other is clearly better
 }
-function halo(text, x, y, fill, w = 2.6) { ctx.lineJoin = 'round'; ctx.strokeStyle = rgba(C.plate, 0.78); ctx.lineWidth = w; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y); }
+let labBg = null; // the fill under the label being drawn, under a lens
+function swapInk(f) { // a label on a dark lens tile turns its ink over (keeping any dimming)
+  if (!labInk) return f; if (f === C.ink) return labInk.ink;
+  const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec(f); return m && rgba(C.ink, +m[4]) === f ? rgba(labInk.ink, +m[4]) : f;
+}
+function halo(text, x, y, fill, w = 2.6) { fill = swapInk(fill); if (labInk && labInk.w) w = Math.max(w, labInk.w); ctx.lineJoin = 'round'; ctx.strokeStyle = labInk ? labInk.halo : rgba(C.plate, 0.78); ctx.lineWidth = w; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y); }
 function spacedWidth(text, sp) { let w = 0; for (const ch of text) w += ctx.measureText(ch).width + sp; return w - sp; }
 function spacedDraw(text, x, y, sp, fill) {
   let cx = x - spacedWidth(text, sp) / 2; ctx.textAlign = 'left';
-  for (const ch of text) { const cw = ctx.measureText(ch).width; ctx.lineJoin = 'round'; ctx.strokeStyle = rgba(C.plate, 0.75); ctx.lineWidth = 2.6; ctx.strokeText(ch, cx, y); ctx.fillStyle = fill; ctx.fillText(ch, cx, y); cx += cw + sp; }
+  fill = swapInk(fill);
+  for (const ch of text) { const cw = ctx.measureText(ch).width; ctx.lineJoin = 'round'; ctx.strokeStyle = labInk ? labInk.halo : rgba(C.plate, 0.75); ctx.lineWidth = labInk && labInk.w || 2.6; ctx.strokeText(ch, cx, y); ctx.fillStyle = fill; ctx.fillText(ch, cx, y); cx += cw + sp; }
   ctx.textAlign = 'center';
 }
 const onPlate = b => { const cx = T.applyX(0), cy = T.applyY(0), rr = R * T.k * 0.99; return [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].every(([px_, py_]) => Math.hypot(px_ - cx, py_ - cy) <= rr); }; // a label box wholly on the plate, clear of the rim names
@@ -1507,7 +1723,31 @@ function twoLine(o, x, y, r, title, titleFont, second, size, dim, onTint, split)
   else if (sw) { ctx.font = `400 ${ss}px ${FONT.sans}`; const si = subInk(o); halo(second, x, y1 + size / 2 + ss / 2 + 3, dim ? rgba(si, 0.6) : si, 1.6); }
   placed.push(box); return true;
 }
-function drawLabel(o, level, lit) {
+function familyGlyph(g, x, r, nameBox, dim) { // the family's glyph, centered just above its name; the name wins any contest for room
+  const k = glyphKey(g.family); if (!k || r < 64 || !nameBox) return;
+  const gs = Math.max(30, Math.min(38, r * 0.32)), top = nameBox.y - 3 - gs * 0.86, box = { x: x - gs * 0.4, y: top + gs * 0.1, w: gs * 0.8, h: gs * 0.78 }; // the art sits inside about 80% of its box
+  if (overlaps(box)) return;
+  if (![[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]].every(([a, b]) => d3.polygonContains(g.poly, [T.invertX(a), T.invertY(b)]))) return; // stays on its own tile
+  let ink = labInk ? labInk.ink : hexMix(C.ink, regionColor(g), 0.38);
+  const firm = rampOn(); if (firm) ink = C.ink; // under a lens the glyph is lettered like its name: theme ink on a firm halo
+  ctx.save(); ctx.translate(x - gs / 2, top); ctx.scale(gs / 48, gs / 48);
+  ctx.strokeStyle = dim ? rgba(ink, 0.45) : ink; ctx.lineWidth = 1.35 * 48 / gs; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (firm) { ctx.strokeStyle = rgba(C.plate, 0.9); ctx.lineWidth = 4.2 * 48 / gs; for (const p of glyphPath(k)) ctx.stroke(p); ctx.strokeStyle = dim ? rgba(ink, 0.45) : ink; ctx.lineWidth = 1.35 * 48 / gs; }
+  for (const p of glyphPath(k)) ctx.stroke(p);
+  ctx.restore(); placed.push(box);
+  if (!glyphSeen) { glyphSeen = true; track('Saw family glyphs', { family: g.family.name }); } // once a visit, like the zoom hint
+}
+function glyphSVG(fam, color, cx, cy, size) { // the family glyph for the panel's specimen: a full-strength stroke in the region hue
+  const k = glyphKey(fam); if (!k) return '';
+  return `<g transform="translate(${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)}) scale(${(size / 48).toFixed(4)})" fill="none" stroke="${color}" stroke-width="${(1.5 * 48 / size).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${GLYPHS.g[k].map(d => `<path d="${d}"/>`).join('')}</g>`;
+}
+function drawLabel(o, level, lit) { // under a lens, each label picks its ink from the fill it sits on
+  const pb = labBg, pi = labInk;
+  labBg = colorOn() ? labelBg(o, level) : null; labInk = pickInk(labBg);
+  if (rampOn() && (level === 'c' || level === 'g')) { labBg = null; labInk = { ink: C.ink, halo: rgba(C.plate, 0.92), w: 3.6 }; } // a cuisine or family name crosses many colors: it keeps the theme's ink on a firmer halo
+  try { return drawLabel0(o, level, lit); } finally { labBg = pb; labInk = pi; }
+}
+function drawLabel0(o, level, lit) {
   if (level === 'c') {
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = px(o), size = Math.max(9.5, Math.min(16, r * 0.27)), inLens = S.mode === 'lens';
     const n = inLens ? [...(S.members || [])].filter(d => d.cuisine === o && (!onlyRec || d.recipes.length)).length : 0;
@@ -1542,7 +1782,9 @@ function drawLabel(o, level, lit) {
   if (level === 'g') {
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = px(o), size = Math.max(11, Math.min(21, r * 0.25));
     const second = r > 62 ? o.dishes.slice(0, 2).map(d => d.name).join(' · ') : '';
-    return twoLine(o, x, y, r, o.family.name, `italic 400 ${size}px ${FONT.serif}`, second, size, S.group && S.group !== o);
+    const ok = twoLine(o, x, y, r, o.family.name, `italic 400 ${size}px ${FONT.serif}`, second, size, S.group && S.group !== o);
+    if (ok && VIEW === 'plate') familyGlyph(o, x, r, placed[placed.length - 1], S.group && S.group !== o);
+    return ok;
   }
   if (level === 's') { // a sub-group while small: its name, and its top dishes once there is room
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = px(o), size = Math.max(11, Math.min(18, r * 0.24));
@@ -1572,7 +1814,7 @@ function drawLabel(o, level, lit) {
     const x = T.applyX(o.lx), y = T.applyY(o.ly), r = o.lr * T.k, size = Math.max(10.5, Math.min(15, r * 0.23)), on = S.recipe === o.r;
     const a = o.r.author, src = o.r.source, person = !a.includes(src) && !src.includes(a), last = a.split(/\s+/).pop();
     const f = `${on ? 600 : 500} ${size}px ${FONT.sans}`, rr = o.r.dish === S.dish ? r * 1.05 : r, srcShown = r > 30 && !a.includes(src) && !src.includes(a) ? src : '';
-    const sel = o.r.dish === S.dish, idx = recipeTiles(o.r.dish).indexOf(o), tint = { hex: regionColor(o.r.dish), a: sel ? Math.min(1, 0.72 + (S.recipe === o.r ? 0.45 : idx % 2 ? 0.1 : 0)) : 0.3 + (idx % 2 ? 0.1 : 0) };
+    const sel = o.r.dish === S.dish, idx = recipeTiles(o.r.dish).indexOf(o), tint = colorOn() ? { hex: labelBg(o.r.dish, 'd'), a: 1 } : { hex: regionColor(o.r.dish), a: sel ? Math.min(1, 0.72 + (S.recipe === o.r ? 0.45 : idx % 2 ? 0.1 : 0)) : 0.3 + (idx % 2 ? 0.1 : 0) };
     const spots = [[0, 0], [0, 0.4], [0, -0.3], [0.25, 0.15], [-0.25, 0.15], [0, 0.75]].map(([fx, fy]) => [x + fx * r, y + fy * r]); // the centroid first, then nearby spots with more room
     const fits = (text, sub, sz, split) => { const ff = `${on ? 600 : 500} ${sz}px ${FONT.sans}`; for (const [sx, sy] of spots) if (twoLine(o, sx, sy, rr * 1.15, text, ff, sub, sz, false, tint, split)) return true; return false; };
     const words = a.split(/\s+/), cut = Math.ceil(words.length / 2), l1 = words.slice(0, cut).join(' '), l2 = words.slice(cut).join(' ');
@@ -1627,8 +1869,8 @@ function drawLabel(o, level, lit) {
   lines.forEach((l, i) => halo(l, x, top + lh / 2 + i * lh, fill, isLit || sel ? 3.6 : 2.6));
   if (has) { // the dot: this dish has recipes from named cooks
     const lw = ctx.measureText(lines[lines.length - 1]).width;
-    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.6, 0, 7); ctx.fillStyle = rgba(C.plate, 0.8); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.1, 0, 7); ctx.fillStyle = fill; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.6, 0, 7); ctx.fillStyle = labInk ? labInk.halo : rgba(C.plate, 0.8); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + lw / 2 + 6, top + lh / 2 + (lines.length - 1) * lh, 2.1, 0, 7); ctx.fillStyle = swapInk(fill); ctx.fill();
   }
   if (by) { ctx.font = `400 ${ss}px ${FONT.sans}`; const si = subInk(o); halo(by, x, top + lines.length * lh + ss / 2 + 2, fill === C.ink ? si : rgba(si, 0.6), 1.6); }
   placed.push(box); return true;
@@ -2228,7 +2470,7 @@ function makeSuggest(dishes, P) {
    are remembered on this device. Inside a cuisine, course or family the rings show what there is nearest to your cooking. */
 const SG = makeSuggest(dishes, RAW.P);
 const KITCHEN = new Set(); let kitV = 0;
-try { for (const id of JSON.parse(localStorage.getItem('recipedia.kitchen') || '[]')) { const d = dishById.get(id); if (d) KITCHEN.add(d); } } catch (e) {}
+if (KITCHEN_ON) try { for (const id of JSON.parse(localStorage.getItem('recipedia.kitchen') || '[]')) { const d = dishById.get(id); if (d) KITCHEN.add(d); } } catch (e) {}
 const kitchen = () => [...KITCHEN];
 const STARTERS = (() => { const seen = new Set(), out = []; for (const d of dishRank) { if (seen.has(d.cuisine) || !d.recipes.length) continue; seen.add(d.cuisine); out.push(d); if (out.length === 14) break; } return out; })(); // one well-known dish from each of the best-known cuisines
 function setCook(d, on = !KITCHEN.has(d)) {
@@ -2237,7 +2479,7 @@ function setCook(d, on = !KITCHEN.has(d)) {
   const top = P.scrollTop; renderPanel(0); P.scrollTop = top;
   LIVE.textContent = on ? `${d.name} added to the dishes you cook.` : `${d.name} removed from the dishes you cook.`;
   if (HOME) { syncHomeHint(); fly(); }
-  draw();
+  syncColorUI(); draw();
 }
 const COOKBTN = document.getElementById('cookbtn');
 COOKBTN.onclick = () => { if (S.dish) { track('Tapped I cook this', { dish: S.dish.name }); setCook(S.dish); } };
@@ -2427,13 +2669,14 @@ function kitchenPanel() {
   let h = head('var(--graphite)', `<h2>Your kitchen</h2><p class="meta">${mine.length ? `<span class="nw"><b>${mine.length}</b> ${mine.length === 1 ? 'dish' : 'dishes'} you cook</span> · <span class="nw"><b>${nSug}</b> one step away</span>` : 'Pick 3 dishes you love or cook, and see what to try next.'}</p>`);
   if (mine.length && mine.length < 3) h += `<p class="note" style="margin-top:14px">Pick ${3 - mine.length} more ${3 - mine.length === 1 ? 'dish' : 'dishes'} you love for better suggestions.</p>`;
   h += `<div class="kadd"><input class="filter" id="kadd" type="search" placeholder="Add a dish you love" aria-label="Add a dish you love" autocomplete="off" spellcheck="false"><ul class="list" id="kres"></ul></div>`;
-  if (!mine.length) return h + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
+  if (!mine.length) return h + TASTE_CARD + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
   h += `<div class="chips">${mine.map(d => `<button class="chip on" data-cook="${d.id}" data-d="${d.id}" aria-label="Remove ${esc(d.name)}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}<span class="x" aria-hidden="true">×</span></button>`).join('')}</div>`;
   h += recNote();
   for (const k of TIERS) if (M.t[k].length) h += sec(TIER[k][0], M.t[k].length) + `<ul class="list">${M.t[k].map(x => sugRow(x, mine.length > 1 ? `${x.d.cuisine.name} · like your ${x.from.name}` : `${x.d.cuisine.name} · ${x.why}`)).join('')}</ul>`;
   if (!nSug) h += `<p class="empty" style="margin-top:20px">Nothing close yet${onlyRec ? ' with a recipe' : ''}. Add another dish.</p>`;
-  return h;
+  return h + `<div class="actions" style="margin-top:18px"><button type="button" class="linkbtn" data-tquiz="kitchen">Find your taste type ${ICON.fwd}</button></div>`;
 }
+const TASTE_CARD = `<div class="tqcard"><h4>Not sure where to start?</h4><p>Choose between two dishes, three times. You get a taste type, and the dishes made for it light up on the plate.</p><button type="button" class="btn ink" data-tquiz="kitchen">Find your taste type</button></div>`;
 function stepsSection(d) { // on every dish, in every view: where to go from here
   const t = HOME ? homeModel().t : SG.tiers([d], { n: 3, onlyRec }), list = t ? TIERS.flatMap(k => t[k].map(x => [k, x])) : [];
   return list.length ? sec('One step away', list.length) + `<ul class="list">${list.map(([k, x]) => sugRow(x, `${TIER[k][1]} · ${x.d.cuisine.name}${x.why ? ' · ' + x.why : ''}`)).join('')}</ul>` : '';
@@ -2461,10 +2704,10 @@ const VIEWS = {
   start: { name: 'Your kitchen', short: 'Your kitchen', live: 'Your kitchen. The dishes you cook are in the middle, with what is one step away around them.' },
   zoom: { name: 'Infinite zoom', short: 'Zoom', live: 'Infinite zoom. Keep zooming into a dish to go through to its cousin.' },
   plate: { name: 'The whole plate', short: 'Plate', live: 'The whole plate.' },
-  galaxy: { name: 'Spiral galaxy', short: 'Galaxy', live: 'Galaxy view. Every dish is a star. Scroll to fly in, click a star to open it.' },
+  galaxy: { name: 'Night sky', short: 'Night sky', live: 'Night sky. Every dish is a star. Scroll to fly in, click a star to open it.' },
   globe: { name: 'Tiled globe', short: 'Globe', live: 'Globe view. Drag to spin, scroll to zoom.' },
 };
-const ON_VIEWS = new Set(['start', 'plate']); // infinite zoom, galaxy and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back
+const ON_VIEWS = new Set([...(KITCHEN_ON ? ['start'] : []), 'plate', 'galaxy']); // infinite zoom and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back. v43: the galaxy is back, as the Night sky
 let wantView = null;
 const VBTN = document.getElementById('vbtn'), VMENU = document.getElementById('vmenu');
 function markView(v) {
@@ -2501,16 +2744,16 @@ function setView(v, { save = true } = {}) {
   else { lastK = T.k; camTo((from === 'zoom' || from === 'plate') && T.k <= k0 * 60 ? T : targetFor()); } // plate and zoom share a camera; the plate cannot zoom as deep
   LIVE.textContent = VIEWS[v].live;
   hint.textContent = hintText(v); if (hint.hidden || hint.classList.contains('gone')) { hint.hidden = false; hint.classList.remove('gone'); hinted = false; }
-  measureChrome(); draw();
+  syncColorUI(); measureChrome(); draw();
 }
 function openViews(on) {
   VMENU.hidden = !on; VBTN.setAttribute('aria-expanded', String(on));
   if (on) (VMENU.querySelector('[aria-checked="true"]') || VMENU.querySelector('[data-v]')).focus();
 }
 VBTN.addEventListener('click', e => { e.stopPropagation(); openViews(VMENU.hidden); });
-VMENU.addEventListener('click', e => { if (e.target.closest('[data-about]')) { openViews(false); document.getElementById('aboutbtn').click(); return; } if (e.target.closest('[data-browse]')) { track('Opened browse'); openViews(false); aboutFirst = false; worldPanel = true; panelShut = false; if (S.mode !== 'world') goWorld(); else { syncPanel(); renderPanel(0); } return; } const x = e.target.closest('[data-x]'); if (x) { openViews(false); VBTN.focus(); exportCSV(x.dataset.x); return; } const b = e.target.closest('[data-v]'); if (!b) return; openViews(false); VBTN.focus(); setView(b.dataset.v); });
+VMENU.addEventListener('click', e => { const cb = e.target.closest('[data-color]'); if (cb) { openViews(false); VBTN.focus(); setColor(cb.dataset.color, { user: true }); return; } if (e.target.closest('[data-about]')) { openViews(false); document.getElementById('aboutbtn').click(); return; } if (e.target.closest('[data-browse]')) { track('Opened browse'); openViews(false); aboutFirst = false; worldPanel = true; panelShut = false; if (S.mode !== 'world') goWorld(); else { syncPanel(); renderPanel(0); } return; } const x = e.target.closest('[data-x]'); if (x) { openViews(false); VBTN.focus(); exportCSV(x.dataset.x); return; } const b = e.target.closest('[data-v]'); if (!b) return; openViews(false); VBTN.focus(); setView(b.dataset.v); });
 VMENU.addEventListener('keydown', e => {
-  const items = [...VMENU.querySelectorAll('button:not([hidden])')], i = items.indexOf(document.activeElement);
+  const items = [...VMENU.querySelectorAll('button:not([hidden])')].filter(b => b.offsetParent), i = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
   if (e.key === 'Escape') { e.preventDefault(); openViews(false); VBTN.focus(); }
   if (e.key === 'Tab') openViews(false);
@@ -2918,8 +3161,9 @@ function specimen(node, children, color, opts = {}) {
   const maxW = Math.max(...children.map(c => c.w || 1));
   let out = `<svg class="specimen" viewBox="0 0 76 76" aria-hidden="true">`;
   if (opts.plate) out += `<circle cx="38" cy="38" r="35.6" fill="var(--plate)" stroke="var(--rule)"/>`;
-  for (const c of children) out += `<path d="${d(c.poly)}" fill="${c.color || color}" fill-opacity="${c.hatch ? 0.08 : (0.22 + 0.42 * Math.sqrt((c.w || 1) / maxW)).toFixed(2)}" stroke="var(--card)" stroke-width="${c.hatch ? 0.6 : 0.9}" stroke-linejoin="round"${c.hatch ? ' stroke-dasharray="1.5 1.5"' : ''}/>`;
+  for (const c of children) out += `<path d="${d(c.poly)}" fill="${c.color || color}" fill-opacity="${c.hatch ? 0.08 : opts.glyph ? '0.16' : (0.22 + 0.42 * Math.sqrt((c.w || 1) / maxW)).toFixed(2)}" stroke="var(--card)" stroke-width="${c.hatch ? 0.6 : 0.9}" stroke-linejoin="round"${c.hatch ? ' stroke-dasharray="1.5 1.5"' : ''}/>`;
   if (!opts.plate) out += `<path d="${d(node.poly)}" fill="none" stroke="${color}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  if (opts.glyph && node.lr) { const gz = Math.max(30, Math.min(46, node.lr * s * 2.3)); out += glyphSVG(opts.glyph, color, ox + (node.lx - x0) * s, oy + (node.ly - y0) * s, gz); } // the dish's family glyph, centered on its tile, on a lighter fill so the full hue reads
   return out + '</svg>';
 }
 function head(rc, inner, spec) { return `<header class="spec" style="--rc:${rc}"><div class="txt">${inner}</div>${spec || ''}</header>`; }
@@ -2954,12 +3198,13 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p><b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. <b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 function renderPanel(dir = 0) {
   let h = '';
-  if (S.mode === 'world' && HOME && !aboutFirst) h += kitchenPanel();
+  if (QUIZ) h += quizPanel();
+  else if (S.mode === 'world' && HOME && !aboutFirst) h += kitchenPanel();
   else if (S.mode === 'world') {
     const nRec = recipes.length;
     h += head('var(--graphite)', `<h2>The world's dishes</h2><p class="meta"><span class="nw"><b>${cuisines.length}</b> cuisines</span> · <span class="nw"><b>${dishes.length.toLocaleString()}</b> dishes</span> · <span class="nw"><b>${nRec.toLocaleString()}</b> recipes</span></p>`,
@@ -3016,11 +3261,11 @@ function renderPanel(dir = 0) {
     if (others.length) h += sec('Other versions', others.length) + `<ul class="list">${others.map(x => `<li><a class="row" href="${hR(x)}" data-r="${x.i}"><span class="g">${glyph(x.dish, 16, rcVar(x.dish))}</span><span class="nm">${esc(x.author)}</span><span class="rk"></span><span class="sub">${esc(x.source)}${x.note ? ' · ' + esc(x.note) : ''}</span></a></li>`).join('')}</ul>`;
   } else if (S.mode === 'dish') {
     const d = S.dish, gd = geom(d) || d, tiles = d.recipes.length > 1 ? recipeTiles(d) : [];
-    let inner = `<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
+    let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
-    inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
+    if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
-    h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d)));
+    h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
     h += sec('Recipes', d.recipes.length || '');
     if (d.recipes.length) {
       const tbl = cmpTable(d);
@@ -3052,7 +3297,12 @@ function renderPanel(dir = 0) {
   } else if (S.mode === 'lens') {
     const L = S.lens, CAP = 10;
     const ranked = (list, sub, title) => { list = F(list); return sec(title, list.length) + `<ul class="list">${foldList('lens', list, CAP).map((d, k) => dishRow(d, k + 1, sub(d))).join('')}</ul>` + moreRow('lens', list, CAP); };
-    if (L.type === 'filter') {
+    if (L.type === 'taste') { // v43: a taste type, from the three picks or from a shared link
+      const ty = L.ref, picks = TASTE_PICKS && TASTE_PICKS.code === ty.code ? TASTE_PICKS.dishes : null;
+      h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
+      if (picks) { const inK = picks.every(d => KITCHEN.has(d)); h += sec('Your picks') + `<div class="chips">${picks.map(d => `<a class="chip" href="${hD(d)}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</a>`).join('')}</div><div class="actions" style="margin-top:6px">${inK ? `<span class="note">In Your kitchen</span>` : `<button type="button" class="linkbtn" data-tadd>Add them to Your kitchen ${ICON.fwd}</button>`}</div>`; }
+      h += ranked(ty.dishes, d => d.cuisine.name + ' · ' + d.family.name, picks ? 'Made for your type' : 'Made for this type');
+    } else if (L.type === 'filter') {
       const m = L.ref.dishes, cs = new Set(m.map(d => d.cuisine));
       h += head('var(--graphite)', `<h2>${esc(L.ref.name)}</h2><p class="meta"><span class="nw"><b>${m.length.toLocaleString()}</b> ${m.length === 1 ? 'dish' : 'dishes'}</span> across <span class="nw"><b>${cs.size}</b> cuisines</span>, lit on the plate · <button class="linkbtn" data-fedit>Edit filter</button> · <button class="linkbtn" data-fclear2>Clear</button></p>`);
       h += ranked(m, d => d.cuisine.name + (FTAGS.get(d) && FTAGS.get(d).has('effort:1') ? ' · easy' : FTAGS.get(d) && FTAGS.get(d).has('effort:3') ? ' · a project' : ''), 'Most popular first');
@@ -3397,17 +3647,17 @@ if (HEAT) { // the controls and the numbers behind them
 /* ---------------- filter, surprise me, pick 3 favorites ---------------- */
 /* Filter: every pick narrows the dishes (all picks must match), and each option shows how many would be left.
    Ingredient and difficulty data come from RAW.P, which covers the most popular ~3,800 dishes. */
-const FPROT = { chicken: 'chicken', beef: 'beef', pork: 'pork', 'cured-pork': 'bacon-ham', sausage: 'sausage', lamb: 'lamb-goat', goat: 'lamb-goat', fish: 'fish', shrimp: 'shellfish', seafood: 'shellfish', egg: 'egg', cheese: 'cheese', legume: 'beans', tofu: 'tofu', duck: 'poultry', turkey: 'poultry', offal: 'offal', veg: 'meatless' };
+const FPROT = { chicken: 'chicken', beef: 'beef', pork: 'pork', 'cured-pork': 'bacon-ham', sausage: 'sausage', lamb: 'lamb-goat', goat: 'lamb-goat', fish: 'fish', shrimp: 'shellfish', seafood: 'shellfish', egg: 'egg', cheese: 'cheese', legume: 'beans', tofu: 'tofu', duck: 'poultry', turkey: 'poultry', offal: 'offal', game: 'game', veg: 'meatless' };
 const FGROUPS = [
   ['Difficulty', [['effort:1', 'Easy'], ['effort:2', 'Medium'], ['effort:3', 'A project']]],
-  ['Proteins', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['bacon-ham', 'Bacon & ham'], ['sausage', 'Sausage'], ['lamb-goat', 'Lamb & goat'], ['poultry', 'Duck & turkey'], ['fish', 'Fish'], ['shellfish', 'Shrimp & seafood'], ['egg', 'Eggs'], ['tofu', 'Tofu'], ['beans', 'Beans & lentils'], ['offal', 'Offal'], ['meatless', 'No meat or fish']]],
+  ['Proteins', [['chicken', 'Chicken'], ['beef', 'Beef'], ['pork', 'Pork'], ['bacon-ham', 'Bacon & ham'], ['sausage', 'Sausage'], ['lamb-goat', 'Lamb & goat'], ['poultry', 'Duck & turkey'], ['game', 'Game & other meats'], ['fish', 'Fish'], ['shellfish', 'Shrimp & seafood'], ['egg', 'Eggs'], ['tofu', 'Tofu'], ['beans', 'Beans & lentils'], ['offal', 'Offal'], ['meatless', 'No meat or fish']]],
   ['Vegetables & fruit', [['tomato', 'Tomato'], ['onion', 'Onion'], ['garlic', 'Garlic'], ['potato', 'Potato'], ['peppers', 'Bell peppers'], ['chili', 'Chiles'], ['greens', 'Leafy greens'], ['cabbage', 'Cabbage'], ['carrot', 'Carrot'], ['mushroom', 'Mushrooms'], ['eggplant', 'Eggplant'], ['corn', 'Corn'], ['root', 'Root vegetables'], ['beet', 'Beets'], ['scallion', 'Scallions'], ['avocado', 'Avocado'], ['olives', 'Olives'], ['plantain', 'Plantain'], ['coconut', 'Coconut'], ['lemon', 'Lemon'], ['lime', 'Lime'], ['fruit', 'Other fruit']]],
   ['Grains & breads', [['rice', 'Rice'], ['noodles', 'Noodles & pasta'], ['bread', 'Bread'], ['tortilla', 'Tortillas'], ['flatbread', 'Flatbread'], ['bun', 'Buns'], ['dough', 'Dough'], ['pastry', 'Pastry'], ['batter', 'Batter'], ['breadcrumb', 'Breadcrumbs'], ['grain', 'Other grains']]],
   ['Dairy', [['cheese', 'Cheese'], ['butter', 'Butter'], ['cream', 'Cream'], ['milk', 'Milk'], ['yogurt', 'Yogurt'], ['sour-cream', 'Sour cream']]],
   ['Sauces & seasonings', [['soy', 'Soy sauce'], ['fish-sauce', 'Fish sauce'], ['miso', 'Miso'], ['gochujang', 'Gochujang'], ['curry-paste', 'Curry paste'], ['shrimp-paste', 'Shrimp paste'], ['vinegar', 'Vinegar'], ['mustard', 'Mustard'], ['mayo', 'Mayo'], ['herbs', 'Fresh herbs'], ['herb-sauce', 'Herb sauce'], ['spice', 'Spices'], ['warm-spice', 'Warm spices'], ['cajun-spice', 'Cajun spice'], ['saffron', 'Saffron'], ['ginger', 'Ginger'], ['sesame', 'Sesame'], ['tamarind', 'Tamarind'], ['zaatar', "Za'atar"], ['trinity', 'Holy trinity'], ['broth', 'Broth'], ['gravy', 'Gravy'], ['roux', 'Roux'], ['wine', 'Wine'], ['beer', 'Beer'], ['olive-oil', 'Olive oil'], ['pickles', 'Pickles'], ['fermented', 'Fermented'], ['seaweed', 'Seaweed'], ['nuts', 'Nuts'], ['peanut', 'Peanuts']]],
   ['Sweet', [['sugar', 'Sugar'], ['honey', 'Honey'], ['chocolate', 'Chocolate'], ['vanilla', 'Vanilla'], ['caramel', 'Caramel'], ['jam', 'Jam'], ['coffee', 'Coffee'], ['tea', 'Tea']]],
 ];
-const FMEAT = new Set(['chicken', 'beef', 'pork', 'cured-pork', 'sausage', 'lamb', 'goat', 'fish', 'shrimp', 'seafood', 'duck', 'turkey', 'offal']);
+const FMEAT = new Set(['chicken', 'beef', 'pork', 'cured-pork', 'sausage', 'lamb', 'goat', 'fish', 'shrimp', 'seafood', 'duck', 'turkey', 'offal', 'game']);
 const FLABEL = new Map(FGROUPS.flatMap(([, o]) => o));
 const FTAGS = new Map(); // dish -> its filter keys
 for (const p of RAW.P || []) {
@@ -3603,7 +3853,7 @@ function setOnlyRec(on) {
   LIVE.textContent = on ? `Showing the ${withRecipes.size} dishes that have recipes.` : 'Showing every dish.';
 }
 document.getElementById('aboutbtn').onclick = () => { track('Tapped About'); worldPanel = true; setState({ mode: 'world' }, { history: S.mode === 'world' ? 'replace' : 'push' }); aboutFirst = true; renderPanel(0); }; // refits the plate above the open panel
-document.getElementById('pclose').onclick = () => { track('Closed panel', { mode: S.mode, dish: S.dish && S.dish.name }); panelShut = true; worldPanel = false; syncPanel(); };
+document.getElementById('pclose').onclick = () => { track('Closed panel', { mode: S.mode, dish: S.dish && S.dish.name }); QUIZ = null; panelShut = true; worldPanel = false; syncPanel(); };
 document.getElementById('zin').onclick = () => zoomBy(1.7);
 document.getElementById('zout').onclick = () => zoomBy(1 / 1.7);
 document.getElementById('zhome').onclick = () => goWorld();
@@ -3626,7 +3876,7 @@ function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || wantView !== 'plate' || S.mode !== 'world') return;
+  if (window.HEAT_MODE || HOME || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
   let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
@@ -3638,9 +3888,76 @@ for (const ev of ['wheel', 'pointerdown', 'touchstart', 'keydown']) addEventList
 // keyboard users get the keys spelled out while the map has focus
 canvas.addEventListener('focus', () => { if (!canvas.matches(':focus-visible')) return; hint.textContent = 'Arrow keys move between neighbors. Enter opens, Esc goes up a level, + and \u2212 zoom.'; hint.hidden = false; hint.classList.remove('gone'); measureChrome(); });
 canvas.addEventListener('blur', () => { if (hinted) { hint.classList.add('gone'); hint.hidden = true; measureChrome(); } else hint.textContent = hintText(VIEW || 'plate'); });
+/* v40/v41: color the plate by. The switch lives in the View menu (the one control on every screen size), the key sits at the
+   bottom left in the plate key's place, and the choice is kept in the hash and on this device. */
+const CKEY = document.getElementById('ckey'), KLINE = document.getElementById('kline');
+const XICON = '<svg class="i" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>';
+function setColor(c, { history = 'push', user = false } = {}) {
+  if (c === 'kitchen' && !KITCHEN_ON) c = 'region'; // v44: the kitchen coloring is off with the kitchen
+  if (!LENSES[c]) c = 'region';
+  if (user) track('Colored plate by', { by: c });
+  if (c === COLOR) return syncColorUI();
+  COLOR = c; aggFor = null; hover = null; hideTip();
+  try { localStorage.setItem('recipedia.color', c); } catch (e) {}
+  if (history !== 'none') writeHash(history);
+  LIVE.textContent = c === 'region' ? 'The plate is colored by region.' : `The plate is colored by ${LENSES[c].name.toLowerCase()}.`;
+  syncColorUI(); draw();
+}
+function keyHTML() {
+  const L = LENSES[COLOR], x = `<button type="button" class="x" data-cx aria-label="Color by region again" title="Color by region again">${XICON}</button>`;
+  if (COLOR === 'kitchen') {
+    if (!KITCHEN.size) return `<em>Your kitchen</em><span class="msg">Mark dishes you cook and their cuisines fill in.</span><button type="button" class="go" data-cstart>Start from dishes you cook</button>${x}`;
+    return `<em>Your kitchen</em>${[[6, 'None'], [26, '1 dish'], [76, '8 or more']].map(([a, t]) => `<span><i style="background:color-mix(in srgb,var(--ink) ${a}%,transparent)"></i>${t}</span>`).join('')}${x}`;
+  }
+  return `<em>${L.name}</em>${L.steps.map((t, i) => `<span><i style="background:var(--${L.tok(i)})"></i>${t}</span>`).join('')}${hasUnrated() ? '<span><i style="background:var(--unrated)"></i>Not rated yet</span>' : ''}${x}`;
+}
+var colorUI = false, keyFor = ''; // var: setState may ask before this block has run
+function syncColorUI() {
+  if (!colorUI) return;
+  const plate = VIEW === 'plate';
+  VMENU.querySelectorAll('.vcol').forEach(el => { el.hidden = !plate; });
+  VMENU.querySelectorAll('[data-color]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.color === COLOR)));
+  const on = booted && colorOn(), sig = on ? COLOR + (COLOR === 'kitchen' ? KITCHEN.size > 0 : hasUnrated()) : '';
+  if (sig !== keyFor) { keyFor = sig; CKEY.hidden = !on; CKEY.innerHTML = on ? keyHTML() : ''; }
+  syncKitchenLine(); syncKey(); measureChrome(); if (booted && mobile()) applyInsets();
+}
+CKEY.addEventListener('click', e => {
+  if (e.target.closest('[data-cx]')) { setColor('region', { user: true }); canvas.focus({ preventScroll: true }); }
+  else if (e.target.closest('[data-cstart]')) document.getElementById('favbtn').click();
+});
+// v43: today's dish, under the wordmark on the whole plate (a first visit is flown there instead)
+const TLINE = document.getElementById('tline');
+function syncToday() {
+  const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
+  if (on && !TLINE.innerHTML) { TLINE.innerHTML = `<em>Today's dish</em><b>${esc(TODAY.name)}</b>`; TLINE.setAttribute('aria-label', `Today's dish: ${TODAY.name}, ${TODAY.cuisine.name}`); }
+  if (TLINE.hidden === !on) return; TLINE.hidden = !on;
+}
+TLINE.onclick = () => { track('Tapped today line', { dish: TODAY.name }); goDish(TODAY); };
+// v41: one line under the wordmark on the whole plate, once you cook something: how wide your cooking runs, and a region still to try
+function kitchenSentence() {
+  const n = KITCHEN.size; if (!n) return '';
+  const byC = new Map(), byR = new Map();
+  for (const d of KITCHEN) { byC.set(d.cuisine, (byC.get(d.cuisine) || 0) + 1); byR.set(d.cuisine.region, (byR.get(d.cuisine.region) || 0) + 1); }
+  let s = `You cook <b>${n.toLocaleString()}</b> ${n === 1 ? 'dish' : 'dishes'} from <b>${byC.size}</b> ${byC.size === 1 ? 'cuisine' : 'cuisines'}.`;
+  const size = o => o.cuisines ? o.cuisines.reduce((a, c) => a + c.dishes.length, 0) : o.dishes.length;
+  const r = regions.filter(r => !byR.has(r)).sort((a, b) => size(b) - size(a))[0]; // the largest region with nothing cooked
+  const c = r ? null : cuisines.filter(c => !byC.has(c)).sort((a, b) => b.dishes.length - a.dishes.length)[0]; // else the largest cuisine
+  if (r || c) s += ` <span class="k2">Nothing from ${esc(r ? RIM_SHORT[r.id] || r.name : c.name)}${c ? ' cooking' : ''} yet.</span>`;
+  return s;
+}
+var klineFor = '';
+function syncKitchenLine() {
+  syncToday();
+  const on = booted && VIEW === 'plate' && S.mode === 'world' && KITCHEN.size > 0;
+  const html = on ? kitchenSentence() : '';
+  if (html !== klineFor) { klineFor = html; KLINE.innerHTML = html; KLINE.setAttribute('aria-label', html.replace(/<[^>]+>/g, '') + (html ? ' Color the plate by your kitchen.' : '')); }
+  if (KLINE.hidden === !on) return; KLINE.hidden = !on;
+}
+KLINE.onclick = () => { track('Tapped kitchen count'); setColor('kitchen', { user: true }); };
+colorUI = true;
 // the plate key: shown once you are inside the plate, until hidden with its X
 const PKEY = document.getElementById('pkey'); let pkeyOff = false; try { pkeyOff = localStorage.getItem('recipedia.keyhidden') === '1'; } catch (e) {}
-function syncKey() { const on = !pkeyOff && booted && !HOME && !VIEW3D && !GALAXY && S.mode !== 'world'; if (PKEY.hidden === !on) return; PKEY.hidden = !on; measureChrome(); if (mobile()) applyInsets(); } // before the camera flies, so the map fits above it
+function syncKey() { const on = !pkeyOff && booted && !HOME && !VIEW3D && !GALAXY && S.mode !== 'world' && !colorOn(); /* a color key takes the plate key's place */ if (PKEY.hidden === !on) return; PKEY.hidden = !on; measureChrome(); if (mobile()) applyInsets(); } // before the camera flies, so the map fits above it
 // phones: inside the plate the toolbar steps aside for the map; a filter that is on stays visible as a chip
 const FCHIP = document.getElementById('fchip'), FBTN = document.getElementById('fbtn');
 function syncDeep() {
@@ -3654,9 +3971,226 @@ new MutationObserver(() => syncDeep()).observe(FBTN, { attributes: true, attribu
 addEventListener('resize', () => { syncDeep(); placeHint(); });
 document.getElementById('pkeyx').onclick = () => { pkeyOff = true; try { localStorage.setItem('recipedia.keyhidden', '1'); } catch (e) {} track('Hid plate key'); syncKey(); };
 
+/* ---------------- v43: first ten seconds ---------------- */
+/* the whole plate first, then a slow flight down to the dish: a shared dish link, or a first visit's today's dish */
+function flyInNow(ev) {
+  if (!arriving) return; arriving = false;
+  if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
+  const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
+  const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
+  stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
+  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t); threadsStart(ms);
+  track(ev, { dish: S.dish.name });
+}
+/* A first visit: the plate sets itself, cuisine by cuisine clockwise from the top (each tile drops in with a small overshoot),
+   the names fade in once the tiles are down, then the camera flies to today's dish and its panel opens. About four seconds.
+   A touch, scroll or key while the tiles are setting ends it there on the whole plate; one during the flight goes straight to
+   the dish. Once per device, never from a link, never under reduced motion. This bends "the plate never drifts on its own"
+   once, on purpose. */
+const INTRO_SPAN = 820, INTRO_TILE = 400;
+const easeBack = q => { const c1 = 1.15, x = q - 1; return 1 + (c1 + 1) * x * x * x + c1 * x * x; };
+function introTiles(t, k) {
+  const e = t - INTRO.t0; let busy = false;
+  for (const c of cuisines) {
+    const a = (e - c.introAt) / INTRO_TILE; // 0 to 1: the tile drops in; 1 to 1.4: its grout and dishes show through
+    if (a >= 1.4) continue; busy = true;
+    const fade = a < 1 ? 1 : 1 - (a - 1) / 0.4;
+    ctx.globalAlpha = fade; ctx.fillStyle = C.plate; ctx.fill(c.path); ctx.strokeStyle = C.plate; ctx.lineWidth = 3.4 / k; ctx.stroke(c.path);
+    if (a > 0) {
+      const q = Math.min(1, a), sc = 0.45 + 0.55 * easeBack(q);
+      ctx.save(); ctx.translate(c.lx, c.ly); ctx.scale(sc, sc); ctx.translate(-c.lx, -c.ly);
+      ctx.globalAlpha = Math.min(1, q * 2.2) * fade; ctx.fillStyle = rgba(regionColor(c), C.wash); ctx.fill(c.path);
+      ctx.restore();
+    }
+  }
+  ctx.globalAlpha = 1;
+  return busy;
+}
+function introLabelA(t) { if (!INTRO) return 1; const e = t - INTRO.t0 - INTRO.tilesEnd; return e <= 0 ? 0 : Math.min(1, e / 280); }
+function startIntro() {
+  for (const c of cuisines) { let a = Math.atan2(c.lx, -c.ly); if (a < 0) a += Math.PI * 2; c.introAt = 60 + a / (Math.PI * 2) * INTRO_SPAN + Math.hypot(c.lx, c.ly) / R * 110; }
+  const end = Math.max(...cuisines.map(c => c.introAt)) + INTRO_TILE * 1.4;
+  INTRO = { t0: now() + 120, tilesEnd: end }; introRan = true; syncToday(); hideCoach(); draw();
+  const skip = () => { if (!INTRO) return; clearTimeout(INTRO.timer); INTRO = null; syncColorUI(); draw(); dykArm(); track('Skipped opener', { dish: TODAY.name }); };
+  for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, skip, { passive: true, capture: true, once: true });
+  INTRO.timer = setTimeout(() => {
+    if (!INTRO) return; INTRO = null; removeEventListener('wheel', skip, true); removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true);
+    arriving = true; // hold the whole plate while the panel opens, then fly
+    setState({ mode: 'dish', dish: TODAY }, { camera: false }); threadsStart(6e4);
+    // a touch before the flight leaves the camera where it is; one during it stops the camera there (d3's own interrupt), and the tap picks what is under it
+    for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; threadsStart(0); } }, { passive: true, capture: true, once: true });
+    setTimeout(() => flyInNow('Saw opener'), 380);
+  }, 120 + end + 280 + 820); // v44: half a second longer on the finished plate before the flight
+}
+
+/* v43: did you know. On the whole plate, once nobody has touched anything for a while, a caption tells one thing the data
+   knows, with a hairline to the tile it is about; tapping it goes there. Any touch, scroll or key puts it away, and a quiet
+   spell gets four facts at most. The facts are worked out from the data on the page, so they stay true as it changes. */
+const DYK = document.getElementById('dyk'), DYKB = document.getElementById('dykb'), DYKL = document.getElementById('dykl');
+const DYK_IDLE = 7000, DYK_EVERY = 6500, DYK_MAX = 4;
+let facts = null, factI = 0, dykT = 0, dykShown = 0, dykFact = null;
+function makeFacts() {
+  const out = [], B = s => `<b>${esc(s)}</b>`;
+  const atD = d => () => { const g = geom(d); return g ? [g.lx, g.ly, d] : [d.group.lx, d.group.ly, d]; }, atC = c => () => [c.lx, c.ly, c];
+  // one idea, many names: groups of dishes joined by cousin links, where most share a kind of dish
+  const par = new Map(), find = d => { while (par.get(d) !== d) { par.set(d, par.get(par.get(d))); d = par.get(d); } return d; };
+  for (const d of dishes) for (const r of d.related) if (r.kind === 'cousin') { if (!par.has(d)) par.set(d, d); if (!par.has(r.dish)) par.set(r.dish, r.dish); par.set(find(d), find(r.dish)); }
+  const comps = new Map(); for (const d of par.keys()) { const k = find(d); if (!comps.has(k)) comps.set(k, []); comps.get(k).push(d); }
+  const cousins = [...comps.values()].filter(l => l.length >= 6).map(l => { const fc = new Map(); for (const d of l) fc.set(d.family, (fc.get(d.family) || 0) + 1); const top = Math.max(...fc.values()); return { l: l.sort(byScore), share: top / l.length }; })
+    .filter(x => x.share >= 0.6).sort((a, b) => b.l.length - a.l.length).slice(0, 3);
+  for (const { l } of cousins) { const n = new Set(l.map(d => d.cuisine)).size; out.push({ id: 'cousins-' + l[0].id, html: `${B(l[0].name)}, ${B(l[1].name)} and ${B(l[2].name)} are cousins: one idea, cooked ${l.length} ways across ${n} cuisines.`, at: atD(l[0]), go: () => goDish(l[0]) }); }
+  const big = dishRank[0]; out.push({ id: 'biggest', html: `The biggest tile on the plate is ${B(big.name)}. A tile's size follows how well known its dish is.`, at: atD(big), go: () => goDish(big) });
+  const cm = [...cuisines].sort((a, b) => b.dishes.length - a.dishes.length)[0];
+  out.push({ id: 'most-dishes', html: `${B(cm.name)} cooking has the most dishes here: ${cm.dishes.length.toLocaleString()}.`, at: atC(cm), go: () => goCuisine(cm) });
+  const fiery = dishes.filter(d => d.prof && d.prof.heat === 3);
+  if (fiery.length) { const n = new Map(); for (const d of fiery) n.set(d.cuisine, (n.get(d.cuisine) || 0) + 1); const fc = [...n].sort((a, b) => b[1] - a[1])[0][0];
+    out.push({ id: 'fiery', html: `Only ${fiery.length} dishes are rated fiery, and ${B(fc.name)} cooking has the most of them.`, at: atC(fc), go: () => { goCuisine(fc); setColor('heat', { user: true, history: 'replace' }); } }); }
+  const numb = dishes.filter(d => d.prof && d.prof.flavor.includes('numbing')).sort(byScore);
+  if (numb.length >= 5) out.push({ id: 'numbing', html: `${numb.length} dishes are numbing as well as hot, like ${B(numb[0].name)} and ${B(numb[1].name)}.`, at: atD(numb[0]), go: () => goDish(numb[0]) });
+  const game = dishes.filter(d => d.prof && d.prof.protein.includes('game')).sort(byScore);
+  if (game.length >= 5) out.push({ id: 'game', html: `${game.length} dishes are made with game and other less common meats, like ${B(game[0].name)}.`, at: atD(game[0]), go: () => goDish(game[0]) });
+  const fe = families.map(f => [f, new Set(f.dishes.map(d => d.cuisine)).size]).sort((a, b) => b[1] - a[1])[0];
+  if (fe) { const g = fe[0].groups.slice().sort((a, b) => b.weight - a.weight)[0]; out.push({ id: 'everywhere', html: `${B(fe[0].name)} turn up in ${fe[1]} of ${cuisines.length} cuisines, more than any other kind of dish.`, at: () => [g.lx, g.ly, g], go: () => goLens('family', fe[0]) }); }
+  out.push({ id: 'cooks', html: `${recipes.length.toLocaleString()} recipes from ${authors.size.toLocaleString()} cooks and sites. Each one links to the page it came from.`, at: null, go: () => document.getElementById('aboutbtn').click() });
+  if (TODAY) out.push({ id: 'today', html: `Today's dish is ${B(TODAY.name)}, from ${esc(TODAY.cuisine.name)} cooking. There is a new one every day.`, at: atD(TODAY), go: () => goDish(TODAY) });
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  const c0 = out.findIndex(f => f.id.startsWith('cousins')); if (c0 > 0) out.unshift(out.splice(c0, 1)[0]); // open with the most surprising kind
+  return out;
+}
+function dykOk() {
+  return booted && !INTRO && !arriving && !QUIZ && VIEW === 'plate' && S.mode === 'world' && document.body.classList.contains('nopanel') && COACH.hidden && VMENU.hidden && FSHEET.hidden && SMENU.hidden && !document.hidden && !document.body.classList.contains('sopen');
+}
+function dykArm(ms) { clearTimeout(dykT); dykT = setTimeout(dykNext, ms || (dykShown ? DYK_EVERY : DYK_IDLE)); }
+function dykNext() {
+  if (!dykOk()) { dykHide(); return dykArm(DYK_IDLE); } // not now: look again in a while
+  if (dykShown >= DYK_MAX) return dykHide(); // this quiet spell has had its share; the next touch starts another
+  facts = facts || makeFacts(); if (!facts.length) return;
+  const f = facts[factI++ % facts.length], wasOn = DYK.classList.contains('on');
+  dykShown++; dykHide(true);
+  setTimeout(() => {
+    if (!dykOk()) return dykArm(DYK_IDLE);
+    dykFact = f; DYKB.innerHTML = `<em>Did you know?</em>${f.html}`; DYKB.setAttribute('aria-label', 'Did you know? ' + DYKB.textContent.replace(/^Did you know\?/, '') + ' Opens it on the plate.');
+    DYK.hidden = false; requestAnimationFrame(() => { DYK.classList.add('on'); setTimeout(() => dykLine(f), 360); });
+    track('Saw did-you-know', { fact: f.id });
+    dykArm(DYK_EVERY);
+  }, wasOn ? 380 : 0);
+}
+function dykHide(keep) {
+  if (!keep) { dykFact = null; }
+  DYKL.classList.remove('on');
+  if (!DYK.classList.contains('on')) { if (!keep) DYK.hidden = true; return; }
+  DYK.classList.remove('on'); setTimeout(() => { if (!DYK.classList.contains('on')) DYK.hidden = true; }, 380);
+}
+function dykLine(f) { // a hairline from the caption to the tile it is about, and a dot on the tile
+  const p = f.at && f.at(); if (!p || !DYK.classList.contains('on') || dykFact !== f) { DYKL.innerHTML = ''; return; }
+  const sr = stage.getBoundingClientRect(), br = DYKB.getBoundingClientRect(), x = T.applyX(p[0]), y = T.applyY(p[1]);
+  if (x < 8 || x > W - 8 || y < 8 || y > H - 8) { DYKL.innerHTML = ''; return; }
+  const bx = br.left - sr.left, by = br.top - sr.top, bw = br.width, bh = br.height;
+  let ax, ay; // leave from the top of the caption, or from its side when the tile sits lower than the caption's top
+  if (y < by - 14) { ax = Math.max(bx + 18, Math.min(bx + bw - 18, x)); ay = by; } else { ax = x < bx + bw / 2 ? bx : bx + bw; ay = by + bh / 2; }
+  if (x > bx - 6 && x < bx + bw + 6 && y > by - 6 && y < by + bh + 6) { DYKL.innerHTML = ''; return; } // the tile is under the caption
+  const my = (ay + y) / 2, d = y < by - 14 ? `M${ax},${ay} C${ax},${my} ${x},${my} ${x},${y + 5}` : `M${ax},${ay} C${(ax + x) / 2},${ay} ${x},${(ay + y) / 2} ${x},${y + (y < ay ? 5 : -5)}`;
+  const o = p[2], hue = o && (o.cuisine || o.region) ? rcVar(o) : 'var(--ink)';
+  DYKL.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+  DYKL.innerHTML = `<path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity=".42" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="4" fill="${hue}" stroke="var(--plate)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5.6" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1"/>`;
+  DYKL.classList.add('on');
+}
+DYKB.onclick = () => { const f = dykFact; if (!f) return; track('Tapped did-you-know', { fact: f.id }); dykShown = 0; dykHide(); f.go(); };
+for (const ev of ['wheel', 'pointerdown', 'keydown', 'touchstart']) addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('#dyk')) return; dykShown = 0; if (DYK.classList.contains('on') || !DYK.hidden) dykHide(); dykArm(DYK_IDLE); }, { passive: true, capture: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) dykHide(); else dykArm(DYK_IDLE); });
+
+/* v43: taste type. Three this-or-that picks between real, well-known dishes that have a recipe (spicy or mild, rich or
+   light, a project or quick, from their flavor profiles). The answers make one of eight types; the dishes that fit it light
+   up on the plate, and its corner of the world is the cuisines where those dishes are most common. The three picks can
+   become your first dishes in Your kitchen. A type has its own link (#y-heat-seeker), so a result can be shared, and #y-quiz
+   opens the questions. */
+const TASTE_AX = [
+  { ask: 'Which sounds better tonight?', hi: p => p.heat >= 2, lo: p => p.heat === 0, letters: 'sm' },
+  { ask: 'And which of these?', hi: p => p.rich === 3, lo: p => p.rich === 0, letters: 'rl' },
+  { ask: 'Last one. Which would you rather make?', hi: p => p.effort === 3, lo: p => p.effort === 1, letters: 'pq' },
+];
+const TASTE_TYPES = { // heat (spicy, mild), richness (rich, light), effort (a project, quick)
+  srp: ['slow-burn-feaster', 'Slow-burn feaster', 'Big, spicy, rich food that takes its time.'],
+  srq: ['heat-seeker', 'Heat seeker', 'Rich and spicy, and on the table fast.'],
+  slp: ['spice-route-wanderer', 'Spice route wanderer', 'Fragrant heat in lighter dishes, made with care.'],
+  slq: ['street-food-chaser', 'Street food chaser', 'Bright, spicy and quick.'],
+  mrp: ['sunday-braiser', 'Sunday braiser', 'Rich, slow food for a long table.'],
+  mrq: ['comfort-keeper', 'Comfort keeper', 'Warm, rich and easy. The dishes people ask for again.'],
+  mlp: ['patient-purist', 'Patient purist', 'Clean flavors and careful technique.'],
+  mlq: ['weeknight-minimalist', 'Weeknight minimalist', 'Light, fresh and quick. Good ingredients, little fuss.'],
+};
+const TASTE_COURSES = ['mains', 'street', 'starch', 'soups'];
+const TASTE_IDS = new Map(Object.entries(TASTE_TYPES).map(([code, [id]]) => [id, code]));
+const tasteMemo = new Map();
+function tasteType(code) {
+  let ty = tasteMemo.get(code); if (ty) return ty;
+  const [id, name, desc] = TASTE_TYPES[code], [hs, rs, es] = code;
+  const fits = p => (hs === 's' ? p.heat >= 1 : p.heat === 0) && (rs === 'r' ? p.rich >= 2 : p.rich <= 1) && (es === 'p' ? p.effort === 3 : p.effort === 1);
+  const savory = d => d.prof && TASTE_COURSES.includes(d.course.id); // the same savory courses the questions ask about
+  const all = dishes.filter(d => savory(d) && fits(d.prof)).sort(byScore);
+  const tot = new Map(), per = new Map();
+  for (const d of dishes) if (savory(d)) tot.set(d.cuisine, (tot.get(d.cuisine) || 0) + 1);
+  for (const d of all) per.set(d.cuisine, (per.get(d.cuisine) || 0) + 1);
+  const corner = [...per].filter(([, n]) => n >= Math.max(6, all.length * 0.02)).sort((a, b) => b[1] / tot.get(b[0]) - a[1] / tot.get(a[0])).slice(0, 3).map(([c]) => c);
+  ty = { id, code, name, desc, dishes: all.slice(0, 150), corner, n: all.length };
+  tasteMemo.set(code, ty); return ty;
+}
+function quizPairs() {
+  const pool = dishes.filter(d => d.prof && d.recipes.length && d.score >= 55 && TASTE_COURSES.includes(d.course.id)), used = new Set();
+  const pick = (f, avoid) => { // well-known dishes come up more often; the two in a pair come from different cuisines
+    const l = pool.filter(d => f(d.prof) && !used.has(d) && (!avoid || d.cuisine !== avoid.cuisine)), w = l.map(d => Math.pow(d.score, 3));
+    if (!l.length) return null;
+    let r = Math.random() * w.reduce((a, x) => a + x, 0), i = 0; while (i < l.length - 1 && (r -= w[i]) > 0) i++;
+    used.add(l[i]); return l[i];
+  };
+  return TASTE_AX.map(ax => { const hi = pick(ax.hi), lo = pick(ax.lo, hi) || pick(ax.lo); return { hi, lo, first: Math.random() < 0.5 ? hi : lo }; });
+}
+function quizPanel() {
+  const q = QUIZ, ax = TASTE_AX[q.step], pr = q.pairs[q.step], two = pr.first === pr.hi ? [pr.hi, pr.lo] : [pr.lo, pr.hi];
+  const opt = d => `<button type="button" class="tqo" data-tpick="${d.id}"><span class="g">${glyph(d, 34, rcVar(d), 38)}</span><span class="nm">${esc(d.name)}</span><span class="sub">${esc(d.cuisine.name)}${d.gloss ? ' · ' + esc(d.gloss) : ''}</span></button>`;
+  return head('var(--graphite)', `<p class="todayk">Your taste type · ${q.step + 1} of 3</p><h2>${esc(ax.ask)}</h2>`) + `<div class="tq">${two.map(opt).join('')}</div><div class="tqbar" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i <= q.step ? 'on' : ''}"></i>`).join('')}</div><div class="actions" style="margin-top:10px"><button type="button" class="linkbtn" data-tqx>Not now</button></div>`;
+}
+function openQuiz(from) {
+  if (!QUIZ_ON || !dishes.some(d => d.prof)) return;
+  QUIZ = { step: 0, pairs: quizPairs(), picks: [], from };
+  dykHide(); closeSurprise(); if (!FSHEET.hidden) fOpen(false);
+  if (S.mode !== 'world') goWorld();
+  panelShut = false; aboutFirst = false; syncPanel(); renderPanel(1);
+  if (mobile()) setSnap(Math.max(snap, 1), false);
+  setTimeout(() => { const b = P.querySelector('.tqo'); if (b) b.focus({ preventScroll: true }); }, 300);
+  track('Started taste quiz', { from });
+}
+function finishQuiz() {
+  const q = QUIZ, code = q.pairs.map((pr, i) => TASTE_AX[i].letters[q.picks[i] === pr.hi ? 0 : 1]).join('');
+  QUIZ = null; const ty = tasteType(code); TASTE_PICKS = { code, dishes: q.picks }; worldPanel = false;
+  if (VIEW !== 'plate') setView('plate');
+  goLens('taste', ty);
+  if (mobile() && snap > 1) setSnap(1); // a phone: let the lit plate show above the result
+  track('Finished taste quiz', { type: ty.name, from: q.from });
+}
+async function shareTaste(ty, btn) {
+  const url = location.origin + location.pathname + '#y-' + ty.id, text = `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
+  track('Shared taste type', { type: ty.name });
+  try { if (navigator.share) { await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); if (btn) { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Share your type'; }, 2200); } LIVE.textContent = 'Link copied.'; }
+  catch (e) { LIVE.textContent = 'Copy this link: ' + url; if (btn) btn.textContent = url; }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tpick],[data-tqx],[data-tquiz],[data-tadd],[data-tshare]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if ('tquiz' in b.dataset) return openQuiz(b.dataset.tquiz || 'panel');
+  if ('tqx' in b.dataset) { track('Closed taste quiz', { step: QUIZ ? QUIZ.step : 0 }); QUIZ = null; worldPanel = false; syncPanel(); renderPanel(-1); return; }
+  if ('tshare' in b.dataset) return S.mode === 'lens' && S.lens.type === 'taste' && shareTaste(S.lens.ref, b);
+  if ('tadd' in b.dataset) { if (!TASTE_PICKS) return; track('Added quiz picks to kitchen', { n: TASTE_PICKS.dishes.length }); for (const d of TASTE_PICKS.dishes) if (!KITCHEN.has(d)) setCook(d, true); return; }
+  const d = dishById.get(b.dataset.tpick); if (!QUIZ || !d) return;
+  QUIZ.picks.push(d); QUIZ.step++;
+  if (QUIZ.step < 3) { renderPanel(1); setTimeout(() => { const o = P.querySelector('.tqo'); if (o) o.focus({ preventScroll: true }); }, 60); return; }
+  finishQuiz();
+}, true);
+
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
-  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = pk && !pk.hidden ? pk.offsetHeight + 8 : 0;
+  const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
@@ -3675,6 +4209,7 @@ const faces = ['600 12px "Schibsted Grotesk"', '500 12px "Schibsted Grotesk"', '
 Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => draw());
 document.fonts.ready.then(() => { draw(); renderCrumbs(); });
 lastHash = curHash();
+{ let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] && (KITCHEN_ON || c0 !== 'kitchen') ? c0 : 'region'; } // a link's color wins; else the one last used here
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
 /* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
 const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
@@ -3682,23 +4217,24 @@ sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
 arriving = arrive;
 if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
+if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
 threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
 if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
-setView(v0, { save: false });
-if (arrive && VIEW === 'plate') setTimeout(() => {
-  if (!arriving) return; arriving = false;
-  if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
-  const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
-  const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
-  stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
-  sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t); threadsStart(ms);
-  track('Flew in from link', { dish: S.dish.name });
-}, 900);
+setView(v0, { save: false }); syncColorUI();
+if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 900);
+{ // v43: a first visit opens with the plate setting itself and a flight to today's dish (?intro shows it again); #y-quiz opens the taste questions
+  let seen = true; try { seen = !!localStorage.getItem('recipedia.seen'); localStorage.setItem('recipedia.seen', '1'); } catch (e) {}
+  const force = /[?&]intro\b/.test(location.search), quizLink = QUIZ_ON && stripColor(lastHash) === 'y-quiz';
+  if (!QUIZ_ON && /^y-/.test(stripColor(lastHash))) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } // v44: quiz links land on the plate while the quiz is off
+  if (quizLink) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => openQuiz('link'), 250); }
+  else if ((force || !seen) && TODAY && !arrive && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
+}
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
 setTimeout(showCoach, 1200);
+dykArm();
 })().catch(e => bootFail(e.message || String(e)));
 </script>
 
