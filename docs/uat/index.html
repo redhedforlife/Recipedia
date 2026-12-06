@@ -871,10 +871,10 @@ const TODAY = (() => {
   return pool[(day * step) % pool.length];
 })();
 var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: read by functions that can run before their own blocks
-/* v44 (Dec 5 2026): Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its count line)
-   and the taste type quiz are switched off for now. All their code stays; set these to true to bring them back. With the
+/* v44 (Dec 5 2026) switched off Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its
+   count line) and the taste type quiz; v46 (Dec 6 2026) switched them back on. Set either to false to hide it again; with the
    kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
-const KITCHEN_ON = false, QUIZ_ON = false;
+const KITCHEN_ON = true, QUIZ_ON = true;
 /* v45: dish histories (RAW.H): roughly when a dish appeared, how sure that is (0 high, 1 medium, 2 low), the dishes it came
    from (the first is the main one) and one line on how. Written by cheaper models for six families as a pilot, then read. */
 for (const d of dishes) d.kids = [];
