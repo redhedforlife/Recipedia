@@ -1,0 +1,14 @@
+{
+  "name": "recipedia-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recipedia as a remote MCP server (Streamable HTTP, stateless) for Cloudflare Workers and Supabase Edge Functions",
+  "scripts": {
+    "build": "python3 build_index.py && node scripts/package.mjs",
+    "test": "node test/run.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "deploy:cloudflare": "npm run build && npx wrangler deploy",
+    "deploy:supabase": "npm run build && cd supabase && supabase functions deploy recipedia-mcp --no-verify-jwt"
+  }
+}

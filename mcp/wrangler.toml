@@ -1,0 +1,15 @@
+name = "recipedia-mcp"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Optional: your own domain, e.g. mcp.tryrecipedia.com (the domain must be on this Cloudflare account)
+# routes = [{ pattern = "mcp.tryrecipedia.com", custom_domain = true }]
+
+# Optional platform rate limit, per IP, 60 requests per 60 seconds. Remove if you skip it.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
