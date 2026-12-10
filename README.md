@@ -11,7 +11,7 @@ A free web app: a zoomable map (the "plate") of 11,534 dishes from 66 cuisines i
 
 | Path | What |
 |---|---|
-| `docs/` | Prod site: `index.html` (app, inline JS and CSS), `data.json` (from UAT v55 the app loads `data-core.json` and `data-more.json`, split from it), `d3.min.js`, `globe.json`, `tweaks.json`, `review.html` (moderation queue), `preview.png` |
+| `docs/` | Prod site: `index.html` (from UAT v56 the app's code is in `app.js` and `app.css` beside it), `data.json` (from UAT v55 the app loads `data-core.json` and `data-more.json`, split from it), `d3.min.js`, `globe.json`, `tweaks.json`, `review.html` (moderation queue), `preview.png` |
 | `docs/uat/` | UAT site. Same files, plus the daily game (`play/`) and the generated dish pages (`dish/`, `cuisine/`, `dishes/`, `sitemap.xml`, `llms.txt`, `pages.css`) |
 | `data/source/` | The editable data. data.json and the dish pages are built from here |
 | `pipeline/` | Build scripts (`build_data.py`, `build_pages.py`, `export_sources.py`, `add_profiles.py`), worker briefs for bulk data jobs. See [pipeline/README.md](pipeline/README.md) |
@@ -34,7 +34,7 @@ node tests/smoke.mjs                        # phone and desktop smoke test of UA
 
 1. Work on a branch, open a pull request. CI runs the data check, MCP tests and smoke test.
 2. Changes land in `docs/uat/` first. Andrew reviews UAT on his phone.
-3. Only Andrew decides when to promote. Promote: `cp docs/uat/index.html docs/index.html`, rebuild data with `build_data.py --prod` (it writes data.json and the two split files) (and pages with `build_pages.py --prod` once dish pages go live), add a CHANGELOG entry, merge.
+3. Only Andrew decides when to promote. Promote: `cp docs/uat/index.html docs/uat/app.js docs/uat/app.css docs/` (from v56), rebuild data with `build_data.py --prod` (it writes data.json and the two split files) (and pages with `build_pages.py --prod` once dish pages go live), add a CHANGELOG entry, merge.
 
 ## data.json format
 
