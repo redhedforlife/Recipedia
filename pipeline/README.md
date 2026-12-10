@@ -29,6 +29,10 @@ Multi-value cells are joined with "; ". The `dish`, `dish_a`, `dish_b` and `cuis
 
 If data.json is ever changed some other way, `python3 pipeline/export_sources.py` re-creates data/source/ from docs/uat/data.json. The export and build round-trip byte for byte.
 
+- **Rebuild the crawlable pages**: `python3 pipeline/build_pages.py` (same as `--uat`) rewrites `docs/uat/dish/`, `docs/uat/cuisine/`, `docs/uat/dishes/`, `sitemap.xml`, `llms.txt` and `pages.css` from data/source/. It checks the data first, only rewrites files whose text changed, and deletes pages of dishes that no longer exist. About 1.5 seconds. UAT pages have `noindex`; their canonical tags already point at the prod URL. Run it after every data change you commit, so the pages match data.json. Pages are plain HTML with no JavaScript; the look is in the shared `pages.css`.
+- **Promote the pages to prod**: `python3 pipeline/build_pages.py --prod` writes the same files under `docs/` without noindex, and adds `Sitemap: https://tryrecipedia.com/sitemap.xml` to docs/robots.txt (once). Commit `docs/dish/`, `docs/cuisine/`, `docs/dishes/`, `docs/sitemap.xml`, `docs/llms.txt`, `docs/pages.css` and `docs/robots.txt`. Then submit the sitemap in Google Search Console. The UAT copies can stay; robots.txt keeps `/uat/` blocked.
+- **Dish page wording**: the "a Japanese noodle dish" phrase comes from the cuisine name and the profile's `form` (the `NOUN` table in build_pages.py). Heat, richness and effort words are the app's, with Richness "Some" shown as "Moderate".
+
 ## Superseded
 
 `pipeline/add_recipes.py` and `pipeline/wave3/apply_to_uat.py` patched data.json in place. Don't use them any more: add rows to the source files and rebuild. The older CSVs in data/ (dishes.csv, recipes-original.csv, wave2-recipes.csv, wave3/) are history; data/source/ is the current data.

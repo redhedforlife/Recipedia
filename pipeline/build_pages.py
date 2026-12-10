@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""Build the plain, crawlable pages: one per dish, one per cuisine, an index, sitemap.xml and llms.txt.
+
+    python3 pipeline/build_pages.py            # same as --uat: writes docs/uat/ (noindex)
+    python3 pipeline/build_pages.py --uat
+    python3 pipeline/build_pages.py --prod     # writes docs/ (indexable) and adds the Sitemap line to docs/robots.txt
+    python3 pipeline/build_pages.py --out DIR  # write under DIR instead (noindex, like --uat)
+
+It reads data/source/ through build_data.load_sources, so it checks the data the same way the app build does.
+Styles live in one shared pages.css (written next to the pages) so each page stays small.
+Output is deterministic and files are only rewritten when their text changes. Pages for dishes or
+cuisines that no longer exist are deleted. No JavaScript, no PostHog.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_data  # noqa: E402
+
+ROOT = build_data.ROOT
+SITE = 'https://tryrecipedia.com'
+
+HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
+RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
+EFFORT = {1: ('Weeknight', 'quick enough for a work night'), 2: ('Some time', 'a bit of time and attention'),
+          3: ('A project', 'best kept for a weekend')}
+HEAT_NOTE = ['no real heat', 'a little warmth', 'clearly spicy', 'very spicy']
+KIND = {'cousin': 'Cousin', 'origin': 'Where it comes from', 'variant': 'Variant', 'version': 'Version',
+        'sibling': 'Sibling', 'pairs': 'Goes with', 'shares': 'Shares a technique', 'cook': 'Cooked alongside'}
+NOUN = {
+    'bbq': 'barbecue dish', 'beans': 'bean dish', 'boil': 'boiled dish', 'bowl': 'bowl', 'braise': 'braise',
+    'bread': 'bread', 'bun': 'bun', 'cake': 'cake', 'candy': 'candy', 'casserole': 'casserole', 'cookie': 'cookie',
+    'curry': 'curry', 'custard': 'custard', 'cutlet': 'cutlet dish', 'dip': 'dip', 'dumpling': 'dumpling dish',
+    'eggs': 'egg dish', 'flatbread': 'flatbread', 'fried': 'fried dish', 'fried-dough': 'fried dough',
+    'frozen': 'frozen dessert', 'grits': 'grits dish', 'hotpot': 'hot pot', 'ingredient': 'ingredient',
+    'noodles': 'noodle dish', 'pancake': 'pancake', 'pasta': 'pasta dish', 'pastry': 'pastry', 'patty': 'patty',
+    'pie': 'pie', 'pizza': 'pizza', 'platter': 'platter', 'porridge': 'porridge', 'raw': 'raw dish',
+    'rice': 'rice dish', 'ricecake': 'rice cake dish', 'roast': 'roast', 'salad': 'salad', 'sandwich': 'sandwich',
+    'sauce': 'sauce', 'sausage': 'sausage', 'side': 'side dish', 'skewer': 'skewered dish', 'snack': 'snack',
+    'soup': 'soup', 'steak': 'steak dish', 'stew': 'stew', 'stir-fry': 'stir-fry', 'sushi': 'sushi dish',
+    'sweet': 'dessert', 'taco': 'taco dish', 'wrap': 'wrap',
+}
+PROTEIN = {'cured-pork': 'cured pork', 'legume': 'legumes', 'veg': 'vegetables (no meat or fish)',
+           'egg': 'egg', 'cheese': 'cheese', 'game': 'game'}
+
+CSS = (
+    ':root{--paper:#F4EFE6;--card:#FCFAF6;--ink:#1E1B16;--mute:#665F54;--rule:#E2DACB;--sel:#E4D9C3}'
+    '@media(prefers-color-scheme:dark){:root{--paper:#15130F;--card:#1D1A15;--ink:#EEE7DA;--mute:#ADA597;--rule:#342E26;--sel:#3D3529;color-scheme:dark}}'
+    '*{box-sizing:border-box}'
+    "body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}"
+    '::selection{background:var(--sel)}'
+    'a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--mute)}a:hover{text-decoration-color:var(--ink)}'
+    ':focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}'
+    'header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}'
+    'header{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;padding-bottom:6px;font-size:15px}'
+    ".brand{font:500 22px 'Newsreader',Georgia,serif;text-decoration:none}"
+    '.crumbs{font-size:14px;color:var(--mute);margin:14px 0 0}.crumbs a{color:var(--mute)}'
+    "h1,h2{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:500;line-height:1.15}"
+    'h1{font-size:2.4rem;margin:.35em 0 .2em}h2{font-size:1.4rem;margin:1.9em 0 .5em;padding-top:.6em;border-top:1px solid var(--rule)}'
+    '.lede{font-size:1.1rem;margin:0 0 1em}.mute{color:var(--mute)}.small{font-size:14px}'
+    '.go{display:inline-block;background:var(--ink);color:var(--paper);padding:.55em 1.1em;border-radius:6px;text-decoration:none;font-weight:500}'
+    '.go:hover{opacity:.88}'
+    'dl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.2em;margin:0}dt{color:var(--mute)}dd{margin:0}'
+    'ul{padding-left:1.1em;margin:0}li{margin:.5em 0}ul.plain{list-style:none;padding:0}'
+    'ul.cols{columns:2 240px;column-gap:2em}ul.cols li{break-inside:avoid}'
+    '.note{display:block;color:var(--mute);font-size:15px}'
+    'footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}'
+    '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
+)
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def a_an(word):
+    return 'an' if word[:1].lower() in 'aeiou' and not word.lower().startswith('uk') else 'a'
+
+
+def sentence(s):
+    s = s.strip()
+    return s if not s or s[-1] in '.!?' else s + '.'
+
+
+def lower_first(s):
+    return s[:1].lower() + s[1:] if s and not s[:2].isupper() else s
+
+
+def words(vals, table=None):
+    return [(table or {}).get(v, v.replace('-', ' ')) for v in vals]
+
+
+def join_words(vals):
+    vals = list(vals)
+    if len(vals) <= 2:
+        return ' and '.join(vals)
+    return ', '.join(vals[:-1]) + ' and ' + vals[-1]
+
+
+def clip(s, n):
+    if len(s) <= n:
+        return s
+    cut = s[:n].rsplit(' ', 1)[0].rstrip(',;:')
+    return cut + '...'
+
+
+def jsonld(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+class Site:
+    def __init__(self, d, base, prod):
+        self.d, self.base, self.prod = d, base, prod  # base: '' for prod, '/uat' for uat
+        D, F, C, R, G, KC = d['D'], d['F'], d['C'], d['R'], d['G'], d['KC']
+        self.n = len(D)
+        self.ids = [x[0] for x in D]
+        self.cuisine = [C[KC[G[x[2]][0]][0]] for x in D]      # per dish: [id, name, region idx, tags, cell]
+        self.family = [F[G[x[2]][1]] for x in D]               # per dish: [id, name, course idx, subs]
+        self.profile = {p[0]: p for p in d['P']}              # dish idx -> [x, form, base, protein, flavor, tech, h, r, e]
+        self.recipes = {}
+        for r in d['Rc']:
+            self.recipes.setdefault(r[0], []).append(r)
+        self.related = {}
+        for a, b, why, kind in d['L']:
+            self.related.setdefault(a, []).append((b, why, kind))
+            self.related.setdefault(b, []).append((a, why, kind))
+        self.hist = {h[0]: h for h in d['H']}
+        self.kids = {}
+        for h in d['H']:
+            for p in h[4]:
+                self.kids.setdefault(p, []).append(h[0])
+        self.cuisine_dishes = {}
+        for i in range(self.n):
+            self.cuisine_dishes.setdefault(self.cuisine[i][0], []).append(i)
+        self.cuisine_by_id = {c[0]: c for c in C}
+
+    # urls
+    def canon_dish(self, i):
+        return f'{SITE}/dish/{self.ids[i]}/'
+
+    def href_dish(self, i):
+        return f'{self.base}/dish/{self.ids[i]}/'
+
+    def href_cuisine(self, cid, frag=''):
+        return f'{self.base}/cuisine/{cid}/{frag}'
+
+    def plate(self, frag):
+        return f'{self.base}/#{frag}'
+
+    def sort_key(self, i):
+        return (-self.d['D'][i][3], self.d['D'][i][1].lower(), self.ids[i])
+
+    def noun(self, i):
+        p = self.profile.get(i)
+        return NOUN.get(p[1], 'dish') if p else 'dish'
+
+    def kind_phrase(self, i):
+        c = self.cuisine[i][1]
+        return f'{a_an(c)} {c} {self.noun(i)}'
+
+    # shared page shell
+    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website'):
+        canon = f'{SITE}{path}'
+        robots = '' if self.prod else '<meta name="robots" content="noindex">\n'
+        e = esc
+        return (
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<title>{e(title)}</title>\n<meta name="description" content="{e(desc)}">\n{robots}'
+            f'<link rel="canonical" href="{e(canon)}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Recipedia">\n'
+            f'<meta property="og:url" content="{e(canon)}">\n<meta property="og:image" content="{SITE}/preview.png">\n'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            '<link rel="icon" href="data:,">\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500&display=swap">\n'
+            f'<link rel="stylesheet" href="{self.base}/pages.css">\n'
+            f'<script type="application/ld+json">{jsonld(ld)}</script>\n'
+            '</head>\n<body>\n'
+            f'<header><a class="brand" href="{self.base}/">Recipedia</a><a href="{self.base}/dishes/">All dishes</a></header>\n'
+            f'<main>\n{crumbs}\n{body}\n</main>\n'
+            f'<footer>Recipedia is a map of {self.n:,} dishes from {len(self.d["C"])} cuisines. '
+            'We link to recipes on the cooks\' own sites and credit each one. '
+            f'<a href="{self.plate("")[:-1]}">Open the plate</a>.</footer>\n</body>\n</html>\n'
+        )
+
+    def breadcrumbs(self, trail):
+        """trail: list of (name, path-or-None). Returns (html, jsonld BreadcrumbList)."""
+        parts, items = [], []
+        for n, (name, path) in enumerate(trail, 1):
+            parts.append(f'<a href="{self.base}{path}">{esc(name)}</a>' if path else esc(name))
+            it = {'@type': 'ListItem', 'position': n, 'name': name}
+            if path:
+                it['item'] = SITE + path
+            items.append(it)
+        return (f'<nav class="crumbs" aria-label="Breadcrumb">{" &rsaquo; ".join(parts)}</nav>',
+                {'@type': 'BreadcrumbList', 'itemListElement': items})
+
+    # dish page
+    def dish_page(self, i):
+        d = self.d
+        row = d['D'][i]
+        did, name, desc = row[0], row[1], row[4].strip()
+        cname, cid = self.cuisine[i][1], self.cuisine[i][0]
+        region = d['R'][self.cuisine[i][2]][1]
+        fam = self.family[i]
+        prof = self.profile.get(i)
+        recs = self.recipes.get(i, [])
+        kind = self.kind_phrase(i)
+        title = f'{name}: {kind} | Recipedia'
+
+        meta = [f'{name} is {kind}.']
+        if desc:
+            meta.append(sentence(desc))
+        if prof:
+            meta.append(f'Heat: {HEAT[prof[6]].lower()}. Richness: {RICH[prof[7]].lower()}. Effort: {EFFORT[prof[8]][0].lower()}.')
+        if recs:
+            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}.')
+        meta_desc = clip(' '.join(meta), 300)
+
+        out = [f'<h1>{esc(name)}</h1>']
+        lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
+        out.append(f'<p class="lede">{esc(lede)}'
+                   + (f' {esc(sentence(desc))}' if desc else '') + '</p>')
+        out.append(f'<p><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+
+        # about / where
+        where = [('Cuisine', f'<a href="{self.href_cuisine(cid)}">{esc(cname)}</a> ({esc(region)})')]
+        if row[6]:
+            where.append(('Regional style', esc(row[6])))
+        if row[5]:
+            names = [f'<a href="{self.href_cuisine(d["C"][c][0])}">{esc(d["C"][c][1])}</a>' for c in row[5]]
+            where.append(('Also cooked in', ', '.join(names)))
+        where.append(('Family', f'<a href="{self.href_cuisine(cid, "#" + fam[0])}">{esc(fam[1])}</a> in {esc(cname)} cooking'))
+        if d['F'] and fam[3] and row[10] is not None and 0 <= row[10] < len(fam[3]) and fam[3][row[10]] != 'Other':
+            where.append(('Group', esc(fam[3][row[10]])))
+        out.append('<h2>Where it is from</h2>\n<dl>' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in where) + '</dl>')
+
+        # flavor
+        if prof:
+            _, form, base, prot, flav, tech, h, r, e = prof
+            fl = []
+            fl.append(('Heat', f'{HEAT[h]}, {HEAT_NOTE[h]}'))
+            fl.append(('Richness', RICH[r]))
+            fl.append(('Effort', f'{EFFORT[e][0]}, {EFFORT[e][1]}'))
+            if flav:
+                fl.append(('Key flavors', join_words(words(flav))))
+            if base:
+                fl.append(('Built on', join_words(words(base))))
+            if prot:
+                fl.append(('Main protein', join_words(words(prot, PROTEIN))))
+            if tech:
+                fl.append(('How it is cooked', join_words(words(tech))))
+            out.append('<h2>Flavor</h2>\n<dl>' + ''.join(f'<dt>{k}</dt><dd>{esc(v)}</dd>' for k, v in fl) + '</dl>')
+
+        # recipes
+        out.append(f'<h2>Recipes</h2>')
+        if recs:
+            li = []
+            for _, t, cook, src, url, note in recs:
+                credit = ', '.join(x for x in (cook, src) if x.strip())
+                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
+                          + (f' <span class="mute">by {esc(credit)}</span>' if credit else '')
+                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
+            out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
+                       + ''.join(li) + '</ul>')
+        else:
+            out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
+                       f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
+
+        # history
+        h = self.hist.get(i)
+        if h:
+            _, year, when, conf, parents, story = h
+            kids = sorted(self.kids.get(i, []), key=self.sort_key)
+            conf_txt = ['', ' (approximate)', ' (a best guess)'][conf]
+            hs = [('When', esc(when) + conf_txt)]
+            hs.append(('How', esc(sentence(story))))
+            if parents:
+                hs.append(('Came from', ', '.join(f'<a href="{self.href_dish(p)}">{esc(d["D"][p][1])}</a>' for p in parents)))
+            if kids:
+                hs.append(('Led to', ', '.join(f'<a href="{self.href_dish(k)}">{esc(d["D"][k][1])}</a>' for k in kids)))
+            out.append('<h2>Through time</h2>\n<dl>' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in hs) + '</dl>')
+
+        # related
+        rel = {}
+        for j, why, k in self.related.get(i, []):
+            rel.setdefault(j, (why, k))
+        if rel:
+            li = []
+            for j in sorted(rel, key=self.sort_key):
+                why, k = rel[j]
+                li.append(f'<li><a href="{self.href_dish(j)}">{esc(d["D"][j][1])}</a> '
+                          f'<span class="mute">{esc(self.cuisine[j][1])}. {esc(KIND.get(k, k))}'
+                          + (f': {esc(why)}' if why.strip() else '') + '</span></li>')
+            out.append('<h2>Related dishes</h2>\n<ul class="plain">' + ''.join(li) + '</ul>')
+
+        out.append(f'<p style="margin-top:2em"><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+
+        path = f'/dish/{did}/'
+        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (cname, f'/cuisine/{cid}/'), (name, None)])
+        ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': SITE + path,
+              'description': meta_desc,
+              'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
+              'breadcrumb': bc}
+        return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
+
+    # cuisine page
+    def cuisine_page(self, cid):
+        d = self.d
+        c = self.cuisine_by_id[cid]
+        region = d['R'][c[2]][1]
+        dishes = self.cuisine_dishes.get(cid, [])
+        by_fam = {}
+        for i in dishes:
+            by_fam.setdefault(self.family[i][0], []).append(i)
+        fams = [f for f in d['F'] if f[0] in by_fam]
+        top = [d['D'][i][1] for i in sorted(dishes, key=self.sort_key)[:4]]
+        title = f'{c[1]} dishes: {len(dishes):,} dishes by family | Recipedia'
+        desc = clip(f'{len(dishes):,} {c[1]} dishes from {region}, grouped by family, with flavor profiles and recipe links. '
+                    f'Includes {join_words(top)}.', 300)
+        out = [f'<h1>{esc(c[1])} dishes</h1>',
+               f'<p class="lede">{len(dishes):,} dishes from {esc(region)}, in {len(fams)} families.</p>',
+               f'<p><a class="go" href="{self.plate("c-" + cid)}">See {esc(c[1])} on the plate</a></p>']
+        if c[3]:
+            out.append(f'<p class="mute">Regional styles: {esc(join_words(c[3]))}.</p>')
+        out.append('<p class="small mute">' + ' &middot; '.join(
+            f'<a href="#{f[0]}">{esc(f[1])}</a>' for f in fams) + '</p>')
+        for f in fams:
+            items = sorted(by_fam[f[0]], key=self.sort_key)
+            out.append(f'<h2 id="{f[0]}">{esc(f[1])} <span class="mute small">({len(items)})</span></h2>\n<ul class="plain">'
+                       + ''.join(f'<li><a href="{self.href_dish(i)}">{esc(d["D"][i][1])}</a>'
+                                 + (f'<span class="note">{esc(d["D"][i][4])}</span>' if d['D'][i][4].strip() else '') + '</li>'
+                                 for i in items) + '</ul>')
+        path = f'/cuisine/{cid}/'
+        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (c[1], None)])
+        ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + path,
+              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
+              'breadcrumb': bc}
+        return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
+
+    def index_page(self):
+        d = self.d
+        title = f'All {self.n:,} dishes by cuisine and region | Recipedia'
+        desc = (f'Browse {self.n:,} dishes from {len(d["C"])} cuisines in {len(d["R"])} world regions. '
+                'Each dish has its flavor profile, recipe links from the cooks who know it, and related dishes.')
+        out = ['<h1>All dishes</h1>',
+               f'<p class="lede">{self.n:,} dishes from {len(d["C"])} cuisines. Pick a cuisine to see its dishes by family, '
+               'or <a href="' + self.plate('') [:-1] + '">open the plate</a> to explore them as a map.</p>']
+        for ri, (rid, rname) in enumerate(d['R']):
+            cs = [c for c in d['C'] if c[2] == ri]
+            total = sum(len(self.cuisine_dishes.get(c[0], [])) for c in cs)
+            out.append(f'<h2>{esc(rname)} <span class="mute small">({total:,})</span></h2>\n<ul class="plain cols">'
+                       + ''.join(f'<li><a href="{self.href_cuisine(c[0])}">{esc(c[1])}</a> '
+                                 f'<span class="mute">{len(self.cuisine_dishes.get(c[0], [])):,}</span></li>' for c in cs) + '</ul>')
+        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', None)])
+        ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + '/dishes/',
+              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
+              'breadcrumb': bc}
+        return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
+
+    def sitemap(self):
+        urls = [SITE + p for p in ['/', '/dishes/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
+        urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
+        urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + ''.join(f'<url><loc>{esc(u)}</loc></url>\n' for u in urls) + '</urlset>\n')
+
+    def llms(self):
+        b = SITE + self.base
+        d = self.d
+        n_rec = len({r[0] for r in d['Rc']})
+        return (
+            '# Recipedia\n\n'
+            f'> Recipedia is a map of {self.n:,} dishes from {len(d["C"])} cuisines. Each dish has a plain page with its '
+            'flavor profile (heat, richness, effort, key flavors), the family it belongs to, related dishes, and links to '
+            'recipes on the original cooks\' own sites. Some dishes also have a short history. Recipedia does not host or '
+            'copy recipes. It links to them and credits each cook.\n\n'
+            '## How the pages are organized\n\n'
+            f'- Dish pages: {b}/dish/<dish-id>/ ({self.n:,} pages). Each has cuisine, region, family, description, flavor profile, '
+            f'recipe links ({n_rec:,} dishes have at least one), a "Through time" history where we have one, and related dishes.\n'
+            f'- Cuisine pages: {b}/cuisine/<cuisine-id>/ ({len(d["C"])} pages). Each lists the cuisine\'s dishes by family.\n'
+            f'- Index: {b}/dishes/ lists every cuisine by world region.\n'
+            f'- The interactive map: {b}/ . Every dish page links to its spot on the map.\n\n'
+            '## Key links\n\n'
+            f'- [All dishes by cuisine]({b}/dishes/)\n'
+            f'- [Sitemap]({b}/sitemap.xml)\n'
+            f'- [The plate (interactive map)]({b}/)\n\n'
+            '## Notes for citing\n\n'
+            '- Flavor profiles and families are Recipedia\'s own editorial work. Recipes belong to the cooks and sites they link to; '
+            'cite those sites for the recipe itself.\n'
+            '- Histories are short and some are marked as approximate or a best guess.\n'
+        )
+
+
+def write(path, text, keep):
+    keep.add(os.path.abspath(path))
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            if f.read() == text:
+                return 0
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    return 1
+
+
+def prune(top, keep):
+    """Delete files and now-empty folders under top that this run did not write."""
+    gone = 0
+    if not os.path.isdir(top):
+        return 0
+    for dp, dns, fns in os.walk(top, topdown=False):
+        for fn in fns:
+            p = os.path.abspath(os.path.join(dp, fn))
+            if p not in keep:
+                os.remove(p)
+                gone += 1
+        if not os.listdir(dp) and dp != top:
+            os.rmdir(dp)
+    return gone
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--src', default=os.path.join(ROOT, 'data', 'source'))
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument('--uat', action='store_true', help='write docs/uat/ (noindex); the default')
+    g.add_argument('--prod', action='store_true', help='write docs/ (indexable)')
+    g.add_argument('--out', help='write under this folder (noindex)')
+    a = ap.parse_args()
+
+    pr = build_data.Problems()
+    d = build_data.load_sources(a.src, pr)
+    if pr.errors:
+        for m in pr.errors[:50]:
+            print('ERROR', m, file=sys.stderr)
+        sys.exit('Data has errors, no pages written. Run build_data.py --check.')
+
+    if a.prod:
+        root, base, prod = os.path.join(ROOT, 'docs'), '', True
+    elif a.out:
+        root, base, prod = os.path.abspath(a.out), '/uat', False
+    else:
+        root, base, prod = os.path.join(ROOT, 'docs', 'uat'), '/uat', False
+    s = Site(d, base, prod)
+
+    keep, changed = set(), 0
+    for i in range(s.n):
+        changed += write(os.path.join(root, 'dish', s.ids[i], 'index.html'), s.dish_page(i), keep)
+    for c in d['C']:
+        changed += write(os.path.join(root, 'cuisine', c[0], 'index.html'), s.cuisine_page(c[0]), keep)
+    changed += write(os.path.join(root, 'dishes', 'index.html'), s.index_page(), keep)
+    changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
+    changed += write(os.path.join(root, 'sitemap.xml'), s.sitemap(), keep)
+    changed += write(os.path.join(root, 'llms.txt'), s.llms(), keep)
+    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes'))
+
+    if prod:
+        rp = os.path.join(root, 'robots.txt')
+        line = f'Sitemap: {SITE}/sitemap.xml'
+        txt = open(rp, encoding='utf-8').read() if os.path.exists(rp) else 'User-agent: *\n'
+        if line not in txt:
+            txt = txt.rstrip('\n') + '\n\n' + line + '\n'
+            with open(rp, 'w', encoding='utf-8') as f:
+                f.write(txt)
+            print('added the Sitemap line to', rp)
+
+    total = sum(os.path.getsize(p) for p in keep)
+    print(f'{s.n:,} dish pages, {len(d["C"])} cuisine pages, index, pages.css, sitemap.xml, llms.txt under {root} '
+          f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
+          f'{"" if prod else " | noindex (UAT)"}')
+
+
+if __name__ == '__main__':
+    main()
