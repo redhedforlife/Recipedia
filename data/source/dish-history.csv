@@ -829,3 +829,133 @@ cozido-a-portuguesa,Cozido à portuguesa,1700,by the 1700s,low,,"Portuguese boil
 caldeirada,Caldeirada,1800,by the 1800s,low,,"Portuguese fish stew layered with potatoes, tomatoes and peppers."
 carne-de-porco-a-alentejana,Carne de porco à alentejana,1900,20th century,low,,Pork and clams cooked together in the Alentejo style of Portugal.
 cataplana-de-marisco,Cataplana de marisco,1900,20th century,low,,Seafood steamed in a hinged copper pan in the Algarve.
+dashi,Dashi,1000,medieval,low,,"Japanese soup stock of kelp and dried bonito; kelp stock is very old, with no single first date."
+miso-soup,Miso soup,1200,by the 1200s,medium,dashi,Japanese cooks stirred fermented soybean paste into stock; monks ate it in the Kamakura period.
+tonjiru,Tonjiru,1900,20th century,low,miso-soup,Japanese miso soup made with pork and root vegetables.
+consomme,Consommé,1700,by the 1700s,low,,"Clarified French broth, made clear by simmering with egg white to catch the cloudiness."
+potage-parmentier,Potage Parmentier,1800,early 1800s,medium,,"French soup of potato and leek, named for Parmentier, who promoted the potato."
+vichyssoise,Vichyssoise,1917,1917,medium,potage-parmentier,Chef Louis Diat at the Ritz-Carlton in New York said he chilled his mother's potato leek soup in 1917.
+french-onion-soup,French onion soup,1700,by the 1700s,low,,Paris cooks served onion soup with bread and cheese; stories of a king are not backed by records.
+lobster-bisque,Lobster bisque,1850,by the 1800s,low,,"French bisque of shellfish, thickened with rice and finished with cream."
+soupe-de-poisson,Soupe de poisson,1700,by the 1700s,low,,"Provencal fish soup made from small rockfish, served with rouille and toast."
+bouillabaisse,Bouillabaisse,1800,by the 1800s,medium,,Marseille fishermen stewed unsold rockfish in saffron and tomato broth.
+soupe-au-pistou,Soupe au pistou,1800,by the 1800s,low,,Provencal vegetable and bean soup with basil paste stirred in; a cousin of Genoese pesto.
+tomato-soup,Tomato soup,1897,1897,medium,,Home cooks made tomato soup in the 1800s; Campbell's began selling it condensed in 1897.
+tomato-bisque,Tomato bisque,1900,20th century,low,tomato-soup,"American cooks made a creamy smooth tomato soup, called a bisque in the French style."
+cream-of-mushroom-soup,Cream of mushroom soup,1934,1934,medium,,"Campbell's began selling condensed cream of mushroom soup in 1934, used as a sauce in casseroles."
+potato-soup,Potato soup,1800,by the 1800s,low,,"A plain soup of potato, onion and milk or stock, made in many countries."
+baked-potato-soup,Baked potato soup,1980,late 20th century,low,potato-soup,American restaurants turned baked potato toppings into a soup.
+broccoli-cheddar-soup,Broccoli cheddar soup,1980,1980s,low,,"American cafes made broccoli and cheese soup, popular from the late 1900s."
+butternut-squash-soup,Butternut squash soup,1980,late 20th century,low,,A smooth roasted squash soup common in American restaurants.
+black-bean-soup,Black bean soup,1900,20th century,low,,"Black beans simmered with onion and spices, a soup of the Americas."
+navy-bean-soup,Navy bean soup,1900,early 1900s,low,,"White beans cooked with ham in a soup, served at the US Senate and in American homes."
+vegetable-beef-soup,Vegetable beef soup,1900,20th century,low,,"American home cooks simmered beef, vegetables and tomato together."
+beef-barley-soup,Beef barley soup,1900,20th century,low,,"Beef and barley simmered in stock, a hearty American and European soup."
+chicken-and-rice-soup,Chicken and rice soup,1900,20th century,low,,"Chicken, rice and vegetables simmered in broth, a common home soup."
+clam-chowder,Clam chowder,1800,by the 1800s,medium,,"New England cooks made chowder with clams, salt pork and milk; fish chowder came earlier."
+manhattan-clam-chowder,Manhattan clam chowder,1890,1890s,low,clam-chowder,"A tomato version of clam chowder, once mocked in New England; its first cook is unknown."
+corn-chowder,Corn chowder,1850,1800s,low,clam-chowder,American cooks made chowder with corn and potatoes in place of clams.
+irish-seafood-chowder,Irish seafood chowder,1950,mid 1900s,low,,Irish coastal pubs and homes made creamy chowder with local fish and shellfish.
+cullen-skink,Cullen skink,1800,by the 1800s,low,,"Smoked haddock soup with potatoes and milk, named for the town of Cullen in Scotland."
+scotch-broth,Scotch broth,1800,by the 1800s,low,,Scottish mutton broth with barley and root vegetables.
+cock-a-leekie,Cock-a-leekie,1600,by the 1600s,low,,"Scottish soup of chicken and leeks, sometimes with prunes."
+cawl,Cawl,1500,by the 1500s,low,,Welsh stew-like soup of lamb or bacon with leeks and potatoes.
+mulligatawny-soup,Mulligatawny soup,1784,1780s,medium,rasam,"British cooks in India made a soup from the Tamil pepper water, adding meat and rice."
+rasam,Rasam,1500,by the 1500s,low,,"South Indian thin soup of tamarind, tomato and pepper, eaten with rice."
+minestrone,Minestrone,1600,by the 1600s,low,,Italian vegetable soup with beans and pasta or rice; the tomato version came after tomatoes spread.
+pasta-e-fagioli,Pasta e fagioli,1700,by the 1700s,low,,"Italian bean and pasta soup, a peasant meal of beans, a little pork and short pasta."
+pasta-e-ceci,Pasta e ceci,1700,by the 1700s,low,,"Italian chickpea and pasta soup, found in Rome and southern Italy."
+ribollita,Ribollita,1500,by the 1500s,low,,"Tuscan soup of bread, beans and kale, reboiled the next day; its age is claimed to be medieval."
+pappa-al-pomodoro,Pappa al pomodoro,1900,early 1900s,low,,"Tuscan bread and tomato soup, a way to use stale bread."
+italian-wedding-soup,Italian wedding soup,1900,early 1900s,low,,"Italian American cooks served greens and small meatballs in broth, from a southern Italian soup."
+stracciatella-soup,Stracciatella soup,1800,by the 1800s,low,,"Roman broth with egg stirred in to form rags, the meaning of stracciatella."
+zuppa-toscana,Zuppa toscana,1990,1990s,low,,"Said to have been created by Olive Garden in the 1990s, with sausage, potato and kale."
+gazpacho,Gazpacho,1700,by the 1700s,low,ajoblanco,Andalusian cold soup; the tomato form came after tomatoes arrived from the Americas.
+ajoblanco,Ajoblanco,1000,medieval,low,,"Cold almond, bread and garlic soup of southern Spain, linked to Moorish cooking."
+salmorejo,Salmorejo,1900,20th century,low,gazpacho,"Thick Cordoba tomato and bread soup, served cold with ham and egg."
+sopa-de-ajo,Sopa de ajo,1500,by the 1500s,low,,"Spanish garlic and bread soup, a thrifty Castilian dish."
+caldo-gallego,Caldo gallego,1800,by the 1800s,low,,"Galician soup of white beans, greens and pork."
+caldo-verde,Caldo verde,1800,by the 1800s,low,,"Portuguese soup of potato, kale and sausage, from the Minho."
+canja-de-galinha,Canja de galinha,1800,by the 1800s,low,,"Portuguese chicken and rice soup, given to people who are ill."
+acorda,Açorda,1500,by the 1500s,low,,"Portuguese bread soup with garlic, coriander and egg, eaten in the Alentejo."
+borscht,Borscht,1500,by the 1500s,low,,Beet soup of Ukraine and nearby lands; the earliest forms are unclear.
+solyanka,Solyanka,1800,by the 1800s,low,,"Russian sour and salty soup with pickles, olives and meats."
+shchi,Shchi,1000,medieval,low,,"Cabbage soup of Russia, eaten for a very long time and known by name in medieval Rus."
+okroshka,Okroshka,1800,by the 1800s,low,,Russian cold soup of vegetables and meat in kvass.
+chlodnik,Chłodnik,1900,early 1900s,low,,Polish cold beet soup with buttermilk and herbs.
+zurek,Żurek,1500,by the 1500s,low,,"Polish soup of soured rye flour, with sausage and egg."
+rosol,Rosół,1500,by the 1500s,low,,"Polish chicken broth with noodles, served on Sundays."
+kartoffelsuppe,Kartoffelsuppe,1800,by the 1800s,low,,"German potato soup, made once potatoes became a common food."
+frittatensuppe,Frittatensuppe,1800,by the 1800s,low,,Austrian broth with strips of pancake.
+artsoppa,Ärtsoppa,1500,by the 1500s,low,,"Swedish yellow pea soup, eaten on Thursdays."
+erwtensoep,Erwtensoep,1600,by the 1600s,low,,"Dutch thick pea soup with smoked sausage, called snert."
+split-pea-soup,Split pea soup,1700,by the 1700s,low,,French Canadian cooks simmered dried peas with salt pork into a thick soup.
+lohikeitto,Lohikeitto,1950,mid 1900s,low,,Finnish salmon and potato soup with cream.
+halaszle,Halászlé,1800,by the 1800s,low,,Hungarian fishermen's soup of river fish and paprika.
+avgolemono,Avgolemono,1800,by the 1800s,low,,Greek soup thickened with egg and lemon; its path from older sauces is unclear.
+fasolada,Fasolada,-400,ancient,low,,Greek bean soup; bean soups are named in ancient Greek writing.
+fakes,Fakes,-400,ancient,low,,Greek lentil soup; lentils were eaten in ancient Greece.
+mercimek-corbasi,Mercimek çorbası,1500,Ottoman era,low,,"Turkish red lentil soup, served with lemon."
+ezogelin-corbasi,Ezogelin çorbası,1900,early 1900s,low,,"Turkish lentil, bulgur and rice soup, said to be named for a bride called Ezo."
+yayla-corbasi,Yayla çorbası,1900,20th century,low,,Turkish yogurt and rice soup with mint.
+iskembe-corbasi,İşkembe çorbası,1600,Ottoman era,low,,"Turkish tripe soup with garlic and vinegar, eaten late at night."
+harira,Harira,1000,medieval,low,,"Moroccan tomato and lentil soup, eaten to break the Ramadan fast."
+ash-reshteh,Ash reshteh,1800,by the 1800s,low,,Persian noodle and bean soup with herbs and whey.
+molokhia,Molokhia,1000,medieval,low,,"Egyptian soup of jute leaves; stories link it to pharaohs, but written records are medieval."
+shurpa,Shurpa,1000,medieval,low,,"Central Asian meat and vegetable soup, from a Persian word for soup."
+egusi-soup,Egusi soup,1800,by the 1800s,low,,Nigerian soup thickened with ground melon seeds and cooked with greens and meat.
+ogbono-soup,Ogbono soup,1800,by the 1800s,low,,Nigerian soup thickened with ground wild mango seeds.
+okra-soup,Okra soup,1800,by the 1800s,low,,"West African soup of okra with fish or meat, eaten with fufu."
+pepper-soup,Pepper soup,1800,by the 1800s,low,,"Nigerian spicy broth of goat, fish or chicken with pepper and spices."
+soup-joumou,Soup joumou,1804,1804,medium,,Haitians eat squash soup on New Year's Day to mark independence on 1 January 1804.
+hot-and-sour-soup,Hot and sour soup,1800,by the 1800s,low,,Chinese soup of pepper and vinegar with tofu and mushrooms; its start is not well recorded.
+egg-drop-soup,Egg drop soup,1800,by the 1800s,low,,Chinese broth with egg stirred in to form ribbons.
+chicken-and-sweetcorn-soup,Chicken and sweetcorn soup,1900,20th century,low,,Chinese restaurants in Hong Kong and the West thickened chicken broth with corn.
+shark-fin-soup,Shark fin soup,1500,Ming dynasty,low,,Chinese banquet soup of shark fin in a rich broth; stories place it in the Song or Ming eras.
+bird-s-nest-soup,Bird's nest soup,1400,Ming dynasty,low,,"Chinese soup of swiftlet nests, a banquet dish tied to the Ming era."
+buddha-jumps-over-the-wall,Buddha jumps over the wall,1850,Qing dynasty,medium,,"Said to be made in Fuzhou in the Qing dynasty, with many costly foods simmered together in a jar."
+sichuan-hot-pot,Sichuan hot pot,1900,early 1900s,low,,"Said to start with river boat workers in Chongqing, who cooked offal in spicy broth."
+yuanyang-hot-pot,Yuanyang hot pot,1980,late 20th century,low,sichuan-hot-pot,A hot pot split between a spicy red broth and a mild clear broth.
+malatang,Malatang,1900,20th century,low,,"Chinese street food of skewers or ingredients boiled in a numbing, spicy broth."
+shuan-yangrou,Shuan yangrou,1850,by the 1800s,low,,Beijing hot pot of thinly sliced mutton rinsed in boiling water; stories of Mongol roots are unproven.
+yangrou-paomo,Yangrou paomo,1000,Song dynasty,low,,"Xi'an lamb soup with torn flatbread, said to date from the Song dynasty."
+ginger-duck,Ginger duck,1950,mid 1900s,low,,"Taiwanese duck stewed in sesame oil, ginger and rice wine, a winter dish."
+sesame-oil-chicken,Sesame oil chicken,1950,mid 1900s,low,,"Taiwanese chicken cooked in sesame oil and rice wine, eaten in winter and after childbirth."
+tom-yum-goong,Tom yum goong,1900,20th century,low,,"Thai hot and sour soup with shrimp, lemongrass and lime leaf; no single first cook is known."
+tom-kha-gai,Tom kha gai,1900,20th century,low,,Thai coconut milk soup with chicken and galangal.
+tom-saep,Tom saep,1900,20th century,low,,Thai hot and sour soup of pork ribs or beef in a northeastern style.
+tom-jued,Tom jued,1900,20th century,low,,"Plain Thai clear soup with tofu and minced pork, a mild everyday dish."
+thai-suki,Thai suki,1960,1960s,low,,"Thai cooks served Chinese style hot pot with a spicy dipping sauce, from the 1960s, under a Japanese name."
+canh-chua,Canh chua,1900,20th century,low,,"Southern Vietnamese sour soup with fish, pineapple and tamarind."
+lau,Lẩu,1900,20th century,low,,"Vietnamese hot pot, in sour or spicy broths with seafood or beef."
+sinigang,Sinigang,1500,before Spanish times,low,,Filipino sour soup with tamarind; sour soups were made before the Spanish arrived.
+bulalo,Bulalo,1900,20th century,low,,"Filipino beef shank and bone marrow soup, from Batangas."
+tinola,Tinola,1887,by 1887,low,,"Filipino chicken soup with ginger, green papaya and chili leaves, named in a novel of 1887."
+bak-kut-teh,Bak kut teh,1900,early 1900s,low,,Hokkien and Teochew migrants in Malaya made pork rib soup in herbs and pepper.
+soto-ayam,Soto ayam,1800,by the 1800s,low,,"Indonesian chicken soup with turmeric, tied to Chinese noodle soup traders."
+soto-betawi,Soto betawi,1900,20th century,low,,Jakarta beef soup in coconut milk or milk.
+rawon,Rawon,1500,by the 1500s,low,,"East Javanese black beef soup, colored with keluak nuts."
+sop-buntut,Sop buntut,1900,20th century,low,,"Indonesian oxtail soup, shaped by Dutch soup cooking."
+samgyetang,Samgyetang,1960,1960s,low,,"Korean whole young chicken stuffed with rice in broth, eaten in summer; its modern form dates from the 1960s."
+tteokguk,Tteokguk,1849,by 1849,medium,,"Korean rice cake soup eaten on New Year's Day, described in a record of 1849."
+mandu-guk,Mandu-guk,1800,by the 1800s,low,,"Korean soup of dumplings in broth, eaten at New Year."
+miyeok-guk,Miyeok-guk,1000,medieval,low,,"Korean seaweed soup eaten after childbirth and on birthdays, with old roots."
+yukgaejang,Yukgaejang,1800,by the 1800s,low,,Korean spicy beef and scallion soup.
+seolleongtang,Seolleongtang,1600,Joseon period,low,,"Korean ox bone soup, said to come from royal ritual feasts; its origin is debated."
+galbitang,Galbitang,1900,20th century,low,,Korean short rib soup in a clear broth.
+sujebi,Sujebi,1900,20th century,low,,Korean hand-torn dough flakes in broth.
+haejang-guk,Haejang-guk,1800,by the 1800s,low,,"Korean hangover soup of ox blood, cabbage and bone broth."
+dwaeji-gukbap,Dwaeji gukbap,1950,1950s,low,,"Busan pork and rice soup, said to be made by refugees in the Korean War."
+pozole,Pozole,1550,by the 1500s,low,,Mexican hominy stew; Spanish writers of the 1500s describe Aztec dishes of hominy.
+menudo,Menudo,1800,by the 1800s,low,,"Mexican tripe soup in chili broth, eaten as a weekend cure."
+tortilla-soup,Tortilla soup,1900,20th century,low,,"Mexican tomato broth with fried tortilla strips, avocado and cheese."
+sopa-de-lima,Sopa de lima,1900,20th century,low,,Yucatan chicken soup with lime and tortilla strips.
+caldo-de-res,Caldo de res,1900,20th century,low,,"Mexican beef and vegetable soup, served with lime and tortillas."
+caldo-de-pollo,Caldo de pollo,1900,20th century,low,,"Mexican chicken and vegetable soup, a family meal."
+albondigas-soup,Albóndigas soup,1900,20th century,low,,"Mexican soup of meatballs and vegetables, from Spanish albondigas."
+cazuela,Cazuela,1800,by the 1800s,low,,"Chilean soup of meat, potato, squash and corn, from Spanish and Mapuche cooking."
+mondongo,Mondongo,1800,by the 1800s,low,,Colombian tripe soup with vegetables.
+ajiaco,Ajiaco,1700,by the 1700s,low,,"Bogota chicken and potato soup, shaped by Indigenous and Spanish cooking."
+chupe-de-camarones,Chupe de camarones,1900,20th century,low,,"Peruvian river shrimp soup from Arequipa with potato, corn and cheese."
+kharcho,Kharcho,1900,20th century,low,,"Georgian beef soup with walnuts, rice and plum paste."
+matzo-ball-soup,Matzo ball soup,1800,by the 1800s,low,,Ashkenazi Jewish chicken soup with dumplings of matzo meal.
