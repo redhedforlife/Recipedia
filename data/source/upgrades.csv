@@ -267,3 +267,508 @@ fried-chicken,frying,by eye,yes,0,0,0,0,,no,0,
 fried-chicken,frying,held at 325 to 350F,no,0,0,0,1,thermometer,no,0.8,"golden, cooked through, not greasy"
 fried-chicken,rest,straight to the plate,yes,0,0,0,0,,no,0,
 fried-chicken,rest,rested on a rack,no,0,10,0,0,,no,0.3,the crust stays crisp
+sushi,rice rinse,not rinsed,yes,0,0,0,0,,no,0,
+sushi,rice rinse,"rinsed until clear, rested 30 min",no,3,33,0,0,,no,0.8,"separate, tender grains, not gluey"
+sushi,seasoning,bottled sushi seasoning,yes,0,0,0,0,,no,0,
+sushi,seasoning,homemade sushi vinegar,no,5,5,0,0,,no,0.5,"cleaner, less sweet tang"
+sushi,mixing,stirred with a spoon,yes,0,0,0,0,,no,0,
+sushi,mixing,cut and fanned in a wooden tub,no,8,10,0,1,wooden tub,no,0.8,"glossy rice, grains stay separate"
+sushi,filling,imitation crab and cucumber,yes,0,0,0,0,,no,0,
+sushi,filling,sushi-grade fish from a fishmonger,no,5,5,14,1,,no,1.5,real fish flavor and texture
+sushi,nori,straight from the pack,yes,0,0,0,0,,no,0,
+sushi,nori,toasted over a flame,no,1,1,0,0,,no,0.4,"crisper, nuttier sheet"
+sushi,rolling,"loose, by hand",yes,0,0,0,0,,no,0,
+sushi,rolling,bamboo mat rolling,no,5,5,8,1,bamboo mat,no,0.5,"tight, neat, even rolls"
+pizza-margherita,cheese,grated low-moisture mozzarella,yes,0,0,0,0,,no,0,
+pizza-margherita,cheese,"fresh fior di latte, drained",no,5,30,3,0,,no,0.8,"creamier, milkier melt"
+pizza-margherita,cooking,sheet pan in the oven,yes,0,0,0,0,,no,0,
+pizza-margherita,cooking,"hot frying pan, then grill",no,5,5,0,1,,no,0.7,"charred, crisp bottom"
+pizza-margherita,cooking,preheated stone or steel,no,1,45,40,0,pizza stone or steel,no,1,"crisper crust, better oven spring"
+pizza-margherita,tomato,jarred pizza sauce,yes,0,0,0,0,,no,0,
+pizza-margherita,tomato,"whole canned tomatoes, crushed by hand",no,3,3,1,0,,no,0.7,"fresh, bright tomato taste"
+pizza-margherita,dough,"same-day dough, 1 to 2 hour rise",yes,0,0,0,0,,no,0,
+pizza-margherita,dough,18 to 24 hour cold ferment,no,2,1100,0,0,,yes,1.2,"airy, chewy, more flavor in the crust"
+pizza-margherita,flour,all-purpose flour,yes,0,0,0,0,,no,0,
+pizza-margherita,flour,00 flour,no,0,0,3,0,,no,0.4,"softer, more tender crust"
+pizza-margherita,finish,basil baked on,yes,0,0,0,0,,no,0,
+pizza-margherita,finish,fresh basil and olive oil after baking,no,1,1,1,0,,no,0.3,"fresh basil smell, glossy top"
+cheeseburger,meat,pre-formed lean ground beef,yes,0,0,0,0,,no,0,
+cheeseburger,meat,"chuck or chuck and sirloin, freshly ground",no,5,5,3,0,,no,1,"juicier, beefier patty"
+cheeseburger,cooking,cooked through in a pan,yes,0,0,0,0,,no,0,
+cheeseburger,cooking,hard sear in hot cast iron,no,2,2,0,1,cast iron skillet,no,1.2,"dark, crisp crust"
+cheeseburger,cheese,sliced cheese,yes,0,0,0,0,,no,0,
+cheeseburger,cheese,"sharp cheddar, grated and melted",no,3,3,2,0,,no,0.6,"sharper flavor, fuller melt"
+cheeseburger,bun,cold bun,yes,0,0,0,0,,no,0,
+cheeseburger,bun,toasted in butter,no,2,2,0,0,,no,0.6,crisp bun that holds up
+cheeseburger,onions,raw or none,yes,0,0,0,0,,no,0,
+cheeseburger,onions,grilled or browned onions,no,10,15,1,0,,no,0.7,"sweet, savory topping"
+cheeseburger,seasoning,salt mixed into the meat,yes,0,0,0,0,,no,0,
+cheeseburger,seasoning,salt just before cooking,no,0,0,0,0,,no,0.3,"more tender, less sausage-like bite"
+hot-dog,cooking,boiled hard,yes,0,0,0,0,,no,0,
+hot-dog,cooking,gently simmered or steamed,no,0,0,0,0,,no,0.3,"plumper, less split"
+hot-dog,cooking,seared or grilled,no,5,5,0,0,,no,1,"browned, snappy skin"
+hot-dog,frank,basic frank,yes,0,0,0,0,,no,0,
+hot-dog,frank,all-beef natural-casing frank,no,0,0,4,0,,no,1.2,"real snap, beefier taste"
+hot-dog,bun,plain cold bun,yes,0,0,0,0,,no,0,
+hot-dog,bun,warmed or toasted in butter,no,2,2,0,0,,no,0.5,"soft and warm, holds together"
+hot-dog,bun,steamed poppy seed bun,no,3,3,2,0,,no,0.7,"soft, tender, nutty seeds"
+hot-dog,toppings,ketchup and yellow mustard,yes,0,0,0,0,,no,0,
+hot-dog,toppings,vinegared iceberg and chips,no,10,10,3,0,,no,1,crunch and a sharp tang
+hot-dog,toppings,full Chicago garden,no,10,10,6,0,,no,1.2,"fresh, tangy, crunchy toppings"
+pepperoni-pizza,dough rise,"same-day dough, 1 to 2 hour rise",yes,0,0,0,0,,no,0,
+pepperoni-pizza,dough rise,overnight cold ferment,no,2,1000,0,0,,yes,1.2,"airy, chewy, tastier crust"
+pepperoni-pizza,baking surface,sheet pan,yes,0,0,0,0,,no,0,
+pepperoni-pizza,baking surface,oiled dark square pan,no,3,3,15,0,dark square pan,no,0.7,"fried, crisp edge and base"
+pepperoni-pizza,baking surface,preheated stone or steel,no,1,45,40,0,pizza stone or steel,no,1,"crisper bottom, better rise"
+pepperoni-pizza,pepperoni,packaged pepperoni slices,yes,0,0,0,0,,no,0,
+pepperoni-pizza,pepperoni,natural-casing pepperoni that cups and crisps,no,0,0,3,0,,no,0.6,"crisp edges, spicy oil pools"
+pepperoni-pizza,cheese,pre-shredded cheese,yes,0,0,0,0,,no,0,
+pepperoni-pizza,cheese,block low-moisture mozzarella,no,3,3,0,0,,no,0.5,"melts smoother, browns better"
+pepperoni-pizza,sauce,jarred sauce,yes,0,0,0,0,,no,0,
+pepperoni-pizza,sauce,uncooked crushed tomato sauce,no,2,2,0,0,,no,0.5,"brighter, fresher sauce"
+pepperoni-pizza,finish,nothing added,yes,0,0,0,0,,no,0,
+pepperoni-pizza,finish,hot honey after baking,no,1,1,3,0,,no,0.5,sweet heat against the salty pepperoni
+pancakes,dairy,milk,yes,0,0,0,0,,no,0,
+pancakes,dairy,buttermilk,no,0,0,2,0,,no,0.8,"tangy, more tender crumb"
+pancakes,dairy,buttermilk and sour cream,no,0,0,4,0,,no,1.2,"tangy, richer, very tender"
+pancakes,leavening,baking powder only,yes,0,0,0,0,,no,0,
+pancakes,leavening,baking powder and soda,no,0,0,0,0,,no,0.5,better rise and browning
+pancakes,batter rest,no rest,yes,0,0,0,0,,no,0,
+pancakes,batter rest,rest the batter 10 minutes,no,0,10,0,0,,no,0.5,"fluffier, less chewy"
+pancakes,pan heat,"whatever heat, heavy grease",yes,0,0,0,0,,no,0,
+pancakes,pan heat,"steady medium heat, thin film of oil",no,2,2,0,0,,no,0.8,"even golden tops, no burnt spots"
+pancakes,eggs,whole eggs,yes,0,0,0,0,,no,0,
+pancakes,eggs,whipped whites folded in,no,8,8,0,1,,no,1.2,"much taller, airier cakes"
+burrito,tortilla,store-bought flour tortilla,yes,0,0,0,0,,no,0,
+burrito,tortilla,homemade flour tortillas,no,25,60,1,1,,no,1,"soft, warm, tastes like wheat"
+burrito,beans,canned refried beans,yes,0,0,0,0,,no,0,
+burrito,beans,canned beans fried with onion and cumin,no,8,8,1,0,,no,0.5,"savory, not canned tasting"
+burrito,beans,dried pintos simmered and mashed,no,15,150,0,0,,yes,0.9,creamy beans with real depth
+burrito,filling,beans and rice only,yes,0,0,0,0,,no,0,
+burrito,filling,"seasoned chicken thighs, seared",no,15,25,4,0,,no,0.8,"juicy, browned meat in every bite"
+burrito,rice,plain rice,yes,0,0,0,0,,no,0,
+burrito,rice,rice toasted and cooked with tomato and stock,no,5,5,1,0,,no,0.4,"fluffy, seasoned rice"
+burrito,sauce,jarred salsa,yes,0,0,0,0,,no,0,
+burrito,sauce,fresh guacamole,no,8,8,3,0,,no,0.7,"cool, creamy, bright"
+burrito,sauce,chile con queso,no,12,15,4,0,,no,0.8,"warm, cheesy, chile heat"
+burrito,finish,warmed and rolled,yes,0,0,0,0,,no,0,
+burrito,finish,seared seam side down,no,4,4,0,0,,no,0.6,"crisp, sealed, golden seam"
+doner-kebab,meat,lean beef mince,yes,0,0,0,0,,no,0,
+doner-kebab,meat,lamb mince with some fat,no,0,0,3,0,,no,0.7,"richer, more lamb flavor"
+doner-kebab,meat,beef and lamb mince with bacon,no,3,3,5,0,,no,1,"juicier, smoky, meatier"
+doner-kebab,texture,mixed lightly,yes,0,0,0,0,,no,0,
+doner-kebab,texture,kneaded or processed to a sticky paste,no,10,10,0,1,food processor,no,1.2,"tight, springy, shaved-meat bite"
+doner-kebab,cooking method,"baked loaf, thick slices",yes,0,0,0,0,,no,0,
+doner-kebab,cooking method,"baked loaf, slices browned in a hot pan",no,10,10,0,0,,no,0.9,"crisp, browned edges like the spit"
+doner-kebab,slicing,thick slices when warm,yes,0,0,0,0,,no,0,
+doner-kebab,slicing,"chilled firm, sliced paper-thin",no,10,180,0,1,sharp knife,no,0.9,"thin shavings, not meatloaf slabs"
+doner-kebab,seasoning,dried spices stirred in,yes,0,0,0,0,,no,0,
+doner-kebab,seasoning,"garlic, grated onion and yogurt, rested overnight",no,10,720,2,0,,yes,0.7,"deeper, rounder seasoning"
+doner-kebab,sauce and bread,"bottled sauce, store pita",yes,0,0,0,0,,no,0,
+doner-kebab,sauce and bread,"garlic yogurt sauce, warm flatbread, pickles",no,8,8,3,0,,no,0.5,"fresh, sharp, cool contrast"
+fish-and-chips,chips,frozen oven chips,yes,0,0,0,0,,no,0,
+fish-and-chips,chips,"cut fresh, precooked, fried once",no,20,35,2,1,deep pot,no,1,"fluffy inside, crisp outside"
+fish-and-chips,chips,"cut fresh, parboiled, fried twice",no,25,55,2,1,deep pot,no,1.5,"shatter-crisp outside, fluffy middle"
+fish-and-chips,batter,plain flour and tap water batter,yes,0,0,0,0,,no,0,
+fish-and-chips,batter,beer batter,no,3,3,3,0,,no,0.8,"lighter, puffier, malty"
+fish-and-chips,batter,ice-cold water batter,no,3,3,0,0,,no,0.7,"light, crisp, not greasy"
+fish-and-chips,batter,beer and cornstarch batter,no,3,3,4,0,,no,1,"extra crisp, stays crisp longer"
+fish-and-chips,fish,frozen fillets,yes,0,0,0,0,,no,0,
+fish-and-chips,fish,fresh thick cod or pollock,no,0,0,6,0,,no,0.8,"flakier, sweeter, moist inside"
+fish-and-chips,fish prep,straight from the packet,yes,0,0,0,0,,no,0,
+fish-and-chips,fish prep,"salted 20 minutes, patted dry",no,2,20,0,0,,no,0.4,"firmer, seasoned all through"
+fish-and-chips,frying,oil heat by eye,yes,0,0,0,0,,no,0,
+fish-and-chips,frying,oil held at 375F with a thermometer,no,2,2,0,1,thermometer,no,0.7,"crisp, not oily or burnt"
+fish-and-chips,peas,"canned peas, heated",yes,0,0,0,0,,no,0,
+fish-and-chips,peas,mushy peas with mint,no,10,10,2,0,,no,0.4,"fresh, minty, pub plate"
+buffalo-wings,cooking method,oven roast,yes,0,0,0,0,,no,0,
+buffalo-wings,cooking method,deep fry,no,20,25,5,1,"deep pot, thermometer",no,0.8,"bar-style crisp, juicier meat"
+buffalo-wings,cooking method,two-zone grill,no,15,30,0,1,grill,no,0.8,"smoky, crisp skin, rendered fat"
+buffalo-wings,skin prep,straight from the packet,yes,0,0,0,0,,no,0,
+buffalo-wings,skin prep,"steam, then chill to dry",no,15,90,0,1,steamer,no,1,crisp skin without coating
+buffalo-wings,skin prep,"baking powder and salt, chilled overnight",no,5,720,1,0,,yes,1.5,"blistered, fried-like crisp skin"
+buffalo-wings,seasoning,no rub,yes,0,0,0,0,,no,0,
+buffalo-wings,seasoning,"dry rub of paprika, garlic and pepper",no,2,2,1,0,,no,0.4,"seasoned meat, not just sauce"
+buffalo-wings,sauce,"hot sauce and butter, poured cold",yes,0,0,0,0,,no,0,
+buffalo-wings,sauce,"warm sauce whisked smooth, wings tossed hot",no,3,3,0,0,,no,0.5,"sauce clings, glossy, not oily"
+buffalo-wings,sauce,garlic butter hot sauce,no,6,6,1,0,,no,0.9,"garlicky, rounder sauce"
+buffalo-wings,dip,bottled dip,yes,0,0,0,0,,no,0,
+buffalo-wings,dip,blue cheese dip from scratch,no,5,5,3,0,,no,0.6,"chunky, tangy, cooling"
+baguette,pre-ferment,none,yes,0,0,0,0,,no,0,
+baguette,pre-ferment,overnight cold ferment,no,5,720,0,0,,yes,1.5,"nutty, wheaty flavor, open crumb"
+baguette,kneading,knead right away,yes,0,0,0,0,,no,0,
+baguette,kneading,"autolyse, 20 minute rest",no,0,20,0,0,,no,0.4,"smoother dough, chewier crumb"
+baguette,steam,no steam,yes,0,0,0,0,,no,0,
+baguette,steam,boiling water in a hot pan,no,3,3,0,0,,no,1.2,"thin crackly crust, better rise"
+baguette,scoring,unslashed,yes,0,0,0,0,,no,0,
+baguette,scoring,slash with a razor,no,2,2,0,1,razor blade or lame,no,0.5,"clean ear, even bloom"
+baguette,baking surface,baking sheet,yes,0,0,0,0,,no,0,
+baguette,baking surface,preheated baking stone or steel,no,0,30,0,0,baking stone or steel,no,0.7,"browner base, more oven spring"
+caesar-salad,dressing,bottled,yes,0,0,0,0,,no,0,
+caesar-salad,dressing,"mayo, anchovy and lemon whisked",no,5,5,2,0,,no,1,real anchovy and lemon bite
+caesar-salad,dressing,egg yolk emulsion with anchovy,no,10,10,3,1,,no,1.7,"creamy, savory, tastes made to order"
+caesar-salad,croutons,store-bought,yes,0,0,0,0,,no,0,
+caesar-salad,croutons,"cubed bread, pan fried",no,8,10,1,0,,no,0.6,crunchy and buttery
+caesar-salad,croutons,"torn bread, baked crisp",no,5,25,1,0,,no,0.8,"craggy edges, crisp outside"
+caesar-salad,garlic,garlic powder,yes,0,0,0,0,,no,0,
+caesar-salad,garlic,fresh garlic in the dressing,no,2,2,0,0,,no,0.4,"sharper, livelier garlic"
+caesar-salad,garlic,garlic rubbed on the bowl,no,1,1,0,0,,no,0.3,faint garlic perfume
+caesar-salad,parmesan,pre-grated,yes,0,0,0,0,,no,0,
+caesar-salad,parmesan,"block parmigiano, grated fresh",no,3,3,4,0,,no,0.6,"nuttier, melts into dressing"
+caesar-salad,lettuce,bagged chopped,yes,0,0,0,0,,no,0,
+caesar-salad,lettuce,"whole hearts, crisped in ice water",no,5,20,1,0,,no,0.7,"colder, snappier leaves"
+naan,leavening,baking powder,yes,0,0,0,0,,no,0,
+naan,leavening,"yeast, 90 minute rise",no,5,100,0.5,0,,no,1.3,"puffier, chewier, bready flavor"
+naan,dairy,water,yes,0,0,0,0,,no,0,
+naan,dairy,yogurt or milk in the dough,no,1,1,1,0,,no,0.7,"softer, tangy crumb"
+naan,cooking surface,nonstick pan,yes,0,0,0,0,,no,0,
+naan,cooking surface,hot cast iron skillet or tawa,no,2,5,0,0,cast iron skillet or tawa,no,1,"bigger bubbles, real char spots"
+naan,cooking surface,inverted tawa over open flame,no,3,5,0,1,tawa and gas burner,no,1.4,"blistered, smoky, tandoor-like"
+naan,finish,plain,yes,0,0,0,0,,no,0,
+naan,finish,brushed with butter or ghee,no,2,2,2,0,,no,0.6,"glossy, rich, savory"
+naan,garnish,none,yes,0,0,0,0,,no,0,
+naan,garnish,nigella seeds and cilantro,no,1,1,1,0,,no,0.3,"seedy bite, fresh herb"
+nachos,cheese,pre-shredded,yes,0,0,0,0,,no,0,
+nachos,cheese,"block cheese, grated fresh",no,5,5,2,0,,no,0.9,"smoother, gooier melt"
+nachos,beans,"canned refried, cold",yes,0,0,0,0,,no,0,
+nachos,beans,"whole black beans, simmered with cumin",no,5,15,1,0,,no,0.6,"seasoned, hearty beans"
+nachos,assembly,"piled on a plate, microwaved",yes,0,0,0,0,,no,0,
+nachos,assembly,"layered on a sheet pan, baked",no,5,20,0,0,sheet pan,no,0.9,"cheese melts evenly, edges crisp"
+nachos,assembly,each chip topped singly,no,20,30,0,0,sheet pan,no,1.3,every bite has cheese and bean
+nachos,chips,store-bought,yes,0,0,0,0,,no,0,
+nachos,chips,fresh fried or baked tortilla chips,no,20,30,1,1,,no,0.8,"warm, corn-forward crunch"
+nachos,toppings,jarred jalapeno only,yes,0,0,0,0,,no,0,
+nachos,toppings,"fresh salsa, crema and cilantro after baking",no,5,5,4,0,,no,0.5,"cool, fresh contrast"
+peking-duck,skin prep,pat dry only,yes,0,0,0,0,,no,0,
+peking-duck,skin prep,air-dried in the fridge overnight,no,5,600,0,0,,yes,1.5,"drier skin, crisper crackle"
+peking-duck,skin prep,"simmered in spiced soy liquor, then chilled",no,20,300,6,1,,yes,1.7,"seasoned meat, taut crisp skin"
+peking-duck,glaze,none,yes,0,0,0,0,,no,0,
+peking-duck,glaze,sweet glaze brushed on,no,5,5,2,0,,no,1,"lacquered, mahogany skin"
+peking-duck,roast,single temperature,yes,0,0,0,0,,no,0,
+peking-duck,roast,low then high heat,no,5,45,0,0,,no,0.8,"rendered fat, crisper skin"
+peking-duck,fat,left in the pan,yes,0,0,0,0,,no,0,
+peking-duck,fat,"prick skin, drain fat while roasting",no,3,3,0,0,,no,0.4,"less greasy, thinner skin"
+peking-duck,pancakes,shop-bought,yes,0,0,0,0,,no,0,
+peking-duck,pancakes,homemade mandarin pancakes,no,40,60,1,1,,no,0.7,"soft, thin, warm wrappers"
+peking-duck,sauce,jarred hoisin,yes,0,0,0,0,,no,0,
+peking-duck,sauce,hoisin thinned with sesame oil and sugar,no,3,3,1,0,,no,0.3,"glossier, rounder dipping sauce"
+shawarma,marinade base,lemon and oil,yes,0,0,0,0,,no,0,
+shawarma,marinade base,"add garlic, ginger, onion",no,3,3,2,0,,no,0.5,"deeper, more savory marinade"
+shawarma,spices,ground spices stirred in,yes,0,0,0,0,,no,0,
+shawarma,spices,"dry-toast whole spices, grind",no,5,8,2,0,spice grinder,no,0.8,"fragrant, warmer spice flavor"
+shawarma,chicken cut,breast,yes,0,0,0,0,,no,0,
+shawarma,chicken cut,boneless thighs,no,0,0,1,0,,no,1,"juicy, doesn't dry out"
+shawarma,marinate time,"none, cook right away",yes,0,0,0,0,,no,0,
+shawarma,marinate time,marinate 3 hours or more,no,2,180,0,0,,yes,0.9,seasoned all the way through
+shawarma,cooking method,"pan, cooked through",yes,0,0,0,0,,no,0,
+shawarma,cooking method,char on grill or very hot pan,no,10,10,0,1,,no,0.9,"charred edges, smoky bits"
+shawarma,sauce,store-bought sauce,yes,0,0,0,0,,no,0,
+shawarma,sauce,garlic or tahini sauce from scratch,no,5,5,3,0,,no,0.7,"fresh, bright, tangy sauce"
+biryani,rice,cooked raw in the pot,yes,0,0,0,0,,no,0,
+biryani,rice,"soaked, parboiled",no,10,40,0,1,,no,1.2,"separate, fluffy grains"
+biryani,layering,all in one pot,yes,0,0,0,0,,no,0,
+biryani,layering,layered meat and rice,no,10,10,0,1,,no,0.8,"distinct layers, even flavor"
+biryani,onions,softened only,yes,0,0,0,0,,no,0,
+biryani,onions,fried deep brown,no,20,25,1,0,,no,1,"sweet, rich, savory base"
+biryani,marinade,no marinade,yes,0,0,0,0,,no,0,
+biryani,marinade,yogurt marinade overnight,no,5,720,2,0,,yes,0.8,"tender, tangy, spiced meat"
+biryani,saffron,none,yes,0,0,0,0,,no,0,
+biryani,saffron,saffron steeped in warm milk,no,2,20,6,0,,no,0.5,"floral aroma, golden streaks"
+biryani,pot seal,plain lid,yes,0,0,0,0,,no,0,
+biryani,pot seal,foil under tight lid,no,2,2,0,0,,no,0.4,"less steam escapes, softer rice"
+biryani,pot seal,"dough seal, slow dum",no,10,30,0,1,,no,0.6,"steamed gently, rich aroma"
+chicken-nuggets,chicken,breast chunks,yes,0,0,0,0,,no,0,
+chicken-nuggets,chicken,thigh chunks,no,3,3,0,0,,no,0.7,"juicier, more flavor"
+chicken-nuggets,chicken,ground in food processor with fat,no,15,20,2,1,food processor,no,1,"tender, uniform, fast-food style"
+chicken-nuggets,brine,none,yes,0,0,0,0,,no,0,
+chicken-nuggets,brine,buttermilk or pickle brine 1 hour,no,3,60,2,0,,no,0.7,"juicier, seasoned inside"
+chicken-nuggets,coating,"flour, egg, breadcrumbs",yes,0,0,0,0,,no,0,
+chicken-nuggets,coating,"cornstarch, then batter",no,10,15,0,0,,no,0.8,"thin, shatter-crisp shell"
+chicken-nuggets,fry method,pan fry,yes,0,0,0,0,,no,0,
+chicken-nuggets,fry method,deep fry,no,10,10,3,1,,no,0.8,"even golden color, crisper"
+chicken-nuggets,seasoning,salt and pepper,yes,0,0,0,0,,no,0,
+chicken-nuggets,seasoning,season chicken and flour well,no,2,2,1,0,,no,0.5,flavor in every bite
+chicken-nuggets,freezing,fry right away,yes,0,0,0,0,,no,0,
+chicken-nuggets,freezing,freeze shaped nuggets first,no,0,60,0,0,,no,0.4,"hold shape, crisper coating"
+paella,rice,long grain,yes,0,0,0,0,,no,0,
+paella,rice,bomba or calasparra,no,0,0,4,0,,no,1,"absorbs stock, stays separate"
+paella,saffron,turmeric for color,yes,0,0,0,0,,no,0,
+paella,saffron,saffron steeped in stock,no,1,10,8,0,,no,0.7,real saffron aroma
+paella,sofrito,"onion and tomato, softened quickly",yes,0,0,0,0,,no,0,
+paella,sofrito,grated tomato cooked down,no,10,12,0,0,,no,0.8,"jammy, concentrated base"
+paella,protein,chicken and chorizo,yes,0,0,0,0,,no,0,
+paella,protein,chicken thigh and rabbit,no,5,5,8,0,,no,0.5,classic Valencian flavor
+paella,beans,no beans,yes,0,0,0,0,,no,0,
+paella,beans,romano and garrofo beans,no,5,5,5,0,,no,0.5,"tender, earthy bite"
+paella,rice stirring,stirred throughout,yes,0,0,0,0,,no,0,
+paella,rice stirring,"stir early, then leave it",no,0,0,0,1,,no,0.7,"separate grains, not creamy"
+paella,rice stirring,"leave it, then crank heat for socarrat",no,3,3,0,2,,no,1,"crisp, toasty bottom crust"
+bagels,dough,straight dough,yes,0,0,0,0,,no,0,
+bagels,dough,sponge,no,5,90,0,0,,no,0.7,more flavor and chew
+bagels,cold rest,"none, same day",yes,0,0,0,0,,no,0,
+bagels,cold rest,overnight in the fridge,no,3,720,0,0,,yes,1.2,"blistered crust, deeper flavor"
+bagels,boiling water,plain water,yes,0,0,0,0,,no,0,
+bagels,boiling water,barley malt syrup in the water,no,1,1,5,0,,no,0.8,"shiny crust, malty sweetness"
+bagels,flour,all-purpose,yes,0,0,0,0,,no,0,
+bagels,flour,bread flour,no,0,0,1,0,,no,0.8,chewier bite
+bagels,kneading,knead briefly,yes,0,0,0,0,,no,0,
+bagels,kneading,knead until smooth and stretchy,no,10,10,0,1,,no,0.6,"tighter, chewier crumb"
+chicken-tikka-masala,chicken cut,breast,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,chicken cut,thighs,no,0,0,0,0,,no,0.7,juicier meat that stays tender
+chicken-tikka-masala,marinade,store-bought tikka paste,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,marinade,"yogurt and spices, 30 minutes",no,10,40,2,0,,no,0.8,"tangy, deeper spice in the meat"
+chicken-tikka-masala,marinade,"yogurt and spices, overnight",no,10,720,2,0,,yes,1.2,"tender meat, spice all the way through"
+chicken-tikka-masala,chicken cooking,simmered in the sauce,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,chicken cooking,"char hot, under broiler or in hot pan",no,10,15,0,1,,no,1,"smoky charred edges, not pale"
+chicken-tikka-masala,spices,stirred in with the tomato,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,spices,bloom whole spices in butter,no,3,3,0,0,,no,0.5,"rounder, toastier spice"
+chicken-tikka-masala,sauce base,canned tomato sauce,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,sauce base,"onion and tomato base, cooked down and blended",no,15,25,1,0,blender,no,0.8,"smoother, sweeter, more body"
+chicken-tikka-masala,finish,cream only,yes,0,0,0,0,,no,0,
+chicken-tikka-masala,finish,kasoori methi and butter at the end,no,1,1,3,0,,no,0.5,"restaurant aroma, richer sauce"
+crepes,batter mixing,"stirred with a fork, a few lumps",yes,0,0,0,0,,no,0,
+crepes,batter mixing,blended smooth,no,2,2,0,0,blender,no,0.4,"no lumps, even thin crepes"
+crepes,batter rest,no rest,yes,0,0,0,0,,no,0,
+crepes,batter rest,rest 1 hour,no,0,60,0,0,,no,0.8,"tender, easier to flip, fewer tears"
+crepes,batter rest,rest overnight,no,0,720,0,0,,yes,1,"most tender, no bubbles or tears"
+crepes,liquid,milk,yes,0,0,0,0,,no,0,
+crepes,liquid,milk and water,no,0,0,0,0,,no,0.4,"thinner, lacier edges"
+crepes,fat in batter,oil,yes,0,0,0,0,,no,0,
+crepes,fat in batter,browned butter,no,5,5,1,0,,no,0.7,"nutty, richer flavor"
+crepes,pan grease,cooking spray,yes,0,0,0,0,,no,0,
+crepes,pan grease,butter brushed on,no,1,1,0,0,,no,0.5,"golden lacy edges, buttery taste"
+crepes,pan grease,oil on half a potato,no,1,1,0,0,,no,0.3,"thin even film, no pooling"
+crepes,pan technique,"thick pour, medium heat",yes,0,0,0,0,,no,0,
+crepes,pan technique,"hot pan, swirl thin, first one a test",no,3,3,0,1,,no,1,"paper thin, even brown, no gummy middle"
+omelette,heat and technique,cooked until set,yes,0,0,0,0,,no,0,
+omelette,heat and technique,"high heat, stir and pull, stop while soft",no,3,3,0,1,,no,1.5,"soft creamy center, not rubbery"
+omelette,eggs,beaten with a fork,yes,0,0,0,0,,no,0,
+omelette,eggs,beaten very smooth and salted ahead,no,2,10,0,0,,no,0.5,"even color, more tender eggs"
+omelette,fat,oil or spray,yes,0,0,0,0,,no,0,
+omelette,fat,butter,no,0,0,0.3,0,,no,0.6,richer taste
+omelette,pan,whatever pan is handy,yes,0,0,0,0,,no,0,
+omelette,pan,small nonstick pan,no,0,0,0,0,8-inch nonstick pan,no,0.4,"thicker, neater omelette that slides out"
+omelette,finish,browned and folded flat,yes,0,0,0,0,,no,0,
+omelette,finish,"rolled, no browning, butter on top",no,2,2,0.3,1,,no,0.7,"pale, glossy, tender outside"
+omelette,herbs,plain,yes,0,0,0,0,,no,0,
+omelette,herbs,fresh fines herbes in the eggs,no,3,3,2,0,,no,0.5,"fresh, light herb flavor"
+samosa,pastry,store-bought wrappers,yes,0,0,0,0,,no,0,
+samosa,pastry,"homemade oil dough, rested 30 min",no,20,50,0,1,,no,1.2,"flaky, blistered crust, not papery"
+samosa,pastry,"homemade ghee dough, rested 30 min",no,20,50,3,1,,no,1.5,"richer, crisper, more flaky crust"
+samosa,filling spices,curry powder,yes,0,0,0,0,,no,0,
+samosa,filling spices,"toasted whole spices, ginger and chile",no,8,8,1,0,,no,1,"brighter, layered spice"
+samosa,filling extras,potato and peas only,yes,0,0,0,0,,no,0,
+samosa,filling extras,cashews and raisins,no,3,3,3,0,,no,0.4,sweet and crunchy bites
+samosa,potatoes,"peeled, boiled, mashed",yes,0,0,0,0,,no,0,
+samosa,potatoes,"boiled whole, cooled, crumbled",no,5,40,0,0,,no,0.5,"fluffy filling, not gluey"
+samosa,frying,fried hot until brown,yes,0,0,0,0,,no,0,
+samosa,frying,"low then medium heat, slow fry",no,10,10,0,1,,no,1,"crisp through, no raw dough"
+tacos-al-pastor,chile base,chili powder and achiote paste,yes,0,0,0,0,,no,0,
+tacos-al-pastor,chile base,"dried guajillo and ancho, blended",no,20,35,4,1,blender,no,1.3,"deep, fruity chile, not dusty"
+tacos-al-pastor,pork cut,pork loin,yes,0,0,0,0,,no,0,
+tacos-al-pastor,pork cut,"pork shoulder, sliced thin",no,5,5,0,0,,no,0.6,"juicier, more fat and flavor"
+tacos-al-pastor,marinade time,30 minutes,yes,0,0,0,0,,no,0,
+tacos-al-pastor,marinade time,overnight,no,0,720,0,0,,yes,0.5,flavor goes deeper into the pork
+tacos-al-pastor,cooking method,skillet,yes,0,0,0,0,,no,0,
+tacos-al-pastor,cooking method,char under broiler or on grill,no,15,20,0,0,broiler or grill,no,0.8,"charred edges, closer to street tacos"
+tacos-al-pastor,cooking method,"skewer stack, grill-roasted, shaved",no,30,150,2,2,grill and skewers,no,1.2,crisp shaved edges like a spit
+tacos-al-pastor,pineapple,raw diced on top,yes,0,0,0,0,,no,0,
+tacos-al-pastor,pineapple,seared with marinade,no,5,8,0,0,,no,0.5,"caramelized, sweeter, smoky"
+tacos-al-pastor,tortillas,"store-bought, warmed in microwave",yes,0,0,0,0,,no,0,
+tacos-al-pastor,tortillas,"corn tortillas, charred on a dry pan",no,3,3,0,0,,no,0.5,"toasty corn flavor, better chew"
+tempura,batter liquid,room-temp tap water,yes,0,0,0,0,,no,0,
+tempura,batter liquid,iced water,no,1,1,0,0,,no,0.7,"lighter, crisper coating"
+tempura,batter liquid,seltzer and ice,no,1,1,1,0,,no,1.2,"airy, shatter-crisp coating"
+tempura,mixing,stirred until smooth,yes,0,0,0,0,,no,0,
+tempura,mixing,"barely mixed, lumps left",no,0,0,0,1,,no,1.2,"thin, lacy coating, not doughy"
+tempura,dredge,none,yes,0,0,0,0,,no,0,
+tempura,dredge,dry dredge in flour or cornstarch,no,3,3,0,0,,no,0.6,"batter clings, fewer bare spots"
+tempura,egg in batter,none,yes,0,0,0,0,,no,0,
+tempura,egg in batter,egg in the batter,no,1,1,0.5,0,,no,0.3,richer color and flavor
+tempura,oil heat,by eye,yes,0,0,0,0,,no,0,
+tempura,oil heat,"thermometer, hold 340 to 350F",no,2,2,0,1,frying thermometer,no,1.2,"crisp, not greasy or pale"
+banh-mi,bread,soft sandwich roll,yes,0,0,0,0,,no,0,
+banh-mi,bread,"crisp baguette, re-crisped in the oven",no,3,8,2,0,,no,0.9,"crackly crust, light inside"
+banh-mi,protein,plain deli meat,yes,0,0,0,0,,no,0,
+banh-mi,protein,"rotisserie chicken, crisped in its fat",no,5,10,3,0,,no,0.4,"warm, savory chicken"
+banh-mi,protein,marinated roast or grilled chicken or pork,no,20,60,5,1,,no,1.2,"juicy, caramelized, garlicky meat"
+banh-mi,pate,none,yes,0,0,0,0,,no,0,
+banh-mi,pate,liver pate,no,0,0,4,0,,no,0.8,"rich, savory depth"
+banh-mi,pickles,none,yes,0,0,0,0,,no,0,
+banh-mi,pickles,quick-pickled carrot and daikon,no,10,40,2,0,,no,1,sweet-sour crunch that cuts the richness
+banh-mi,fresh finish,none,yes,0,0,0,0,,no,0,
+banh-mi,fresh finish,"cilantro, cucumber, sliced chile",no,5,5,2,0,,no,0.6,fresh herb bite and heat
+barbecue-ribs,cut,baby back ribs,yes,0,0,0,0,,no,0,
+barbecue-ribs,cut,"St. Louis or spare ribs, trimmed",no,10,10,3,1,,no,0.5,"meatier, fattier, more flavor"
+barbecue-ribs,membrane,left on,yes,0,0,0,0,,no,0,
+barbecue-ribs,membrane,peeled off the back,no,3,3,0,0,,no,0.5,"tender bite, rub reaches the meat"
+barbecue-ribs,rub,none,yes,0,0,0,0,,no,0,
+barbecue-ribs,rub,dry rub applied the night before,no,5,720,2,0,,yes,0.8,"seasoned through, better crust"
+barbecue-ribs,cooking,"oven, foiled",yes,0,0,0,0,,no,0,
+barbecue-ribs,cooking,indirect grill at 325F,no,20,30,2,1,grill,no,1,"real fire flavor, firmer bite"
+barbecue-ribs,cooking,smoker at 225 to 270F,no,40,120,10,2,smoker,no,1.8,"smoke ring, deep smoky flavor"
+barbecue-ribs,wrapping,foil from the start,yes,0,0,0,0,,no,0,
+barbecue-ribs,wrapping,unwrapped the whole way,no,0,0,0,1,,no,0.9,"firm, dark bark"
+barbecue-ribs,wrapping,"wrapped late, after the bark sets",no,5,5,0,1,,no,1,bark plus extra tenderness
+barbecue-ribs,doneness,timer,yes,0,0,0,0,,no,0,
+barbecue-ribs,doneness,bend test or probe for tenderness,no,2,2,0,1,,no,0.6,tender but not mushy
+french-toast,bread,sliced sandwich bread,yes,0,0,0,0,,no,0,
+french-toast,bread,thick-cut brioche or challah,no,0,0,3,0,,no,1.3,"custardy middle, not soggy"
+french-toast,bread prep,used fresh,yes,0,0,0,0,,no,0,
+french-toast,bread prep,dried in a low oven first,no,2,12,0,0,,no,0.5,soaks up custard without falling apart
+french-toast,custard,eggs and milk,yes,0,0,0,0,,no,0,
+french-toast,custard,"add vanilla, sugar and a pinch of salt",no,1,1,0.5,0,,no,0.5,"sweeter, rounder flavor"
+french-toast,custard,"eggs, half-and-half or cream, vanilla",no,1,1,2,0,,no,0.7,"richer, silkier custard"
+french-toast,soak,quick dunk,yes,0,0,0,0,,no,0,
+french-toast,soak,soaked until custard reaches the middle,no,3,5,0,0,,no,0.6,creamy all the way through
+french-toast,cooking,high heat,yes,0,0,0,0,,no,0,
+french-toast,cooking,"medium heat in butter, in batches",no,5,8,1,1,,no,0.8,"even golden crust, set center"
+french-toast,topping,bottled syrup,yes,0,0,0,0,,no,0,
+french-toast,topping,quick berry sauce,no,8,10,4,0,,no,0.5,fresh fruit tang against the rich toast
+new-york-style-pizza,dough fat,olive oil,yes,0,0,0,0,,no,0,
+new-york-style-pizza,dough fat,lard or shortening,no,0,0,1,0,,no,0.3,"tender, crisp crust"
+new-york-style-pizza,rise,"1 hour, warm",yes,0,0,0,0,,no,0,
+new-york-style-pizza,rise,overnight in the fridge,no,5,720,0,0,,yes,1.2,"more flavor, chewier crust"
+new-york-style-pizza,rise,2 to 3 days in the fridge,no,5,3600,0,1,,yes,1.5,"deeper flavor, blistered crust"
+new-york-style-pizza,cheese,pre-shredded mozzarella,yes,0,0,0,0,,no,0,
+new-york-style-pizza,cheese,"block low-moisture mozzarella, shredded",no,3,3,2,0,,no,0.5,"melts smoother, browns better"
+new-york-style-pizza,cheese,mozzarella plus parmigiano,no,5,5,5,0,,no,0.7,"saltier, nuttier, more browning"
+new-york-style-pizza,baking surface,baking sheet at 450F,yes,0,0,0,0,,no,0,
+new-york-style-pizza,baking surface,preheated stone or steel at 500F,no,2,45,0,0,pizza stone or steel,no,1.3,"crisp bottom, leopard spots"
+new-york-style-pizza,sauce,jarred sauce,yes,0,0,0,0,,no,0,
+new-york-style-pizza,sauce,"crushed tomatoes, salt and olive oil, uncooked",no,2,2,0,0,,no,0.5,"fresher, brighter tomato"
+new-york-style-pizza,flour,all-purpose,yes,0,0,0,0,,no,0,
+new-york-style-pizza,flour,bread flour,no,0,0,1,0,,no,0.5,"chewier, foldable crust"
+spring-rolls,filling prep,cooked and rolled warm,yes,0,0,0,0,,no,0,
+spring-rolls,filling prep,"cooked dry, cooled completely",no,5,30,0,0,,no,1,"crisper wrapper, no soggy centre"
+spring-rolls,mushrooms,none,yes,0,0,0,0,,no,0,
+spring-rolls,mushrooms,"dried shiitake, soaked",no,5,30,3,0,,no,0.8,"deeper savory, meaty filling"
+spring-rolls,protein,ground pork,yes,0,0,0,0,,no,0,
+spring-rolls,protein,hand-shredded pork,no,10,25,1,0,,no,0.5,"real strands, not crumbs"
+spring-rolls,protein,chopped shrimp,no,5,5,5,0,,no,0.5,sweet seafood bite
+spring-rolls,wrapping,"loose, fat rolls",yes,0,0,0,0,,no,0,
+spring-rolls,wrapping,"tight rolls, sealed with flour paste",no,5,5,0,1,,no,0.7,"stay shut, no oil inside"
+spring-rolls,frying,deep fry by eye,yes,0,0,0,0,,no,0,
+spring-rolls,frying,fry at 350F with a thermometer,no,5,5,0,0,thermometer,no,0.8,"golden and crisp, not greasy"
+spring-rolls,frying,"fry twice, rest between",no,10,15,0,1,thermometer,no,1.2,shatter-crisp shell that stays crisp
+waffles,liquid,milk,yes,0,0,0,0,,no,0,
+waffles,liquid,buttermilk,no,0,0,1,0,,no,0.7,"light tang, tender inside"
+waffles,fat,vegetable oil,yes,0,0,0,0,,no,0,
+waffles,fat,melted butter,no,2,2,1,0,,no,0.6,buttery taste
+waffles,fat,browned butter,no,7,7,1,0,,no,0.9,"nutty, toasty flavor"
+waffles,lift,baking powder only,yes,0,0,0,0,,no,0,
+waffles,lift,whipped egg whites folded in,no,8,8,0,1,,no,1.2,"much lighter, airy inside"
+waffles,crisp,all flour,yes,0,0,0,0,,no,0,
+waffles,crisp,cornstarch for part of the flour,no,1,1,0,0,,no,0.8,crisp shell that stays crisp
+waffles,rest,no rest,yes,0,0,0,0,,no,0,
+waffles,rest,rest batter 1 hour,no,0,60,0,0,,no,0.5,"softer, more even crumb"
+waffles,rest,rest overnight in fridge,no,0,720,0,0,,yes,0.8,"airy inside, deeper flavor"
+waffles,iron,cook as soon as it beeps,yes,0,0,0,0,,no,0,
+waffles,iron,"preheat fully, keep the lid shut",no,3,5,0,0,,no,0.5,"even browning, less sticking"
+boeuf-bourguignon,browning,"browned lightly, crowded",yes,0,0,0,0,,no,0,
+boeuf-bourguignon,browning,brown dry beef hard in batches,no,15,15,0,0,,no,1,"dark, beefy base"
+boeuf-bourguignon,pork,none,yes,0,0,0,0,,no,0,
+boeuf-bourguignon,pork,"bacon or pork lardons, rendered",no,8,10,4,0,,no,0.8,"smoky, savory depth"
+boeuf-bourguignon,marinade,none,yes,0,0,0,0,,no,0,
+boeuf-bourguignon,marinade,"red wine marinade, 12 to 24 hours",no,5,720,0,0,,yes,0.5,wine flavor goes deeper into beef
+boeuf-bourguignon,braise,simmer on the stovetop,yes,0,0,0,0,,no,0,
+boeuf-bourguignon,braise,"oven braise, low and slow",no,0,60,0,0,,no,0.8,"more tender, less scorching"
+boeuf-bourguignon,garnish,mushrooms and onions stewed in the pot,yes,0,0,0,0,,no,0,
+boeuf-bourguignon,garnish,pearl onions and mushrooms cooked separately,no,25,25,4,0,,no,1,"browned, distinct veg, not mush"
+boeuf-bourguignon,sauce,served as it comes,yes,0,0,0,0,,no,0,
+boeuf-bourguignon,sauce,"skim, reduce and finish with butter",no,10,15,1,1,,no,0.7,"glossy, rich sauce, not greasy"
+couscous,grain,steeped in hot water,yes,0,0,0,0,,no,0,
+couscous,grain,steeped in hot stock,no,0,0,1,0,,no,0.5,"savory grains, not bland"
+couscous,grain,"steamed over the stew, fluffed with butter",no,15,30,2,1,steamer or colander,no,1.3,"light, separate grains with stew aroma"
+couscous,spice,ground spices stirred in,yes,0,0,0,0,,no,0,
+couscous,spice,"saffron, chiles and spices bloomed in oil",no,2,2,3,0,,no,0.5,"warmer, rounder spice"
+couscous,spice,"toast whole spices, grind ras el hanout",no,8,8,4,1,spice grinder,no,1,"fragrant, layered spice"
+couscous,meat,none,yes,0,0,0,0,,no,0,
+couscous,meat,"bone-in veal or lamb, browned",no,15,90,10,0,,no,1,"rich broth, tender meat"
+couscous,vegetables,all in at once,yes,0,0,0,0,,no,0,
+couscous,vegetables,added in stages by cooking time,no,3,3,0,0,,no,0.6,each vegetable holds its shape
+couscous,finish,none,yes,0,0,0,0,,no,0,
+couscous,finish,preserved lemon and fresh herbs,no,5,5,3,0,,no,0.6,"bright, salty lift"
+falafel,chickpeas,"canned, drained",yes,0,0,0,0,,no,0,
+falafel,chickpeas,"dried, soaked overnight, raw",no,2,720,0,0,food processor,yes,1.6,"fluffy and crumbly, not pasty"
+falafel,herbs,dried herbs,yes,0,0,0,0,,no,0,
+falafel,herbs,big handfuls of fresh parsley and cilantro,no,5,5,4,0,,no,0.9,"green, fresh inside"
+falafel,spice,ground cumin as is,yes,0,0,0,0,,no,0,
+falafel,spice,toast and grind whole cumin and coriander,no,5,5,1,0,spice grinder,no,0.5,"fuller, nuttier spice"
+falafel,leavening,none,yes,0,0,0,0,,no,0,
+falafel,leavening,baking powder folded in,no,1,30,0,0,,no,0.6,"lighter, airier inside"
+falafel,cooking,baked on a tray,yes,0,0,0,0,,no,0,
+falafel,cooking,shallow fry,no,10,10,2,0,,no,0.6,crunchier shell
+falafel,cooking,deep fry at 350F,no,15,15,4,1,thermometer,no,1,"deep brown, crisp shell, moist inside"
+falafel,coating,none,yes,0,0,0,0,,no,0,
+falafel,coating,sesame seeds pressed on,no,3,3,1,0,,no,0.3,nutty crunch
+gyros,meat,chicken breast,yes,0,0,0,0,,no,0,
+gyros,meat,chicken thigh,no,0,0,1,0,,no,0.7,"juicier, more flavorful meat"
+gyros,marinade,salt and oil only,yes,0,0,0,0,,no,0,
+gyros,marinade,"acid marinade, 1 hour",no,5,65,2,0,,no,1,"tangy, tender, seasoned through"
+gyros,marinade,"acid marinade, overnight",no,5,725,2,0,,yes,1.4,"deeper flavor, very tender"
+gyros,cooking,hot pan saute,yes,0,0,0,0,,no,0,
+gyros,cooking,"hot grill or cast iron, charred",no,10,10,0,0,grill or cast iron pan,no,0.7,"charred edges, smoky bits"
+gyros,cooking,"stacked, baked, shaved like a shop",no,25,60,0,1,,no,1,thin shop-style shavings
+gyros,tzatziki,jarred tzatziki,yes,0,0,0,0,,no,0,
+gyros,tzatziki,"homemade, squeezed cucumber",no,10,25,2,0,,no,0.8,"thick, garlicky, fresh"
+gyros,pita,straight from the bag,yes,0,0,0,0,,no,0,
+gyros,pita,warmed and oiled in a dry pan,no,3,3,0,0,,no,0.4,"soft, warm, slightly toasty"
+gyros,toppings,none,yes,0,0,0,0,,no,0,
+gyros,toppings,"tomato, onion, tucked-in fries",no,10,15,3,0,,no,0.4,classic gyro-shop bite
+neapolitan-pizza,fermentation,"same day, 2 hours",yes,0,0,0,0,,no,0,
+neapolitan-pizza,fermentation,"overnight, cold",no,2,1320,0,0,,yes,1.2,"airy, chewy crust, better flavor"
+neapolitan-pizza,fermentation,"2 to 3 days, cold",no,2,3900,0,1,,yes,1.5,"blistered, complex, easy-to-digest crust"
+neapolitan-pizza,oven,"sheet pan, 450F",yes,0,0,0,0,,no,0,
+neapolitan-pizza,oven,"preheated stone or steel, 500F",no,2,45,0,0,pizza stone or baking steel,no,0.8,"crisper, browned bottom"
+neapolitan-pizza,oven,two steels under the broiler,no,5,60,0,1,two baking steels,no,1.1,"leopard spots, puffy rim"
+neapolitan-pizza,oven,wood-fired or pizza oven,no,10,45,3,2,pizza oven,no,1.3,"real char, 90 second bake"
+neapolitan-pizza,cheese,shredded low-moisture mozzarella,yes,0,0,0,0,,no,0,
+neapolitan-pizza,cheese,"fresh mozzarella, torn and drained",no,5,30,3,0,,no,0.6,"milky, melty pools"
+neapolitan-pizza,sauce,cooked canned sauce,yes,0,0,0,0,,no,0,
+neapolitan-pizza,sauce,"raw crushed tomatoes, salt only",no,3,3,3,0,,no,0.4,"brighter, fresher tomato"
+neapolitan-pizza,shaping,rolled with a pin,yes,0,0,0,0,,no,0,
+neapolitan-pizza,shaping,"hand-stretched, rim left alone",no,5,5,0,1,,no,0.4,airy puffed edge
+neapolitan-pizza,flour,all-purpose flour,yes,0,0,0,0,,no,0,
+neapolitan-pizza,flour,00 pizza flour,no,0,0,3,0,,no,0.4,"softer, more tender chew"
+pulled-pork,method,slow cooker,yes,0,0,0,0,,no,0,
+pulled-pork,method,"slow oven roast, uncovered",no,10,60,0,0,,no,0.8,browned crust on the outside
+pulled-pork,method,smoked at 225F,no,45,360,8,2,smoker or grill with wood,yes,1.8,real smoke flavor and bark
+pulled-pork,rub,salt only,yes,0,0,0,0,,no,0,
+pulled-pork,rub,homemade dry rub,no,10,70,3,0,,no,0.7,"spiced, savory crust"
+pulled-pork,rub,dry rub overnight,no,10,730,3,0,,yes,1,seasoned deep into the meat
+pulled-pork,finish,bottled sauce stirred in,yes,0,0,0,0,,no,0,
+pulled-pork,finish,"vinegar mop or sauce, tossed",no,5,5,2,0,,no,0.6,"tangy, cuts the richness"
+pulled-pork,crisp,shred as is,yes,0,0,0,0,,no,0,
+pulled-pork,crisp,broil shreds on a sheet pan,no,10,10,0,0,,no,0.5,crispy edges mixed in
+pulled-pork,rest,shred right away,yes,0,0,0,0,,no,0,
+pulled-pork,rest,"rest 30 to 60 minutes, wrapped",no,0,45,0,0,,no,0.4,juicier shreds
+pulled-pork,cut,boneless shoulder,yes,0,0,0,0,,no,0,
+pulled-pork,cut,"bone-in shoulder, fat cap on",no,0,60,0,0,,no,0.4,"richer, moister meat"
+shish-kebab,meat,stew-cut lamb as is,yes,0,0,0,0,,no,0,
+shish-kebab,meat,"boneless leg, trimmed and cubed even",no,10,10,4,0,,no,0.8,"tender, even cooking, no gristle"
+shish-kebab,marinade,"oil, salt, pepper, 30 min",yes,0,0,0,0,,no,0,
+shish-kebab,marinade,yogurt and lemon marinade,no,5,65,3,0,,no,1,"tender, tangy, juicy"
+shish-kebab,marinade,yogurt and pepper paste marinade,no,8,480,6,0,,yes,1.4,"deep, spicy, Turkish flavor"
+shish-kebab,skewer extras,meat only,yes,0,0,0,0,,no,0,
+shish-kebab,skewer extras,alternate with peppers and onion,no,8,8,3,0,,no,0.4,sweet charred veg between bites
+shish-kebab,cooking method,oven broiler,yes,0,0,0,0,,no,0,
+shish-kebab,cooking method,charcoal or hot grill,no,15,20,4,0,grill,no,1,"smoky char, juicy middle"
+shish-kebab,fat,lean cubes,yes,0,0,0,0,,no,0,
+shish-kebab,fat,tuck lamb fat between cubes,no,5,5,2,0,,no,0.5,"richer, baste-as-it-cooks"
+shish-kebab,rest,serve right off,yes,0,0,0,0,,no,0,
+shish-kebab,rest,rest 5 minutes under foil,no,0,5,0,0,,no,0.3,juicier slices
+spaghetti-and-meatballs,meat,ground beef only,yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,meat,beef and pork,no,0,0,3,0,,no,0.7,"softer, richer meatballs"
+spaghetti-and-meatballs,binder,dry breadcrumbs and egg,yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,binder,bread soaked in milk,no,3,10,0,0,,no,0.7,"tender, not rubbery"
+spaghetti-and-meatballs,cooking,dropped raw into the sauce,yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,cooking,"roasted on a sheet pan, then simmered",no,8,25,0,0,,no,0.7,"browned outside, easy cleanup"
+spaghetti-and-meatballs,cooking,"seared in a pan, then simmered",no,20,30,0,0,,no,1,deep browned crust
+spaghetti-and-meatballs,sauce,jarred sauce,yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,sauce,quick sauce from canned tomatoes,no,15,45,2,0,,no,1,"fresher, brighter sauce"
+spaghetti-and-meatballs,sauce,sauce built on the browned bits,no,15,40,2,0,,no,1.4,"meaty, layered sauce"
+spaghetti-and-meatballs,stuffing,none,yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,stuffing,mozzarella cube in each center,no,5,5,3,0,,no,0.3,molten cheese surprise
+spaghetti-and-meatballs,pasta,"drained, sauce on top",yes,0,0,0,0,,no,0,
+spaghetti-and-meatballs,pasta,finished in the sauce with pasta water,no,3,3,0,0,,no,0.5,sauce clings to the noodles
