@@ -1,6 +1,6 @@
 # Recipedia: notes for coding agents
 
-Read README.md first, then pipeline/README.md before any data work. CHANGELOG.md is the detailed record of what each version did.
+Read HANDOFF.md first, in full: what Recipedia is, hosting, services, decisions and the backlog. Then README.md, and pipeline/README.md before any data work. CHANGELOG.md is the detailed record of what each version did.
 
 ## Hard rules
 
