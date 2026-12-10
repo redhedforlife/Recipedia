@@ -65,8 +65,8 @@ def main():
     a = ap.parse_args()
     with open(a.src, encoding='utf-8') as f:
         d = json.load(f)
-    expected = ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H']
-    if list(d) not in (expected, expected[:-1]):  # H (dish histories) arrived in v45
+    expected = ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H', 'W']
+    if list(d) not in (expected, expected[:-1], expected[:-2]):  # H (dish histories) arrived in v45, W (Worth it) in v48
         raise SystemExit(f'unexpected keys {list(d)}; update export/build for the new shape')
     os.makedirs(a.dst, exist_ok=True)
     P = lambda *p: os.path.join(a.dst, *p)
@@ -128,6 +128,20 @@ def main():
         write_csv(P('dish-history.csv'), ['dish_id', 'dish', 'year', 'when', 'confidence', 'parents', 'story'],
                   [[D[di][0], D[di][1], year, when, ['high', 'medium', 'low'][conf], join([D[p][0] for p in ps]), story]
                    for di, year, when, conf, ps, story in d['H']])
+    if d.get('W'):  # v48: Worth it, cost against payoff
+        names = {x[0]: x[1] for x in D}
+        num = lambda v: str(int(v)) if float(v) == int(v) else repr(float(v))
+        write_csv(P('worth-floors.csv'), ['dish_id', 'dish', 'floor', 'stove_min', 'total_min', 'money_usd', 'shortcut'],
+                  [[did, names[did], num(e['f']), e['b'][0], e['b'][1], num(e['b'][2]), e['s']] for did, e in d['W'].items()])
+        up = []
+        for did, e in d['W'].items():
+            for axis, opts in e['a']:
+                for k, (o, st, tt, mo, sk, gear, plan, pay, what) in enumerate(opts):
+                    up.append([did, axis, o, 'no' if k else 'yes', st, tt, num(mo), sk, gear, 'yes' if plan else 'no', num(pay), what])
+        write_csv(P('upgrades.csv'), ['dish_id', 'axis', 'option', 'is_shortcut', 'stove_min', 'total_min', 'money_usd',
+                                      'skill', 'gear', 'needs_plan', 'payoff', 'what_changes'], up)
+        write_csv(P('worth-recipes.csv'), ['dish_id', 'url', 'picks'],
+                  [[did, u, join(p)] for did, e in d['W'].items() for u, p in e['r'].items()])
     with open(P('profile-vocab.json'), 'w', encoding='utf-8') as f:
         json.dump({k: sorted(v) for k, v in vocab.items()}, f, ensure_ascii=False, indent=1)
         f.write('\n')

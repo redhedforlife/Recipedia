@@ -1,0 +1,73 @@
+dish_id,url,picks
+chili-con-carne,https://www.homesicktexan.com/more-precise-texas-chili-recipe/,"cubed chuck; toasted dried chiles, blended; brown hard in batches; bloom spices in the fat; masa harina at the end"
+chili-con-carne,https://smittenkitchen.com/2010/09/beef-chili-sour-cream-and-cheddar-biscuits/,bloom spices in the fat
+chili-con-carne,https://www.foodnetwork.com/recipes/ree-drummond/simple-perfect-chili-recipe-2107099,masa harina at the end
+chili-con-carne,https://www.foodnetwork.com/recipes/emeril-lagasse/emerils-chili-3645805,cubed chuck; masa harina at the end
+spaghetti-carbonara,https://www.recipetineats.com/carbonara/,guanciale; freshly grated parmigiano; extra yolks; off the heat with pasta water
+spaghetti-carbonara,https://www.saveur.com/article/Recipes/Spaghetti-alla-Carbonara,pancetta; freshly grated pecorino
+spaghetti-carbonara,https://www.countrylife.co.uk/food-drink/recipes/if-your-boyfriend-makes-carbonara-with-pancetta-or-bacon-break-up-tom-parker-bowles-on-how-to-make-a-classic-carbonara,guanciale; freshly grated pecorino; extra yolks; off the heat with pasta water; toasted cracked pepper
+spaghetti-carbonara,https://www.pastagrammar.com/amp/the-original-carbonara-recipe,pancetta; freshly grated parmigiano; off the heat with pasta water
+ramen,https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/,pressure-cooker pork broth; homemade soy tare
+ramen,https://norecipes.com/tonkotsu-ramen-recipe/,pressure-cooker pork broth; homemade soy tare; black garlic or scallion oil
+ramen,https://splendidtable.org/recipes/tonkotsu-ramen,"pork bone broth, 12 hours; homemade soy tare"
+ramen,https://pen-online.com/food/recipe-for-traditional-tonkotsu-ramen-by-brian-macduckston/,homemade soy tare
+fried-rice,https://thewoksoflife.com/classic-pork-fried-rice/,"day-old chilled rice; small batches, very hot; store-bought char siu; soy, Shaoxing and white pepper; scallion and garlic"
+fried-rice,https://www.bostonglobe.com/2022/03/08/lifestyle/recipe-stir-fry-kenjis-egg-fried-rice-with-pork-shrimp-seasoning-called-mix,"small batches, very hot; shrimp; a seasoning mix with MSG; scallion and garlic"
+fried-rice,https://www.marionskitchen.com/?p=17699,"day-old chilled rice; store-bought char siu; thin omelet, cut and folded in; soy, Shaoxing and white pepper; scallion and garlic"
+pad-thai,https://www.recipetineats.com/chicken-pad-thai/,"tamarind, fish sauce and sugar; soaked, not boiled; bean sprouts and garlic chives too"
+pad-thai,https://hot-thai-kitchen.com/best-pad-thai,"tamarind, fish sauce and sugar; caramelized palm sugar; soaked, not boiled; dried shrimp and sweet radish; two small batches, hot pan; bean sprouts and garlic chives too"
+pad-thai,https://www.joshuaweissman.com/recipes/best-pad-thai-recipe,"tamarind, fish sauce and sugar; palm sugar; dried shrimp and sweet radish; bean sprouts and garlic chives too"
+lasagna,https://leitesculinaria.com/83476/recipes-bolognese-lasagna.html,"slow ragù, 3 hours; béchamel; homemade egg pasta; freshly grated parmigiano"
+lasagna,https://www.foodnetwork.com/recipes/lasagne-with-bolognese-sauce-lasagne-alla-bolognese-2010509.amp,"slow ragù, 3 hours; pork and pancetta too; béchamel; freshly grated parmigiano"
+lasagna,https://www.foodnetwork.com/recipes/lasagna-with-bolognese-meat-sauce-recipe-1926395.amp,"slow ragù, 3 hours; béchamel; fresh sheets, parboiled; freshly grated parmigiano"
+lasagna,https://food52.com/recipes/34865-lasagne-alla-bolognese,"quick meat sauce, 45 minutes; béchamel; freshly grated parmigiano"
+butter-chicken,https://www.indianhealthyrecipes.com/butter-chicken/,"tomato, butter and spice sauce from scratch; yogurt and spice, overnight; kasuri methi and a knob of butter; blended and strained"
+butter-chicken,https://www.npr.org/sections/goatsandsoda/2024/03/01/1234793757/butter-chicken-origins-india-madhur-jaffrey-recipe,"tomato, butter and spice sauce from scratch"
+butter-chicken,https://www.greatbritishchefs.com/recipes/murgh-makhni,"tomato, butter and spice sauce from scratch; boneless thighs; yogurt and spice, 30 minutes; broiled or grilled first; kasuri methi and a knob of butter; blended and strained"
+butter-chicken,https://www.americastestkitchen.com/cooksillustrated/recipes/11519-indian-butter-chicken-murgh-makhani,"tomato, butter and spice sauce from scratch; boneless thighs; yogurt and spice, 30 minutes; broiled or grilled first"
+mac-and-cheese,https://smittenkitchen.com/2006/10/easiest-baked-mac-and-cheese/,"block sharp cheddar, grated; mustard powder and cayenne; baked under buttered crumbs"
+mac-and-cheese,https://www.babi.sh/recipes/macandcheese,roux béchamel; cheddar plus gruyère; baked under buttered crumbs
+mac-and-cheese,https://www.foodnetwork.com/recipes/alton-brown/baked-macaroni-and-cheese-recipe/,"roux béchamel; block sharp cheddar, grated; mustard powder and cayenne; baked under buttered crumbs; pulled just before al dente"
+bolognese,https://leitesculinaria.com/84057/recipes-marcella-hazan-bolognese-sauce.html,"beef and pork; carrot, celery and onion, cooked slowly; milk simmered in before the tomato; dry white wine; 3 hours or more"
+bolognese,https://lidiasitaly.com/recipes/traditional-bolognese-sauce/,"beef, pork and pancetta; carrot, celery and onion, cooked slowly; brown the meat well; dry white wine; 3 hours or more"
+bolognese,https://www.giallozafferano.com/recipes/bolognese-sauce.html,"carrot, celery and onion, cooked slowly; dry white wine; 3 hours or more"
+bolognese,https://www.saveur.com/article/Recipes/Classic-Ragu-alla-Bolognese,"carrot, celery and onion, cooked slowly; milk simmered in before the tomato; dry white wine"
+chow-mein,https://recipetineats.com/chicken-chow-mein,"oyster, soy, dark soy and sesame; velveted chicken; bean sprouts and scallions, added last"
+chow-mein,https://thewoksoflife.com/vegetable-chow-mein/,"boiled, drained and dried well; crisp pan-fried noodle cake; oyster, soy, dark soy and sesame; hot wok in batches; bean sprouts and scallions, added last"
+chow-mein,https://madewithlau.com/recipes/cantonese-chow-mein,"steamed, then dried; crisp pan-fried noodle cake; oyster, soy, dark soy and sesame; hot wok in batches; bean sprouts and scallions, added last"
+kung-pao-chicken,https://leitesculinaria.com/5441/recipes-kung-pao-chicken-with-peanuts.html,"whole peppercorns, toasted; whole dried chiles fried in oil; black vinegar, soy and sugar sauce; thighs marinated in soy and starch; raw peanuts, fried; hot wok, fast"
+kung-pao-chicken,https://www.washingtonpost.com/recipes/kung-pao-chicken/,"ground sichuan pepper; whole dried chiles fried in oil; black vinegar, soy and sugar sauce; thighs marinated in soy and starch; hot wok, fast"
+kung-pao-chicken,https://www.madewithlau.com/recipes/kung-pao-chicken,"whole dried chiles fried in oil; black vinegar, soy and sugar sauce; thighs marinated in soy and starch; hot wok, fast"
+kung-pao-chicken,https://omnivorescookbook.com/easy-kung-pao-chicken/,"black vinegar, soy and sugar sauce"
+roast-chicken,https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592,"high heat, 425 to 450F; butter, some under the skin; lemon, garlic and thyme inside; rested, with pan juices"
+roast-chicken,https://thehappyfoodie.co.uk/recipes/simon-hopkinsons-roast-chicken/,"high heat, 425 to 450F; butter, some under the skin; lemon, garlic and thyme inside; rested, with pan juices"
+roast-chicken,https://www.today.com/food/serve-thomas-kellers-simple-juicy-roast-chicken-1d79899210,"high heat, 425 to 450F; rested, with pan juices"
+pho,https://www.vietworldkitchen.com/blog/2008/10/pho-beef-noodle-soup.html,"beef bones, 3 hours; charred onion and ginger; toasted whole star anise, cinnamon, clove; blanched and rinsed first; fish sauce and rock sugar; thai basil, culantro, lime, chiles"
+pho,https://helenrecipes.com/recipe-39-pho/,"beef bones, 3 hours; charred onion and ginger; toasted whole star anise, cinnamon, clove; fish sauce and rock sugar; thai basil, culantro, lime, chiles"
+pho,https://www.tastingtable.com/cook/recipes/how-to-make-beef-pho-noodle-soup-charles-phan,"mixed bones and oxtail, 4 hours or more; charred onion and ginger; toasted whole star anise, cinnamon, clove; blanched and rinsed first; fish sauce and rock sugar"
+fajitas,https://www.homesicktexan.com/chicken-fajitas-recipe/,"chicken thighs; lime, garlic, cumin and chile, 1 to 3 hours; smoking-hot cast iron in batches; warmed in a dry pan"
+fajitas,https://www.foodnetwork.com/recipes/jeff-mauro/skirt-steak-fajitas-8318632,"skirt steak; lime, garlic, cumin and chile, 1 to 3 hours; smoking-hot cast iron in batches; rested, sliced across the grain"
+fajitas,https://www.foodnetwork.com/recipes/tyler-florence/fajitas-recipe2-1953731,"skirt steak; lime, garlic, cumin and chile, 1 to 3 hours; over a hot grill; rested, sliced across the grain"
+green-curry,https://www.recipetineats.com/thai-green-curry/,paste fried in oil; fish sauce and palm sugar; makrut lime leaves and thai basil
+green-curry,https://inkl.com/news/how-to-make-thai-green-curry-recipe,homemade pounded paste; paste fried in cracked coconut cream; fish sauce and palm sugar; makrut lime leaves and thai basil; thai and pea eggplants
+green-curry,https://hot-thai-kitchen.com/green-curry-new-2/,paste fried in cracked coconut cream; fish sauce and palm sugar; makrut lime leaves and thai basil; thai eggplant
+green-curry,https://www.marionskitchen.com/real-deal-thai-green-curry-from-scratch/,homemade pounded paste; paste fried in oil; fish sauce and palm sugar; makrut lime leaves and thai basil; thai and pea eggplants
+mapo-tofu,https://www.sbs.com.au/food/recipe/fuchsia-dunlops-mapo-tofu/fwvcw6ya9,"Pixian bean paste, fried until red; ground roasted sichuan pepper; fermented black beans; simmered in salted water; beef mince, fried crisp; starch in two or three additions"
+mapo-tofu,https://thewoksoflife.com/ma-po-tofu-real-deal/,"Pixian bean paste, fried until red; ground roasted sichuan pepper; homemade chili oil; starch in two or three additions"
+mapo-tofu,https://www.chinasichuanfood.com/mapo-tofu-recipe/,"Pixian bean paste, fried until red; ground roasted sichuan pepper; fermented black beans; simmered in salted water"
+mapo-tofu,https://adamliaw.com/recipe/authentic-mapo-tofu,"Pixian bean paste, fried until red; ground roasted sichuan pepper; fermented black beans; simmered in salted water; beef mince, fried crisp"
+chicken-parmesan,https://www.foodnetwork.com/recipes/bobby-flay/chicken-parmigiana-recipe-1952359,pounded thin and breaded by hand; panko; quick homemade tomato sauce; fresh mozzarella and parmigiano
+chicken-parmesan,https://www.foodnetwork.com/recipes/tyler-florence/chicken-parmesan-recipe-1951852,pounded thin and breaded by hand; quick homemade tomato sauce
+chicken-parmesan,https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-chicken-parmesan-7194683,"pounded thin and breaded by hand; crumbs mixed with parmesan; quick homemade tomato sauce; sauce under, quick broil on top"
+french-onion-soup,https://www.recipetineats.com/french-onion-soup/,"slow-caramelized, about an hour; scrape the browned bits back in; dry white wine, port or sherry; toasted baguette, gruyère, broiled"
+french-onion-soup,https://food52.com/recipes/90447-onion-soup-les-halles-from-anthony-bourdain,"homemade dark stock; dry white wine, port or sherry; toasted baguette, gruyère, broiled"
+french-onion-soup,https://spectator.co.uk/article/be-prepared-to-wait-how-to-make-french-onion-soup-like-the-french,"3 hours, low and slow; toasted baguette, gruyère, broiled"
+french-onion-soup,https://greatbritishchefs.com/recipes/french-onion-soup-recipe,"roasted covered in the oven; good beef and chicken stock; dry white wine, port or sherry; toasted baguette, gruyère, broiled"
+burger,https://food52.com/recipes/55658-the-food-lab-s-ultra-smashed-cheeseburgers,"fresh 80/20 ground chuck; smashed thin on a hot surface; ripping-hot cast iron or griddle; salt only the outside, just before; american cheese"
+burger,https://www.joshuaweissman.com/recipes/best-smash-burger-recipe,fresh 80/20 ground chuck; smashed thin on a hot surface; ripping-hot cast iron or griddle; american cheese; toasted buttered potato bun
+burger,https://www.saveur.com/article/Recipes/Classic-Hamburger/,fresh 80/20 ground chuck
+burger,https://travelchannel.com/interests/food-and-drink/articles/recipe-for-the-smashed-motz-burger,"fresh 80/20 ground chuck; smashed thin on a hot surface; ripping-hot cast iron or griddle; salt only the outside, just before"
+fried-chicken,https://www.homesicktexan.com/anniversary-served-with-fried-chicken/,"salt brine, overnight; lard, butter or bacon fat in the oil"
+fried-chicken,https://leitesculinaria.com/5586/recipes-southern-pan-fried-chicken.html,"seasoned buttermilk, overnight; spiced flour with cornstarch; lard, butter or bacon fat in the oil"
+fried-chicken,https://andrewzimmern.com/recipes/how-to-make-perfect-fried-chicken-at-home/,"seasoned buttermilk, overnight; lard, butter or bacon fat in the oil"
+fried-chicken,https://www.recipetineats.com/fried-chicken/,"buttermilk, 1 to 4 hours; spiced flour with cornstarch; held at 325 to 350F"

@@ -637,6 +637,39 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pclose{top:4px;right:8px}
   .top .psearch{margin-top:14px} /* clears the 44px view button */
 }
+/* v48: Worth it. In the dish panel: cost against payoff, an "I have __" slider, upgrades grouped, a small chart */
+.wi{margin:4px 0 0}
+.wi .wilede{margin:0 0 12px;font-size:13px;line-height:1.45;color:var(--graphite)}
+.wi .wilede b{font-weight:500;color:var(--ink)}
+.wiby{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;font-size:12.5px;color:var(--graphite)}
+.wiby button{background:none;border:1px solid var(--rule);border-radius:999px;padding:5px 10px;min-height:32px;font:12.5px var(--sans);color:var(--graphite);cursor:pointer}
+.wiby button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.wiby button:hover{border-color:var(--graphite)}
+.wihave{display:block;font-size:14px;margin:0 0 2px}
+.wihave b{font-weight:600;font-variant-numeric:tabular-nums}
+.wi input[type=range]{width:100%;margin:6px 0 4px;accent-color:var(--ink);height:28px;touch-action:pan-y}
+.wires{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+.wires .sc{font:400 30px/1 var(--serif);letter-spacing:-.01em}
+.wires .of{font-size:13px;color:var(--graphite)}
+.wires .rng{font-size:12.5px;color:var(--graphite);flex-basis:100%}
+.wirec{margin:8px 0 0;font-size:13px;line-height:1.45}
+.wirec a{text-underline-offset:3px;text-decoration-color:var(--edge)}
+.wirec .m{color:var(--graphite)}
+.wich{display:block;width:100%;height:auto;margin:12px 0 2px;overflow:visible}
+.wich text{font:10.5px var(--mono);fill:var(--graphite)}
+.wigrp{margin:16px 0 0}
+.wigrp h4{margin:0 0 2px;font:500 12.5px var(--sans);color:var(--graphite);letter-spacing:.01em}
+.wiul{list-style:none;margin:0;padding:0}
+.wiu{display:grid;grid-template-columns:16px 1fr auto;gap:0 8px;padding:7px 0;border-bottom:1px solid var(--rule);color:var(--faint)}
+.wiu:last-child{border-bottom:0}
+.wiu .ck{grid-row:1 / span 2;font-size:12px;line-height:20px;color:var(--ink);visibility:hidden}
+.wiu .nm{font-size:13.5px;line-height:20px;color:var(--graphite)}
+.wiu .py{font:12px/20px var(--mono);color:var(--graphite);text-align:right;white-space:nowrap}
+.wiu .wh{grid-column:2 / span 2;font-size:12.5px;line-height:1.4;color:var(--graphite)}
+.wiu.on .ck{visibility:visible}
+.wiu.on .nm,.wiu.on .py{color:var(--ink)}
+.wiu.on .nm{font-weight:500}
+.winote{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--graphite)}
 </style>
 <div class="app">
   <main class="stage" id="stage">
@@ -3324,6 +3357,7 @@ function renderPanel(dir = 0) {
       if (tbl) h += `<div class="cmpbox" id="cmpbox" hidden>${tbl}</div>`;
       h += searchLine(d.name);
     } else h += addHtml() + searchOut(d.name, 'No recipe is linked here yet. Search trusted sites:');
+    h += worthSection(d); /* v48: Worth it */
     h += `<div id="vrec" data-d="${d.id}"></div>` + tweaksHtml(d);
     const near = d.sub || d.group, nearList = F(near.dishes).filter(x => x !== d);
     const nearName = d.sub ? `More ${d.sub.name.toLowerCase()} from ${d.cuisine.name}` : `More ${d.family.name.toLowerCase()} from ${d.cuisine.name}`;
@@ -4384,6 +4418,148 @@ document.addEventListener('click', e => {
   if ('treex' in b.dataset) { track('Closed family tree'); return closeTree(); }
   const d = dishById.get(b.dataset.tree); if (d) openTree(d, 'panel');
 }, true);
+
+/* ---------------- v48: Worth it ---------------- */
+/* RAW.W, a pilot for 20 dishes: each choice in a dish runs from the shortcut to the scratch way, and each option carries a
+   cost (minutes at the stove, total minutes, money per pot, skill, gear, whether it needs planning) and a payoff (how much
+   better the dish gets, on a 0-10 scale that starts at the shortcut version's floor). Editorial estimates, written like the
+   flavor profiles. The panel's "I have __" slider spends a budget in the cost the cook picked on the best-value upgrades
+   first (one option per choice), shows the score that buys and the closest real recipe. Groups use hands-on time and
+   planning only, so rows do not jump between groups when the cost switch changes. */
+const WORTH = RAW.W || {};
+const WI_BY = [['At the stove', 'stove'], ['Total time', 'total'], ['Money', 'money']];
+const WI_GROUPS = ['Do every time', 'Worth it tonight', 'Plan ahead', 'Skip unless you love it'];
+const WI = { by: 0, at: {} }; // the cost picked (0 stove, 1 total, 2 money) and each dish's slider value per cost
+try { const b = +localStorage.getItem('recipedia.worthby'); if (b === 1 || b === 2) WI.by = b; } catch (e) {}
+const wiT = m => m < 60 ? m + ' min' : m % 60 && m < 600 ? `${Math.floor(m / 60)} hr ${m % 60} min` : Math.round(m / 60) + ' hr';
+const wiC = (v, by) => by === 2 ? '$' + (Number.isInteger(v) ? v : v.toFixed(2)) : wiT(v);
+const wiN = x => (Math.round(x * 10) / 10).toFixed(1);
+function wiModel(d) {
+  const w = WORTH[d.id]; if (!w) return null;
+  if (w.model) return w.model;
+  const axes = w.a.map(([name, opts], ai) => ({ name, opts: opts.map((o, k) => ({ ai, k, name: o[0], c: [o[1], o[2], o[3]], skill: o[4], gear: o[5], plan: !!o[6], pay: o[7], what: o[8] })) }));
+  const recs = d.recipes.filter(r => w.r[r.url]).map(r => ({ r, pick: axes.map(a => a.opts.find(o => o.k && w.r[r.url].includes(o.name)) || a.opts[0]) }));
+  const m = { d, axes, recs, floor: w.f, base: w.b, short: w.s, ceil: w.f + axes.reduce((s, a) => s + Math.max(...a.opts.map(o => o.pay)), 0), steps: [] };
+  for (let by = 0; by < 3; by++) { // per axis, the steps up its best-value line; then every axis's steps, best value first
+    const st = [];
+    for (const a of axes) {
+      let cur = a.opts[0], prev = null;
+      for (;;) {
+        let best = null, br = -1;
+        for (const o of a.opts) { if (o.pay <= cur.pay) continue; const dc = o.c[by] - cur.c[by], r = dc <= 0 ? Infinity : (o.pay - cur.pay) / dc; if (r > br || (r === br && o.pay > best.pay)) { best = o; br = r; } }
+        if (!best) break;
+        const s = { ai: a.opts[0].ai, to: best, dc: Math.max(0, best.c[by] - cur.c[by]), dp: best.pay - cur.pay, r: br, prev };
+        st.push(s); prev = s; cur = best;
+      }
+    }
+    st.sort((x, y) => (x.r === y.r ? 0 : y.r - x.r) || y.dp - x.dp);
+    const pick = axes.map(a => a.opts[0]); let cx = 0, cy = w.f; const path = [[0, w.f]];
+    for (const s of st) { pick[s.ai] = s.to; cx = wiCost(m, pick, by) - w.b[by]; cy += s.dp; path.push([cx, cy]); }
+    const stops = new Set(path.map(p => +(p[0] + w.b[by]).toFixed(2)));
+    if (by === 2) for (let v = Math.ceil(w.b[2]); v < w.b[2] + cx; v++) stops.add(v);
+    else for (const v of [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480, 600, 720, 900, 1080, 1260, 1440]) if (v > w.b[by] && v < w.b[by] + cx) stops.add(v);
+    // the slider starts where three quarters of the payoff is in, or at an ordinary evening's budget if that comes first
+    const most = path.find(([, y]) => y >= w.f + 0.75 * (cy - w.f) - 1e-9) || path[path.length - 1];
+    m.steps[by] = { st, path, max: cx, start: Math.min(most[0] + w.b[by], [60, 180, w.b[2] + 15][by]), stops: [...stops].sort((a, b) => a - b) };
+  }
+  return w.model = m;
+}
+function wiCost(m, pick, by) { // what a set of choices costs; in total time, things left overnight wait side by side, so only the longest counts
+  let c = m.base[by], wait = 0;
+  for (const o of pick) { if (by === 1 && o.plan) wait = Math.max(wait, o.c[1]); else c += o.c[by]; }
+  return c + wait;
+}
+function wiPick(m, by, budget) { // the best-value upgrades that fit, one option per choice
+  const pick = m.axes.map(a => a.opts[0]), taken = new Set(); let used = m.base[by];
+  for (const s of m.steps[by].st) {
+    if (s.prev && !taken.has(s.prev)) continue;
+    const was = pick[s.ai]; pick[s.ai] = s.to; const c = wiCost(m, pick, by);
+    if (c > budget + 1e-9) { pick[s.ai] = was; continue; }
+    taken.add(s); used = c;
+  }
+  return { pick, used, score: m.floor + pick.reduce((s, o) => s + o.pay, 0) };
+}
+const wiRecCost = (m, rc, by) => wiCost(m, rc.pick, by);
+const wiRecScore = (m, rc) => m.floor + rc.pick.reduce((s, o) => s + o.pay, 0);
+function wiClosest(m, pick, by, budget) { // most choices in common, then nearest in cost
+  let best = null;
+  for (const rc of m.recs) {
+    const same = rc.pick.filter((o, i) => o === pick[i]).length, gap = Math.abs(wiRecCost(m, rc, by) - budget);
+    if (!best || same > best.same || (same === best.same && gap < best.gap)) best = { rc, same, gap };
+  }
+  return best;
+}
+const wiGroup = o => (o.plan ? 2 : o.c[0] <= 2 && o.pay >= 0.3 ? 0 : o.pay / o.c[0] >= 1 / 20 ? 1 : 3);
+function wiHave(m, by, v) {
+  return by === 0 ? `I have <b>${wiC(v, 0)}</b> at the stove` : by === 1 ? `I have <b>${wiC(v, 1)}</b>, start to finish` : `I can spend <b>${wiC(v, 2)}</b> on it`;
+}
+function wiChart(m, by, res, close) { // the dish's line from the shortcut (floor) to everything (ceiling), its recipes as dots
+  const S = m.steps[by], W = 320, H = 116, L = 28, R = 10, T = 8, B = 18, sx = by === 1 ? Math.sqrt : (x => x);
+  const X = sx(S.max) || 1, y0 = Math.floor(m.floor) - 0.5, y1 = Math.min(10, Math.ceil(m.ceil + 0.3));
+  const px = x => L + (W - L - R) * sx(Math.max(0, x)) / X, py = y => T + (H - T - B) * (1 - (y - y0) / (y1 - y0));
+  const line = S.path.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
+  const bx = px(res.used - m.base[by]);
+  let h = `<svg class="wich" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`From ${wiN(m.floor)} with every shortcut to ${wiN(m.ceil)} with every upgrade. Dots are recipes.`)}">`;
+  h += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--rule)"/>`;
+  h += `<text x="${L - 5}" y="${py(m.floor) + 3.5}" text-anchor="end">${wiN(m.floor)}</text><text x="${L - 5}" y="${py(m.ceil) + 3.5}" text-anchor="end">${wiN(m.ceil)}</text>`;
+  h += `<text x="${L}" y="${H - 4}">shortcut</text><text x="${W - R}" y="${H - 4}" text-anchor="end">+${wiC(+S.max.toFixed(2), by)}</text>`;
+  h += `<polyline points="${line}" fill="none" stroke="var(--graphite)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  h += `<line x1="${bx.toFixed(1)}" x2="${bx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="var(--edge)" stroke-dasharray="2 3"/>`;
+  for (const rc of m.recs) { const on = close && close.rc === rc; h += `<circle cx="${px(wiRecCost(m, rc, by) - m.base[by]).toFixed(1)}" cy="${py(wiRecScore(m, rc)).toFixed(1)}" r="${on ? 5 : 4}" fill="${rcVar(m.d)}" fill-opacity="${on ? 1 : .55}" stroke="${on ? 'var(--ink)' : 'none'}" stroke-width="1.5"><title>${esc(rc.r.author)}: about ${wiN(wiRecScore(m, rc))}, ${esc(wiC(wiRecCost(m, rc, by), by))}</title></circle>`; }
+  h += `<circle cx="${bx.toFixed(1)}" cy="${py(res.score).toFixed(1)}" r="4.5" fill="var(--ink)"/>`;
+  return h + `</svg>`;
+}
+function wiOut(m, by, v) { // everything under the slider
+  const res = wiPick(m, by, v), close = wiClosest(m, res.pick, by, v), n = res.pick.filter(o => o.k).length;
+  let h = `<div class="wires"><span class="sc">${wiN(res.score)}</span><span class="of">out of 10${n ? ` with ${n === 1 ? '1 upgrade' : n + ' upgrades'}` : ', the shortcut version'}</span><span class="rng">From ${wiN(m.floor)} for the shortcut version (${esc(m.short)}) to ${wiN(m.ceil)} with every upgrade.</span></div>`;
+  const plan = res.pick.filter(o => o.plan);
+  if (close) h += `<p class="wirec">Closest recipe: <a href="${esc(close.rc.r.url)}" target="_blank" rel="noopener noreferrer" data-wir="${esc(close.rc.r.author)}">${esc(close.rc.r.author)}</a> <span class="m">· same on ${close.same} of ${m.axes.length} choices · about ${wiN(wiRecScore(m, close.rc))}</span></p>`;
+  if (plan.length && by !== 1) h += `<p class="wirec m">Start the day before: ${esc(plan.map(o => o.name).join(', '))}.</p>`;
+  h += wiChart(m, by, res, close);
+  const chosen = new Set(res.pick), rows = [[], [], [], []];
+  for (const a of m.axes) for (const o of a.opts.slice(1)) rows[wiGroup(o)].push(o);
+  rows.forEach((l, g) => {
+    if (!l.length) return;
+    l.sort((x, y) => y.pay - x.pay);
+    h += `<div class="wigrp"><h4>${WI_GROUPS[g]}</h4><ul class="wiul">${l.map(o => { const c = o.c[by], bits = [o.what, c ? '+' + wiC(c, by) : by === 2 ? 'no extra cost' : 'no extra time'];
+      if (o.gear) bits.push('needs ' + o.gear); if (o.skill) bits.push(o.skill > 1 ? 'takes practice' : 'a little practice');
+      return `<li class="wiu${chosen.has(o) ? ' on' : ''}"><span class="ck" aria-hidden="true">✓</span><span class="nm">${esc(o.name[0].toUpperCase() + o.name.slice(1))}${chosen.has(o) ? '<span class="vh"> (picked)</span>' : ''}</span><span class="py">+${wiN(o.pay)}</span><span class="wh">${esc(bits.join(' · '))}</span></li>`; }).join('')}</ul></div>`;
+  });
+  return h;
+}
+function wiBody(m) {
+  const by = WI.by, S = m.steps[by], key = m.d.id + by;
+  let v = WI.at[key]; if (v === undefined || !S.stops.includes(v)) v = S.stops.reduce((a, s) => (a === null && s >= S.start - 1e-9 ? s : a), null) ?? S.stops[S.stops.length - 1];
+  const i = S.stops.indexOf(v);
+  return `<p class="wilede">What each step costs and how much better it makes the dish. <b>The numbers are estimates</b> from cooking know-how, not a taste test.</p>`
+    + `<div class="wiby" role="group" aria-label="Cost by"><span>Cost by</span>${WI_BY.map(([t], k) => `<button type="button" data-wiby="${k}" aria-pressed="${k === by}">${t}</button>`).join('')}</div>`
+    + `<label class="wihave" for="wislider" id="wihave">${wiHave(m, by, v)}</label><input type="range" id="wislider" min="0" max="${S.stops.length - 1}" step="1" value="${i}" aria-valuetext="${esc(wiHave(m, by, v).replace(/<[^>]+>/g, ''))}">`
+    + `<div id="wiout">${wiOut(m, by, v)}</div>`;
+}
+function worthSection(d) { // in the dish panel, after the recipes
+  const m = wiModel(d); if (!m) return '';
+  return sec('Worth it') + `<div class="wi" id="wi" data-d="${d.id}">${wiBody(m)}</div>`;
+}
+P.addEventListener('input', e => {
+  if (e.target.id !== 'wislider') return;
+  const box = document.getElementById('wi'), d = box && dishById.get(box.dataset.d), m = d && wiModel(d); if (!m) return;
+  const by = WI.by, v = m.steps[by].stops[+e.target.value]; WI.at[d.id + by] = v;
+  document.getElementById('wihave').innerHTML = wiHave(m, by, v);
+  e.target.setAttribute('aria-valuetext', wiHave(m, by, v).replace(/<[^>]+>/g, ''));
+  document.getElementById('wiout').innerHTML = wiOut(m, by, v);
+});
+P.addEventListener('change', e => { if (e.target.id === 'wislider' && S.dish) track('Moved Worth it slider', { dish: S.dish.name, by: WI_BY[WI.by][1], to: WI.at[S.dish.id + WI.by] }); });
+P.addEventListener('click', e => {
+  const b = e.target.closest('[data-wiby]'), a = e.target.closest('[data-wir]');
+  if (a && S.dish) track('Opened Worth it recipe', { dish: S.dish.name, cook: a.dataset.wir });
+  if (!b) return;
+  const box = document.getElementById('wi'), d = box && dishById.get(box.dataset.d), m = d && wiModel(d); if (!m) return;
+  WI.by = +b.dataset.wiby; try { localStorage.setItem('recipedia.worthby', WI.by); } catch (err) {}
+  box.innerHTML = wiBody(m);
+  const nb = box.querySelector(`[data-wiby="${WI.by}"]`); if (nb) nb.focus();
+  track('Switched Worth it cost', { dish: d.name, by: WI_BY[WI.by][1] });
+});
+/* ---------------- end v48: Worth it ---------------- */
 
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
