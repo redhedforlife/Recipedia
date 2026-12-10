@@ -184,6 +184,7 @@ class Site:
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500&display=swap">\n'
             f'<link rel="stylesheet" href="{self.base}/pages.css">\n'
             f'<script type="application/ld+json">{jsonld(ld)}</script>\n'
+            f'{self.head_scripts(path)}'
             '</head>\n<body>\n'
             f'<header><a class="brand" href="{self.base}/">Recipedia</a><a href="{self.base}/dishes/">All dishes</a></header>\n'
             f'<main>\n{crumbs}\n{body}\n</main>\n'
@@ -191,6 +192,20 @@ class Site:
             'We link to recipes on the cooks\' own sites and credit each one. '
             f'<a href="{self.plate("")[:-1]}">Open the plate</a>.</footer>\n</body>\n</html>\n'
         )
+
+    def head_scripts(self, path):
+        """Dec 10: a shared dish link (?s=1) sends a person on to the dish on the plate; crawlers read the page itself.
+        Prod builds also load PostHog (same project as the app) so visits to these pages show up."""
+        out = ''
+        if path.startswith('/dish/'):
+            did = path.strip('/').split('/')[-1]
+            out += ("<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace(" + json.dumps(self.plate('d-' + did)) + ")</script>\n")
+        if self.prod:
+            out += ("<script>if(/(^|\\.)tryrecipedia\\.com$/.test(location.hostname)){var s=document.createElement('script');s.async=true;"
+                    "s.crossOrigin='anonymous';s.src='https://us-assets.i.posthog.com/static/array.full.js';s.onload=function(){try{"
+                    "posthog.init('phc_kuto2K4KFKg399SkqTB2GHyFBpuVDs7CChg8fChLqwpk',{api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',"
+                    "person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true})}catch(e){}};document.head.appendChild(s)}</script>\n")
+        return out
 
     def breadcrumbs(self, trail):
         """trail: list of (name, path-or-None). Returns (html, jsonld BreadcrumbList)."""
@@ -368,7 +383,7 @@ class Site:
         return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
 
     def sitemap(self):
-        urls = [SITE + p for p in ['/', '/dishes/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
+        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
         urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

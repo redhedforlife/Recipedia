@@ -164,6 +164,21 @@ button.row .rk{font-family:var(--sans)}
 .sw{position:relative;display:inline-flex}
 .smenu{position:absolute;left:0;bottom:calc(100% + 6px);width:230px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:4px;box-shadow:0 12px 32px rgba(var(--shadow),.18);display:flex;flex-direction:column;gap:1px;z-index:9}
 .smenu[hidden]{display:none}
+/* v51: Spin the plate */
+.spinov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
+.spinov.on{opacity:1}
+.spinov .sp-ptr{fill:var(--ink);stroke:var(--paper);stroke-width:1.5;stroke-linejoin:round}
+.spinov .sp-line,.spinov .sp-ring,.spinov .sp-ringb{opacity:0;transition:opacity .3s}
+.spinov.lock .sp-line{opacity:.75}.spinov.lock .sp-ring,.spinov.lock .sp-ringb{opacity:1}
+.spinov .sp-line{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.spinov .sp-ring{fill:none;stroke:var(--ink);stroke-width:2}
+.spinov .sp-ringb{fill:none;stroke:var(--paper);stroke-width:5}
+.smenu .sp{border-top:1px solid var(--rule);margin-top:3px;padding-top:9px;border-radius:0 0 5px 5px}
+.smenu .sp[aria-disabled=true]{color:var(--faint);cursor:default}
+.smenu .sp[aria-disabled=true]:hover{background:none}
+#map.spinning{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.spinov{transition:none}}
+/* end v51 */
 .smenu .sh{font-size:11px;color:var(--graphite);padding:6px 9px 4px}
 .smenu button{all:unset;cursor:pointer;padding:7px 9px;border-radius:5px;font-size:13px;color:var(--ink)}
 .smenu button:hover,.smenu button:focus-visible{background:var(--hover)}
@@ -464,6 +479,89 @@ body.nokitchen #favbtn,body.nokitchen #vmenu [data-v="start"],body.nokitchen [da
 .dyk b{font-weight:500}
 .dykl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s var(--ease)}
 .dykl.on{opacity:1}
+/* v50: Last night's dinner */
+.lnline{display:flex}
+.lnline[hidden]{display:none}
+.lnline b{border-bottom:1px solid var(--edge);padding-bottom:0}
+.lncard{box-sizing:border-box;position:absolute;left:50%;bottom:calc(92px + var(--inset) + env(safe-area-inset-bottom,0px));transform:translate(-50%,6px);z-index:5;width:min(380px,calc(100% - 28px));max-height:calc(100% - 150px);overflow:auto;background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(var(--shadow),.14);padding:14px 16px 12px;opacity:0;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.lncard.on{opacity:1;transform:translate(-50%,0)}
+.lncard[hidden]{display:none}
+.lnx{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;color:var(--graphite);cursor:pointer;border-radius:6px;display:grid;place-items:center}
+.lnx:hover{background:var(--hover);color:var(--ink)}
+.lnx .i{width:14px;height:14px}
+.lnq{margin:0 28px 8px 0;font:italic 400 17px/1.25 var(--serif);color:var(--ink)}
+.lnq b{font:500 17px/1.25 var(--serif);font-style:normal}
+.lnq span{font:12.5px var(--sans);color:var(--graphite);font-style:normal;margin-left:6px}
+.lnin{width:100%;box-sizing:border-box;font:16px var(--sans);padding:9px 11px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink)}
+.lnin:focus{outline:none;border-color:var(--graphite)}
+.lnres,.lncs{list-style:none;margin:6px 0 0;padding:0}
+.lnrow{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:9px 8px;font:14px/1.3 var(--sans);color:var(--ink);cursor:pointer;min-height:40px;align-items:center}
+.lnrow b{font-weight:500}
+.lnrow span{color:var(--graphite);font-size:12.5px}
+.lnrow:hover,.lnrow[aria-selected=true]{background:var(--hover)}
+.lnnote{font:13px/1.45 var(--sans);color:var(--graphite);padding:8px 8px 2px}
+.lnsub{margin:0 0 4px;font:13px/1.4 var(--sans);color:var(--graphite)}
+.lncz{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 6px;cursor:pointer;color:var(--ink);min-height:44px}
+.lncz:hover{background:var(--hover)}
+.lncz i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.lncz b{display:block;font:500 14px/1.3 var(--sans)}
+.lncz em{display:block;font:italic 400 12.5px/1.35 var(--serif);color:var(--graphite)}
+.lnact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;padding-top:10px;border-top:1px solid var(--rule)}
+.lnlink{background:none;border:0;padding:6px 0;font:12.5px var(--sans);color:var(--graphite);cursor:pointer;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.lnlink:hover{color:var(--ink)}
+.lndone{display:inline-flex;align-items:center;gap:6px;font:13px var(--sans);color:var(--ink)}
+body.treeon .lncard{display:none!important}
+@media (min-width:1100px) and (min-aspect-ratio:8/5){ /* a wide window leaves room beside the plate, so the plate stays clear */
+  .lncard{left:20px;bottom:auto;top:136px;width:290px;transform:translate(0,6px)}
+  .lncard.on{transform:none}
+}
+@media (max-width:760px){
+  .lncard.ask{bottom:auto;top:calc(var(--lntop,96px));max-height:none}
+  .lncard.ans{bottom:calc(78px + var(--inset) + env(safe-area-inset-bottom,0px));padding:12px 14px 8px}
+  .lncard.ans .lnsub,.lncard.ans [data-lnopen]{display:none} /* the plate stays clear: the card is as short as it can be */
+  .lncard.ans .lnq{margin-bottom:2px}
+  .lncard.ans .lncz{min-height:42px;padding:4px 6px}
+  .lncard.ans .lncz>span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .lncard.ans .lncz b{display:inline}
+  .lncard.ans .lncz em{display:inline;font-size:12.5px}
+  .lncard.ans .lnwhy{display:none}
+  .lncard.ans .lnact{margin-top:4px;padding-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.lncard{transition:none}}
+/* end v50 */
+/* v45: a family tree through time, drawn over the plate */
+.tree{position:absolute;inset:0;z-index:2;background:var(--paper);overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
+.teras{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none;z-index:0}
+.treetop{z-index:1}
+.tree[hidden]{display:none}
+.tree:active{cursor:grabbing}
+.treein{position:absolute;left:0;top:0;transform-origin:0 0}
+.tedges{position:absolute;left:0;top:0;overflow:visible}
+.tedges path{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:1.3}
+.tedges path.alt{stroke-dasharray:5 4;stroke-opacity:.35}
+.tedges line{stroke:var(--rule);stroke-width:1}
+.tera{position:absolute;left:14px;transform:translateY(-50%);font:italic 400 13.5px/1.2 var(--serif);color:var(--graphite);white-space:nowrap}
+.tn{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:0 11px 0 7px;font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;text-align:left}
+.tn:hover{border-color:var(--graphite)}
+.tn.low{border-style:dashed;border-color:var(--graphite)}
+.tn.on{border:1.5px solid var(--ink);box-shadow:0 0 0 2px var(--plate)}
+.tn .g{display:grid;place-items:center;width:24px}
+.tn .tx{display:flex;flex-direction:column;line-height:1.2}
+.tn b{font:500 13px/1.25 var(--sans)}
+.tn .y{font:11px/1.3 var(--mono);color:var(--graphite)}
+.treetop{position:absolute;left:0;right:0;top:0;padding:calc(60px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--paper);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;box-shadow:0 8px 10px -6px var(--paper)}
+.treet{min-width:0}
+.treet p{margin:0}
+#treet em{display:block;font:italic 400 14px/1.3 var(--serif);color:var(--graphite)}
+#treet b{display:block;font:400 26px/1.15 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.treekey{margin-top:4px!important;font:12px/1.4 var(--sans);color:var(--graphite)}
+.treex{pointer-events:auto;flex:none}
+body.treeon .foot,body.treeon .zoom,body.treeon .dyk,body.treeon .dykl,body.treeon .under,body.treeon .coach,body.treeon .rgo,body.treeon .tip{display:none!important}
+.hist{margin:0 0 6px;font-size:14px;line-height:1.5}
+.hist .when{display:block;font:12px/1.4 var(--mono);color:var(--graphite);margin-bottom:2px}
+.histrel a{color:inherit}
+@media (max-width:760px){.tn{max-width:150px;padding:0 9px 0 6px;gap:6px}.tn .tx{min-width:0}.tn b,.tn .y{overflow:hidden;text-overflow:ellipsis}.tn b{font-size:12.5px}.tn .y{font-size:10.5px}
+  .treetop{padding:calc(56px + env(safe-area-inset-top,0px)) 14px 8px}#treet b{font-size:22px}.treekey{display:none}}
 /* v43: taste type */
 .tq{display:grid;gap:10px;margin-top:18px}
 .tqo{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
@@ -591,7 +689,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .quiet{display:none}
   .vbtn{min-height:44px}
   .pclose{width:44px;height:44px;top:2px;right:6px}
-  .grab{height:28px}
+  .grab{height:48px} /* Dec 10: as tall as the close button, so scrolled panel text never slides under it */
   .fsheet .fo{padding:9px 12px}
 }
 @media (max-width:760px){
@@ -604,13 +702,81 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pclose{top:4px;right:8px}
   .top .psearch{margin-top:14px} /* clears the 44px view button */
 }
+.toggle.dshare{margin-left:6px} /* Dec 10: dish Share button */
+/* v48: Worth it. In the dish panel: cost against payoff, an "I have __" slider, upgrades grouped, a small chart */
+.wi{margin:4px 0 0}
+.wi .wilede{margin:0 0 12px;font-size:13px;line-height:1.45;color:var(--graphite)}
+.wi .wilede b{font-weight:500;color:var(--ink)}
+.wiby{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;font-size:12.5px;color:var(--graphite)}
+.wiby button{background:none;border:1px solid var(--rule);border-radius:999px;padding:5px 10px;min-height:32px;font:12.5px var(--sans);color:var(--graphite);cursor:pointer}
+.wiby button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.wiby button:hover{border-color:var(--graphite)}
+.wihave{display:block;font-size:14px;margin:0 0 2px}
+.wihave b{font-weight:600;font-variant-numeric:tabular-nums}
+.wi input[type=range]{width:100%;margin:6px 0 4px;accent-color:var(--ink);height:28px;touch-action:pan-y}
+.wires{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+.wires .sc{font:400 30px/1 var(--serif);letter-spacing:-.01em}
+.wires .of{font-size:13px;color:var(--graphite)}
+.wires .rng{font-size:12.5px;color:var(--graphite);flex-basis:100%}
+.wirec{margin:8px 0 0;font-size:13px;line-height:1.45}
+.wirec a{text-underline-offset:3px;text-decoration-color:var(--edge)}
+.wirec .m{color:var(--graphite)}
+.wich{display:block;width:100%;height:auto;margin:12px 0 2px;overflow:visible}
+.wich text{font:10.5px var(--mono);fill:var(--graphite)}
+.wigrp{margin:16px 0 0}
+.wigrp h4{margin:0 0 2px;font:500 12.5px var(--sans);color:var(--graphite);letter-spacing:.01em}
+.wiul{list-style:none;margin:0;padding:0}
+.wiu{display:grid;grid-template-columns:16px 1fr auto;gap:0 8px;padding:7px 0;border-bottom:1px solid var(--rule);color:var(--faint)}
+.wiu:last-child{border-bottom:0}
+.wiu .ck{grid-row:1 / span 2;font-size:12px;line-height:20px;color:var(--ink);visibility:hidden}
+.wiu .nm{font-size:13.5px;line-height:20px;color:var(--graphite)}
+.wiu .py{font:12px/20px var(--mono);color:var(--graphite);text-align:right;white-space:nowrap}
+.wiu .wh{grid-column:2 / span 2;font-size:12.5px;line-height:1.4;color:var(--graphite)}
+.wiu.on .ck{visibility:visible}
+.wiu.on .nm,.wiu.on .py{color:var(--ink)}
+.wiu.on .nm{font-weight:500}
+.winote{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--graphite)}
+/* v49: Guided tours. A story card where the phone sheet sits (bottom left on a desktop), an ink line through the stops */
+.tour{position:absolute;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:380px;box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 36px rgba(var(--shadow),.18);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.tour[hidden]{display:none}
+.tour .trh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tour .trk{margin:0;font:500 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--graphite);padding-top:5px}
+.tour .trk b{font-weight:500;color:var(--ink)}
+.tour .trx{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--graphite);cursor:pointer;margin:-2px -4px 0 0}
+.tour .trx:hover{color:var(--ink);background:var(--hover)}
+.tour h3{margin:0;display:flex;align-items:center;gap:9px;font:400 25px/1.15 var(--serif);letter-spacing:-.01em}
+.tour h3 .g{flex:none;display:grid;place-items:center}
+.tour h3 small{font:400 13px var(--sans);color:var(--graphite);letter-spacing:0;align-self:flex-end;padding-bottom:3px;white-space:nowrap}
+.tour .trtx{margin:0;font:15px/1.5 var(--sans);color:var(--ink)}
+.tour .trmore{margin:0;font-size:12.5px;color:var(--graphite)}
+.tour .trmore a{color:var(--graphite);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.tour .trmore a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.tour .trlist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tour .trlist button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;border:1px solid var(--rule);border-radius:7px;padding:8px 11px;font:500 13.5px var(--sans);color:var(--ink)}
+.tour .trlist button span{display:block;font-weight:400;font-size:12px;color:var(--graphite);margin-top:1px}
+.tour .trlist button:hover,.tour .trlist button:focus-visible{border-color:var(--graphite);background:var(--hover)}
+.tour .trnav{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tour .trnav .btn{min-height:38px;padding:0 14px}
+.tour .trnav .btn[hidden]{display:none}
+.tour .trnav .trp{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font:12px var(--mono);color:var(--graphite);min-width:0}
+.tour .trnav .trp i{width:6px;height:6px;border-radius:50%;background:var(--rule);flex:none}
+.tour .trnav .trp i.on{background:var(--ink)}
+.tour .trnav .trp i.done{background:var(--graphite)}
+.tour .trnav .trp em{font-style:normal;margin-left:6px}
+body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.touron .coach{display:none!important}
+.vmenu{max-height:calc(100dvh - 90px);overflow-y:auto}
+@media (max-width:760px){
+  .tour{left:0;right:0;bottom:0;width:auto;border-radius:12px 12px 0 0;border-width:1px 0 0;box-shadow:0 -8px 24px rgba(var(--shadow),.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .tour h3{font-size:23px}
+  .tour .trtx{font-size:14.5px}
+}
 </style>
 <div class="app">
   <main class="stage" id="stage">
     <div class="boot" id="boot" role="status">Loading the map</div>
     <header class="top">
       <button class="mark" id="home" title="Whole plate">Recipedia</button>
-      <div class="under" id="under"><button type="button" class="tline" id="tline" hidden></button><button type="button" class="kline" id="kline" hidden></button></div>
+      <div class="under" id="under"><button type="button" class="tline" id="tline" hidden></button><button type="button" class="kline" id="kline" hidden></button><button type="button" class="tline lnline" id="lnline" hidden></button></div>
       <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
       <div class="psearch">
       <svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></svg>
@@ -622,7 +788,10 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     <canvas id="map" tabindex="0" role="application" aria-roledescription="map" aria-label="Recipedia map. Arrow keys move between neighbors, Enter opens, Escape goes up a level, plus and minus zoom."></canvas>
     <div class="tip" id="tip" hidden></div>
     <svg class="dykl" id="dykl" aria-hidden="true"></svg>
+    <div class="lncard" id="lncard" role="dialog" aria-labelledby="lnq" hidden></div><!-- v50 -->
     <div class="dyk" id="dyk" hidden><button type="button" id="dykb"></button></div>
+    <div class="tree" id="tree" role="region" hidden><div class="teras" id="teras" aria-hidden="true"></div><div class="treein" id="treein"></div><div class="treetop" id="treetop"><div class="treet"><p id="treet"></p><p class="treekey">Solid line: came from · dashed line: also drew on · dashed box: date or line uncertain</p></div><button type="button" class="btn treex" id="treex">Back to the plate</button></div></div>
+    <section class="tour" id="tour" aria-label="Guided tour" hidden><div class="trh"><p class="trk" id="trk"></p><button type="button" class="trx" id="trx" aria-label="End the tour" title="End the tour (Esc)"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div id="trbody" aria-live="polite"></div><div class="trnav"><button type="button" class="btn" id="trback">Back</button><span class="trp" id="trp" aria-hidden="true"></span><button type="button" class="btn ink" id="trnext">Next</button></div></section><!-- v49: Guided tours -->
     <a class="rgo" id="rgo" target="_blank" rel="noopener noreferrer" hidden></a>
     <div class="coach" id="coach" aria-hidden="true" hidden>
       <svg class="cm" viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="9" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="32" y1="9" x2="32" y2="22" stroke="currentColor" stroke-width="1.6" opacity=".45"/><rect class="wheel" x="29.5" y="14" width="5" height="8" rx="2.5" fill="currentColor"/><path class="arr" d="M52 22 l4 -5 l4 5 M52 34 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -654,6 +823,8 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
         <div class="vch vcol" id="vch">Color the plate by</div>
         <div class="vcols vcol" role="group" aria-labelledby="vch"><button role="menuitemradio" aria-checked="true" data-color="region"><i class="ramp" aria-hidden="true"><i style="background:var(--na)"></i><i style="background:var(--eu)"></i><i style="background:var(--ea)"></i><i style="background:var(--sea)"></i></i>Region</button><button role="menuitemradio" aria-checked="false" data-color="heat"><i class="ramp" aria-hidden="true"><i style="background:var(--heat0)"></i><i style="background:var(--heat1)"></i><i style="background:var(--heat2)"></i><i style="background:var(--heat3)"></i></i>Heat</button><button role="menuitemradio" aria-checked="false" data-color="rich"><i class="ramp" aria-hidden="true"><i style="background:var(--rich0)"></i><i style="background:var(--rich1)"></i><i style="background:var(--rich2)"></i><i style="background:var(--rich3)"></i></i>Richness</button><button role="menuitemradio" aria-checked="false" data-color="effort"><i class="ramp" aria-hidden="true"><i style="background:var(--eff1)"></i><i style="background:var(--eff2)"></i><i style="background:var(--eff3)"></i></i>Effort</button><button role="menuitemradio" aria-checked="false" data-color="kitchen"><i class="ramp kit" aria-hidden="true"><i></i><i></i><i></i></i>Your kitchen</button></div>
         <div class="vsep" role="separator"></div>
+        <button role="menuitem" data-lastnight="1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><path d="M10 10L4.5 5.5M10 10l5.5-3M10 10l1.5 6.5"/><circle cx="4.5" cy="5.5" r="1.3"/><circle cx="15.5" cy="7" r="1.3"/><circle cx="11.5" cy="16.5" r="1.3"/></svg><b>Last night's dinner</b><span>Type what you cooked and see three cousins.</span></button>
+        <button role="menuitem" data-play="1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="4.5"/><path d="M10 12.5V17M7.5 17h5"/><circle cx="10" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg><b>Daily game</b><span>Where is this dish from? Five a day.</span></button><!-- Dec 10: link to the daily game -->
         <button role="menuitem" data-browse="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><b>Browse</b><span>Dish types, recipe websites and every cuisine.</span></button>
         <button role="menuitem" data-about="1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5"/><circle cx="10" cy="6.3" r=".6" fill="currentColor"/></svg><b>About Recipedia</b><span>How to read the plate, and where the data comes from.</span></button>
       </div>
@@ -837,10 +1008,17 @@ const TODAY = (() => {
   return pool[(day * step) % pool.length];
 })();
 var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: read by functions that can run before their own blocks
-/* v44 (Dec 5 2026): Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its count line)
-   and the taste type quiz are switched off for now. All their code stays; set these to true to bring them back. With the
+/* v44 (Dec 5 2026) switched off Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its
+   count line) and the taste type quiz; v46 (Dec 6 2026) switched them back on. Set either to false to hide it again; with the
    kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
-const KITCHEN_ON = false, QUIZ_ON = false;
+const KITCHEN_ON = true, QUIZ_ON = true;
+/* v45: dish histories (RAW.H): roughly when a dish appeared, how sure that is (0 high, 1 medium, 2 low), the dishes it came
+   from (the first is the main one) and one line on how. Written by cheaper models for six families as a pilot, then read. */
+for (const d of dishes) d.kids = [];
+for (const [i, year, when, conf, ps, story] of RAW.H || []) { const d = dishes[i]; if (d) d.hist = { year, when, conf, parents: ps.map(p => dishes[p]).filter(Boolean), story }; }
+for (const d of dishes) if (d.hist) for (const p of d.hist.parents) if (p.hist) p.kids.push(d);
+const hasTree = d => !!(d && d.hist && (d.hist.parents.length || d.kids.length));
+var treeOn = null, treeAsk = null; // the dish whose family tree is open; one a link asked for
 if (!KITCHEN_ON) document.body.classList.add('nokitchen');
 let litGroups = new Set();                       // families forced to full layout because a lit dish lives in their long tail
 const autoFull = new Set();                      // families big enough on screen to show every dish
@@ -913,8 +1091,8 @@ const regionColor = o => C[o.cuisine ? o.cuisine.region.id : o.region ? o.region
 const rcVar = o => `var(--${o.cuisine ? o.cuisine.region.id : o.region.id})`;
 
 /* v42: a glyph per dish family (single-line drawings on a 48 x 48 box, stroke only). Drawn above family names at course zoom,
-   and on the dish's tile in the dish panel's header. */
-const GLYPHS = {"g":{"noodles":["M7 25H41","M7 25C7 34 14 39.5 24 39.5S41 34 41 25","M19 42H29","M29 6L21 21","M35 7.5L24.5 21","M20.5 18c-2 2.4 2 4.6 0 7","M24 19c-2 2.2 2 4.2 0 6"],"dumpling":["M6 32C10 37 38 37 42 32","M6 32C7 24 12 18 16 16.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4 0.5C36 18 41 24 42 32","M18.5 17.5l1.2 5","M24 16.5v5.5","M29.5 17.5l-1.2 5"],"taco":["M39.55 19.2 L39.77 20.91 L39.8 22.64 L39.64 24.36 L39.32 26.05 L38.81 27.7 L38.14 29.29 L37.3 30.8 L36.31 32.22 L35.17 33.52 L33.91 34.7 L32.53 35.74 L31.05 36.63 L29.49 37.36 L27.85 37.92 L26.17 38.31 L24.46 38.52 L22.73 38.55 L21.01 38.4 L19.31 38.07 L17.66 37.57 L16.07 36.89 L14.56 36.05 L13.15 35.06 L11.84 33.93 L10.67 32.67 L9.63 31.29 L8.74 29.81 L8.01 28.24 L7.44 26.61 L7.06 24.93","M7.06 24.93 L39.55 19.2","M6.67 22.76 L7.1 21.99 L7.53 21.29 L7.99 20.72 L8.48 20.32 L9 20.12 L9.56 20.13 L10.16 20.34 L10.78 20.72 L11.43 21.23 L12.09 21.8 L12.51 21.04 L12.95 20.34 L13.41 19.77 L13.89 19.36 L14.42 19.16 L14.98 19.17 L15.57 19.38 L16.2 19.77 L16.85 20.28 L17.51 20.85 L17.93 20.08 L18.37 19.38 L18.82 18.81 L19.31 18.41 L19.83 18.21 L20.39 18.22 L20.99 18.43 L21.62 18.81 L22.26 19.32 L22.92 19.89 L23.35 19.13 L23.78 18.43 L24.24 17.85 L24.73 17.45 L25.25 17.25 L25.81 17.26 L26.41 17.47 L27.03 17.86 L27.68 18.37 L28.34 18.94 L28.76 18.17 L29.2 17.47 L29.66 16.9 L30.14 16.5 L30.67 16.3 L31.23 16.31 L31.82 16.52 L32.45 16.9 L33.1 17.41 L33.76 17.98 L34.18 17.22 L34.62 16.52 L35.07 15.94 L35.56 15.54 L36.08 15.34 L36.64 15.35 L37.24 15.56 L37.86 15.95 L38.51 16.45 L39.17 17.03"],"burger":["M9 21C9 11 39 11 39 21Z","M8 25q2-2 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0","M9 29.5H39","M9 33.5H39c0 3.5-1.8 4.5-4.5 4.5H13.5C10.8 38 9 37 9 33.5Z"],"pizza":["M9 12.5L24 42L39 12.5","M8 12.5Q24 5 40 12.5","M11 16.5Q24 10.5 37 16.5","M17.8 22a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M26.3 24a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M21.5 32a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],"pie":["M38.05 24.37 L24 20 L24.65 28.33 L23.82 28.39 L22.99 28.25 L22.22 27.96 L21.51 27.65 L20.8 27.47 L20.02 27.46 L19.13 27.59 L18.18 27.75 L17.25 27.81 L16.45 27.68 L15.86 27.37 L15.43 26.96 L15.02 26.58 L14.48 26.31 L13.72 26.2 L12.76 26.18 L11.74 26.16 L10.88 26.03 L10.33 25.74 L10.11 25.33 L10.08 24.88 L10.01 24.47 L9.67 24.16 L9 23.94 L8.09 23.77 L7.2 23.56 L6.6 23.27 L6.43 22.9 L6.64 22.48 L7.01 22.06 L7.25 21.68 L7.12 21.34 L6.62 21.03 L5.92 20.71 L5.32 20.36 L5.1 19.99 L5.36 19.62 L5.97 19.27 L6.67 18.95 L7.15 18.63 L7.24 18.3 L6.99 17.91 L6.62 17.49 L6.42 17.07 L6.63 16.7 L7.27 16.42 L8.17 16.22 L9.06 16.04 L9.71 15.82 L10.02 15.5 L10.08 15.08 L10.12 14.63 L10.36 14.23 L10.94 13.96 L11.82 13.84 L12.84 13.82 L13.79 13.79 L14.53 13.67 L15.05 13.4 L15.46 13.01 L15.9 12.6 L16.51 12.3 L17.32 12.19 L18.25 12.26 L19.2 12.42 L20.08 12.55 L20.85 12.52 L21.56 12.33 L22.28 12.02 L23.05 11.74 L23.88 11.6 L24.72 11.68 L25.51 11.93 L26.24 12.25 L26.94 12.48 L27.69 12.56 L28.54 12.47 L29.48 12.3 L30.43 12.19 L31.28 12.25 L31.95 12.5 L32.43 12.89 L32.83 13.3 L33.3 13.61 L33.98 13.77 L34.88 13.81 L35.9 13.82 L36.84 13.91 L37.51 14.14 L37.84 14.51 L37.91 14.96 L37.94 15.39 L38.17 15.74 L38.72 15.99 L39.57 16.17 L40.5 16.36 L41.23 16.62 L41.56 16.96 L41.47 17.37 L41.12 17.79 L40.8 18.19 L40.78 18.54 L41.16 18.86 L41.83 19.18 L42.5 19.52 L42.87 19.88 L42.79 20.25 L42.27 20.61 L41.57 20.94 L40.98 21.25 L40.75 21.58 L40.89 21.95 L41.26 22.36 L41.54 22.78 L41.5 23.17 L41 23.49 L40.17 23.71 L39.24 23.89 L38.48 24.09 L38.05 24.37","M6 20 L9 29.5 L9.06 30.07 L9.23 30.63 L9.51 31.18 L9.9 31.72 L10.41 32.25 L11.01 32.75 L11.71 33.23 L12.51 33.68 L13.39 34.1 L14.36 34.48 L15.4 34.82 L16.5 35.13 L17.66 35.39 L18.87 35.61 L20.12 35.78 L21.4 35.9 L22.69 35.98 L24 36 L24.52 36","M24.65 28.33 L24.52 36","M38.05 24.37 L36.29 33.23","M36.29 33.23 L36.99 32.75 L37.59 32.25 L38.1 31.72 L38.49 31.18 L38.77 30.63 L38.94 30.07 L39 29.5 L42 20","M24 20 L24 29.5","M24.52 36 L24 29.5 L36.29 33.23"],"ricebowl":["M7 27H41","M7 27C7 35 14 40 24 40S41 35 41 27","M19 42.5H29","M10.5 27C12 16 36 16 37.5 27","M19 21.5l1.6-1","M25.5 20l1.8 0.6","M22 24.5l1.8-0.4","M29.5 24l1.4 1"],"pot":["M7 23H41","M10 23V35c0 3 2 5 5 5H33c3 0 5-2 5-5V23","M10 27H6.5","M38 27H41.5","M19 18c-2-2 2-4 0-6s2-4 0-6","M27 18c-2-2 2-4 0-6s2-4 0-6"],"skewer":["M19.18 27.4L20.6 28.82A2 2 0 0 1 20.6 31.65L15.65 36.6A2 2 0 0 1 12.82 36.6L11.4 35.18A2 2 0 0 1 11.4 32.35L16.35 27.4A2 2 0 0 1 19.18 27.4Z","M20.4 24a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0","M35.18 11.4L36.6 12.82A2 2 0 0 1 36.6 15.65L31.65 20.6A2 2 0 0 1 28.82 20.6L27.4 19.18A2 2 0 0 1 27.4 16.35L32.35 11.4A2 2 0 0 1 35.18 11.4Z","M7 41L11.8 36.2","M36.2 11.8L41 7","M20.2 27.8L21.5 26.5","M26.5 21.5L27.8 20.2"],"drumstick":["M24.5 30.5C17.5 35 7 30 7 19.5C7 12 12 7 19.5 7C30 7 35 17.5 30.5 24.5","M24.5 30.5L30.5 36.5","M30.5 24.5L36.5 30.5","M30.5 36.5C29.5 40.5 33.5 43 35.5 40C37.5 41.5 41.5 37.5 40 35.5C43 33.5 40.5 29.5 36.5 30.5"],"wok":["M5 25H34","M5 25C5 32 12 36 19.5 36S34 32 34 25","M33.5 27.5L43 23.5","M14 19q1-2 3-2","M20 15q2-1 3.5 0","M24 19.5q1.5-1.5 3-1"],"sausage":["M10 19C18 25 30 25 38 19C42 17 44 22 41 25.5C32 34 16 34 7 25.5C4 22 6 17 10 19Z","M14 24.5C20 28 28 28 34 24.5","M7.5 21.5l-3-2.5","M40.5 21.5l3-2.5"],"fish":["M7 24C13 14 28 13 35 24C28 35 13 34 7 24Z","M35 24L42 17.5V30.5Z","M12.3 22.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0","M19 18.5q-3 5.5 0 11"],"sushi":["M7 27C7 21 15 19 25 19C35 19 41 21 41 26C41 29 38 29.5 35 29H10C8 29 7 28.5 7 27Z","M10 29V34C10 36.5 12 37.5 14 37.5H34C36 37.5 38 36.5 38 34V29","M19 20Q21.5 24 20 28.5","M28 19.5Q30.5 24 29 28.5"],"egg":["M24 8C32 8 34 13 38 16C43 20 42 30 36 35C31 40 21 41 15 37C8 33 5 26 8 19C10 13 16 8 24 8Z","M16 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0","M18.8 22.5q0.8-2.4 3.2-3"],"pod":["M7 39C10 26 22 14 39 11C37 26 24 37 7 39Z","M39 11q2-2.5 0-5","M13 31a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M19.5 25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M26 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"],"salad":["M6 26H42","M6 26C6 34 13 39.5 24 39.5S42 34 42 26","M19 42H29","M12 26C10 20 12 15 17 12C19 17 18 22 15 26","M22 26C21 19 25 14 31 12C31 18 29 23 26 26","M30.7 22a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0"],"jar":["M15 7.5H33a1.5 1.5 0 0 1 1.5 1.5V12H13.5V9A1.5 1.5 0 0 1 15 7.5Z","M15 12V15C11 16 10 18 10 21V37C10 39.5 12 41 14.5 41H33.5C36 41 38 39.5 38 37V21C38 18 37 16 33 15V12","M10 23q3.5-2 7 0t7 0t7 0t7 0","M19 37C17 33 18 29 22 27C24 31 23 35 19 37Z"],"cone":["M11 18L24 42L37 18Z","M18.5 18L16.5 8","M24 18V6","M29.5 18L32 9","M15 23.5H33"],"plate":["M13 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0","M17 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0","M6.5 8V14c0 2.3 1.1 3.3 2.5 3.3s2.5-1 2.5-3.3V8","M9 8V12.5","M9 17.3V40","M39 40V8c2.6 3.3 2.8 8.5 2.8 12.5H39"],"loaf":["M8 36C6 34 6 27 9 22C12 17 18 15 24 15C30 15 36 17 39 22C42 27 42 34 40 36Z","M15 25q3-4 7-5","M22 27q3-4 7-5","M29 28q3-3.5 6.5-4.5"],"pancakes":["M10 20H38a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5H10a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 1 0-5Z","M10 25H38","M10 30H38","M19.5 17H28.5V20H19.5Z","M33 25V29a1.3 1.3 0 0 0 2.6 0V25"],"cake":["M8 25L38 15L41 27Z","M8 25V36L41 38V27","M38 15V18","M8 30.5L41 32.5","M30.8 17.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0"],"cookie":["M39.04 18.53A16 16 0 1 1 32 10.14","M32 10.14A4 4 0 0 0 35.52 14.34A4 4 0 0 0 39.04 18.53","M15.7 19a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M23.7 31a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M15.4 29a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0","M27.9 22a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"],"coupe":["M8 25H40","M8 25C8 32 15 35 24 35S40 32 40 25","M24 35V41","M17 42H31","M12 25C12 14 36 14 36 25","M21.4 11.6a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0","M25.3 9.2q1-2 3-3"],"doughnut":["M7 25A17 12 0 1 0 41 25A17 12 0 1 0 7 25","M16.5 22.5A7.5 3.8 0 0 0 31.5 22.5","M18.5 23.9A6 3 0 0 1 29.5 23.9","M7.34 24.5 L7.36 24.87 L7.4 25.26 L7.48 25.65 L7.59 26.07 L7.73 26.49 L7.91 26.91 L8.11 27.31 L8.34 27.69 L8.61 28.03 L8.9 28.34 L9.22 28.61 L9.57 28.86 L9.95 29.12 L10.35 29.39 L10.78 29.7 L11.24 30.04 L11.72 30.42 L12.22 30.82 L12.74 31.22 L13.29 31.59 L13.86 31.91 L14.44 32.16 L15.05 32.33 L15.67 32.42 L16.31 32.46 L16.96 32.47 L17.62 32.49 L18.3 32.53 L18.99 32.63 L19.69 32.78 L20.39 32.99 L21.11 33.23 L21.83 33.47 L22.55 33.67 L23.27 33.81 L24 33.86 L24.73 33.81 L25.45 33.67 L26.17 33.47 L26.89 33.23 L27.61 32.99 L28.31 32.78 L29.01 32.63 L29.7 32.53 L30.38 32.49 L31.04 32.47 L31.69 32.46 L32.33 32.42 L32.95 32.33 L33.56 32.16 L34.14 31.91 L34.71 31.59 L35.26 31.22 L35.78 30.82 L36.28 30.42 L36.76 30.04 L37.22 29.7 L37.65 29.39 L38.05 29.12 L38.43 28.86 L38.78 28.61 L39.1 28.34 L39.39 28.03 L39.66 27.69 L39.89 27.31 L40.09 26.91 L40.27 26.49 L40.41 26.07 L40.52 25.65 L40.6 25.26 L40.64 24.87 L40.66 24.5","M11.5 22.5l1.2 1.3","M34 26.5l1.7-0.4","M28 16.2l1.6 0.6"]},"f":{"tacos":"taco","masa":"taco","sandwich":"burger","pizza":"pizza","pasta":"noodles","noodle":"noodles","dumpling":"dumpling","bun":"dumpling","pie":"pie","pastry":"pie","rice":"ricebowl","grain":"ricebowl","soup":"pot","stew":"pot","curry":"pot","bbq":"skewer","skewer":"skewer","roast":"drumstick","fried":"drumstick","stirfry":"wok","meatball":"sausage","sausage":"sausage","seafood":"fish","raw":"sushi","sushi":"sushi","egg":"egg","veg":"pod","beans":"pod","salad":"salad","dip":"jar","sauce":"jar","pickle":"jar","snack":"cone","plate":"plate","bread":"loaf","pancake":"pancakes","cake":"cake","cookie":"cookie","confection":"cookie","custard":"coupe","frozen":"coupe","frieddough":"doughnut"}};
+   and on the dish's tile in the dish panel's header. v52: taco, sausage, cone, skewer, pie and pancakes redrawn to read at 20-30 px. */
+const GLYPHS = {"g":{"noodles":["M7 25H41","M7 25C7 34 14 39.5 24 39.5S41 34 41 25","M19 42H29","M29 6L21 21","M35 7.5L24.5 21","M20.5 18c-2 2.4 2 4.6 0 7","M24 19c-2 2.2 2 4.2 0 6"],"dumpling":["M6 32C10 37 38 37 42 32","M6 32C7 24 12 18 16 16.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4-0.5q2-2.5 4 0.5C36 18 41 24 42 32","M18.5 17.5l1.2 5","M24 16.5v5.5","M29.5 17.5l-1.2 5"],"taco":["M39.82 17.17 L40.16 18.92 L40.31 20.69 L40.28 22.47 L40.06 24.24 L39.66 25.97 L39.08 27.65 L38.33 29.26 L37.42 30.79 L36.35 32.21 L35.13 33.51 L33.79 34.68 L32.33 35.7 L30.77 36.56 L29.14 37.26 L27.44 37.78 L25.69 38.12 L23.92 38.27 L22.14 38.24 L20.37 38.02 L18.64 37.62 L16.95 37.05 L15.34 36.29 L13.82 35.38 L12.4 34.31 L11.09 33.09 L9.93 31.75 L8.91 30.29 L8.04 28.74 L7.35 27.1 L6.83 25.4","M39.82 17.17 L39.92 18.17 L39.73 19.23 L39.27 20.32 L38.53 21.43 L37.54 22.54 L36.3 23.62 L34.83 24.67 L33.17 25.66 L31.34 26.57 L29.38 27.39 L27.31 28.11 L25.17 28.71 L23 29.18 L20.84 29.52 L18.72 29.71 L16.68 29.77 L14.75 29.68 L12.97 29.44 L11.36 29.06 L9.96 28.56 L8.79 27.92 L7.87 27.18 L7.21 26.33 L6.83 25.4","M6.83 25.4 L6.72 24.28 L6.95 23.19 L7.48 22.23 L8.28 21.51 L9.26 21.08 L10.32 21 L11.36 21.26 L12.28 21.85 L13 22.71 L13.43 23.75 L13.32 22.63 L13.54 21.54 L14.08 20.59 L14.88 19.86 L15.85 19.44 L16.92 19.35 L17.96 19.62 L18.88 20.21 L19.59 21.07 L20.02 22.11 L19.92 20.99 L20.14 19.9 L20.68 18.94 L21.47 18.22 L22.45 17.79 L23.51 17.71 L24.56 17.97 L25.48 18.56 L26.19 19.42 L26.62 20.46 L26.51 19.34 L26.74 18.25 L27.28 17.3 L28.07 16.57 L29.05 16.15 L30.11 16.06 L31.16 16.33 L32.08 16.92 L32.79 17.78 L33.22 18.82 L33.11 17.7 L33.34 16.61 L33.87 15.65 L34.67 14.93 L35.65 14.5 L36.71 14.42 L37.75 14.68 L38.68 15.27 L39.39 16.13 L39.82 17.17"],"burger":["M9 21C9 11 39 11 39 21Z","M8 25q2-2 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0","M9 29.5H39","M9 33.5H39c0 3.5-1.8 4.5-4.5 4.5H13.5C10.8 38 9 37 9 33.5Z"],"pizza":["M9 12.5L24 42L39 12.5","M8 12.5Q24 5 40 12.5","M11 16.5Q24 10.5 37 16.5","M17.8 22a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M26.3 24a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0","M21.5 32a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],"pie":["M6.5 21A17.5 7.5 0 1 0 41.5 21A17.5 7.5 0 1 0 6.5 21","M6.5 21L10.0 29A14.0 6.5 0 0 0 38.0 29L41.5 21","M8.45 17.56 L34.59 26.97","M8.45 24.44 L34.59 15.03","M13.41 15.03 L39.55 24.44","M13.41 26.97 L39.55 17.56"],"ricebowl":["M7 27H41","M7 27C7 35 14 40 24 40S41 35 41 27","M19 42.5H29","M10.5 27C12 16 36 16 37.5 27","M19 21.5l1.6-1","M25.5 20l1.8 0.6","M22 24.5l1.8-0.4","M29.5 24l1.4 1"],"pot":["M7 23H41","M10 23V35c0 3 2 5 5 5H33c3 0 5-2 5-5V23","M10 27H6.5","M38 27H41.5","M19 18c-2-2 2-4 0-6s2-4 0-6","M27 18c-2-2 2-4 0-6s2-4 0-6"],"skewer":["M10.71 28.81L15.23 24.28A2 2 0 0 1 18.06 24.28L23.72 29.94A2 2 0 0 1 23.72 32.77L19.19 37.29A2 2 0 0 1 16.36 37.29L10.71 31.64A2 2 0 0 1 10.71 28.81Z","M20.4 24a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0","M24.28 15.23L28.81 10.71A2 2 0 0 1 31.64 10.71L37.29 16.36A2 2 0 0 1 37.29 19.19L32.77 23.72A2 2 0 0 1 29.94 23.72L24.28 18.06A2 2 0 0 1 24.28 15.23Z","M5.62 42.38 L13.53 34.47","M34.47 13.53 L42.38 5.62","M20.89 27.11 L21.45 26.55","M26.55 21.45 L27.11 20.89"],"drumstick":["M24.5 30.5C17.5 35 7 30 7 19.5C7 12 12 7 19.5 7C30 7 35 17.5 30.5 24.5","M24.5 30.5L30.5 36.5","M30.5 24.5L36.5 30.5","M30.5 36.5C29.5 40.5 33.5 43 35.5 40C37.5 41.5 41.5 37.5 40 35.5C43 33.5 40.5 29.5 36.5 30.5"],"wok":["M5 25H34","M5 25C5 32 12 36 19.5 36S34 32 34 25","M33.5 27.5L43 23.5","M14 19q1-2 3-2","M20 15q2-1 3.5 0","M24 19.5q1.5-1.5 3-1"],"sausage":["M42.47 21.5 L41.66 22.7 L40.79 23.86 L39.88 24.99 L38.92 26.07 L37.91 27.12 L36.86 28.12 L35.77 29.08 L34.64 29.99 L33.48 30.85 L32.28 31.67 L31.04 32.43 L29.77 33.13 L28.48 33.79 L27.16 34.39 L25.81 34.93 L24.44 35.41 L23.06 35.84 L21.65 36.21 L20.24 36.52 L18.81 36.77 L17.37 36.96 L15.92 37.08 L14.47 37.15 L13.02 37.16 L11.37 36.91 L9.84 36.24 L8.53 35.2 L7.54 33.86 L6.93 32.3 L6.74 30.64 L6.98 28.99 L7.65 27.46 L8.69 26.15 L10.03 25.16 L11.59 24.55 L13.25 24.36 L14.16 24.35 L15.07 24.31 L15.98 24.23 L16.88 24.11 L17.78 23.96 L18.67 23.76 L19.55 23.53 L20.42 23.26 L21.28 22.96 L22.12 22.62 L22.95 22.24 L23.76 21.83 L24.56 21.39 L25.34 20.91 L26.09 20.4 L26.82 19.86 L27.53 19.29 L28.22 18.69 L28.88 18.06 L29.51 17.4 L30.11 16.72 L30.68 16.01 L31.23 15.28 L31.74 14.52 L32.82 13.25 L34.2 12.31 L35.78 11.75 L37.44 11.62 L39.08 11.92 L40.59 12.64 L41.86 13.73 L42.81 15.1 L43.37 16.68 L43.5 18.35 L43.19 19.99Z","M25.97 23.97 L33.4 27.43","M20.48 26.32 L26.84 31.48","M40.7 12.48 L42.01 10.46","M6.54 30.64 L4.14 30.6"],"fish":["M7 24C13 14 28 13 35 24C28 35 13 34 7 24Z","M35 24L42 17.5V30.5Z","M12.3 22.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0","M19 18.5q-3 5.5 0 11"],"sushi":["M7 27C7 21 15 19 25 19C35 19 41 21 41 26C41 29 38 29.5 35 29H10C8 29 7 28.5 7 27Z","M10 29V34C10 36.5 12 37.5 14 37.5H34C36 37.5 38 36.5 38 34V29","M19 20Q21.5 24 20 28.5","M28 19.5Q30.5 24 29 28.5"],"egg":["M24 8C32 8 34 13 38 16C43 20 42 30 36 35C31 40 21 41 15 37C8 33 5 26 8 19C10 13 16 8 24 8Z","M16 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0","M18.8 22.5q0.8-2.4 3.2-3"],"pod":["M7 39C10 26 22 14 39 11C37 26 24 37 7 39Z","M39 11q2-2.5 0-5","M13 31a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M19.5 25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M26 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"],"salad":["M6 26H42","M6 26C6 34 13 39.5 24 39.5S42 34 42 26","M19 42H29","M12 26C10 20 12 15 17 12C19 17 18 22 15 26","M22 26C21 19 25 14 31 12C31 18 29 23 26 26","M30.7 22a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0"],"jar":["M15 7.5H33a1.5 1.5 0 0 1 1.5 1.5V12H13.5V9A1.5 1.5 0 0 1 15 7.5Z","M15 12V15C11 16 10 18 10 21V37C10 39.5 12 41 14.5 41H33.5C36 41 38 39.5 38 37V21C38 18 37 16 33 15V12","M10 23q3.5-2 7 0t7 0t7 0t7 0","M19 37C17 33 18 29 22 27C24 31 23 35 19 37Z"],"cone":["M12 21L24 43L36 21","M11 20.5Q24 25.5 37 20.5","M16 21.5L13.5 9","M20 22.5L19 6","M24.5 22.8L25.5 7.5","M29 22.3L31.5 6.5","M33 21.2L36 10.5"],"plate":["M13 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0","M17 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0","M6.5 8V14c0 2.3 1.1 3.3 2.5 3.3s2.5-1 2.5-3.3V8","M9 8V12.5","M9 17.3V40","M39 40V8c2.6 3.3 2.8 8.5 2.8 12.5H39"],"loaf":["M8 36C6 34 6 27 9 22C12 17 18 15 24 15C30 15 36 17 39 22C42 27 42 34 40 36Z","M15 25q3-4 7-5","M22 27q3-4 7-5","M29 28q3-3.5 6.5-4.5"],"pancakes":["M7 17.5A17 5 0 1 0 41 17.5A17 5 0 1 0 7 17.5","M7 17.5v5A17 5 0 0 0 41 22.5v-5","M7 22.5v5A17 5 0 0 0 41 27.5v-5","M7 27.5v5A17 5 0 0 0 41 32.5v-5","M20 17.1L24 15.3L28 17.1L24 18.9Z","M30.5 22.2V27.5a1.5 1.5 0 0 0 3 0V21.5"],"cake":["M8 25L38 15L41 27Z","M8 25V36L41 38V27","M38 15V18","M8 30.5L41 32.5","M30.8 17.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0"],"cookie":["M39.04 18.53A16 16 0 1 1 32 10.14","M32 10.14A4 4 0 0 0 35.52 14.34A4 4 0 0 0 39.04 18.53","M15.7 19a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M23.7 31a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0","M15.4 29a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0","M27.9 22a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"],"coupe":["M8 25H40","M8 25C8 32 15 35 24 35S40 32 40 25","M24 35V41","M17 42H31","M12 25C12 14 36 14 36 25","M21.4 11.6a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0","M25.3 9.2q1-2 3-3"],"doughnut":["M7 25A17 12 0 1 0 41 25A17 12 0 1 0 7 25","M16.5 22.5A7.5 3.8 0 0 0 31.5 22.5","M18.5 23.9A6 3 0 0 1 29.5 23.9","M7.34 24.5 L7.36 24.87 L7.4 25.26 L7.48 25.65 L7.59 26.07 L7.73 26.49 L7.91 26.91 L8.11 27.31 L8.34 27.69 L8.61 28.03 L8.9 28.34 L9.22 28.61 L9.57 28.86 L9.95 29.12 L10.35 29.39 L10.78 29.7 L11.24 30.04 L11.72 30.42 L12.22 30.82 L12.74 31.22 L13.29 31.59 L13.86 31.91 L14.44 32.16 L15.05 32.33 L15.67 32.42 L16.31 32.46 L16.96 32.47 L17.62 32.49 L18.3 32.53 L18.99 32.63 L19.69 32.78 L20.39 32.99 L21.11 33.23 L21.83 33.47 L22.55 33.67 L23.27 33.81 L24 33.86 L24.73 33.81 L25.45 33.67 L26.17 33.47 L26.89 33.23 L27.61 32.99 L28.31 32.78 L29.01 32.63 L29.7 32.53 L30.38 32.49 L31.04 32.47 L31.69 32.46 L32.33 32.42 L32.95 32.33 L33.56 32.16 L34.14 31.91 L34.71 31.59 L35.26 31.22 L35.78 30.82 L36.28 30.42 L36.76 30.04 L37.22 29.7 L37.65 29.39 L38.05 29.12 L38.43 28.86 L38.78 28.61 L39.1 28.34 L39.39 28.03 L39.66 27.69 L39.89 27.31 L40.09 26.91 L40.27 26.49 L40.41 26.07 L40.52 25.65 L40.6 25.26 L40.64 24.87 L40.66 24.5","M11.5 22.5l1.2 1.3","M34 26.5l1.7-0.4","M28 16.2l1.6 0.6"]},"f":{"tacos":"taco","masa":"taco","sandwich":"burger","pizza":"pizza","pasta":"noodles","noodle":"noodles","dumpling":"dumpling","bun":"dumpling","pie":"pie","pastry":"pie","rice":"ricebowl","grain":"ricebowl","soup":"pot","stew":"pot","curry":"pot","bbq":"skewer","skewer":"skewer","roast":"drumstick","fried":"drumstick","stirfry":"wok","meatball":"sausage","sausage":"sausage","seafood":"fish","raw":"sushi","sushi":"sushi","egg":"egg","veg":"pod","beans":"pod","salad":"salad","dip":"jar","sauce":"jar","pickle":"jar","snack":"cone","plate":"plate","bread":"loaf","pancake":"pancakes","cake":"cake","cookie":"cookie","confection":"cookie","custard":"coupe","frozen":"coupe","frieddough":"doughnut"}};
 const glyphKey = fam => GLYPHS.f[fam.id] || null, glyphPaths = new Map();
 const glyphPath = k => { let p = glyphPaths.get(k); if (!p) { p = GLYPHS.g[k].map(d => new Path2D(d)); glyphPaths.set(k, p); } return p; };
 let glyphSeen = false;
@@ -995,6 +1173,7 @@ const compose = (a, b) => new d3.ZoomTransform(a.k * b.k, a.x + a.k * b.x, a.y +
 const isId = m => m.k === 1 && m.x === 0 && m.y === 0;
 const mobile = () => matchMedia('(max-width:760px)').matches;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPIN = { on: false, rot: 0, raf: 0, dish: null, landing: false, ring: 0 }; /* v51: Spin the plate: the state lives here so paint() and setState() can see it */
 const now = () => performance.now();
 const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 4); // the same family as cubic-bezier(.16,1,.3,1)
 const easeEmph = (() => { // cubic-bezier(.16,1,.3,1) for camera flights
@@ -1031,7 +1210,7 @@ const zoom = d3.zoom().clickDistance(5)
   });
 const sel = d3.select(canvas).call(zoom).on('dblclick.zoom', null);
 function flingVelocity() {
-  if (reduceMotion || drag.length < 2) return null;
+  if (reduceMotion || SPIN.on || drag.length < 2) return null; /* v51: no fling while the plate spins */
   const a = drag[0], b = drag[drag.length - 1], dt = b[2] - a[2];
   if (now() - b[2] > 60 || dt < 16) return null;
   const vx = (b[0] - a[0]) / dt, vy = (b[1] - a[1]) / dt;
@@ -1072,6 +1251,7 @@ function fitBox([x0, y0, x1, y1], pad = 40, maxK = Infinity, minK = 0, keyRoom =
 const unionBox = items => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const o of items) { x0 = Math.min(x0, o.bb[0]); y0 = Math.min(y0, o.bb[1]); x1 = Math.max(x1, o.bb[2]); y1 = Math.max(y1, o.bb[3]); } return [x0, y0, x1, y1]; };
 const plateBox = [-R * 1.1, -R * 1.1, R * 1.1, R * 1.1]; // leaves room for the region names on the rim
 function targetFor() {
+  if (tourOn && !tourBypass) { const tt = tourTarget(); if (tt) return tt; } // v49: on a desktop a tour frames the map beside its card
   if (S.mode === 'cuisine') return fitBox(S.cuisine.bb, 44);
   if (S.mode === 'course') return fitBox(S.kc.bb, 48);
   if (S.mode === 'group') return fitBox(S.group.bb, 52);
@@ -1103,6 +1283,7 @@ function settle() {
   if (GALAXY) return settleGal();
   if (HOME) return; // the start view has no levels to settle into
   if (S.mode === 'lens' || !W) return;
+  if (tourOn) return; // v49: panning around a tour stop keeps the tour
   const vh = Math.min(W, H - insetTop - insetBottom), cx = W / 2, cy = insetTop + (H - insetTop - insetBottom) / 2;
   const [wx, wy] = T.invert([cx, cy]);
   const inB = o => o && wx >= o.bb[0] && wx <= o.bb[2] && wy >= o.bb[1] && wy <= o.bb[3] && d3.polygonContains(o.poly, [wx, wy]);
@@ -1174,7 +1355,7 @@ const depthOf = s => s.mode === 'world' ? 0 : s.mode === 'lens' || s.mode === 'c
 let fList = false; // the filter's list panel, opened from the filter
 let panelShut = false, worldPanel = false, openDish = null, aboutFirst = false; // aboutFirst: the About button puts the about text at the top // the panel opens for a dish you picked, never for one you only zoomed onto
 function syncPanel() {
-  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut;
+  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut && !tourOn; // v49: the tour card stands in for the panel
   if (document.body.classList.contains('nopanel') === !want) return;
   document.body.classList.toggle('nopanel', !want);
   if (want && mobile() && typeof snap !== 'undefined') snap = worldPanel ? 1 : 0; // on a phone the sheet opens small (About opens half way); drag or tap it to see more
@@ -1190,10 +1371,14 @@ function placeSearch() { // desktop: the search sits atop the open panel, so a l
 }
 addEventListener('resize', () => placeSearch());
 function setState(next, { camera = true, history = 'push', auto = false } = {}) {
+  if (SPIN.on && !SPIN.landing) spinCancel(); /* v51 */
   const before = depthOf(S), prevGroup = S.group;
   if (!diving && dives.length) clearDives(); // going anywhere else commits you to the frame you are in
   Object.assign(S, { cuisine: null, kc: null, group: null, sub: null, dish: null, recipe: null, lens: null, members: null }, next);
   if (S.mode !== 'world') QUIZ = null; // v43: going anywhere ends the taste questions
+  if (treeOn) treeOn = S.mode === 'dish' && hasTree(S.dish) ? S.dish : null; // v45: the tree follows the dish, and closes when you leave dishes that have one
+  if (treeAsk) { if (S.mode === 'dish' && S.dish === treeAsk) treeOn = treeAsk; treeAsk = null; }
+  tourStep(); // v49: Guided tours: a tour moves with its own steps, and going anywhere else ends it
   if (S.dish) { S.group = S.dish.group; S.sub = S.dish.sub; }
   if (S.sub) S.group = S.sub.g;
   if (S.group) S.kc = S.group.kc;
@@ -1213,6 +1398,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   if (typeof fSync === 'function') fSync();
   if (typeof syncColorUI === 'function') syncColorUI();
   try { dykHide(); } catch (e) {} // v43: a did-you-know caption goes as soon as you go anywhere
+  try { syncTree(); } catch (e) {}
 }
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
@@ -1255,11 +1441,12 @@ const colorOfHash = h => { const m = /(?:^|~)by-(heat|rich|effort|kitchen)$/.exe
 const stripColor = h => (h || '').replace(/(?:^|~)by-(?:heat|rich|effort|kitchen)$/, '');
 function hashFor(s = S) { const h = placeHash(s); return COLOR === 'region' ? h : (h ? h + '~' : '') + 'by-' + COLOR; }
 function placeHash(s) {
+  if (tourOn) return tourHash(); // v49: Guided tours
   if (s.mode === 'cuisine') return 'c-' + s.cuisine.id;
   if (s.mode === 'course') return 'k-' + s.cuisine.id + '.' + s.kc.course.id;
   if (s.mode === 'group') return 'g-' + s.cuisine.id + '.' + s.group.family.id;
   if (s.mode === 'sub') return 's-' + s.cuisine.id + '.' + s.group.family.id + '.' + s.sub.slug;
-  if (s.mode === 'dish') return s.recipe ? 'r-' + s.recipe.i : 'd-' + s.dish.id;
+  if (s.mode === 'dish') return s.recipe ? 'r-' + s.recipe.i : (treeOn && treeOn === s.dish ? 'h-' : 'd-') + s.dish.id; // v45: h- is the dish with its family tree open
   if (s.mode === 'lens' && s.lens.type === 'filter') return 'x-' + s.lens.ref.sel.join('+');
   if (s.mode === 'lens') return { taste: () => 'y-' + s.lens.ref.id, family: () => 'f-' + s.lens.ref.id, sub: () => 'v-' + s.lens.ref.id, author: () => 'a-' + s.lens.ref.id, site: () => 'w-' + s.lens.ref.id, book: () => 'b-' + s.lens.ref.i, tag: () => 't-' + s.lens.ref.cuisine.id + '.' + slug(s.lens.ref.name) }[s.lens.type]();
   return '';
@@ -1289,16 +1476,20 @@ function parseHash(h) {
   if (p === 'w' && sites.has(id)) return lens('site', sites.get(id));
   if (p === 'b' && books[+id]) return lens('book', books[+id]);
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
+  if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish && hasTree(s.dish)) treeAsk = s.dish; return s; } // v45: a family tree
   if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
+  if (p === 't' && tourParse(id)) return tourParse(id); // v49: Guided tours (#t-<tour>, #t-<tour>.<stop>, #t-<tour>.end; a regional style is #t-<cuisine>.<style>)
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
 addEventListener('hashchange', () => {
   const h = curHash(); if (h === lastHash) return;
   if (stripColor(h) === 'y-quiz') { if (!QUIZ_ON) { setState({ mode: 'world' }, { history: 'replace' }); return; } lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openQuiz('link'); return; }
+  treeAsk = null; if (treeOn && !/^h-/.test(stripColor(h))) treeOn = null; // v45: Back from a family tree closes it
   const same = stripColor(h) === stripColor(lastHash); lastHash = h;
   setColor(colorOfHash(h), { history: 'none' }); if (same) return; // only the color changed: the camera stays put
   const s = parseHash(h); if (s) setState(s, { history: 'none' });
+  syncTree();
 });
 
 /* one line for screen readers whenever the focus changes */
@@ -1442,6 +1633,7 @@ function paint() {
   const lit = new Set();
   if (lens) lens.forEach(d => { if (!onlyRec || d.recipes.length) lit.add(d); });
   else if (onlyRec) withRecipes.forEach(d => lit.add(d));
+  if (LN.on && LN.lit.size && S.mode === 'world') LN.lit.forEach(d => lit.add(d)); /* v50: Last night's dinner lights its dish and cousins */
   if (S.mode === 'dish') { S.dish.related.forEach(r => lit.add(r.dish)); if (S.recipe) S.recipe.who.recipes.forEach(r => lit.add(r.dish)); lit.delete(S.dish); }
   litGroups = new Set([...lit].map(d => d.group)); if (CM === 'kitchen') for (const d of KITCHEN) litGroups.add(d.group); if (focusG) litGroups.delete(focusG); // the focused family keeps its own top-5 or full layout
   if (!portalDepth) updateAutoFull(PT);
@@ -1602,11 +1794,13 @@ function paint() {
     ctx.beginPath(); ctx.arc(T.applyX(gd.lx), T.applyY(gd.ly), 3, 0, 7); ctx.fillStyle = RAMP ? rgba(dishFill(d), a) : rgba(regionColor(d), 0.9 * a); ctx.fill(); ctx.strokeStyle = RAMP ? rgba(C.ink, 0.5 * a) : rgba(C.plate, 0.85 * a); ctx.lineWidth = 1; ctx.stroke(); // a thin ring keeps neighbours apart
   }
   const ia = INTRO && !portalDepth ? introLabelA(t) : 1; if (ia < 1) more = true; // v43: names wait until the tiles are set
-  ctx.globalAlpha = ia; if (ia > 0 && !portalDepth && k <= k0 * 2.4) drawRim(!calm); ctx.globalAlpha = 1;
+  ctx.globalAlpha = SPIN.on ? 0 : ia; if (ia > 0 && !SPIN.on && !portalDepth && k <= k0 * 2.4) drawRim(!calm); ctx.globalAlpha = 1; /* v51: names are hidden while the plate turns */
+  if (!portalDepth && lnPaint(t)) more = true; /* v50 */
+  if (!portalDepth && tourOn && tourPaint(t)) more = true; // v49: the tour's ink line
   if (!portalDepth && threadsPaint(t, lit)) more = true; // related dishes: hairlines from the selected dish, and markers at the edge for those off screen
 
   // labels: one level at a time, chosen by rank, sized to their cell, never overlapping
-  const cands = [], want = (o, level, prio) => cands.push({ o, level, prio });
+  const cands = [], want = (o, level, prio) => { if (!SPIN.on) cands.push({ o, level, prio }); }; /* v51: no labels while the plate turns */
   for (const c of cuisines) {
     if (!onScreen(c.bb)) continue;
     const r = px(c);
@@ -1661,6 +1855,7 @@ function paint() {
     if (drawLabel(o, level, lit)) budget--;
   }
   ownBox = null; ctx.globalAlpha = 1;
+  if (!portalDepth && tourOn) tourMarks(); // v49: the tour's numbered stops, above the names
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   if (PT && PT.sr > 3 && paintPortal(PT)) more = true;
   placeRgo();
@@ -2079,7 +2274,7 @@ function paint3d() {
   if (lens) for (const d of lit) { const pd = px3(d); if (pd >= 7 || !pd) continue; const p = PJ(d.g3.c); if (!p) continue; ctx.beginPath(); ctx.arc(p[0], p[1], 2.8, 0, 7); ctx.fillStyle = rgba(regionColor(d), 0.9); ctx.fill(); ctx.strokeStyle = rgba(C.plate, 0.85); ctx.lineWidth = 1; ctx.stroke(); }
 
   // labels, by rank, sized to their cell, never overlapping
-  const cands = [], want = (o, level, prio) => cands.push({ o, level, prio });
+  const cands = [], want = (o, level, prio) => { if (!SPIN.on) cands.push({ o, level, prio }); }; /* v51: no labels while the plate turns */
   const lensN = new Map(); if (lens) for (const d of lit) lensN.set(d.cuisine, (lensN.get(d.cuisine) || 0) + 1);
   for (const c of plates) { const r = px3(c); if (r < (W < 560 ? 9 : 11)) continue; if (lens || r <= take || (c !== focusC && !calm && r <= take * 1.6)) want(c, 'c', (lens ? (lensN.get(c) ? 5000 + lensN.get(c) : 900) : calm ? 3000 : 1000) + 100 - c.rank); }
   for (const c of plates) {
@@ -3067,7 +3262,7 @@ canvas.addEventListener('keydown', e => {
 let threadT0 = 0, threadHot = null, edgeMarks = [];
 const DASH = { cousin: [], origin: [], variant: [5, 4], version: [5, 4], sibling: [5, 4], pairs: [1.5, 4.5], shares: [1.5, 4.5], cook: [1.5, 3.5] };
 function threadItems() {
-  if (S.mode !== 'dish') return [];
+  if (S.mode !== 'dish' || tourOn) return []; // v49: a tour draws its own ink line instead
   if (S.recipe) return S.recipe.who.recipes.filter(r => r.dish !== S.dish).map(r => ({ dish: r.dish, kind: 'cook', why: 'also by ' + r.who.name }));
   return S.dish.related;
 }
@@ -3264,8 +3459,10 @@ function renderPanel(dir = 0) {
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
+    inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`; // Dec 10: shares the dish's own page, which has its own preview card
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
+    h += historySection(d); // v45: through time
     h += sec('Recipes', d.recipes.length || '');
     if (d.recipes.length) {
       const tbl = cmpTable(d);
@@ -3276,6 +3473,7 @@ function renderPanel(dir = 0) {
       if (tbl) h += `<div class="cmpbox" id="cmpbox" hidden>${tbl}</div>`;
       h += searchLine(d.name);
     } else h += addHtml() + searchOut(d.name, 'No recipe is linked here yet. Search trusted sites:');
+    h += worthSection(d); /* v48: Worth it */
     h += `<div id="vrec" data-d="${d.id}"></div>` + tweaksHtml(d);
     const near = d.sub || d.group, nearList = F(near.dishes).filter(x => x !== d);
     const nearName = d.sub ? `More ${d.sub.name.toLowerCase()} from ${d.cuisine.name}` : `More ${d.family.name.toLowerCase()} from ${d.cuisine.name}`;
@@ -3299,7 +3497,7 @@ function renderPanel(dir = 0) {
     const ranked = (list, sub, title) => { list = F(list); return sec(title, list.length) + `<ul class="list">${foldList('lens', list, CAP).map((d, k) => dishRow(d, k + 1, sub(d))).join('')}</ul>` + moreRow('lens', list, CAP); };
     if (L.type === 'taste') { // v43: a taste type, from the three picks or from a shared link
       const ty = L.ref, picks = TASTE_PICKS && TASTE_PICKS.code === ty.code ? TASTE_PICKS.dishes : null;
-      h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
+      h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tsave>Save image</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
       if (picks) { const inK = picks.every(d => KITCHEN.has(d)); h += sec('Your picks') + `<div class="chips">${picks.map(d => `<a class="chip" href="${hD(d)}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</a>`).join('')}</div><div class="actions" style="margin-top:6px">${inK ? `<span class="note">In Your kitchen</span>` : `<button type="button" class="linkbtn" data-tadd>Add them to Your kitchen ${ICON.fwd}</button>`}</div>`; }
       h += ranked(ty.dishes, d => d.cuisine.name + ' · ' + d.family.name, picks ? 'Made for your type' : 'Made for this type');
     } else if (L.type === 'filter') {
@@ -3313,7 +3511,7 @@ function renderPanel(dir = 0) {
     } else if (L.type === 'family') {
       const f = L.ref, cs = new Set(f.dishes.map(d => d.cuisine));
       h += head('var(--graphite)', `<h2>${esc(f.name)} everywhere</h2><p class="meta"><span class="nw"><b>${f.dishes.length}</b> dishes</span> across <span class="nw"><b>${cs.size}</b> cuisines</span>, lit on the plate</p>`);
-      h += recNote();
+      h += recNote() + famTreesHtml(f);
       const gs = f.groups.filter(g => F(g.dishes).length).sort((a, b) => b.weight - a.weight), allG = shown.has('fgroups'), maxG = gs.length ? gs[0].weight : 1;
       h += sec('By cuisine', gs.length) + `<ul class="list">${gs.slice(0, allG ? 999 : 5).map((g, k) => `<li><a class="row" href="${hG(g)}"><span class="g">${glyph(g, gsize(g.weight, maxG), rcVar(g.cuisine))}</span><span class="nm">${esc(g.cuisine.name)}</span><span class="rk">${k + 1}</span><span class="sub">${plural(F(g.dishes).length, 'dish')} · ${esc(F(g.dishes).slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('')}</ul>`;
       h += moreRow('fgroups', gs, 5);
@@ -3468,9 +3666,8 @@ function lev(a, b, max) {
   return prev[b.length];
 }
 let hits = [], hi = 0, fuzzy = false;
-function search() {
-  const q = norm(Q.value.trim());
-  if (!q) { resShow(false); hits = []; return; }
+/* v50: the matching half of search(), so Last night's dinner finds dishes the way the search box does */
+function searchRank(q) {
   const terms = q.split(/\s+/);
   let list = [];
   for (const x of index) {
@@ -3478,7 +3675,7 @@ function search() {
     const i = Math.max(0, x.k.indexOf(terms[0]));
     list.push([x.k === q ? -1 : i === 0 ? 0 : x.k[i - 1] === ' ' ? 1 : 2, -x.w, x.k.length, x]);
   }
-  fuzzy = false;
+  let fz = false;
   if (list.length < 3 && q.length >= 4) { // nothing close: try one or two typos
     const max = q.length >= 8 ? 2 : 1, seen = new Set(list.map(a => a[3]));
     for (const x of index) {
@@ -3486,10 +3683,15 @@ function search() {
       const d = Math.min(lev(q, x.k, max), lev(q, x.k.slice(0, q.length), max));
       if (d <= max) list.push([3 + d, -x.w, x.k.length, x]);
     }
-    fuzzy = !list.some(a => a[0] < 3); // only when nothing matched as typed
+    fz = !list.some(a => a[0] < 3); // only when nothing matched as typed
   }
   list.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
-  const ranked = list.map(a => a[3]);
+  return { ranked: list.map(a => a[3]), fuzzy: fz };
+}
+function search() {
+  const q = norm(Q.value.trim());
+  if (!q) { resShow(false); hits = []; return; }
+  const sr = searchRank(q), ranked = sr.ranked; fuzzy = sr.fuzzy;
   const cats = ranked.filter(x => x.cat).slice(0, 4), dishHits = ranked.filter(x => x.dish).slice(0, 40), rest = ranked.filter(x => !x.cat && !x.dish);
   const home = new Map(); // each dish goes under the smallest matching category that holds it
   for (const x of dishHits) { const c = cats.filter(c => c.cat.has(x.dish)).sort((a, b) => a.cat.size - b.cat.size)[0]; if (c) home.set(x, c); }
@@ -3733,6 +3935,7 @@ SCARET.onclick = e => {
   if (!SMENU.hidden) return closeSurprise();
   const inF = S.mode === 'lens' && S.lens.type === 'filter';
   SMENU.innerHTML = `<div class="sh" role="presentation">${inF ? 'A random dish from your filter' : 'A random dish with a recipe'}</div><button role="menuitem" data-sk="">Anything</button>${courses.map(c => `<button role="menuitem" data-sk="${c.id}">${esc(c.name)}</button>`).join('')}`;
+  spinMenuItem(); /* v51 */
   SMENU.hidden = false; SCARET.setAttribute('aria-expanded', 'true'); SMENU.querySelector('button').focus({ preventScroll: true });
 };
 SMENU.addEventListener('keydown', e => {
@@ -3758,6 +3961,109 @@ function surprise(ck) {
   goDish(pool[i]);
 }
 document.addEventListener('click', e => { if (!SMENU.hidden && !e.target.closest('#smenu,#scaret')) closeSurprise(); });
+
+/* v51: Spin the plate. A playful Surprise me: the plate turns like a lazy Susan, slows, and a pointer at the top lands on a
+   well-known dish with a recipe. It bends "only the camera moves" for the length of the spin: the canvas is turned with a CSS
+   rotation about the plate's centre (every hit test and the camera stay as they were), names are hidden while it turns, and
+   the plate turns back upright as the camera flies to the dish. Only on the whole plate. Started from the Surprise me menu, or
+   on touch by a fast circular flick on the rim band, so ordinary panning is never taken over. Reduced motion: no spin, a pick. */
+const SPIN_MS = 3000, SPIN_HOLD = 700, SPIN_BACK = 900, TAU = Math.PI * 2;
+const SPOV = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); SPOV.setAttribute('class', 'spinov'); SPOV.setAttribute('aria-hidden', 'true');
+SPOV.innerHTML = '<path class="sp-ptr"/><line class="sp-line"/><circle class="sp-ringb"/><circle class="sp-ring"/>';
+stage.appendChild(SPOV);
+const SP = { ptr: SPOV.querySelector('.sp-ptr'), line: SPOV.querySelector('.sp-line'), rb: SPOV.querySelector('.sp-ringb'), ring: SPOV.querySelector('.sp-ring') };
+const spinReady = () => !!W && !SPIN.on && S.mode === 'world' && VIEW === 'plate' && !VIEW3D && !GALAXY && !HOME && !tourOn && !portalDepth && !QUIZ && !worldPanel && T.k < k0 * 1.25;
+function spinPick() { // well-known dishes with a recipe (popularity 50+), the better known more likely; each sits on the plate as a tile
+  let pool = [...withRecipes].filter(d => d.score >= 50 && geom(d));
+  if (!pool.length) pool = [...withRecipes].filter(d => d.score >= 50);
+  if (!pool.length) return null;
+  const w = pool.map(d => dishW(d.score)), tot = w.reduce((a, x) => a + x, 0); let r = Math.random() * tot, i = 0;
+  while (i < pool.length - 1 && (r -= w[i]) > 0) i++;
+  return pool[i];
+}
+function spinApply() { // the turn, about wherever the plate's centre is right now
+  const cx = T.applyX(0), cy = T.applyY(0), rr = R * 1.03 * T.k, g = SPIN.dish && (geom(SPIN.dish) || SPIN.dish);
+  canvas.style.transformOrigin = cx + 'px ' + cy + 'px'; canvas.style.transform = 'rotate(' + SPIN.rot + 'rad)';
+  SPOV.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const ty = cy - rr + 3, by = ty - 14; SP.ptr.setAttribute('d', 'M' + (cx - 7.5) + ' ' + by + 'L' + (cx + 7.5) + ' ' + by + 'L' + cx + ' ' + ty + 'Z');
+  if (g) {
+    const dy = cy - Math.hypot(g.lx, g.ly) * T.k, rad = Math.max(9, Math.min(30, g.lr * T.k + 5));
+    SP.line.setAttribute('x1', cx); SP.line.setAttribute('y1', ty); SP.line.setAttribute('x2', cx); SP.line.setAttribute('y2', dy - rad);
+    for (const c of [SP.ring, SP.rb]) { c.setAttribute('cx', cx); c.setAttribute('cy', dy); c.setAttribute('r', rad); }
+  }
+}
+function spinEnd() {
+  if (SPIN.raf) cancelAnimationFrame(SPIN.raf);
+  SPIN.raf = 0; SPIN.on = false; SPIN.landing = false; SPIN.rot = 0; SPIN.dish = null;
+  canvas.style.transform = ''; canvas.style.transformOrigin = ''; canvas.classList.remove('spinning'); SPOV.classList.remove('on', 'lock');
+  draw();
+}
+function spinCancel() { spinEnd(); } // anything else the person does (back, Esc, a search) ends the spin where it is
+const spinEase = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const spinInOut = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function spinStart(via, dir = 1, turns = 2) {
+  if (!spinReady()) return false;
+  const d = spinPick(); if (!d) return false;
+  const g = geom(d) || d, a = Math.atan2(g.ly, g.lx);
+  closeSurprise(); hideHint(); try { dykHide(); } catch (e) {}
+  track('Spun the plate', { via, dish: d.name, cuisine: d.cuisine && d.cuisine.name });
+  if (reduceMotion) { SPIN.landing = true; goDish(d); SPIN.landing = false; return true; } // no spin: it acts like Surprise me
+  stopInertia(); clearTimeout(settleTimer); fly(); // a flick may have nudged the plate: back to the whole plate while it turns
+  const tgt = ((-Math.PI / 2 - a) % TAU + TAU) % TAU, total = dir >= 0 ? turns * TAU + tgt : -(turns * TAU + (TAU - tgt) % TAU);
+  Object.assign(SPIN, { on: true, rot: 0, dish: d, landing: false });
+  canvas.classList.add('spinning'); SPOV.classList.add('on'); SPOV.classList.remove('lock');
+  LIVE.textContent = 'Spinning the plate.';
+  draw(); // once, to hide the names; then the turn is only a CSS rotation
+  const t0 = now(); let phase = 0, back0 = 0, from = 0;
+  const tick = () => {
+    SPIN.raf = 0; if (!SPIN.on) return;
+    const t = now() - t0;
+    if (phase === 0) { SPIN.rot = total * spinEase(t / SPIN_MS); if (t >= SPIN_MS) { phase = 1; SPOV.classList.add('lock'); LIVE.textContent = 'Landed on ' + d.name + '.'; } }
+    else if (phase === 1) { SPIN.rot = total; if (t >= SPIN_MS + SPIN_HOLD) { // the pointer has landed: fly there, turn back upright
+      phase = 2; back0 = now(); from = total - TAU * Math.round(total / TAU); SPIN.rot = total; SPOV.classList.remove('lock'); SPOV.classList.remove('on');
+      SPIN.landing = true; goDish(d); SPIN.landing = false; } }
+    if (phase === 2) { const e = (now() - back0) / SPIN_BACK; const base = total - from; SPIN.rot = base + from * (1 - spinInOut(e)); if (e >= 1) { spinEnd(); return; } }
+    spinApply(); SPIN.raf = requestAnimationFrame(tick);
+  };
+  spinApply(); SPIN.raf = requestAnimationFrame(tick);
+  return true;
+}
+function spinMenuItem() { // last item in the Surprise me menu; greyed out away from the whole plate
+  const ok = spinReady(), b = document.createElement('button'); b.className = 'sp'; b.setAttribute('role', 'menuitem'); b.dataset.spin = '';
+  b.textContent = ok ? 'Spin the plate' : 'Spin the plate (zoom out first)';
+  if (!ok) { b.setAttribute('aria-disabled', 'true'); b.title = 'Spinning works on the whole plate'; }
+  SMENU.appendChild(b);
+}
+SMENU.addEventListener('click', e => {
+  const b = e.target.closest('[data-spin]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  closeSurprise(); spinStart('menu');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && SPIN.on) { e.stopPropagation(); spinCancel(); LIVE.textContent = 'Spin stopped.'; } }, true); // Esc stops a spin
+/* touch: a fast circular flick on the rim band (the ring with the region names) */
+let spinTrack = null;
+const spinPt = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, now()]; };
+canvas.addEventListener('pointerdown', e => {
+  spinTrack = null;
+  if (e.pointerType !== 'touch' || !e.isPrimary || !spinReady()) return;
+  const [x, y] = spinPt(e), cx = T.applyX(0), cy = T.applyY(0), d = Math.hypot(x - cx, y - cy), rr = R * T.k;
+  if (d < rr * 0.9 || d > rr * 1.03 + 44) return;
+  spinTrack = { id: e.pointerId, cx, cy, pts: [spinPt(e)] };
+}, true);
+canvas.addEventListener('pointermove', e => { if (spinTrack && e.pointerId === spinTrack.id) { spinTrack.pts.push(spinPt(e)); if (spinTrack.pts.length > 14) spinTrack.pts.shift(); } }, true);
+canvas.addEventListener('pointercancel', () => { spinTrack = null; }, true);
+canvas.addEventListener('pointerup', e => {
+  const k = spinTrack; spinTrack = null; if (!k || e.pointerId !== k.id) return;
+  const up = now(), pts = k.pts.filter(p => up - p[2] <= 160); if (pts.length < 3 || up - pts[pts.length - 1][2] > 90) return;
+  let dphi = 0, rad = 0;
+  const ang = p => Math.atan2(p[1] - k.cy, p[0] - k.cx);
+  for (let i = 1; i < pts.length; i++) { let q = ang(pts[i]) - ang(pts[i - 1]); if (q > Math.PI) q -= TAU; if (q < -Math.PI) q += TAU; dphi += q; }
+  for (const p of pts) rad += Math.hypot(p[0] - k.cx, p[1] - k.cy); rad /= pts.length;
+  const dt = pts[pts.length - 1][2] - pts[0][2], w = Math.abs(dphi) / Math.max(1, dt) * 1000, arc = Math.abs(dphi) * rad;
+  const radial = Math.abs(Math.hypot(pts[pts.length - 1][0] - k.cx, pts[pts.length - 1][1] - k.cy) - Math.hypot(pts[0][0] - k.cx, pts[0][1] - k.cy));
+  if (dt < 30 || w < 3.5 || arc < 30 || radial > 0.7 * arc) return; // not a circular flick: it was a pan or a tap
+  spinStart('flick', dphi >= 0 ? 1 : -1, Math.round(Math.max(1, Math.min(3, 1 + w / 6))));
+}, true);
+/* end v51 */
 
 /* Start from dishes you cook: the front door to Your kitchen (the event keeps its old name so PostHog history lines up) */
 document.addEventListener('click', e => { // Edit filter and Clear, from the filter's panel
@@ -3876,7 +4182,7 @@ function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
+  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
   let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
@@ -3928,6 +4234,7 @@ CKEY.addEventListener('click', e => {
 // v43: today's dish, under the wordmark on the whole plate (a first visit is flown there instead)
 const TLINE = document.getElementById('tline');
 function syncToday() {
+  if (window.lnSync) lnSync(); /* v50 */
   const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
   if (on && !TLINE.innerHTML) { TLINE.innerHTML = `<em>Today's dish</em><b>${esc(TODAY.name)}</b>`; TLINE.setAttribute('aria-label', `Today's dish: ${TODAY.name}, ${TODAY.cuisine.name}`); }
   if (TLINE.hidden === !on) return; TLINE.hidden = !on;
@@ -4053,12 +4360,15 @@ function makeFacts() {
   if (fe) { const g = fe[0].groups.slice().sort((a, b) => b.weight - a.weight)[0]; out.push({ id: 'everywhere', html: `${B(fe[0].name)} turn up in ${fe[1]} of ${cuisines.length} cuisines, more than any other kind of dish.`, at: () => [g.lx, g.ly, g], go: () => goLens('family', fe[0]) }); }
   out.push({ id: 'cooks', html: `${recipes.length.toLocaleString()} recipes from ${authors.size.toLocaleString()} cooks and sites. Each one links to the page it came from.`, at: null, go: () => document.getElementById('aboutbtn').click() });
   if (TODAY) out.push({ id: 'today', html: `Today's dish is ${B(TODAY.name)}, from ${esc(TODAY.cuisine.name)} cooking. There is a new one every day.`, at: atD(TODAY), go: () => goDish(TODAY) });
+  { const desc = d => { const seen = new Set(), q = [d]; while (q.length) for (const k of q.shift().kids) if (!seen.has(k)) { seen.add(k); q.push(k); } return seen; }; // v45: the dish with the biggest family tree
+    const best = dishes.filter(d => d.kids.length).map(d => [d, desc(d)]).sort((a, b) => b[1].size - a[1].size)[0];
+    if (best && best[1].size >= 5) { const [d, ks] = best, l = [...ks].sort(byScore); out.push({ id: 'tree-' + d.id, html: `${B(d.name)} has a family tree: ${ks.size} dishes came from it, ${B(l[0].name)} and ${B(l[1].name)} among them.`, at: atD(d), go: () => openTree(d, 'did-you-know') }); } }
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
   const c0 = out.findIndex(f => f.id.startsWith('cousins')); if (c0 > 0) out.unshift(out.splice(c0, 1)[0]); // open with the most surprising kind
   return out;
 }
 function dykOk() {
-  return booted && !INTRO && !arriving && !QUIZ && VIEW === 'plate' && S.mode === 'world' && document.body.classList.contains('nopanel') && COACH.hidden && VMENU.hidden && FSHEET.hidden && SMENU.hidden && !document.hidden && !document.body.classList.contains('sopen');
+  return booted && !INTRO && !arriving && !QUIZ && !tourOn && VIEW === 'plate' && S.mode === 'world' && document.body.classList.contains('nopanel') && COACH.hidden && VMENU.hidden && FSHEET.hidden && SMENU.hidden && !document.hidden && !document.body.classList.contains('sopen');
 }
 function dykArm(ms) { clearTimeout(dykT); dykT = setTimeout(dykNext, ms || (dykShown ? DYK_EVERY : DYK_IDLE)); }
 function dykNext() {
@@ -4099,6 +4409,129 @@ DYKB.onclick = () => { const f = dykFact; if (!f) return; track('Tapped did-you-
 for (const ev of ['wheel', 'pointerdown', 'keydown', 'touchstart']) addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('#dyk')) return; dykShown = 0; if (DYK.classList.contains('on') || !DYK.hidden) dykHide(); dykArm(DYK_IDLE); }, { passive: true, capture: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden) dykHide(); else dykArm(DYK_IDLE); });
 
+/* v50: Last night's dinner. A small prompt on the whole plate from the second visit on ("What did you cook last night?"),
+   also in the View menu. Type a dish with the same matching the search box uses, pick it, and three cousins from other
+   cuisines light up with hairlines from it, found by the same suggestion engine as Your kitchen. Each cousin opens its
+   dish. "Add it to Your kitchen" marks the typed dish as cooked, only when asked. Nothing is saved on its own. */
+var LN = { on: false, step: '', dish: null, cousins: [], lit: new Set(), t0: 0, hi: 0, list: [], from: '' };
+{
+  const CARD = document.getElementById('lncard'), LNLINE = document.getElementById('lnline');
+  let returning = false; try { returning = !!localStorage.getItem('recipedia.seen'); } catch (e) {} // read before this visit marks itself seen
+  const today = () => new Date().toISOString().slice(0, 10);
+  let answeredDay = ''; try { answeredDay = localStorage.getItem('recipedia.lastnight') || ''; } catch (e) {}
+  const lnState = () => booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
+  window.lnSync = () => { // the prompt under the wordmark: second visit on, not while the card is open, and not again once you have answered today
+    const on = returning && lnState() && !LN.on && answeredDay !== today() && !window.HEAT_MODE;
+    if (LNLINE.hidden === !on) return;
+    if (on && !LNLINE.innerHTML) LNLINE.innerHTML = `<b>What did you cook last night?</b>`;
+    LNLINE.hidden = !on;
+  };
+  const wordsOf = q => q.split(/\s+/).filter(w => w.length >= 3);
+  function lnFind(raw) { // dishes for what was typed: the search box's matching, then a plural or a single word as a fallback
+    const q = norm(raw.trim()); if (q.length < 2) return { dishes: [], loose: false };
+    const dishOf = r => r.ranked.filter(x => x.dish).map(x => x.dish);
+    let r = searchRank(q), ds = dishOf(r), loose = r.fuzzy;
+    if (!ds.length && /s$/.test(q) && q.length > 3) for (const alt of [q.slice(0, -1), q.replace(/es$/, '')]) { if (ds.length) break; ds = dishOf(searchRank(alt)); } // tacos: taco
+    if (!ds.length) { const cat = searchRank(q).ranked.find(x => x.cat && x.cat.size); if (cat) ds = [...cat.cat].sort(byScore); }
+    if (!ds.length) { const seen = new Set(); for (const w of wordsOf(q)) { const rw = searchRank(w); if (rw.fuzzy) continue; for (const d of dishOf(rw).slice(0, 4)) if (!seen.has(d)) { seen.add(d); ds.push(d); } } loose = ds.length > 0; } // the closest the search finds, by word
+    return { dishes: ds.slice(0, 5), loose, exact: ds.length && norm(ds[0].name) === q };
+  }
+  function lnCousins(d) { // three from other cuisines, each from a different cuisine, nearest first
+    const t = SG.tiers([d], { n: 14 }), out = [], used = new Set([d.cuisine]);
+    for (const k of ['elsewhere', 'close', 'leap']) for (const x of t[k]) { if (out.length < 3 && !used.has(x.d.cuisine)) { used.add(x.d.cuisine); out.push(x); } }
+    return out;
+  }
+  const row = (x, i) => `<li><button type="button" class="lnrow" data-lnpick="${x.id}" aria-selected="${i === LN.hi}"><b>${esc(x.name)}</b><span>${esc(x.cuisine.name)}</span></button></li>`;
+  function lnRender() {
+    CARD.classList.toggle('ask', LN.step === 'ask'); CARD.classList.toggle('ans', LN.step === 'ans');
+    const x = `<button type="button" class="lnx" data-lnclose aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`;
+    if (LN.step === 'ask') {
+      const typed = (document.getElementById('lnin') || {}).value || '';
+      CARD.innerHTML = `${x}<p class="lnq" id="lnq">What did you cook last night?</p><input id="lnin" class="lnin" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="A dish, like tacos" aria-label="A dish you cooked last night" aria-controls="lnres"><ul class="lnres" id="lnres" aria-live="polite"></ul>`;
+      const inp = document.getElementById('lnin'); inp.value = typed;
+      inp.addEventListener('input', lnType);
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); lnClose(true); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!LN.list.length) return; e.preventDefault(); LN.hi = (LN.hi + (e.key === 'ArrowDown' ? 1 : -1) + LN.list.length) % LN.list.length; lnList(); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (LN.list[LN.hi]) lnPick(LN.list[LN.hi]); else if (LN.list.length) { LN.hi = 0; lnList(); } else if (inp.value.trim().length > 1) lnMiss(inp.value.trim()); }
+      });
+      if (typed) lnType(); inp.focus({ preventScroll: true });
+    } else if (LN.step === 'ans') {
+      const d = LN.dish, mine = KITCHEN_ON && KITCHEN.has(d);
+      const cs = LN.cousins.map(c => `<li><button type="button" class="lncz" data-lncz="${c.d.id}"><i style="background:${rcVar(c.d)}"></i><span><b>${esc(c.d.name)}</b><em>${esc(c.d.cuisine.name)}${c.why ? '<span class="lnwhy"> &middot; ' + esc(c.why) + '</span>' : ''}</em></span></button></li>`).join('');
+      CARD.innerHTML = `${x}<p class="lnq" id="lnq"><b>${esc(d.name)}</b> <span>${esc(d.cuisine.name)}</span></p>` +
+        (LN.cousins.length ? `<p class="lnsub">${LN.cousins.length === 3 ? 'Three cousins' : plural(LN.cousins.length, 'cousin')} from other cuisines</p><ul class="lncs">${cs}</ul>` : `<p class="lnsub">No cousins from other cuisines yet.</p>`) +
+        `<div class="lnact">${KITCHEN_ON ? (mine ? `<span class="lndone"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4l2.5 2.5 5.1-5.6"/></svg>In Your kitchen</span>` : `<button type="button" class="toggle" data-lnadd>Add it to Your kitchen</button>`) : ''}<button type="button" class="lnlink" data-lnagain>Pick another</button><button type="button" class="lnlink" data-lnopen>Open ${esc(d.name)}</button></div>`;
+    }
+  }
+  function lnList() {
+    const ul = document.getElementById('lnres'); if (!ul) return; const inp = document.getElementById('lnin');
+    const q = inp.value.trim();
+    if (!q) { ul.innerHTML = ''; return; }
+    ul.innerHTML = LN.list.length ? (LN.loose ? `<li class="lnnote" role="presentation">${esc(q)} is not on the plate. Closest:</li>` : '') + LN.list.map(row).join('') : q.length < 3 ? '' : lnMissHtml(q);
+    inp.setAttribute('aria-activedescendant', '');
+  }
+  const lnMissHtml = q => `<li class="lnnote" role="presentation">${esc(q)} is not on the plate. Try another dish, or</li><li><button type="button" class="lnlink" data-lnsurprise>Surprise me</button></li>`;
+  function lnType() { const inp = document.getElementById('lnin'); const f = lnFind(inp.value); LN.list = f.dishes; LN.loose = f.loose && !f.exact; LN.hi = LN.loose ? -1 : 0; lnList(); /* a close match is offered, never picked for you */ }
+  function lnMiss(q) { track('Last night not found', { typed: q.slice(0, 60) }); const ul = document.getElementById('lnres'); if (ul) ul.innerHTML = lnMissHtml(q); }
+  function lnPick(d) {
+    const typed = ((document.getElementById('lnin') || {}).value || '').trim();
+    LN.dish = d; LN.cousins = lnCousins(d); LN.step = 'ans'; LN.lit = new Set([d, ...LN.cousins.map(c => c.d)]); LN.t0 = now();
+    track('Picked last night dish', { dish: d.name, typed: typed.slice(0, 60), cousins: LN.cousins.length });
+    answeredDay = today(); try { localStorage.setItem('recipedia.lastnight', answeredDay); } catch (e) {}
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    lnRender(); LIVE.textContent = `${d.name}. ${LN.cousins.length ? 'Cousins from other cuisines: ' + LN.cousins.map(c => c.d.name + ', ' + c.d.cuisine.name).join('; ') + '.' : 'No cousins from other cuisines yet.'}`;
+    draw();
+  }
+  window.lnOpen = from => {
+    if (LN.on) { const i = document.getElementById('lnin'); if (i) i.focus(); return; }
+    if (VIEW !== 'plate') setView('plate', { save: false });
+    if (S.mode !== 'world') goWorld();
+    if (T.k > k0 * 1.4 || S.mode === 'world') camTo(targetFor());
+    LN.on = true; LN.step = 'ask'; LN.dish = null; LN.cousins = []; LN.lit = new Set(); LN.list = []; LN.hi = 0; LN.from = from;
+    track('Asked last night', { from });
+    CARD.hidden = false; lnRender(); requestAnimationFrame(() => CARD.classList.add('on')); lnSync(); draw();
+  };
+  window.lnClose = refocus => {
+    if (!LN.on) return;
+    LN.on = false; LN.lit = new Set(); LN.dish = null; LN.cousins = []; CARD.classList.remove('on'); CARD.hidden = true; CARD.innerHTML = '';
+    lnSync(); draw(); if (refocus) canvas.focus({ preventScroll: true });
+  };
+  CARD.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-lnclose]')) return lnClose(true);
+    const pk = t.closest('[data-lnpick]'); if (pk) return lnPick(dishById.get(pk.dataset.lnpick) || dishes.find(d => String(d.id) === pk.dataset.lnpick));
+    const cz = t.closest('[data-lncz]'); if (cz) { const d = dishById.get(cz.dataset.lncz) || dishes.find(x => String(x.id) === cz.dataset.lncz); track('Tapped last night cousin', { dish: d.name, from: LN.dish.name }); lnClose(); return goDish(d); }
+    if (t.closest('[data-lnadd]')) { const d = LN.dish; setCook(d, true); track('Added last night to kitchen', { dish: d.name }); lnRender(); const b = CARD.querySelector('.lndone'); if (b) b.setAttribute('role', 'status'); return; }
+    if (t.closest('[data-lnagain]')) { LN.step = 'ask'; LN.dish = null; LN.cousins = []; LN.lit = new Set(); LN.list = []; lnRender(); return draw(); }
+    if (t.closest('[data-lnopen]')) { const d = LN.dish; lnClose(); return goDish(d); }
+    if (t.closest('[data-lnsurprise]')) { lnClose(); return document.getElementById('sbtn').click(); }
+  });
+  CARD.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); lnClose(true); } });
+  LNLINE.onclick = () => lnOpen('line');
+  document.querySelector('#vmenu [data-lastnight]').addEventListener('click', () => { openViews(false); lnOpen('menu'); });
+  document.querySelector('#vmenu [data-play]').addEventListener('click', () => { track('Opened daily game', { via: 'menu' }); location.href = 'play/'; }); // Dec 10: the daily game lives at play/
+  /* the hairlines: from the typed dish to each cousin, drawn in on the canvas so they stay put as the plate moves */
+  window.lnPaint = t => {
+    if (!LN.on) return false;
+    if (!lnState()) { setTimeout(() => lnClose(), 0); return false; }
+    if (LN.step !== 'ans' || !LN.dish) return false;
+    const at = d => { const g = geom(d) || d.group; return [T.applyX(g.lx), T.applyY(g.ly)]; };
+    const [sx, sy] = at(LN.dish); let more = false;
+    ctx.save(); ctx.lineCap = 'round';
+    LN.cousins.forEach((c, i) => {
+      const a = reduceMotion ? 1 : easeOut((t - LN.t0 - 140 - 220 * i) / 520); if (a < 1) more = true; if (a <= 0) return;
+      const [tx, ty] = at(c.d), dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy); if (len < 8) return;
+      const ex = sx + dx * a, ey = sy + dy * a, mx = (sx + ex) / 2, my = (sy + ey) / 2, hot = threadHot === c.d;
+      ctx.strokeStyle = rgba(C.ink, 0.5 * a + 0.1); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx - (ey - sy) * 0.1, my + (ex - sx) * 0.1, ex, ey); ctx.stroke();
+      if (a > 0.9) { ctx.beginPath(); ctx.arc(tx, ty, 4.2, 0, 7); ctx.fillStyle = rgba(regionColor(c.d), 0.95); ctx.fill(); ctx.strokeStyle = rgba(C.ink, 0.6); ctx.lineWidth = 1.1; ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 6.6, 0, 7); ctx.strokeStyle = rgba(C.ink, 0.3); ctx.stroke(); }
+    });
+    ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fillStyle = rgba(regionColor(LN.dish), 1); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.6; ctx.stroke(); ctx.beginPath(); ctx.arc(sx, sy, 8, 0, 7); ctx.strokeStyle = rgba(C.ink, 0.45); ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    return more;
+  };
+}
+
 /* v43: taste type. Three this-or-that picks between real, well-known dishes that have a recipe (spicy or mild, rich or
    light, a project or quick, from their flavor profiles). The answers make one of eight types; the dishes that fit it light
    up on the plate, and its corner of the world is the cuisines where those dishes are most common. The three picks can
@@ -4109,15 +4542,15 @@ const TASTE_AX = [
   { ask: 'And which of these?', hi: p => p.rich === 3, lo: p => p.rich === 0, letters: 'rl' },
   { ask: 'Last one. Which would you rather make?', hi: p => p.effort === 3, lo: p => p.effort === 1, letters: 'pq' },
 ];
-const TASTE_TYPES = { // heat (spicy, mild), richness (rich, light), effort (a project, quick)
-  srp: ['slow-burn-feaster', 'Slow-burn feaster', 'Big, spicy, rich food that takes its time.'],
-  srq: ['heat-seeker', 'Heat seeker', 'Rich and spicy, and on the table fast.'],
-  slp: ['spice-route-wanderer', 'Spice route wanderer', 'Fragrant heat in lighter dishes, made with care.'],
-  slq: ['street-food-chaser', 'Street food chaser', 'Bright, spicy and quick.'],
-  mrp: ['sunday-braiser', 'Sunday braiser', 'Rich, slow food for a long table.'],
-  mrq: ['comfort-keeper', 'Comfort keeper', 'Warm, rich and easy. The dishes people ask for again.'],
-  mlp: ['patient-purist', 'Patient purist', 'Clean flavors and careful technique.'],
-  mlq: ['weeknight-minimalist', 'Weeknight minimalist', 'Light, fresh and quick. Good ingredients, little fuss.'],
+const TASTE_TYPES = { // heat (spicy, mild), richness (rich, light), effort (a project, quick). v53: names and blurbs reworked; the ids (links) are unchanged
+  srp: ['slow-burn-feaster', 'Slow-burn feaster', 'You like it spicy, rich and worth the wait. Curries and braises that simmer all afternoon.'],
+  srq: ['heat-seeker', 'Heat seeker', 'Hot, rich and on the table fast. You reach for the chili first.'],
+  slp: ['spice-route-wanderer', 'Spice tinkerer', 'You like fragrant heat in lighter food, and you will spend an hour getting it right.'],
+  slq: ['street-food-chaser', 'Street food chaser', 'Bright, spicy and quick. You would rather eat at a stall than wait for a table.'],
+  mrp: ['sunday-braiser', 'Sunday braiser', 'Rich, slow food for a full table. The pot goes on in the morning.'],
+  mrq: ['comfort-keeper', 'Comfort keeper', 'Warm, rich and easy. The dish people ask you to make again.'],
+  mlp: ['patient-purist', 'Patient purist', 'Clean flavors, careful technique. A few ingredients, done right.'],
+  mlq: ['weeknight-minimalist', 'Weeknight minimalist', 'Light, fresh and fast. Good ingredients and not much fuss.'],
 };
 const TASTE_COURSES = ['mains', 'street', 'starch', 'soups'];
 const TASTE_IDS = new Map(Object.entries(TASTE_TYPES).map(([code, [id]]) => [id, code]));
@@ -4167,19 +4600,86 @@ function finishQuiz() {
   goLens('taste', ty);
   if (mobile() && snap > 1) setSnap(1); // a phone: let the lit plate show above the result
   track('Finished taste quiz', { type: ty.name, from: q.from });
+  setTimeout(() => tasteBlob(ty), 600); // v53: the share picture is ready by the time Share is tapped
 }
+/* v53: taste type card */
+// A 1080 x 1350 picture of the result, drawn on a canvas in the light theme whatever the page theme: wordmark, "My taste
+// type", name, blurb, the whole plate with the type's dishes lit, its three cuisines and the address. No libraries.
+const TC = { paper: '#F4EFE6', plate: '#FAF7F1', ink: '#1E1B16', graphite: '#665F54', faint: '#8F8677', rule: '#E2DACB' };
+let tasteLight = null; const tasteBlobs = new Map();
+function tasteLightTokens() { // the light region colors, read from the page's own :root rule so the palette stays one
+  if (tasteLight) return tasteLight; tasteLight = {};
+  try { for (const sh of document.styleSheets) for (const r of sh.cssRules) if (r.selectorText === ':root') for (const rg of regions) { const v = r.style.getPropertyValue('--' + rg.id).trim(); if (v) tasteLight[rg.id] = v; } } catch (e) {}
+  for (const rg of regions) if (!tasteLight[rg.id]) tasteLight[rg.id] = C[rg.id] || '#8F8677';
+  return tasteLight;
+}
+function tasteWrap(x, text, maxW) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (line && x.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+async function tasteCard(ty) {
+  try { await Promise.all([document.fonts.load('400 96px Newsreader'), document.fonts.load('italic 400 40px Newsreader'), document.fonts.load('500 28px "Schibsted Grotesk"')]); } catch (e) {}
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), col = tasteLightTokens();
+  const serif = 'Newsreader, Georgia, serif', sans = '"Schibsted Grotesk", system-ui, sans-serif', M = 84;
+  x.fillStyle = TC.paper; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  x.fillStyle = TC.ink; x.font = `400 46px ${serif}`; x.fillText('Recipedia', M, 112);
+  x.textAlign = 'right'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText('MY TASTE TYPE', W - M, 110); x.textAlign = 'left';
+  x.strokeStyle = TC.rule; x.lineWidth = 2; x.beginPath(); x.moveTo(M, 150); x.lineTo(W - M, 150); x.stroke();
+  let y = 270; x.fillStyle = TC.ink; x.font = `400 108px ${serif}`;
+  let nl = tasteWrap(x, ty.name, W - 2 * M); if (nl.length > 2) { x.font = `400 90px ${serif}`; nl = tasteWrap(x, ty.name, W - 2 * M); }
+  for (const l of nl) { x.fillText(l, M, y); y += 112; }
+  y -= 112 - 58; x.fillStyle = TC.graphite; x.font = `italic 400 42px ${serif}`;
+  const full = tasteWrap(x, ty.desc, W - 2 * M); let bw = W - 2 * M; while (bw > 500 && tasteWrap(x, ty.desc, bw - 20).length === full.length) bw -= 20; // balanced lines, no lone last word
+  for (const l of tasteWrap(x, ty.desc, bw)) { x.fillText(l, M, y); y += 56; }
+  // the plate, small: every dish a pale tile in its region color, this type's dishes lit
+  const lit = new Set(ty.dishes), top = y + 10, bot = 1160, r = Math.min((bot - top) / 2 - 10, 380), cx = W / 2, cy = (top + bot) / 2, sc = r / R;
+  x.beginPath(); x.arc(cx, cy, r + 10, 0, 7); x.fillStyle = TC.plate; x.fill(); x.strokeStyle = TC.rule; x.lineWidth = 2; x.stroke();
+  const tile = d => { x.beginPath(); const p = d.poly; for (let i = 0; i < p.length; i++) x[i ? 'lineTo' : 'moveTo'](cx + p[i][0] * sc, cy + p[i][1] * sc); x.closePath(); };
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+  for (const d of dishes) { if (lit.has(d) || !d.poly || !d.poly.length) continue; tile(d); x.fillStyle = rgba(col[d.cuisine.region.id], 0.2); x.fill(); }
+  for (const c of cuisines) { if (!c.poly) continue; tile(c); x.strokeStyle = rgba(TC.ink, 0.22); x.lineWidth = 1; x.stroke(); }
+  for (const d of ty.dishes) { if (!d.poly || !d.poly.length) continue; tile(d); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.ink; x.lineWidth = 0.8; x.stroke(); }
+  for (const d of ty.dishes) { x.beginPath(); x.arc(cx + d.lx * sc, cy + d.ly * sc, 4.4, 0, 7); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.paper; x.lineWidth = 2; x.stroke(); }
+  x.restore();
+  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = rgba(TC.ink, 0.35); x.lineWidth = 2; x.stroke();
+  x.textAlign = 'center'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText(`${ty.dishes.length} dishes lit, out of ${dishes.length.toLocaleString()}`, W / 2, cy + r + 52);
+  x.fillStyle = TC.ink; x.font = `400 36px ${serif}`; x.fillText('Most at home in ' + ty.corner.map(c => c.name).join(', '), W / 2, 1262, W - 2 * M);
+  x.fillStyle = TC.faint; x.font = `500 26px ${sans}`; x.fillText('tryrecipedia.com', W / 2, 1318 - 4);
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+function tasteBlob(ty) { let p = tasteBlobs.get(ty.id); if (!p) { p = tasteCard(ty).catch(() => null); tasteBlobs.set(ty.id, p); } return p; }
+const tasteFile = async ty => { const b = await tasteBlob(ty); return b ? new File([b], 'recipedia-' + ty.id + '.png', { type: 'image/png' }) : null; };
+const tasteLink = ty => location.origin + location.pathname + '#y-' + ty.id;
+const tasteText = ty => `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
+/* Dec 10: share a dish. The link is the dish's own page (dish/<id>/), whose preview card names the dish; ?s=1 sends a person
+   who opens it straight on to the dish on the plate, while crawlers and the canonical URL keep the plain page. */
+async function shareDish(d, btn) {
+  const say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  const url = new URL('dish/' + d.id + '/?s=1', location.href.split('#')[0]).href, text = `${d.name}, on Recipedia`;
+  try { if (navigator.share) { track('Shared dish', { dish: d.name, as: 'sheet' }); await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); track('Shared dish', { dish: d.name, as: 'copy' }); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { say('Could not copy the link'); }
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dshare]'); if (!b) return; e.preventDefault(); const d = dishById.get(b.dataset.dshare); if (d) shareDish(d, b); });
 async function shareTaste(ty, btn) {
-  const url = location.origin + location.pathname + '#y-' + ty.id, text = `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
-  track('Shared taste type', { type: ty.name });
+  const url = tasteLink(ty), text = tasteText(ty), say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  try { // the picture first, where the phone's share sheet takes files
+    const file = navigator.canShare && navigator.share ? await tasteFile(ty) : null;
+    if (file && navigator.canShare({ files: [file] })) { track('Shared taste type', { type: ty.name, as: 'image' }); await navigator.share({ files: [file], title: 'Recipedia', text: text + ' ' + url }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  track('Shared taste type', { type: ty.name, as: 'link' });
   try { if (navigator.share) { await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); if (btn) { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Share your type'; }, 2200); } LIVE.textContent = 'Link copied.'; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; }
   catch (e) { LIVE.textContent = 'Copy this link: ' + url; if (btn) btn.textContent = url; }
 }
+async function saveTasteImage(ty, btn) {
+  const b = await tasteBlob(ty); if (!b) { LIVE.textContent = 'Could not make the picture.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'recipedia-' + ty.id + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  track('Saved taste card', { type: ty.name }); LIVE.textContent = 'Picture saved.';
+}
+/* end v53: taste type card */
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-tpick],[data-tqx],[data-tquiz],[data-tadd],[data-tshare]'); if (!b) return;
+  const b = e.target.closest('[data-tpick],[data-tqx],[data-tquiz],[data-tadd],[data-tshare],[data-tsave]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if ('tquiz' in b.dataset) return openQuiz(b.dataset.tquiz || 'panel');
   if ('tqx' in b.dataset) { track('Closed taste quiz', { step: QUIZ ? QUIZ.step : 0 }); QUIZ = null; worldPanel = false; syncPanel(); renderPanel(-1); return; }
+  if ('tsave' in b.dataset) return S.mode === 'lens' && S.lens.type === 'taste' && saveTasteImage(S.lens.ref, b);
   if ('tshare' in b.dataset) return S.mode === 'lens' && S.lens.type === 'taste' && shareTaste(S.lens.ref, b);
   if ('tadd' in b.dataset) { if (!TASTE_PICKS) return; track('Added quiz picks to kitchen', { n: TASTE_PICKS.dishes.length }); for (const d of TASTE_PICKS.dishes) if (!KITCHEN.has(d)) setCook(d, true); return; }
   const d = dishById.get(b.dataset.tpick); if (!QUIZ || !d) return;
@@ -4187,6 +4687,461 @@ document.addEventListener('click', e => {
   if (QUIZ.step < 3) { renderPanel(1); setTimeout(() => { const o = P.querySelector('.tqo'); if (o) o.focus({ preventScroll: true }); }, 60); return; }
   finishQuiz();
 }, true);
+
+/* ---------------- v45: a family tree through time ---------------- */
+/* For a dish with a history (RAW.H), the stage swaps the plate for its family tree: the dishes it came from below it, the
+   ones that came from it above, time running up the page in bands (the oldest at the bottom). A solid line is a dish's main
+   parent, a dashed one a second parent; a dashed box is a date or line marked uncertain. Tap a dish to move to it (its panel
+   opens beside the tree); pan and pinch like the plate. Its link is #h-<dish>; Escape, the close button or Back returns to
+   the plate. Only the families with histories have trees so far. */
+const TREE = document.getElementById('tree'), TREEIN = document.getElementById('treein'), TREET = document.getElementById('treet');
+const TREE_ROWH = 66, TREE_NODEH = 44, TREE_MAX = 48; let TREE_COLW = 188; // a phone uses narrower columns (set when drawn)
+const TREE_BANDS = [[-1e9, -1000, 'Before 1000 BCE'], [-1000, 1, '1000 BCE to 1 CE'], [1, 500, '1 to 500'], [500, 1000, '500 to 1000'], [1000, 1500, '1000 to 1500'],
+  [1500, 1700, '1500s and 1600s'], [1700, 1800, '1700s'], [1800, 1850, 'Early 1800s'], [1850, 1900, 'Late 1800s'], [1900, 1925, '1900 to 1925'],
+  [1925, 1950, '1925 to 1950'], [1950, 1975, '1950 to 1975'], [1975, 2000, '1975 to 2000'], [2000, 1e9, 'Since 2000']];
+const treeBand = y => TREE_BANDS.findIndex(([a, b]) => y >= a && y < b);
+let treeNodes = null, treePos = null, treeSize = null;
+function treeFamily(d) { // the dish's own line: every dish it came from, everything that came from it, and the other children of its ancestors
+  const set = new Set([d]), anc = [];
+  const up = x => { for (const p of x.hist.parents) if (p.hist && !set.has(p)) { set.add(p); anc.push(p); up(p); } };
+  const down = x => { for (const k of x.kids.slice().sort(byScore)) if (!set.has(k) && set.size < TREE_MAX) { set.add(k); down(k); } };
+  up(d); down(d);
+  for (const a of anc) for (const k of a.kids.slice().sort(byScore)) if (!set.has(k) && set.size < TREE_MAX) set.add(k);
+  return [...set];
+}
+function treeLayout(nodes) {
+  const set = new Set(nodes), inSet = n => n.hist.parents.filter(p => set.has(p));
+  const kids = new Map(nodes.map(n => [n, []])), tops = [];
+  for (const n of nodes) { const p = inSet(n)[0]; if (p) kids.get(p).push(n); else tops.push(n); }
+  const C = mobile() ? 3 : 5, byAge = (a, b) => a.hist.year - b.hist.year || b.score - a.score;
+  // columns: a dish with children of its own is a subtree; a parent's other children share one block, C to a row in each time band
+  const col = new Map(), extra = new Map(), W = new Map();
+  const split = n => { const ks = kids.get(n).slice().sort(byAge); return { subs: ks.filter(k => kids.get(k).length), leaves: ks.filter(k => !kids.get(k).length) }; };
+  const leafCols = leaves => { const per = new Map(); for (const k of leaves) { const b = treeBand(k.hist.year); per.set(b, (per.get(b) || 0) + 1); } return leaves.length ? Math.min(C, Math.max(...per.values())) : 0; };
+  const width = n => { if (W.has(n)) return W.get(n); const { subs, leaves } = split(n); const w = Math.max(1, leafCols(leaves) + subs.reduce((a, k) => a + width(k), 0)); W.set(n, w); return w; };
+  const place = (n, x0) => {
+    const { subs, leaves } = split(n), cols = leafCols(leaves); let x = x0;
+    if (cols) { const bands = new Map(); for (const k of leaves) { const b = treeBand(k.hist.year); if (!bands.has(b)) bands.set(b, []); bands.get(b).push(k); }
+      for (const l of bands.values()) l.forEach((k, i) => { const r = Math.floor(i / cols), inRow = Math.min(cols, l.length - r * cols); col.set(k, x + (i % cols) + (cols - inRow) / 2); extra.set(k, r); });
+      x += cols; }
+    for (const k of subs) { place(k, x); x += width(k); }
+    col.set(n, x0 + (width(n) - 1) / 2);
+  };
+  let x0 = 0; for (const t of tops.sort(byAge)) { place(t, x0); x0 += width(t) + 0.25; }
+  // rows: time bands from the bottom up, each as tall as its longest chain (plus the wrapped rows) inside it
+  const level = new Map(), lv = n => { if (level.has(n)) return level.get(n); level.set(n, 0); const b = treeBand(n.hist.year); let v = 0; for (const p of inSet(n)) if (treeBand(p.hist.year) === b) v = Math.max(v, lv(p) + 1); v += extra.get(n) || 0; level.set(n, v); return v; };
+  const bands = new Map(); for (const n of nodes) { const b = treeBand(n.hist.year); bands.set(b, Math.max(bands.get(b) ?? 0, lv(n) + 1)); }
+  const start = new Map(); let r = 0; for (const b of [...bands.keys()].sort((a, c) => a - c)) { start.set(b, r); r += bands.get(b); }
+  const rows = r, pos = new Map();
+  for (const n of nodes) pos.set(n, { x: col.get(n) * TREE_COLW, row: start.get(treeBand(n.hist.year)) + level.get(n) });
+  const byRow = new Map(); for (const p of pos.values()) { if (!byRow.has(p.row)) byRow.set(p.row, []); byRow.get(p.row).push(p); }
+  for (const l of byRow.values()) { l.sort((a, c) => a.x - c.x); for (let i = 1; i < l.length; i++) l[i].x = Math.max(l[i].x, l[i - 1].x + TREE_COLW * 0.96); } // nothing sits on another
+  for (const p of pos.values()) p.y = (rows - 1 - p.row) * TREE_ROWH; // time runs up
+  const labels = [...start].map(([b, s0]) => ({ text: TREE_BANDS[b][2], y: (rows - 1 - s0) * TREE_ROWH, top: (rows - s0 - bands.get(b)) * TREE_ROWH - TREE_ROWH / 2 }));
+  return { pos, labels, rows };
+}
+function drawTree(focus) {
+  TREE_COLW = mobile() ? 156 : 188;
+  const nodes = treeFamily(focus), { pos, labels, rows } = treeLayout(nodes);
+  const xs = [...pos.values()].map(p => p.x), ox = (mobile() ? 150 : 200) - Math.min(...xs), oy = TREE_NODEH; // room on the left for the era names
+  const w = Math.max(...xs) + ox + 140, hgt = (rows - 1) * TREE_ROWH + oy * 2;
+  for (const p of pos.values()) { p.x += ox; p.y += oy; }
+  let e = '';
+  for (const l of labels) e += `<line x1="0" x2="${w}" y1="${l.top + oy}" y2="${l.top + oy}"/>`;
+  for (const n of nodes) n.hist.parents.forEach((p, i) => {
+    if (!pos.has(p)) return; const a = pos.get(p), b = pos.get(n), y1 = a.y - TREE_NODEH / 2, y2 = b.y + TREE_NODEH / 2, my = (y1 + y2) / 2;
+    e += `<path d="M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2}"${i ? ' class="alt"' : ''}/>`;
+  });
+  treeLabels = labels.map(l => ({ text: l.text, y: l.y + oy }));
+  TERAS.innerHTML = treeLabels.map(l => `<span class="tera">${esc(l.text)}</span>`).join('');
+  const node = n => { const p = pos.get(n); return `<button type="button" class="tn${n === focus ? ' on' : ''}${n.hist.conf === 2 ? ' low' : ''}" data-tn="${n.id}" style="left:${p.x}px;top:${p.y}px" aria-label="${esc(n.name)}, ${esc(n.cuisine.name)}, ${esc(n.hist.when)}${n.hist.conf === 2 ? ', uncertain' : ''}"><span class="g">${glyph(n, 22, rcVar(n))}</span><span class="tx"><b>${esc(n.name)}</b><span class="y">${esc(n.hist.when)} · ${esc(n.cuisine.name)}</span></span></button>`; };
+  TREEIN.style.width = w + 'px'; TREEIN.style.height = hgt + 'px';
+  TREEIN.innerHTML = `<svg class="tedges" width="${w}" height="${hgt}" aria-hidden="true">${e}</svg>${nodes.map(node).join('')}`;
+  treeNodes = new Set(nodes); treePos = pos; treeSize = [w, hgt];
+}
+const TERAS = document.getElementById('teras'); let treeLabels = [];
+const treeZ = d3.zoom().scaleExtent([0.3, 1.8]).on('zoom', e => {
+  const t = e.transform; TREEIN.style.transform = `translate(${t.x}px,${t.y}px) scale(${t.k})`;
+  [...TERAS.children].forEach((el, i) => { el.style.top = (t.y + treeLabels[i].y * t.k) + 'px'; }); // the era names stay at the left edge
+});
+TREE.addEventListener('scroll', () => { TREE.scrollLeft = 0; TREE.scrollTop = 0; }); // focusing a dish must not scroll the tree under its title
+d3.select(TREE).call(treeZ).on('dblclick.zoom', null);
+function treeView() { // the part of the stage the tree can use: under its title, above the phone's sheet
+  const r = TREE.getBoundingClientRect(), tb = document.getElementById('treetop').getBoundingClientRect();
+  const top = tb.bottom - r.top + 6, sheet = mobile() && !document.body.classList.contains('nopanel') ? parseFloat(getComputedStyle(stage).getPropertyValue('--inset')) || 0 : 0;
+  return { w: r.width, top, h: Math.max(160, r.height - top - sheet - 12) };
+}
+function focusTree(d, move) {
+  const p = treePos && treePos.get(d); if (!p) return;
+  const v = treeView(), [tw, th] = treeSize;
+  let k, cx, cy;
+  if (move) { k = d3.zoomTransform(TREE).k; cx = p.x; cy = p.y; }
+  else { k = Math.min(1, v.w / (tw + 24), v.h / (th + 24)); if (k >= 0.55) { cx = tw / 2; cy = th / 2; } else { k = mobile() ? 0.75 : 0.85; cx = p.x; cy = p.y; } }
+  const t = d3.zoomIdentity.translate(v.w / 2 - cx * k, v.top + v.h / 2 - cy * k).scale(k);
+  (move && !reduceMotion ? d3.select(TREE).transition().duration(520).ease(d3.easeCubicOut) : d3.select(TREE)).call(treeZ.transform, t);
+}
+var treeShown = null;
+function syncTree() {
+  document.body.classList.toggle('treeon', !!treeOn); TREE.hidden = !treeOn;
+  if (!treeOn) { treeShown = null; treeNodes = null; return; }
+  TREET.innerHTML = `<em>Family tree</em><b>${esc(treeOn.name)}</b>`;
+  TREE.setAttribute('aria-label', `Family tree of ${treeOn.name}`);
+  if (treeShown === treeOn) return;
+  const moving = !!treeShown && treeNodes && treeNodes.has(treeOn);
+  drawTree(treeOn); requestAnimationFrame(() => focusTree(treeOn, false));
+  if (moving) TREEIN.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: reduceMotion ? 0 : 260, easing: 'ease-out' });
+  treeShown = treeOn;
+}
+function openTree(d, from) {
+  if (!hasTree(d)) return;
+  track('Opened family tree', { dish: d.name, from });
+  if (S.mode !== 'dish' || S.dish !== d) { treeAsk = d; goDish(d); return; }
+  treeOn = d; writeHash('push'); syncTree(); renderPanel(0);
+}
+function closeTree() { if (!treeOn) return; treeOn = null; writeHash('push'); syncTree(); renderPanel(0); try { canvas.focus({ preventScroll: true }); } catch (e) {} }
+TREEIN.addEventListener('click', e => {
+  const b = e.target.closest('[data-tn]'); if (!b) return;
+  const d = dishById.get(b.dataset.tn); if (!d) return;
+  if (d === S.dish) { if (mobile() && snap === 0) setSnap(1); return; }
+  track('Moved in family tree', { from: S.dish && S.dish.name, to: d.name }); goDish(d);
+});
+document.getElementById('treex').onclick = () => { track('Closed family tree'); closeTree(); };
+document.addEventListener('keydown', e => { if (treeOn && e.key === 'Escape' && !e.target.closest('input,textarea')) { e.preventDefault(); e.stopPropagation(); closeTree(); } }, true);
+addEventListener('resize', () => { if (treeOn) focusTree(treeOn, false); });
+function famTreesHtml(f) { // v47: a family's biggest family trees, as links that open the tree (#h-<dish>)
+  const cnt = d => { const seen = new Set(), q = [d]; while (q.length) for (const k of q.shift().kids) if (!seen.has(k)) { seen.add(k); q.push(k); } return seen; };
+  const ranked = f.dishes.filter(d => d.hist && d.kids.length).map(d => [d, cnt(d)]).filter(([, ks]) => ks.size >= 3).sort((a, b) => b[1].size - a[1].size || byScore(a[0], b[0]));
+  const out = [];
+  for (const [d, ks] of ranked) { if (out.some(([o, oks]) => oks.has(d) || ks.has(o))) continue; out.push([d, ks]); if (out.length === 5) break; }
+  if (!out.length) return '';
+  return sec('Family trees') + `<div class="chips">${out.map(([d, ks]) => `<a class="chip" href="#h-${d.id}" data-tree="${d.id}">${esc(d.name)} <span class="n">${ks.size}</span></a>`).join('')}</div>`;
+}
+function historySection(d) { // in the dish panel: when it began, how, where it came from and what came from it
+  const hs = d.hist; if (!hs) return '';
+  const link = x => `<a href="${hD(x)}" data-d="${x.id}">${esc(x.name)}</a>`, kids = d.kids.slice().sort(byScore);
+  let h = sec('Through time') + `<p class="hist"><span class="when">${esc(hs.when)}${hs.conf === 2 ? ' · uncertain' : ''}</span>${esc(hs.story)}</p>`;
+  const bits = [];
+  if (hs.parents.length) bits.push(`Came from ${hs.parents.map(link).join(' and ')}`);
+  if (kids.length) bits.push(`Led to ${kids.slice(0, 3).map(link).join(', ')}${kids.length > 3 ? ` and ${kids.length - 3} more` : ''}`);
+  if (bits.length) h += `<p class="meta histrel">${bits.join(' · ')}</p>`;
+  if (hasTree(d)) h += `<div class="actions" style="margin-top:8px">${treeOn === d ? `<button type="button" class="linkbtn" data-treex>Back to the plate ${ICON.fwd}</button>` : `<button type="button" class="btn" data-tree="${d.id}">See its family tree</button>`}</div>`;
+  return h;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tree],[data-treex]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if ('treex' in b.dataset) { track('Closed family tree'); return closeTree(); }
+  const d = dishById.get(b.dataset.tree); if (d) openTree(d, 'panel');
+}, true);
+
+/* ---------------- v48: Worth it ---------------- */
+/* RAW.W, a pilot for 20 dishes: each choice in a dish runs from the shortcut to the scratch way, and each option carries a
+   cost (minutes at the stove, total minutes, money per pot, skill, gear, whether it needs planning) and a payoff (how much
+   better the dish gets, on a 0-10 scale that starts at the shortcut version's floor). Editorial estimates, written like the
+   flavor profiles. The panel's "I have __" slider spends a budget in the cost the cook picked on the best-value upgrades
+   first (one option per choice), shows the score that buys and the closest real recipe. Groups use hands-on time and
+   planning only, so rows do not jump between groups when the cost switch changes. */
+const WORTH = RAW.W || {};
+const WI_BY = [['At the stove', 'stove'], ['Total time', 'total'], ['Money', 'money']];
+const WI_GROUPS = ['Do every time', 'Worth it tonight', 'Plan ahead', 'Skip unless you love it'];
+const WI = { by: 0, at: {} }; // the cost picked (0 stove, 1 total, 2 money) and each dish's slider value per cost
+try { const b = +localStorage.getItem('recipedia.worthby'); if (b === 1 || b === 2) WI.by = b; } catch (e) {}
+const wiT = m => m < 60 ? m + ' min' : m % 60 && m < 600 ? `${Math.floor(m / 60)} hr ${m % 60} min` : Math.round(m / 60) + ' hr';
+const wiC = (v, by) => by === 2 ? '$' + (Number.isInteger(v) ? v : v.toFixed(2)) : wiT(v);
+const wiN = x => (Math.round(x * 10) / 10).toFixed(1);
+function wiModel(d) {
+  const w = WORTH[d.id]; if (!w) return null;
+  if (w.model) return w.model;
+  const axes = w.a.map(([name, opts], ai) => ({ name, opts: opts.map((o, k) => ({ ai, k, name: o[0], c: [o[1], o[2], o[3]], skill: o[4], gear: o[5], plan: !!o[6], pay: o[7], what: o[8] })) }));
+  const recs = d.recipes.filter(r => w.r[r.url]).map(r => ({ r, pick: axes.map(a => a.opts.find(o => o.k && w.r[r.url].includes(o.name)) || a.opts[0]) }));
+  const m = { d, axes, recs, floor: w.f, base: w.b, short: w.s, ceil: w.f + axes.reduce((s, a) => s + Math.max(...a.opts.map(o => o.pay)), 0), steps: [] };
+  for (let by = 0; by < 3; by++) { // per axis, the steps up its best-value line; then every axis's steps, best value first
+    const st = [];
+    for (const a of axes) {
+      let cur = a.opts[0], prev = null;
+      for (;;) {
+        let best = null, br = -1;
+        for (const o of a.opts) { if (o.pay <= cur.pay) continue; const dc = o.c[by] - cur.c[by], r = dc <= 0 ? Infinity : (o.pay - cur.pay) / dc; if (r > br || (r === br && o.pay > best.pay)) { best = o; br = r; } }
+        if (!best) break;
+        const s = { ai: a.opts[0].ai, to: best, dc: Math.max(0, best.c[by] - cur.c[by]), dp: best.pay - cur.pay, r: br, prev };
+        st.push(s); prev = s; cur = best;
+      }
+    }
+    st.sort((x, y) => (x.r === y.r ? 0 : y.r - x.r) || y.dp - x.dp);
+    const pick = axes.map(a => a.opts[0]); let cx = 0, cy = w.f; const path = [[0, w.f]];
+    for (const s of st) { pick[s.ai] = s.to; cx = wiCost(m, pick, by) - w.b[by]; cy += s.dp; path.push([cx, cy]); }
+    const stops = new Set(path.map(p => +(p[0] + w.b[by]).toFixed(2)));
+    if (by === 2) for (let v = Math.ceil(w.b[2]); v < w.b[2] + cx; v++) stops.add(v);
+    else for (const v of [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480, 600, 720, 900, 1080, 1260, 1440]) if (v > w.b[by] && v < w.b[by] + cx) stops.add(v);
+    // the slider starts where three quarters of the payoff is in, or at an ordinary evening's budget if that comes first
+    const most = path.find(([, y]) => y >= w.f + 0.75 * (cy - w.f) - 1e-9) || path[path.length - 1];
+    m.steps[by] = { st, path, max: cx, start: Math.min(most[0] + w.b[by], [60, 180, w.b[2] + 15][by]), stops: [...stops].sort((a, b) => a - b) };
+  }
+  return w.model = m;
+}
+function wiCost(m, pick, by) { // what a set of choices costs; in total time, things left overnight wait side by side, so only the longest counts
+  let c = m.base[by], wait = 0;
+  for (const o of pick) { if (by === 1 && o.plan) wait = Math.max(wait, o.c[1]); else c += o.c[by]; }
+  return c + wait;
+}
+function wiPick(m, by, budget) { // the best-value upgrades that fit, one option per choice
+  const pick = m.axes.map(a => a.opts[0]), taken = new Set(); let used = m.base[by];
+  for (const s of m.steps[by].st) {
+    if (s.prev && !taken.has(s.prev)) continue;
+    const was = pick[s.ai]; pick[s.ai] = s.to; const c = wiCost(m, pick, by);
+    if (c > budget + 1e-9) { pick[s.ai] = was; continue; }
+    taken.add(s); used = c;
+  }
+  return { pick, used, score: m.floor + pick.reduce((s, o) => s + o.pay, 0) };
+}
+const wiRecCost = (m, rc, by) => wiCost(m, rc.pick, by);
+const wiRecScore = (m, rc) => m.floor + rc.pick.reduce((s, o) => s + o.pay, 0);
+function wiClosest(m, pick, by, budget) { // most choices in common, then nearest in cost
+  let best = null;
+  for (const rc of m.recs) {
+    const same = rc.pick.filter((o, i) => o === pick[i]).length, gap = Math.abs(wiRecCost(m, rc, by) - budget);
+    if (!best || same > best.same || (same === best.same && gap < best.gap)) best = { rc, same, gap };
+  }
+  return best;
+}
+const wiGroup = o => (o.plan ? 2 : o.c[0] <= 2 && o.pay >= 0.3 ? 0 : o.pay / o.c[0] >= 1 / 20 ? 1 : 3);
+function wiHave(m, by, v) {
+  return by === 0 ? `I have <b>${wiC(v, 0)}</b> at the stove` : by === 1 ? `I have <b>${wiC(v, 1)}</b>, start to finish` : `I can spend <b>${wiC(v, 2)}</b> on it`;
+}
+function wiChart(m, by, res, close) { // the dish's line from the shortcut (floor) to everything (ceiling), its recipes as dots
+  const S = m.steps[by], W = 320, H = 116, L = 28, R = 10, T = 8, B = 18, sx = by === 1 ? Math.sqrt : (x => x);
+  const X = sx(S.max) || 1, y0 = Math.floor(m.floor) - 0.5, y1 = Math.min(10, Math.ceil(m.ceil + 0.3));
+  const px = x => L + (W - L - R) * sx(Math.max(0, x)) / X, py = y => T + (H - T - B) * (1 - (y - y0) / (y1 - y0));
+  const line = S.path.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
+  const bx = px(res.used - m.base[by]);
+  let h = `<svg class="wich" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`From ${wiN(m.floor)} with every shortcut to ${wiN(m.ceil)} with every upgrade. Dots are recipes.`)}">`;
+  h += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--rule)"/>`;
+  h += `<text x="${L - 5}" y="${py(m.floor) + 3.5}" text-anchor="end">${wiN(m.floor)}</text><text x="${L - 5}" y="${py(m.ceil) + 3.5}" text-anchor="end">${wiN(m.ceil)}</text>`;
+  h += `<text x="${L}" y="${H - 4}">shortcut</text><text x="${W - R}" y="${H - 4}" text-anchor="end">+${wiC(+S.max.toFixed(2), by)}</text>`;
+  h += `<polyline points="${line}" fill="none" stroke="var(--graphite)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  h += `<line x1="${bx.toFixed(1)}" x2="${bx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="var(--edge)" stroke-dasharray="2 3"/>`;
+  for (const rc of m.recs) { const on = close && close.rc === rc; h += `<circle cx="${px(wiRecCost(m, rc, by) - m.base[by]).toFixed(1)}" cy="${py(wiRecScore(m, rc)).toFixed(1)}" r="${on ? 5 : 4}" fill="${rcVar(m.d)}" fill-opacity="${on ? 1 : .55}" stroke="${on ? 'var(--ink)' : 'none'}" stroke-width="1.5"><title>${esc(rc.r.author)}: about ${wiN(wiRecScore(m, rc))}, ${esc(wiC(wiRecCost(m, rc, by), by))}</title></circle>`; }
+  h += `<circle cx="${bx.toFixed(1)}" cy="${py(res.score).toFixed(1)}" r="4.5" fill="var(--ink)"/>`;
+  return h + `</svg>`;
+}
+function wiOut(m, by, v) { // everything under the slider
+  const res = wiPick(m, by, v), close = wiClosest(m, res.pick, by, v), n = res.pick.filter(o => o.k).length;
+  let h = `<div class="wires"><span class="sc">${wiN(res.score)}</span><span class="of">out of 10${n ? ` with ${n === 1 ? '1 upgrade' : n + ' upgrades'}` : ', the shortcut version'}</span><span class="rng">From ${wiN(m.floor)} for the shortcut version (${esc(m.short)}) to ${wiN(m.ceil)} with every upgrade.</span></div>`;
+  const plan = res.pick.filter(o => o.plan);
+  if (close) h += `<p class="wirec">Closest recipe: <a href="${esc(close.rc.r.url)}" target="_blank" rel="noopener noreferrer" data-wir="${esc(close.rc.r.author)}">${esc(close.rc.r.author)}</a> <span class="m">· same on ${close.same} of ${m.axes.length} choices · about ${wiN(wiRecScore(m, close.rc))}</span></p>`;
+  if (plan.length && by !== 1) h += `<p class="wirec m">Start the day before: ${esc(plan.map(o => o.name).join(', '))}.</p>`;
+  h += wiChart(m, by, res, close);
+  const chosen = new Set(res.pick), rows = [[], [], [], []];
+  for (const a of m.axes) for (const o of a.opts.slice(1)) rows[wiGroup(o)].push(o);
+  rows.forEach((l, g) => {
+    if (!l.length) return;
+    l.sort((x, y) => y.pay - x.pay);
+    h += `<div class="wigrp"><h4>${WI_GROUPS[g]}</h4><ul class="wiul">${l.map(o => { const c = o.c[by], bits = [o.what, c ? '+' + wiC(c, by) : by === 2 ? 'no extra cost' : 'no extra time'];
+      if (o.gear) bits.push('needs ' + o.gear); if (o.skill) bits.push(o.skill > 1 ? 'takes practice' : 'a little practice');
+      return `<li class="wiu${chosen.has(o) ? ' on' : ''}"><span class="ck" aria-hidden="true">✓</span><span class="nm">${esc(o.name[0].toUpperCase() + o.name.slice(1))}${chosen.has(o) ? '<span class="vh"> (picked)</span>' : ''}</span><span class="py">+${wiN(o.pay)}</span><span class="wh">${esc(bits.join(' · '))}</span></li>`; }).join('')}</ul></div>`;
+  });
+  return h;
+}
+function wiBody(m) {
+  const by = WI.by, S = m.steps[by], key = m.d.id + by;
+  let v = WI.at[key]; if (v === undefined || !S.stops.includes(v)) v = S.stops.reduce((a, s) => (a === null && s >= S.start - 1e-9 ? s : a), null) ?? S.stops[S.stops.length - 1];
+  const i = S.stops.indexOf(v);
+  return `<p class="wilede">What each step costs and how much better it makes the dish. <b>The numbers are estimates</b> from cooking know-how, not a taste test.</p>`
+    + `<div class="wiby" role="group" aria-label="Cost by"><span>Cost by</span>${WI_BY.map(([t], k) => `<button type="button" data-wiby="${k}" aria-pressed="${k === by}">${t}</button>`).join('')}</div>`
+    + `<label class="wihave" for="wislider" id="wihave">${wiHave(m, by, v)}</label><input type="range" id="wislider" min="0" max="${S.stops.length - 1}" step="1" value="${i}" aria-valuetext="${esc(wiHave(m, by, v).replace(/<[^>]+>/g, ''))}">`
+    + `<div id="wiout">${wiOut(m, by, v)}</div>`;
+}
+function worthSection(d) { // in the dish panel, after the recipes
+  const m = wiModel(d); if (!m) return '';
+  return sec('Worth it') + `<div class="wi" id="wi" data-d="${d.id}">${wiBody(m)}</div>`;
+}
+P.addEventListener('input', e => {
+  if (e.target.id !== 'wislider') return;
+  const box = document.getElementById('wi'), d = box && dishById.get(box.dataset.d), m = d && wiModel(d); if (!m) return;
+  const by = WI.by, v = m.steps[by].stops[+e.target.value]; WI.at[d.id + by] = v;
+  document.getElementById('wihave').innerHTML = wiHave(m, by, v);
+  e.target.setAttribute('aria-valuetext', wiHave(m, by, v).replace(/<[^>]+>/g, ''));
+  document.getElementById('wiout').innerHTML = wiOut(m, by, v);
+});
+P.addEventListener('change', e => { if (e.target.id === 'wislider' && S.dish) track('Moved Worth it slider', { dish: S.dish.name, by: WI_BY[WI.by][1], to: WI.at[S.dish.id + WI.by] }); });
+P.addEventListener('click', e => {
+  const b = e.target.closest('[data-wiby]'), a = e.target.closest('[data-wir]');
+  if (a && S.dish) track('Opened Worth it recipe', { dish: S.dish.name, cook: a.dataset.wir });
+  if (!b) return;
+  const box = document.getElementById('wi'), d = box && dishById.get(box.dataset.d), m = d && wiModel(d); if (!m) return;
+  WI.by = +b.dataset.wiby; try { localStorage.setItem('recipedia.worthby', WI.by); } catch (err) {}
+  box.innerHTML = wiBody(m);
+  const nb = box.querySelector(`[data-wiby="${WI.by}"]`); if (nb) nb.focus();
+  track('Switched Worth it cost', { dish: d.name, by: WI_BY[WI.by][1] });
+});
+/* ---------------- end v48: Worth it ---------------- */
+/* ---------------- v49: Guided tours ---------------- */
+/* Story walks across the plate (RAW.T, from data/source/tours.json). A tour opens on the whole plate with its route dotted in
+   and a card with its title (#t-<tour>); each stop flies to its dish and the card tells its story (#t-<tour>.<n>); the end shows
+   the whole route inked on the plate (#t-<tour>.end). An ink line joins the stops walked so far. The card sits where the phone
+   sheet sits (bottom left on a desktop), and the dish panel stays shut while a tour is on. Back/Next, the arrow keys and the
+   browser's Back move through it; Escape or the X ends it on the whole plate; going anywhere else on the plate ends it too. */
+var tourOn = null, tourAsk = null; // { t: tour, i: -1 cover, 0..n-1 a stop, n the end }
+var tourSeg = null, tourBypass = false; // tourSeg: the segment being inked as the camera flies: { i, t0, ms }
+const TOURS = (RAW.T || []).map(([id, title, blurb, stops]) => ({ id, title, blurb, stops: stops.map(([di, text]) => ({ dish: dishes[di], text })).filter(s => s.dish) }));
+const tourById = new Map(TOURS.map(t => [t.id, t]));
+const TOUR = document.getElementById('tour'), TRBODY = document.getElementById('trbody');
+function tourParse(id) { // #t-<tour>, #t-<tour>.<stop from 1>, #t-<tour>.end
+  const m = /^([a-z0-9-]+)(?:\.(\d+|end))?$/.exec(id || ''), t = m && tourById.get(m[1]); if (!t) return null;
+  const n = t.stops.length, i = !m[2] ? -1 : m[2] === 'end' ? n : Math.max(0, Math.min(n - 1, +m[2] - 1));
+  tourAsk = { t, i };
+  return i >= 0 && i < n ? { mode: 'dish', dish: t.stops[i].dish } : { mode: 'world' };
+}
+function tourHash() { const { t, i } = tourOn, n = t.stops.length; return 't-' + t.id + (i < 0 ? '' : i >= n ? '.end' : '.' + (i + 1)); }
+function tourStep() { // inside setState: take up a step the tour asked for, or end the tour if the plate went somewhere else
+  if (tourAsk) {
+    const was = tourOn, via = tourAsk.via; tourOn = { t: tourAsk.t, i: tourAsk.i }; tourAsk = null; treeOn = null; QUIZ = null;
+    if (!via) { // a link, or the browser's Back and Forward
+      if (!was || was.t !== tourOn.t) track('Started tour', { tour: tourOn.t.title, from: 'link', at: tourAt() });
+      else if (was.i !== tourOn.i) track('Moved in tour', { tour: tourOn.t.title, to: tourAt(), how: 'history' });
+    }
+    tourSeg = was && was.t === tourOn.t && tourOn.i === was.i + 1 && tourOn.i > 0 ? { i: tourOn.i, t0: 0, ms: 0 } : null; // only a step forward inks a new line
+    tourRender();
+    return;
+  }
+  if (tourOn) { track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how: 'left' }); tourOff(); }
+}
+const tourAt = () => { const { t, i } = tourOn; return i < 0 ? 'start' : i >= t.stops.length ? 'end' : i + 1; };
+function tourOff() { tourOn = null; tourSeg = null; TOUR.hidden = true; document.body.classList.remove('touron'); if (booted) { applyInsets(); draw(); } }
+function tourGo(t, i, how) { // move to a step of a tour (the camera follows through setState)
+  if (VIEW !== 'plate') setView('plate', { save: false });
+  const n = t.stops.length; i = Math.max(-1, Math.min(n, i));
+  const fresh = !tourOn || tourOn.t !== t;
+  if (fresh && tourOn) track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how: 'switched' });
+  if (fresh) track('Started tour', { tour: t.title, from: how });
+  else if (how === 'next' || how === 'back') track('Moved in tour', { tour: t.title, to: i >= n ? 'end' : i < 0 ? 'start' : i + 1, dish: i >= 0 && i < n ? t.stops[i].dish.name : undefined, how });
+  if (!fresh && i >= n && tourOn.i < n) track('Finished tour', { tour: t.title });
+  tourAsk = { t, i, via: how };
+  setState(i >= 0 && i < n ? { mode: 'dish', dish: t.stops[i].dish } : { mode: 'world' });
+  if (tourSeg && !tourSeg.t0) { tourSeg.t0 = now(); tourSeg.ms = reduceMotion ? 0 : Math.max(650, lastFlyMs * 0.95); }
+}
+function tourClose(how) { // end the tour on the whole plate
+  if (!tourOn) return;
+  track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how });
+  tourOff(); setState({ mode: 'world' });
+  try { canvas.focus({ preventScroll: true }); } catch (e) {}
+}
+function tourRender() {
+  const { t, i } = tourOn, n = t.stops.length, s = t.stops[i];
+  document.body.classList.add('touron'); TOUR.hidden = false;
+  document.getElementById('trk').innerHTML = `Tour · <b>${esc(t.title)}</b>`;
+  const back = document.getElementById('trback'), next = document.getElementById('trnext');
+  let h = '';
+  if (i < 0) {
+    h = `<h3>${esc(t.title)}</h3><p class="trtx">${esc(t.blurb)}</p><p class="trmore">${n} stops: ${t.stops.map(x => esc(x.dish.name)).join(', ')}.</p>`;
+    back.hidden = true; next.textContent = 'Start the tour';
+  } else if (i >= n) {
+    const others = TOURS.filter(x => x !== t);
+    h = `<h3>The end of the walk</h3><p class="trtx">${n} stops, from ${esc(t.stops[0].dish.name)} to ${esc(t.stops[n - 1].dish.name)}. The ink line shows the way you came across the plate.</p>`
+      + (others.length ? `<p class="trmore">Another tour:</p><ul class="trlist">${others.map(x => `<li><button type="button" data-tourgo="${x.id}">${esc(x.title)}<span>${tourSub(x)}</span></button></li>`).join('')}</ul>` : '');
+    back.hidden = false; next.textContent = 'Close';
+  } else {
+    const d = s.dish;
+    h = `<h3><span class="g">${glyph(d, 24, rcVar(d))}</span>${esc(d.name)}<small>${esc(d.cuisine.name)}</small></h3><p class="trtx">${esc(s.text)}</p><p class="trmore"><a href="${hD(d)}" data-trdish>Open ${esc(d.name)}${d.recipes.length ? ' and its recipes' : ''}</a></p>`;
+    back.hidden = false; next.textContent = i === n - 1 ? 'Finish' : 'Next';
+  }
+  TRBODY.innerHTML = h;
+  document.getElementById('trp').innerHTML = i < 0 ? '' : t.stops.map((_, k) => `<i class="${k === i ? 'on' : k < i || i >= n ? 'done' : ''}"></i>`).join('') + (i < n ? `<em>${i + 1}/${n}</em>` : '');
+  TOUR.setAttribute('aria-label', `Guided tour: ${t.title}` + (i >= 0 && i < n ? `, stop ${i + 1} of ${n}` : ''));
+  applyInsets();
+}
+const tourSub = t => `${t.stops.length} stops, ${esc(t.stops[0].dish.name)} to ${esc(t.stops[t.stops.length - 1].dish.name)}`;
+function tourInsets() { // on a phone the card covers the bottom of the map: the camera centers above it, and the zoom buttons ride over it
+  const h = TOUR.offsetHeight || 0;
+  if (mobile()) { insetBottom = h + 8; stage.style.setProperty('--inset', h + 'px'); }
+  else if (!tourSide()) insetBottom = Math.max(insetBottom, h + 28); // a narrow desktop window: above the card, as on a phone
+}
+const tourSide = () => { const L = TOUR.offsetLeft + TOUR.offsetWidth + 24; return W - L - 64 >= 380 ? L : 0; }; // a desktop wide enough to frame the map right of the card
+function tourTarget() { // a stop: the usual zoom, with the dish in the middle of the room the card leaves; on a desktop the whole plate moves beside the card
+  const L = mobile() ? 0 : tourSide(), w = L ? W - L - 64 : W, cx = L ? L + w / 2 : W / 2, h = H - insetTop - insetBottom, cy = insetTop + h / 2;
+  if (S.mode === 'world') { if (!L) return null; const k = Math.min(w, h - 24) / (R * 2.2); return d3.zoomIdentity.translate(cx, cy).scale(k); }
+  if (S.mode !== 'dish') return null;
+  tourBypass = true; const t = targetFor(); tourBypass = false;
+  const o = geom(S.dish) || S.dish;
+  return d3.zoomIdentity.translate(cx - o.lx * t.k, cy - o.ly * t.k).scale(t.k);
+}
+document.getElementById('trnext').onclick = () => { if (!tourOn) return; const { t, i } = tourOn; if (i >= t.stops.length) return tourClose('done'); tourGo(t, i + 1, 'next'); };
+document.getElementById('trback').onclick = () => { if (tourOn) tourGo(tourOn.t, tourOn.i - 1, 'back'); };
+document.getElementById('trx').onclick = () => tourClose('x');
+TOUR.addEventListener('click', e => { const b = e.target.closest('[data-tourgo]'); if (b && tourById.has(b.dataset.tourgo)) { e.preventDefault(); tourGo(tourById.get(b.dataset.tourgo), -1, 'end card'); } });
+document.addEventListener('keydown', e => {
+  if (!tourOn || e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey || !VMENU.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tourClose('escape'); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); const { t, i } = tourOn; if (e.key === 'ArrowRight' && i < t.stops.length) tourGo(t, i + 1, 'next'); else if (e.key === 'ArrowLeft' && i > -1) tourGo(t, i - 1, 'back'); }
+}, true);
+{ // the View menu lists the tours, above Browse
+  const br = VMENU.querySelector('[data-browse]'), at = br && br.previousElementSibling && br.previousElementSibling.classList.contains('vsep') ? br.previousElementSibling : br;
+  if (TOURS.length && at) {
+    const icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 15.5c2.2-.4 2.6-4.6 5-5.2 2.3-.6 3.2 2.3 5.4 1.4 1.7-.7 1.6-4.2 2.6-6.2" stroke-dasharray="0"/><circle cx="3.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="5.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
+    at.insertAdjacentHTML('beforebegin', '<div class="vsep" role="separator"></div><div class="vch" id="vtours">Guided tours</div>' + TOURS.map(t => `<button role="menuitem" data-tour="${t.id}">${icon}<b>${esc(t.title)}</b><span>${tourSub(t)}</span></button>`).join(''));
+    VMENU.addEventListener('click', e => { const b = e.target.closest('[data-tour]'); if (!b) return; openViews(false); const t = tourById.get(b.dataset.tour); if (t) tourGo(t, -1, 'menu'); });
+  }
+}
+/* the ink line: a pen stroke with a slight bend and wobble, the same for a segment at any zoom */
+function tourAnchor(d) { const o = geom(d) || d; return { o, x: T.applyX(o.lx), y: T.applyY(o.ly), r: o.lr * T.k }; }
+function inkEnd(a, b) { // where a line from stop a toward b starts: the dish's outline once it is big on screen, else just outside its numbered mark
+  if (a.r > 14 && a.o.poly) { const [x, y] = outlinePoint(a.o, b.x, b.y), dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [x + dx / L * 4, y + dy / L * 4]; }
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [a.x + dx / L * 10, a.y + dy / L * 10];
+}
+function inkPts(a, b, seed) {
+  const [x1, y1] = inkEnd(a, b), [x2, y2] = inkEnd(b, a), dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+  if (l < 8 || (dx * (b.x - a.x) + dy * (b.y - a.y)) <= 0) return null; // the two dishes touch or overlap on screen
+  const L = l, nx = -dy / l, ny = dx / l;
+  const bend = (seed % 2 ? 1 : -1) * Math.min(l * 0.13, 140), waves = 2 + (seed % 3), ph = seed * 1.913, N = Math.max(10, Math.min(90, Math.round(l / 10)));
+  const pts = [];
+  for (let j = 0; j <= N; j++) {
+    const u = j / N, w = (Math.sin(u * Math.PI * waves + ph) * 1.5 + Math.sin(u * Math.PI * (waves * 2.7) + ph * 2.3) * 0.7) * Math.min(1, l / 80) * Math.sin(Math.PI * u) ** 0.3;
+    const off = bend * 4 * u * (1 - u) + w;
+    pts.push([x1 + dx / L * l * u + nx * off, y1 + dy / L * l * u + ny * off]);
+  }
+  return pts;
+}
+function inkStroke(pts, p, w, a, jitter) { // p: how much of the stroke is drawn so far (0..1)
+  let tot = 0; const seg = []; for (let j = 1; j < pts.length; j++) { const s = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); seg.push(s); tot += s; }
+  let left = tot * p; ctx.beginPath(); ctx.moveTo(pts[0][0] + jitter, pts[0][1] - jitter);
+  for (let j = 1; j < pts.length && left > 0; j++) { const f = Math.min(1, left / (seg[j - 1] || 1)); ctx.lineTo(pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f + jitter, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f - jitter * (j % 2 ? 1 : 0.4)); left -= seg[j - 1]; }
+  ctx.lineWidth = w; ctx.strokeStyle = rgba(C.ink, a); ctx.stroke();
+}
+function tourPaint(t) {
+  const T0 = tourOn.t, i = tourOn.i, n = T0.stops.length, A = T0.stops.map(s => tourAnchor(s.dish));
+  const solidTo = i < 0 ? 0 : Math.min(i, n - 1); // segments 0..solidTo-1 are inked
+  let more = false;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let k = 0; k < n - 1; k++) {
+    const pts = inkPts(A[k], A[k + 1], k + T0.id.length); if (!pts) continue;
+    if (k < solidTo) {
+      let p = 1;
+      if (tourSeg && tourSeg.i === k + 1 && tourSeg.t0) { p = tourSeg.ms ? easeOut((t - tourSeg.t0) / tourSeg.ms) : 1; if (p < 1) more = true; else tourSeg = null; }
+      inkStroke(pts, p, 2.2, 0.8, 0); inkStroke(pts, p, 0.9, 0.32, 0.8);
+    } else if (i < 0 || (k === solidTo && i < n && !(tourSeg && tourSeg.t0))) { // the route ahead: dotted, the whole of it on the opening card, the next leg at a stop
+      ctx.setLineDash([1.5, 5.5]); inkStroke(pts, 1, 1.5, i < 0 ? 0.55 : 0.4, 0); ctx.setLineDash([]);
+    }
+  }
+  ctx.restore();
+  return more;
+}
+function tourMarks() { // numbered marks at the stops (not on the dish you are at: its outline says where you are)
+  const T0 = tourOn.t, i = tourOn.i, n = T0.stops.length, A = T0.stops.map(s => tourAnchor(s.dish));
+  ctx.save(); ctx.font = `600 10.5px ${FONT.sans}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const put = [];
+  for (const a of A) { for (const b of put) { const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy); if (d < 17) { const ux = d ? dx / d : 0.8, uy = d ? dy / d : 0.6; a.x = b.x + ux * 17; a.y = b.y + uy * 17; } } put.push(a); } // two stops close together on screen: the later mark steps aside
+  A.forEach((a, k) => {
+    if (k === i || (i >= 0 && i < n && k > i + 1)) return;
+    if (a.x < -20 || a.x > W + 20 || a.y < -20 || a.y > H + 20) return;
+    const r = a.r > 40 ? 0 : 8.5; if (!r) return; // a dish big on screen has its own name
+    const ahead = i < 0 || (i < n && k > i);
+    ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, 7);
+    if (ahead) { ctx.fillStyle = rgba(C.plate, 0.92); ctx.fill(); ctx.lineWidth = 1.3; ctx.strokeStyle = rgba(C.ink, 0.7); ctx.stroke(); ctx.fillStyle = C.ink; }
+    else { ctx.fillStyle = rgba(C.ink, 0.88); ctx.fill(); ctx.fillStyle = C.plate; }
+    ctx.fillText(String(k + 1), a.x, a.y + 0.5);
+  });
+  ctx.restore();
+}
 
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
@@ -4196,6 +5151,7 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
+  if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
 }
 let lastInset = -1, lastW = 0, arriving = false; // arriving: holding the whole plate before a shared link's fly-in
 new ResizeObserver(() => {
@@ -4221,6 +5177,7 @@ if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
 threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
+if (tourOn) v0 = 'plate'; // v49: a tour link opens on the plate
 if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false }); syncColorUI();
 if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 900);
@@ -4229,7 +5186,7 @@ if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 
   const force = /[?&]intro\b/.test(location.search), quizLink = QUIZ_ON && stripColor(lastHash) === 'y-quiz';
   if (!QUIZ_ON && /^y-/.test(stripColor(lastHash))) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } // v44: quiz links land on the plate while the quiz is off
   if (quizLink) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => openQuiz('link'), 250); }
-  else if ((force || !seen) && TODAY && !arrive && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
+  else if ((force || !seen) && TODAY && !arrive && !tourOn && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
 }
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
