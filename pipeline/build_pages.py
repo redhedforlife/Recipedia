@@ -368,7 +368,7 @@ class Site:
         return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
 
     def sitemap(self):
-        urls = [SITE + p for p in ['/', '/dishes/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
+        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
         urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
