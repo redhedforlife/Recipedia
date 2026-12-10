@@ -54,6 +54,7 @@ Read this README, then work in the repo. Commit each change with a clear message
 
 ## Changelog
 
+- Dec 10 2026 (UAT only): histories of the best-known dishes checked against sources. Sonnet workers searched and opened a page for each of the 300 most popular dishes with a history; 159 were checked before the shared search limit ran out (the other 141 still need it), and 111 rows were corrected after a read-through (e.g. pizza Margherita's 1889 queen story marked doubtful, potato chips to an 1817 English recipe, boeuf bourguignon to 1867, carnitas to 1845).
 - Dec 10 2026 (UAT only): 111 recipes for dishes that had none, from the 203 best-known dishes without a recipe (popularity 30+), found by Sonnet workers with pipeline/WORKER.md (each page opened and confirmed); 85 skipped (bought products like prosciutto and Sriracha, whole meals, nothing trustworthy). 9,690 of 11,534 dishes now have a recipe (1,844 still none).
 - Dec 10 2026 (UAT only): the View menu links to the daily game ("Daily game", under Last night's dinner). Event: Opened daily game (via: menu).
 - Dec 10 2026 (UAT only): Worth it grows from 20 to 60 dishes (sushi, three pizzas, cheeseburger, burrito, biryani, paella, fish and chips, tacos al pastor and more: the next 40 most popular dishes with 3+ recipes and a comparison, sweets and condiments left out). Written by Sonnet workers calibrated on the 20 pilot dishes; floors 4 to 5, ceilings 8.6 to 9.4.
