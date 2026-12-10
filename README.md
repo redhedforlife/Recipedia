@@ -54,6 +54,7 @@ Read this README, then work in the repo. Commit each change with a clear message
 
 ## Changelog
 
+- Dec 10 2026 (UAT only): 111 recipes for dishes that had none, from the 203 best-known dishes without a recipe (popularity 30+), found by Sonnet workers with pipeline/WORKER.md (each page opened and confirmed); 85 skipped (bought products like prosciutto and Sriracha, whole meals, nothing trustworthy). 9,690 of 11,534 dishes now have a recipe (1,844 still none).
 - Dec 10 2026 (UAT only): the View menu links to the daily game ("Daily game", under Last night's dinner). Event: Opened daily game (via: menu).
 - Dec 10 2026 (UAT only): Worth it grows from 20 to 60 dishes (sushi, three pizzas, cheeseburger, burrito, biryani, paella, fish and chips, tacos al pastor and more: the next 40 most popular dishes with 3+ recipes and a comparison, sweets and condiments left out). Written by Sonnet workers calibrated on the 20 pilot dishes; floors 4 to 5, ceilings 8.6 to 9.4.
 - Dec 10 2026 (UAT only): family trees for every family. The 100 best-known dishes without a history in each of the other 31 families (fewer where a family is smaller) got one: 2,996 rows written by Sonnet workers from pipeline/history/BRIEF.md, then 859 parent links reviewed by Sonnet checkers (88 rows changed, most of them parents dropped as likeness, not descent). 3,956 histories in all: 49 high, 828 medium, 3,079 low. Mostly from cooking knowledge with few web checks (search returned titles only): spot-check before prod.

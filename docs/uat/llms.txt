@@ -4,7 +4,7 @@
 
 ## How the pages are organized
 
-- Dish pages: https://tryrecipedia.com/uat/dish/<dish-id>/ (11,534 pages). Each has cuisine, region, family, description, flavor profile, recipe links (9,579 dishes have at least one), a "Through time" history where we have one, and related dishes.
+- Dish pages: https://tryrecipedia.com/uat/dish/<dish-id>/ (11,534 pages). Each has cuisine, region, family, description, flavor profile, recipe links (9,690 dishes have at least one), a "Through time" history where we have one, and related dishes.
 - Cuisine pages: https://tryrecipedia.com/uat/cuisine/<cuisine-id>/ (66 pages). Each lists the cuisine's dishes by family.
 - Index: https://tryrecipedia.com/uat/dishes/ lists every cuisine by world region.
 - The interactive map: https://tryrecipedia.com/uat/ . Every dish page links to its spot on the map.
