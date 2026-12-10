@@ -1,0 +1,21 @@
+# Recipedia
+
+> Recipedia is a map of 11,534 dishes from 66 cuisines. Each dish has a plain page with its flavor profile (heat, richness, effort, key flavors), the family it belongs to, related dishes, and links to recipes on the original cooks' own sites. Some dishes also have a short history. Recipedia does not host or copy recipes. It links to them and credits each cook.
+
+## How the pages are organized
+
+- Dish pages: https://tryrecipedia.com/dish/<dish-id>/ (11,534 pages). Each has cuisine, region, family, description, flavor profile, recipe links (9,690 dishes have at least one), a "Through time" history where we have one, and related dishes.
+- Cuisine pages: https://tryrecipedia.com/cuisine/<cuisine-id>/ (66 pages). Each lists the cuisine's dishes by family.
+- Index: https://tryrecipedia.com/dishes/ lists every cuisine by world region.
+- The interactive map: https://tryrecipedia.com/ . Every dish page links to its spot on the map.
+
+## Key links
+
+- [All dishes by cuisine](https://tryrecipedia.com/dishes/)
+- [Sitemap](https://tryrecipedia.com/sitemap.xml)
+- [The plate (interactive map)](https://tryrecipedia.com/)
+
+## Notes for citing
+
+- Flavor profiles and families are Recipedia's own editorial work. Recipes belong to the cooks and sites they link to; cite those sites for the recipe itself.
+- Histories are short and some are marked as approximate or a best guess.
