@@ -11,6 +11,7 @@ Never edit data.json by hand or patch it with a one-off script: the next build w
 | recipes.csv | One row per recipe: dish_id, title, cook, source, url, note |
 | flavor-profiles.csv | One row per profiled dish. Words must be in profile-vocab.json; heat and richness 0-3, effort 1-3 |
 | dish-links.csv | Related dishes. `kind` is cousin, origin, sibling, pairs, version, variant, shares or cook |
+| tours.json | v49 guided tours: a list of `{tour_id, title, blurb, stops: [{dish_id, dish, text}]}` in order. Ids are lowercase with hyphens and not a cuisine id (the app's link is `#t-<tour_id>`). 5 to 8 stops, each an existing dish; text up to 280 characters. Becomes `T` in data.json |
 | comparisons.jsonl | One line per dish: the axes, then one entry per recipe url (values, minutes, serves, pick, basis) |
 | cookbooks.csv | Cookbooks. `cuisines` uses `general` for all-purpose books |
 | worth-floors.csv | Worth it (v48, optional): one row per dish in the pilot. `floor` is the shortcut version's score (0-10), with its stove minutes, total minutes, money and a short description |

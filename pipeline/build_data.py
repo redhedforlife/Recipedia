@@ -525,6 +525,57 @@ def load_sources(src, pr):
     return {k: d[k] for k in ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H', 'W']}
 
 
+# v49: Guided tours (data/source/tours.json, optional). Adds d['T'] after the other keys:
+# [[tour_id, title, blurb, [[dish index, text], ...]], ...]. The app's link is #t-<tour_id>, so an id has no dot
+# and is not a cuisine id (#t-<cuisine>.<tag> is a regional style).
+def load_tours(src, d, pr):
+    tp = os.path.join(src, 'tours.json')
+    if not os.path.exists(tp):
+        return
+    with open(tp, encoding='utf-8') as f:
+        tours = json.load(f)
+    di = {row[0]: i for i, row in enumerate(d['D'])}
+    cuisine_ids = {c[0] for c in d['C']}
+    d['T'], ids = [], set()
+    for n, t in enumerate(tours, start=1):
+        tid = t.get('tour_id', '')
+        w = f'tours.json tour {n} ({tid})'
+        if list(t) != ['tour_id', 'title', 'blurb', 'stops']:
+            pr.err(f'{w}: keys must be tour_id, title, blurb, stops')
+            continue
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', tid) or tid in cuisine_ids:
+            pr.err(f'{w}: tour_id must be lowercase letters, digits and hyphens, and not a cuisine id')
+        if tid in ids:
+            pr.err(f'{w}: duplicate tour_id')
+        ids.add(tid)
+        if not t['title'].strip() or not t['blurb'].strip():
+            pr.err(f'{w}: empty title or blurb')
+        if not 2 <= len(t['stops']) <= 12:
+            pr.err(f'{w}: {len(t["stops"])} stops (2 to 12 allowed)')
+        elif not 5 <= len(t['stops']) <= 8:
+            pr.warn(f'{w}: {len(t["stops"])} stops (5 to 8 is the aim)')
+        stops, seen = [], set()
+        for k, s in enumerate(t['stops'], start=1):
+            ws = f'{w} stop {k}'
+            if list(s) != ['dish_id', 'dish', 'text']:
+                pr.err(f'{ws}: keys must be dish_id, dish, text')
+                continue
+            if s['dish_id'] not in di:
+                pr.err(f'{ws}: dish_id {s["dish_id"]!r} is not a dish')
+                continue
+            if s['dish'] and s['dish'] != d['D'][di[s['dish_id']]][1]:
+                pr.warn(f'{ws}: says {s["dish"]!r} but {s["dish_id"]} is {d["D"][di[s["dish_id"]]][1]!r} (name is ignored)')
+            if s['dish_id'] in seen:
+                pr.err(f'{ws}: {s["dish_id"]} is already a stop')
+            seen.add(s['dish_id'])
+            if not s['text'].strip():
+                pr.err(f'{ws}: empty text')
+            elif len(s['text']) > 280:
+                pr.warn(f'{ws}: text is {len(s["text"])} characters')
+            stops.append([di[s['dish_id']], s['text']])
+        d['T'].append([tid, t['title'], t['blurb'], stops])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--src', default=os.path.join(ROOT, 'data', 'source'))
@@ -538,6 +589,7 @@ def main():
 
     pr = Problems()
     d = load_sources(a.src, pr)
+    load_tours(a.src, d, pr)  # v49: Guided tours
     for m in pr.warnings[:30]:
         print('WARNING', m)
     if len(pr.warnings) > 30:
@@ -554,6 +606,8 @@ def main():
     print(f'dishes {len(d["D"]):,} | recipes {len(d["Rc"]):,} | dishes with a recipe {with_recipe:,} | '
           f'profiles {len(d["P"]):,} | links {len(d["L"]):,} | comparisons {len(d["X"]):,} | '
           f'cookbooks {len(d["B"]):,} | histories {len(d["H"]):,} | worth it {len(d["W"]):,} | warnings {len(pr.warnings)}')
+    if d.get('T'):  # v49: Guided tours
+        print(f'tours {len(d["T"])} | tour stops {sum(len(t[3]) for t in d["T"])}')
     if a.check:
         return
     out = a.out or os.path.join(ROOT, 'docs', 'uat' if a.uat else '', 'data.json')
