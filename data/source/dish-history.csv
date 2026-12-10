@@ -440,3 +440,134 @@ zapiekanka,Zapiekanka,1970,1970s,medium,,"Polish street food of a halved baguett
 pesto-alla-genovese,Pesto alla genovese,1850,19th century,medium,,"A Genoa sauce of basil, nuts and cheese pounded in a mortar, first printed in the 1800s."
 tteokbokki,Tteokbokki,1955,1950s,medium,,The spicy gochujang version of rice cakes appeared in Seoul in the 1950s.
 carne-de-vinha-d-alhos,Carne de vinha d'alhos,1500,by the 1500s,medium,,Portuguese dish of meat marinated in wine and garlic.
+plov,Plov,1000,medieval,low,,Cooks in Persia and Central Asia made rice with meat and carrots in one pot; the first form is hard to date.
+pilav,Pilav,1400,Ottoman era,low,plov,"Turkish cooks made pilav with butter and stock, often served beside meat."
+kabuli-palaw,Kabuli palaw,1800,by the 1800s,low,plov,"Afghan cooks topped palaw with carrots, raisins and lamb, a version named for Kabul."
+pulao,Pulao,1500,Mughal era,medium,plov,Persian style rice cooked in stock reached India with Mughal court cooks and took on Indian spices.
+yakhni-pulao,Yakhni pulao,1600,Mughal era,low,pulao,"Rice cooked in meat stock (yakhni) with whole spices, a Mughal style pulao."
+jeera-rice,Jeera rice,1900,20th century,low,pulao,"Basmati rice tempered with cumin seeds, a plain North Indian side."
+biryani,Biryani,1600,Mughal era,medium,pulao,"Said to blend Persian pulao with Indian spices at Mughal courts, with rice and meat layered and steamed."
+hyderabadi-biryani,Hyderabadi biryani,1750,18th century,medium,biryani,Cooks of the Nizams of Hyderabad layered marinated meat and rice and sealed the pot.
+lucknowi-biryani,Lucknowi biryani,1780,18th century,medium,biryani,Cooks at the court of Awadh in Lucknow made a milder biryani cooked by slow steaming.
+kolkata-biryani,Kolkata biryani,1860,1800s,low,lucknowi-biryani,"Said to come from cooks of the exiled Awadh nawab in Calcutta, who added potato to the pot."
+kacchi-biryani,Kacchi biryani,1900,20th century,low,biryani,"Raw marinated meat and rice cooked together in one sealed pot, made in Bangladesh."
+sindhi-biryani,Sindhi biryani,1900,20th century,low,biryani,A spicy Sindhi biryani with potatoes and dried plums; its start is not well recorded.
+danbauk,Danbauk,1900,early 1900s,low,biryani,Indian migrants in Burma shaped a biryani cooked with chicken and served with pickles.
+khao-mok-gai,Khao mok gai,1900,early 1900s,low,biryani,Thai Muslim cooks made a yellow chicken rice in the manner of biryani.
+khichdi,Khichdi,1000,medieval,medium,,"Rice and lentils cooked together in India for many centuries, eaten as plain comfort food."
+kedgeree,Kedgeree,1790,late 1700s,medium,khichdi,"British cooks in India turned khichdi into a rice dish with fish and eggs, later a breakfast in Britain."
+koshari,Koshari,1880,late 1800s,low,khichdi,"Said to grow from khichdi that reached Egypt, then mixed with pasta, lentils and tomato sauce."
+pongal,Pongal,500,ancient,low,,South Indian rice and lentil dish made at the harvest festival; no first date is known.
+curd-rice,Curd rice,1000,medieval,low,,"South Indian rice mixed with yogurt, a cooling meal; no first date is known."
+lemon-rice,Lemon rice,1900,20th century,low,,"South Indian rice tempered with mustard seeds, curry leaves and lemon juice."
+poha,Poha,1900,20th century,low,,"Flattened rice cooked with onions, turmeric and peanuts, a breakfast of Maharashtra and central India."
+maqluba,Maqluba,1250,13th century,medium,,A medieval Arab dish of rice and meat cooked in a pot and turned upside down to serve.
+kabsa,Kabsa,1800,by the 1800s,low,,Rice with spices and meat from the Arabian Peninsula; the exact start is not recorded.
+mandi,Mandi,1700,by the 1700s,low,,"Meat and rice from Hadramawt in Yemen, cooked with spices over a pit or in a sealed pot."
+machboos,Machboos,1800,by the 1800s,low,,Gulf rice cooked with spiced meat or fish and dried lime; its start is not well recorded.
+mansaf,Mansaf,1800,by the 1800s,low,,A Bedouin feast dish of lamb cooked in dried yogurt sauce and served over rice.
+quzi,Quzi,1900,early 1900s,low,,"Roast lamb on spiced rice with nuts, a festive dish of Iraq and the Levant."
+fattah,Fattah,1000,medieval,low,,"Toasted bread, rice and meat with garlic and vinegar, a long-standing Egyptian feast dish."
+chelow,Chelow,1600,Safavid era,medium,,"Persian rice boiled then steamed to be fluffy with a crust, a method set down at the Safavid court."
+tahdig,Tahdig,1600,Safavid era,low,chelow,"The golden crust of rice scraped from the pot, a part of Persian steamed rice."
+sabzi-polo,Sabzi polo,1600,Safavid era,low,,"Persian rice mixed with green herbs, often served for the Persian New Year."
+baghali-polo,Baghali polo,1600,Safavid era,low,,"Persian rice with dill and fava beans, served with lamb."
+lubia-polo,Lubia polo,1700,by the 1700s,low,,"Persian rice cooked with green beans, meat and tomato."
+zereshk-polo,Zereshk polo,1700,by the 1700s,low,,"Persian rice with barberries and saffron, often served with chicken."
+jeweled-rice,Jeweled rice,1700,by the 1700s,low,,"A Persian rice dish with nuts, dried fruit and orange peel, served for celebrations."
+tahchin,Tahchin,1700,by the 1700s,low,,"A Persian baked rice cake of yogurt, saffron and chicken, with a crisp crust."
+paella-valenciana,Paella valenciana,1840,mid 1800s,medium,,"Farm workers near Valencia cooked rice with chicken, rabbit and beans in a wide pan over a wood fire."
+paella,Paella,1850,1850s,medium,paella-valenciana,"Cooks outside Valencia made the pan with other meats and seafood, and the name spread."
+seafood-paella,Seafood paella,1920,early 1900s,low,paella,Coastal cooks made paella with shellfish and fish instead of meat.
+arroz-negro,Arroz negro,1900,early 1900s,low,paella,"Rice cooked in the paella style with squid ink and seafood, from the Spanish Mediterranean coast."
+arroz-con-pollo,Arroz con pollo,1800,by the 1800s,low,,"Rice cooked with chicken in Spain, later taken to Latin America and the Caribbean."
+arroz-de-marisco,Arroz de marisco,1900,20th century,low,,"Wet Portuguese rice cooked with shellfish, tomato and coriander."
+arroz-de-pato,Arroz de pato,1800,by the 1800s,low,,"A Portuguese dish of duck baked with rice and chorizo, linked to Braga."
+jambalaya,Jambalaya,1850,1850s,low,paella,"Said to be a New Orleans take on Spanish paella, with French and West African influence."
+dirty-rice,Dirty rice,1900,early 1900s,low,,"Louisiana cooks stirred chicken livers and spices into rice, giving it a dark color."
+mexican-rice,Mexican rice,1850,by the 1850s,low,,"Rice fried then cooked with tomato and onion in Mexican kitchens, following Spanish rice cooking."
+spanish-rice,Spanish rice,1900,early 1900s,low,mexican-rice,"American cooks baked or simmered rice with tomato, peppers and onion."
+moros-y-cristianos,Moros y cristianos,1800,by the 1800s,low,,"Cuban black beans and white rice cooked together, with a name that points to the Moors and the Christians."
+gallo-pinto,Gallo pinto,1900,20th century,low,,"Rice and beans fried together in Costa Rica and Nicaragua, both of which claim it."
+arroz-e-feijao,Arroz e feijão,1600,colonial era,low,,"Rice and beans as the everyday Brazilian meal, shaped by Portuguese and African cooking."
+arroz-con-gandules,Arroz con gandules,1900,20th century,low,,"Puerto Rican rice with pigeon peas, pork and sofrito."
+asopao,Asopao,1900,20th century,low,,"A soupy Puerto Rican rice stew, made with chicken or seafood."
+rice-and-peas,Rice and peas,1850,1800s,low,,"Caribbean rice cooked with beans in coconut milk, with roots in West African cooking."
+pelau,Pelau,1850,1800s,low,pulao,"Said to be linked to Indian pilau in Trinidad, cooked with browned meat and pigeon peas."
+burrito-bowl,Burrito bowl,1995,1990s,low,,"Burrito fillings served in a bowl over rice, with no tortilla, from American Mexican chains."
+cilantro-lime-rice,Cilantro lime rice,1995,1990s,low,,"White rice stirred with lime and cilantro, popular at American burrito chains."
+jollof-rice,Jollof rice,1900,early 1900s,low,thieboudienne,"Said to spread from the Senegambia region, where rice cooked in tomato with fish or meat."
+thieboudienne,Thieboudienne,1850,1850s,low,,"Said to be created in Saint-Louis, Senegal, with fish and vegetables cooked in tomato and rice."
+waakye,Waakye,1900,20th century,low,,Ghanaian rice and beans cooked with dried sorghum leaves for a reddish color.
+nigerian-fried-rice,Nigerian fried rice,1950,mid 1900s,low,fried-rice,"Nigerian cooks fried rice with curry powder, thyme and vegetables."
+fried-rice,Fried rice,600,Sui dynasty or earlier,low,,Cooks in China fried leftover rice with egg and scraps; an exact start is not known.
+egg-fried-rice,Egg fried rice,1800,by the 1800s,low,fried-rice,The plainest fried rice: day-old rice and egg tossed in a hot wok.
+yangzhou-fried-rice,Yangzhou fried rice,1800,Qing dynasty,low,fried-rice,Said to be named for the Qing official Yi Bingshou of Yangzhou; the story is not well documented.
+salted-fish-and-chicken-fried-rice,Salted fish and chicken fried rice,1950,mid 1900s,low,fried-rice,Cantonese cooks fried rice with salted fish and diced chicken.
+spam-fried-rice,Spam fried rice,1950,mid 1900s,low,fried-rice,Cooks in Hawaii and Asia added canned Spam to fried rice after World War II.
+nasi-goreng,Nasi goreng,1900,by the 1900s,low,fried-rice,"Said to come from Chinese fried rice in Java, then seasoned with sweet soy sauce and shrimp paste."
+nasi-goreng-pattaya,Nasi goreng pattaya,1950,mid 1900s,low,nasi-goreng,Fried rice wrapped in a thin omelet in Malaysia; the name is not well explained.
+khao-pad,Khao pad,1800,by the 1800s,low,fried-rice,"Thai cooks adapted Chinese fried rice with fish sauce, garlic and lime."
+khao-pad-pu,Khao pad pu,1900,by the 1900s,low,khao-pad,"Thai fried rice with crab meat, served with lime and cucumber."
+pineapple-fried-rice,Pineapple fried rice,1950,mid 1900s,low,khao-pad,Thai fried rice served in a pineapple with raisins and cashews.
+sinangag,Sinangag,1900,by the 1900s,low,,"Filipino garlic fried rice made from day-old rice, eaten at breakfast."
+chahan,Chahan,1900,early 1900s,low,fried-rice,Chinese cooks in Japanese port towns fried rice; Japanese cooks made it their own.
+kimchi-bokkeumbap,Kimchi bokkeumbap,1950,mid 1900s,low,,"Korean fried rice made with kimchi, a quick way to use old rice and kimchi."
+com-chien,Cơm chiên,1900,early 1900s,low,fried-rice,"Chinese migrants in Vietnam fried rice, which Vietnamese cooks then adapted."
+arroz-chaufa,Arroz chaufa,1900,early 1900s,medium,fried-rice,"Chinese migrants in Peru fried rice with soy sauce and local ingredients, a dish of chifa cooking."
+arroz-con-mariscos,Arroz con mariscos,1900,20th century,low,paella,"Peruvian rice with seafood, said to be shaped by Spanish paella."
+hainanese-chicken-rice,Hainanese chicken rice,1920,early 1900s,medium,,Hainanese migrants in Malaya and Singapore served poached chicken with rice cooked in chicken stock.
+khao-man-gai,Khao man gai,1930,1930s,low,hainanese-chicken-rice,Hainanese migrants in Thailand served chicken rice with a ginger and soybean sauce.
+com-ga,Cơm gà,1900,early 1900s,low,,"Vietnamese chicken rice with shredded chicken and herbs, strongly linked to Hoi An."
+claypot-rice,Claypot rice,1950,mid 1900s,low,,Cantonese cooks cooked rice and toppings in a clay pot over a charcoal flame.
+claypot-chicken-rice,Claypot chicken rice,1950,mid 1900s,low,claypot-rice,Malaysian Chinese cooks made claypot rice with chicken and sausage.
+bibimbap,Bibimbap,1800,by the 1800s,medium,,"Korean cooks mixed rice with vegetables, meat and chili paste, recorded in writing by the 1800s."
+dolsot-bibimbap,Dolsot bibimbap,1960,20th century,low,bibimbap,Bibimbap served in a hot stone pot so the rice forms a crust.
+maki,Maki,1750,Edo period,medium,,Edo cooks rolled vinegared rice and fillings in dried seaweed; the first roll is not recorded.
+kimbap,Kimbap,1930,1930s,low,maki,"Said to come from Japanese rolled sushi in the colonial period, then changed with sesame oil and Korean fillings."
+samgak-kimbap,Samgak kimbap,1990,1990s,low,kimbap,Korean convenience stores sold triangle kimbap in a plastic wrap; it recalls onigiri.
+mayak-kimbap,Mayak kimbap,1990,late 20th century,low,kimbap,"Tiny kimbap dipped in a mustard soy sauce, named for being addictive; its start is not well recorded."
+onigiri,Onigiri,1000,Heian period,medium,,"Japanese rice balls have been eaten for around a thousand years, carried as travel food."
+yaki-onigiri,Yaki onigiri,1900,20th century,low,onigiri,Rice balls brushed with soy sauce and grilled until crisp.
+takikomi-gohan,Takikomi gohan,1700,Edo period,low,,"Japanese rice cooked with dashi, soy sauce and seasonal vegetables or meat in one pot."
+ochazuke,Ochazuke,1750,Edo period,low,,"Rice with hot green tea or broth poured over it, a common simple meal in Japan."
+spam-musubi,Spam musubi,1980,1980s,low,onigiri,"Hawaii cooks put grilled Spam on a block of rice and wrapped it in nori, like onigiri."
+gyudon,Gyudon,1899,1899,medium,,"A Tokyo restaurant, Yoshinoya, sold beef and onion over rice from 1899, building on the Meiji taste for beef."
+oyakodon,Oyakodon,1891,1891,medium,,"Said to be created in 1891 at a Tokyo chicken restaurant, with chicken and egg over rice."
+katsudon,Katsudon,1921,1921,medium,tonkatsu,"Said to be first served at a Tokyo restaurant in 1921, with a pork cutlet and egg over rice."
+unadon,Unadon,1800,early 1800s,medium,,Edo cooks served grilled eel glazed in sauce over rice in a bowl.
+tendon,Tendon,1850,late Edo period,low,,"Tempura served over rice with a sweet soy sauce, from Edo tempura stalls."
+kaisendon,Kaisendon,1900,20th century,low,,"Raw seafood arranged over a bowl of vinegared rice, a market dish in Japan."
+butadon,Butadon,1933,1933,low,,"Said to be made in Obihiro, Hokkaido, with grilled pork in sweet soy sauce on rice."
+loco-moco,Loco moco,1949,1949,medium,,"Said to be made at Cafe 100 in Hilo, Hawaii, with a hamburger patty, egg and gravy over rice."
+lu-rou-fan,Lu rou fan,1900,early 1900s,low,,"Taiwanese braised pork over rice, a basic street meal."
+kong-rou-fan,Kong rou fan,1900,early 1900s,low,,"Southern Taiwan name for braised pork over rice, in a soy sauce braise."
+taiwanese-pork-chop-rice,Taiwanese pork chop rice,1950,mid 1900s,low,,"A fried pork chop over rice with braised sauce, served in Taiwanese railway lunch boxes and cafes."
+turkey-rice,Turkey rice,1950,mid 1900s,low,,"Shredded turkey over rice with drippings, a street food of Chiayi in Taiwan."
+baked-pork-chop-rice,Baked pork chop rice,1950,mid 1900s,low,,Hong Kong cafes baked a fried pork chop on rice with tomato sauce and cheese.
+zongzi,Zongzi,300,by the Jin dynasty,medium,,Sticky rice wrapped in leaves is recorded by the Jin dynasty; the Qu Yuan story is a tale.
+lo-mai-gai,Lo mai gai,1900,early 1900s,low,,"Cantonese dim sum of sticky rice, chicken and sausage steamed in a lotus leaf."
+char-siu-rice,Char siu rice,1900,20th century,low,,"Cantonese roast pork sliced over rice, a common restaurant lunch."
+khao-kha-moo,Khao kha moo,1900,20th century,low,,Chinese Thai cooks stewed pork leg in soy and spices and served it on rice.
+khao-mu-daeng,Khao mu daeng,1900,20th century,low,,Chinese Thai cooks served red roast pork over rice with sauce.
+khao-niao,Khao niao,-500,ancient,low,,"Sticky rice steamed in a basket is the staple of Laos and northern Thailand, and very old."
+xoi,Xôi,-500,ancient,low,,Vietnamese sticky rice steamed with toppings; sticky rice has been grown there for a very long time.
+banh-chung,Bánh chưng,1000,said to be ancient,low,,"A Vietnamese Lunar New Year cake of sticky rice, pork and mung bean, tied to a legend of a prince."
+ketupat,Ketupat,1500,by the 1500s,low,,"Rice cooked in a woven palm leaf pouch, linked in Southeast Asia to Islamic festivals."
+lontong,Lontong,1500,by the 1500s,low,,"Rice pressed into a roll in banana leaf and steamed, served in slices."
+nasi-uduk,Nasi uduk,1900,20th century,low,,"Rice cooked in coconut milk, the Jakarta Betawi version of the coconut rice of the region."
+nasi-kuning,Nasi kuning,1600,by the 1600s,low,,"Indonesian yellow rice cooked with turmeric and coconut milk, served at ceremonies."
+nasi-kerabu,Nasi kerabu,1900,20th century,low,,"Blue rice from Kelantan, colored with butterfly pea flowers and eaten with herbs."
+bai-sach-chrouk,Bai sach chrouk,1900,20th century,low,,"Grilled pork and rice, a common Cambodian breakfast."
+lamprais,Lamprais,1800,by the 1800s,low,,"Sri Lankan Dutch Burgher dish of rice and curries baked in a banana leaf, from the Dutch lumprijs."
+risotto-alla-milanese,Risotto alla milanese,1800,early 1800s,medium,,"Saffron risotto from Milan, said to begin in a 1574 glassmaker tale; recipes appear in the 1800s."
+mushroom-risotto,Mushroom risotto,1900,by the 1900s,low,,Italian cooks stirred stock into rice with mushrooms until creamy.
+seafood-risotto,Seafood risotto,1900,20th century,low,,Italian coastal cooks made risotto with shellfish and fish stock.
+risotto-al-nero-di-seppia,Risotto al nero di seppia,1900,20th century,low,,A Venetian risotto colored and flavored with cuttlefish ink.
+crni-rizot,Crni rižot,1900,20th century,low,risotto-al-nero-di-seppia,"Dalmatian coast black risotto, from Venetian influence on the Adriatic."
+pumpkin-risotto,Pumpkin risotto,1900,20th century,low,,"Northern Italian risotto with pumpkin, found in Lombardy and the Veneto."
+asparagus-risotto,Asparagus risotto,1900,20th century,low,,A spring risotto with asparagus in northern Italy.
+truffle-risotto,Truffle risotto,1900,20th century,low,,"Risotto finished with shaved truffle, from truffle regions of Italy."
+spanakorizo,Spanakorizo,1900,20th century,low,,"Greek rice cooked with spinach, dill and lemon."
+chicken-over-rice,Chicken over rice,1990,1990s,low,,"New York halal carts sold chicken over rice with white sauce, from around 1990."
+com-tam,Cơm tấm,1900,early 1900s,low,,"Southern Vietnamese broken rice served with grilled pork, a meal of Saigon."
