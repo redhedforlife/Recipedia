@@ -51,10 +51,7 @@ No account or login. Add the server URL with no authentication. Run each tool wi
 
 ## Icon
 
-No standalone icon file exists in the repo. The site's logo is the tiled plate: a cream circle with four colored wedges (rose, yellow, green, lavender). It lives only as the inline SVG favicon in the `<link rel="icon" href="data:image/svg+xml,...">` tag of `docs/index.html` (line 15), viewBox 0 0 32 32.
-- Use that SVG: decode it into a file `recipedia-icon.svg` and export a PNG at 512x512 (square; check each form's exact size).
-- `docs/preview.png` (1200x630 social image) is the only PNG. It is wide, so do not use it as the icon.
-- Work to do: make the icon file (small), since the forms need an upload.
+Done: `docs/brand/recipedia-icon-512.png` (512x512, transparent corners) and `docs/brand/recipedia-icon.svg`, the tiled plate from the site's favicon. Once promoted they are at https://tryrecipedia.com/brand/recipedia-icon-512.png.
 
 ## Checklist for Andrew
 
@@ -63,7 +60,7 @@ No standalone icon file exists in the repo. The site's logo is the tiled plate: 
 3. Promote the site build so the sitemap includes the three new pages: `python3 pipeline/build_pages.py --prod` (the three URLs are added to the prod sitemap).
 4. Confirm /mcp/, /privacy/ and /support/ load on tryrecipedia.com.
 5. Test in Claude as a custom connector and run every tool (the portal asks you to confirm this). Optionally run `npx @modelcontextprotocol/inspector`.
-6. Make the icon (see above).
+6. Icon: done, upload docs/brand/recipedia-icon-512.png.
 7. Claude: sign in on a paid plan, go to claude.ai/directory/manage, Submit new, MCP connector. Steps: connection, tools, listing, use cases, company, authentication (none), data handling, test and launch, seven compliance boxes, review. Paste from this file. After scans it is listed as a Community connector by default. Escalations: mcp-review@anthropic.com.
 8. ChatGPT: verify your identity (individual) in the OpenAI Platform dashboard first; unverified publisher names are rejected. You need the `api.apps.write` permission, and a project with global (not EU) data residency. In the dashboard, scan tools, fill in name, description, logo, company and privacy URLs, test prompts with expected results, tick the confirmations, Submit for review, then Publish after approval. Only one version can be in review at a time.
 
