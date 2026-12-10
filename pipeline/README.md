@@ -39,4 +39,4 @@ If data.json is ever changed some other way, `python3 pipeline/export_sources.py
 
 ## Superseded
 
-`pipeline/add_recipes.py` and `pipeline/wave3/apply_to_uat.py` patched data.json in place. Don't use them any more: add rows to the source files and rebuild. The older CSVs in data/ (dishes.csv, recipes-original.csv, wave2-recipes.csv, wave3/) are history; data/source/ is the current data.
+`archive/pipeline/add_recipes.py` and `archive/pipeline/wave3/apply_to_uat.py` patched data.json in place. Don't use them any more: add rows to the source files and rebuild. The older CSVs (now in archive/data/) are history; data/source/ is the current data.
