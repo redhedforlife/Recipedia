@@ -210,7 +210,7 @@ const prof = new Map((RAW.P || []).map(p => [p[0], p])); // [dish, form, base, p
    Four come from well-known dishes (popularity 60+, with a recipe), cut into blocks of four with no cuisine twice and no
    region more than twice. The fifth is a harder one (popularity 40 to 59). Left out: dishes claimed by several cuisines,
    sauces, names that say where they are from ("Thai", "Peking", "Philly"), and a few that belong everywhere (omelette). */
-const GIVE = /\b(japan|korea|french|irish|belgi|greek|taiwan|thai|english|engl|brit|new york|ny\b|philly|chicago|detroit|buffalo|nashville|jamaica|peking|sichuan|szechuan|lanzhou|yangzhou|neapolitan|genovese|milan|fiorentin|valencia|españ|espan|catalan|basque|lorraine|bourgogne|bourguignon|niçoise|nicoise|dubai|swed|hyderab|cornish|scotch|scot|yorkshire|eton|liège|liege|black forest|adana|iskender|dijon|poblano|padrón|padron|hawai|mexic|brazil|peru|cuba|india|ital|spani|german|turkish|persia|vietnam|chin|cantones|hong kong|singapor|malay|filipin|argentin|russia|polish|hungar|vienn|wiener|israel|leban|morocc|egypt|ethiop|cajun|creole|tex-mex|kansas|texas|carolina|memphis|philadelph|boston|manhattan|california|hainan|shanghai|beijing|canton|tokyo|osaka|okinawa|kyoto|hiroshima|hakata|sapporo|saigon|hanoi|bangkok|manila|bali|java|naples|napoli|roman|sicil|tuscan|venet|paris|proven|bordeaux|normand|breton|alsat|bavar|berlin|swiss|dutch|amsterdam|danish|norw|icelan|welsh|wales|australi|canad|montreal|quebec|bombay|mumbai|delhi|madras|goa\b|kerala|punjab|bengal|kashmir|madrid|andalu|galic|lisbon|porto|athen|istanbul|tbilis|baghdad|tehran|cairo|tunis|alger|lagos|nairobi|seoul|busan|jeju|bavarian|irish|cuban|key lime|maryland|chesapeake|new england|southern|nordic|scandi|tyrol|vienna|budapest|warsaw|prague|bohemia|moscow|kiev|kyiv|ukrain|armenia|georgia|azerbai|uzbek|kazakh|afghan|pakistan|nepal|tibet|bhutan|sri lank|ceylon|burm|myanmar|laotian|cambod|khmer|indones|sumatra|padang|penang|ipoh|kuala|sarawak|sabah|fiji|samoa|tonga|maori|peruvian|chilean|bolivi|ecuador|colombia|venezuel|panama|costa ric|nicaragu|hondur|salvador|guatemal|yucat|oaxac|veracruz|sonora|baja|jalisco|puebla|tijuana|carib|trinidad|barbad|haiti|domini|puerto ric|bermuda|bahama|portug|andorr|monaco|maltese|malta|cypr|crete|cretan|sardin|corsic|balear|majorc|canar|azor|madeir|lyonn|lyon|marseill|toulous|savoy|savoie|burgund|champagne|cognac|calvados|brittany|alsace|lorrain|flemish|flanders|brussel|luxemb|frankfurt|hamburg|munich|nuremb|thuring|swabi|westphal|dresden|cologne|kölsch|bremen|lübeck|aachen|salzburg|linz|graz|zurich|zürich|geneva|bern|basel|lucern|ticin|valais|copenh|oslo|stockholm|helsinki|finnish|lapland|reykjav|faroe|greenland)/i;
+const GIVE = /\b(japan|korea|french|irish|belgi|greek|taiwan|thai|english|british|britain|new york|ny\b|philly|chicago|detroit|buffalo|nashville|jamaica|peking|sichuan|szechuan|lanzhou|yangzhou|neapolitan|genovese|milan|fiorentin|valencia|españ|espan|catalan|basque|lorraine|bourgogne|bourguignon|niçoise|nicoise|dubai|swed|hyderab|cornish|scotch|scot|yorkshire|eton|liège|liege|black forest|adana|iskender|dijon|poblano|padrón|padron|hawai|mexic|brazil|peru|cuba|india|ital|spani|german|turkish|persia|vietnam|chin|cantones|hong kong|singapor|malay|filipin|argentin|russia|polish|hungar|vienn|wiener|israel|leban|morocc|egypt|ethiop|cajun|creole|tex-mex|kansas|texas|carolina|memphis|philadelph|boston|manhattan|california|hainan|shanghai|beijing|canton|tokyo|osaka|okinawa|kyoto|hiroshima|hakata|sapporo|saigon|hanoi|bangkok|manila|bali|java|naples|napoli|roman|sicil|tuscan|venet|paris|proven|bordeaux|normand|breton|alsat|bavar|berlin|swiss|dutch|amsterdam|danish|norw|icelan|welsh|wales|australi|canad|montreal|quebec|bombay|mumbai|delhi|madras|goa\b|kerala|punjab|bengal|kashmir|madrid|andalu|galic|lisbon|porto|athen|istanbul|tbilis|baghdad|tehran|cairo|tunis|alger|lagos|nairobi|seoul|busan|jeju|bavarian|irish|cuban|key lime|maryland|chesapeake|new england|southern|nordic|scandi|tyrol|vienna|budapest|warsaw|prague|bohemia|moscow|kiev|kyiv|ukrain|armenia|georgia|azerbai|uzbek|kazakh|afghan|pakistan|nepal|tibet|bhutan|sri lank|ceylon|burm|myanmar|laotian|cambod|khmer|indones|sumatra|padang|penang|ipoh|kuala|sarawak|sabah|fiji|samoa|tonga|maori|peruvian|chilean|bolivi|ecuador|colombia|venezuel|panama|costa ric|nicaragu|hondur|salvador|guatemal|yucat|oaxac|veracruz|sonora|baja|jalisco|puebla|tijuana|carib|trinidad|barbad|haiti|domini|puerto ric|bermuda|bahama|portug|andorr|monaco|maltese|malta|cypr|crete|cretan|sardinia|corsic|balear|majorc|canar|azor|madeir|lyonn|lyon|marseill|toulous|savoy|savoie|burgund|champagne|cognac|calvados|brittany|alsace|lorrain|flemish|flanders|brussel|luxemb|frankfurt|hamburg|munich|nuremb|thuring|swabi|westphal|dresden|cologne|kölsch|bremen|lübeck|aachen|salzburg|linz|graz|zurich|zürich|geneva|bern|basel|lucern|ticin|valais|copenh|oslo|stockholm|helsinki|finnish|lapland|reykjav|faroe|greenland)/i;
 const GENERIC = new Set(['omelette', 'roast-chicken', 'fried-rice', 'egg-fried-rice', 'spring-rolls', 'fried-eggs', 'scrambled-eggs', 'poached-eggs', 'popcorn', 'beef-stew', 'tomato-soup', 'chocolate-cake', 'vanilla-ice-cream', 'chocolate-ice-cream', 'potato-chips', 'rotisserie-chicken', 'ice-cream-cone', 'soft-serve', 'frozen-yogurt', 'ribeye-steak', 't-bone-steak', 'dill-pickles', 'cashew-chicken', 'chili-oil', 'salami', 'pancetta', 'miso', 'adobo', 'roast-beef', 'fried-chicken', 'beef-stroganoff']);
 const fair = d => !d.also.length && d.recipes > 0 && d.family.id !== 'sauce' && !GIVE.test(d.name) && !GENERIC.has(d.id);
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -248,7 +248,7 @@ function picksFor(day) {
   for (let s = 0; s < hardPool.length && easy.some(x => x.cuisine === hard.cuisine); s++) hard = hardPool[(h + s + 1) % hardPool.length];
   return [...easy, hard];
 }
-const PICKS = picksFor(DAY);
+let PICKS = picksFor(DAY);
 
 /* ---------------- scoring ---------------- */
 const CLUE_COST = 200;
@@ -281,6 +281,10 @@ const SQ = ['🟩', '🟨', '🟧', '🟥'];
 const KEY = qd ? 'recipedia.play.test' : 'recipedia.play';
 let G0 = null; try { G0 = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
 const GAME = G0 && G0.d === DAYKEY && Array.isArray(G0.r) ? G0 : { d: DAYKEY, r: [], cl: false, started: false };
+{ // a game already under way keeps its own five, even if the data changes during the day
+  const at = new Map(dishes.map(d => [d.id, d])), kept = Array.isArray(GAME.ids) ? GAME.ids.map(id => at.get(id)) : null;
+  if (kept && kept.length === PICKS.length && kept.every(Boolean)) PICKS = kept; else GAME.ids = PICKS.map(d => d.id);
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(GAME)); } catch (e) {} };
 const total = () => GAME.r.reduce((s, r) => s + r.p, 0);
 const done = () => GAME.r.length >= PICKS.length;
@@ -305,7 +309,7 @@ function measure() { // the part of the screen the plate can use, clear of the h
   else if (cr) VIS.y1 = cr.top - 8;
   if (!wide()) VIS.x1 = W - 8;
   const rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - 4, y: r.top - 4, w: r.width + 8, h: r.height + 8 }; };
-  blocked = [rel(document.querySelector('.mark')), rel($('zoom'))];
+  blocked = [rel(document.querySelector('.mark'))]; if (!$('zoom').hidden) blocked.push(rel($('zoom')));
   if (!$('prog').hidden) blocked.push(rel($('prog')));
   if (cr) blocked.push({ x: cr.left, y: cr.top, w: cr.width, h: cr.height });
 }
@@ -503,7 +507,7 @@ function render() {
       <p class="verdict">${v}${r.c ? ` Clue used, −${CLUE_COST}.` : ''}</p>
       ${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}
       <div class="links">
-        <a href="../#d-${encodeURIComponent(d.id)}" data-out="plate"><span>Open on the plate</span><svg class="i" viewBox="0 0 16 16"><path d="M3 8h9.5M9 4.5L12.5 8 9 11.5"/></svg></a>
+        <a href="../#d-${encodeURIComponent(d.id)}" target="_blank" rel="noopener" data-out="plate"><span>Open on the plate</span><svg class="i" viewBox="0 0 16 16"><path d="M3 8h9.5M9 4.5L12.5 8 9 11.5"/></svg></a>
         ${d.recipe ? `<a href="${esc(d.recipe.url)}" target="_blank" rel="noopener noreferrer" data-out="recipe"><span>Cook it: ${esc(d.recipe.title)} <em>· ${esc(d.recipe.source)}</em></span><svg class="i" viewBox="0 0 16 16"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></a>` : ''}
       </div>
       <div class="acts"><button type="button" class="pbtn" data-act="next">${last ? 'See your score' : 'Next dish'}</button></div>`;
@@ -516,7 +520,7 @@ function render() {
       <p class="msg" id="msg"></p>
       <p class="next"><span>Next game in <b id="cd">--:--:--</b></span><a href="../">Explore the plate</a></p>`;
   }
-  CARD.innerHTML = h; CARD.hidden = false; CARD.scrollTop = 0;
+  CARD.innerHTML = h; CARD.hidden = false; CARD.scrollTop = 0; syncZoomUI();
 }
 function frame(dur, keep) { // after the card changes size, give the plate the free area again; keep: leave the camera where it is
   measure(); setScale();
@@ -526,6 +530,7 @@ function frame(dur, keep) { // after the card changes size, give the plate the f
   draw();
 }
 function go(state) { STATE = state; render(); frame(700); if (state === 'done') tick(); }
+function syncZoomUI() { $('zoom').hidden = !wide() && (STATE === 'intro' || STATE === 'done'); } // phones: the zoom buttons only while playing, where they don't sit on the whole plate
 
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
 function hideTip() { if (!TIP.hidden) TIP.hidden = true; }
@@ -568,7 +573,7 @@ CARD.addEventListener('click', async e => {
   } else if (act === 'next') {
     go(done() ? 'done' : 'round');
   } else if (act === 'share') {
-    const text = `Recipedia daily #${GAME_NO}  ${fmt(total())}/${fmt(PICKS.length * 1000)}\n${GAME.r.map(r => SQ[r.t]).join('')}\nhttps://tryrecipedia.com/play/`;
+    const text = `Recipedia daily #${GAME_NO} · ${fmt(total())}/${fmt(PICKS.length * 1000)}\n${GAME.r.map(r => SQ[r.t]).join('')}\nhttps://tryrecipedia.com/play/`;
     const msg = $('msg');
     try { if (navigator.share && touch) { await navigator.share({ text }); track('Shared daily game', { game: GAME_NO, score: total(), how: 'share' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Share your score'; }, 2200); if (msg) msg.textContent = 'Your result is copied. Paste it anywhere.'; track('Shared daily game', { game: GAME_NO, score: total(), how: 'copy' }); }
@@ -590,6 +595,7 @@ function tick() { // countdown to the next local midnight
 let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2.5); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); frame(0, STATE === 'round' && T.k > K0 * 1.05); }, 80); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
 
+document.addEventListener('gesturestart', e => e.preventDefault()); // iOS: pinch zooms the plate, not the page
 $('boot').hidden = true;
 STATE = done() ? 'done' : 'intro';
 render(); resize();
