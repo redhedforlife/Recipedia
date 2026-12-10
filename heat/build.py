@@ -28,5 +28,6 @@ os.makedirs(out, exist_ok=True)
 json.dump(heat, open(os.path.join(out, 'heat.json'), 'w'), separators=(',', ':'))
 html = open(os.path.join(docs, 'index.html')).read().replace('<head>', '<head>\n<script>window.HEAT_MODE = true;</script>', 1)
 open(os.path.join(out, 'index.html'), 'w').write(html)
-for f in ('data.json', 'globe.json', 'd3.min.js'): shutil.copy(os.path.join(docs, f), os.path.join(out, f))
+for f in ('data.json', 'data-core.json', 'data-more.json', 'app.js', 'app.css', 'globe.json', 'd3.min.js'):  # app.js/app.css from v56, split data from v55
+    if os.path.exists(os.path.join(docs, f)): shutil.copy(os.path.join(docs, f), os.path.join(out, f))
 print(f"{len(looks)} looks, {len(taps)} taps, {sum(opens.values())} opens, {len(sessions)} visits, {rng}")
