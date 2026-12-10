@@ -3495,7 +3495,7 @@ function renderPanel(dir = 0) {
     const ranked = (list, sub, title) => { list = F(list); return sec(title, list.length) + `<ul class="list">${foldList('lens', list, CAP).map((d, k) => dishRow(d, k + 1, sub(d))).join('')}</ul>` + moreRow('lens', list, CAP); };
     if (L.type === 'taste') { // v43: a taste type, from the three picks or from a shared link
       const ty = L.ref, picks = TASTE_PICKS && TASTE_PICKS.code === ty.code ? TASTE_PICKS.dishes : null;
-      h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
+      h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tsave>Save image</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
       if (picks) { const inK = picks.every(d => KITCHEN.has(d)); h += sec('Your picks') + `<div class="chips">${picks.map(d => `<a class="chip" href="${hD(d)}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</a>`).join('')}</div><div class="actions" style="margin-top:6px">${inK ? `<span class="note">In Your kitchen</span>` : `<button type="button" class="linkbtn" data-tadd>Add them to Your kitchen ${ICON.fwd}</button>`}</div>`; }
       h += ranked(ty.dishes, d => d.cuisine.name + ' · ' + d.family.name, picks ? 'Made for your type' : 'Made for this type');
     } else if (L.type === 'filter') {
@@ -4540,15 +4540,15 @@ const TASTE_AX = [
   { ask: 'And which of these?', hi: p => p.rich === 3, lo: p => p.rich === 0, letters: 'rl' },
   { ask: 'Last one. Which would you rather make?', hi: p => p.effort === 3, lo: p => p.effort === 1, letters: 'pq' },
 ];
-const TASTE_TYPES = { // heat (spicy, mild), richness (rich, light), effort (a project, quick)
-  srp: ['slow-burn-feaster', 'Slow-burn feaster', 'Big, spicy, rich food that takes its time.'],
-  srq: ['heat-seeker', 'Heat seeker', 'Rich and spicy, and on the table fast.'],
-  slp: ['spice-route-wanderer', 'Spice route wanderer', 'Fragrant heat in lighter dishes, made with care.'],
-  slq: ['street-food-chaser', 'Street food chaser', 'Bright, spicy and quick.'],
-  mrp: ['sunday-braiser', 'Sunday braiser', 'Rich, slow food for a long table.'],
-  mrq: ['comfort-keeper', 'Comfort keeper', 'Warm, rich and easy. The dishes people ask for again.'],
-  mlp: ['patient-purist', 'Patient purist', 'Clean flavors and careful technique.'],
-  mlq: ['weeknight-minimalist', 'Weeknight minimalist', 'Light, fresh and quick. Good ingredients, little fuss.'],
+const TASTE_TYPES = { // heat (spicy, mild), richness (rich, light), effort (a project, quick). v53: names and blurbs reworked; the ids (links) are unchanged
+  srp: ['slow-burn-feaster', 'Slow-burn feaster', 'You like it spicy, rich and worth the wait. Curries and braises that simmer all afternoon.'],
+  srq: ['heat-seeker', 'Heat seeker', 'Hot, rich and on the table fast. You reach for the chili first.'],
+  slp: ['spice-route-wanderer', 'Spice tinkerer', 'You like fragrant heat in lighter food, and you will spend an hour getting it right.'],
+  slq: ['street-food-chaser', 'Street food chaser', 'Bright, spicy and quick. You would rather eat at a stall than wait for a table.'],
+  mrp: ['sunday-braiser', 'Sunday braiser', 'Rich, slow food for a full table. The pot goes on in the morning.'],
+  mrq: ['comfort-keeper', 'Comfort keeper', 'Warm, rich and easy. The dish people ask you to make again.'],
+  mlp: ['patient-purist', 'Patient purist', 'Clean flavors, careful technique. A few ingredients, done right.'],
+  mlq: ['weeknight-minimalist', 'Weeknight minimalist', 'Light, fresh and fast. Good ingredients and not much fuss.'],
 };
 const TASTE_COURSES = ['mains', 'street', 'starch', 'soups'];
 const TASTE_IDS = new Map(Object.entries(TASTE_TYPES).map(([code, [id]]) => [id, code]));
@@ -4598,19 +4598,77 @@ function finishQuiz() {
   goLens('taste', ty);
   if (mobile() && snap > 1) setSnap(1); // a phone: let the lit plate show above the result
   track('Finished taste quiz', { type: ty.name, from: q.from });
+  setTimeout(() => tasteBlob(ty), 600); // v53: the share picture is ready by the time Share is tapped
 }
+/* v53: taste type card */
+// A 1080 x 1350 picture of the result, drawn on a canvas in the light theme whatever the page theme: wordmark, "My taste
+// type", name, blurb, the whole plate with the type's dishes lit, its three cuisines and the address. No libraries.
+const TC = { paper: '#F4EFE6', plate: '#FAF7F1', ink: '#1E1B16', graphite: '#665F54', faint: '#8F8677', rule: '#E2DACB' };
+let tasteLight = null; const tasteBlobs = new Map();
+function tasteLightTokens() { // the light region colors, read from the page's own :root rule so the palette stays one
+  if (tasteLight) return tasteLight; tasteLight = {};
+  try { for (const sh of document.styleSheets) for (const r of sh.cssRules) if (r.selectorText === ':root') for (const rg of regions) { const v = r.style.getPropertyValue('--' + rg.id).trim(); if (v) tasteLight[rg.id] = v; } } catch (e) {}
+  for (const rg of regions) if (!tasteLight[rg.id]) tasteLight[rg.id] = C[rg.id] || '#8F8677';
+  return tasteLight;
+}
+function tasteWrap(x, text, maxW) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (line && x.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+async function tasteCard(ty) {
+  try { await Promise.all([document.fonts.load('400 96px Newsreader'), document.fonts.load('italic 400 40px Newsreader'), document.fonts.load('500 28px "Schibsted Grotesk"')]); } catch (e) {}
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), col = tasteLightTokens();
+  const serif = 'Newsreader, Georgia, serif', sans = '"Schibsted Grotesk", system-ui, sans-serif', M = 84;
+  x.fillStyle = TC.paper; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  x.fillStyle = TC.ink; x.font = `400 46px ${serif}`; x.fillText('Recipedia', M, 112);
+  x.textAlign = 'right'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText('MY TASTE TYPE', W - M, 110); x.textAlign = 'left';
+  x.strokeStyle = TC.rule; x.lineWidth = 2; x.beginPath(); x.moveTo(M, 150); x.lineTo(W - M, 150); x.stroke();
+  let y = 270; x.fillStyle = TC.ink; x.font = `400 108px ${serif}`;
+  let nl = tasteWrap(x, ty.name, W - 2 * M); if (nl.length > 2) { x.font = `400 90px ${serif}`; nl = tasteWrap(x, ty.name, W - 2 * M); }
+  for (const l of nl) { x.fillText(l, M, y); y += 112; }
+  y -= 112 - 58; x.fillStyle = TC.graphite; x.font = `italic 400 42px ${serif}`;
+  const full = tasteWrap(x, ty.desc, W - 2 * M); let bw = W - 2 * M; while (bw > 500 && tasteWrap(x, ty.desc, bw - 20).length === full.length) bw -= 20; // balanced lines, no lone last word
+  for (const l of tasteWrap(x, ty.desc, bw)) { x.fillText(l, M, y); y += 56; }
+  // the plate, small: every dish a pale tile in its region color, this type's dishes lit
+  const lit = new Set(ty.dishes), top = y + 10, bot = 1160, r = Math.min((bot - top) / 2 - 10, 380), cx = W / 2, cy = (top + bot) / 2, sc = r / R;
+  x.beginPath(); x.arc(cx, cy, r + 10, 0, 7); x.fillStyle = TC.plate; x.fill(); x.strokeStyle = TC.rule; x.lineWidth = 2; x.stroke();
+  const tile = d => { x.beginPath(); const p = d.poly; for (let i = 0; i < p.length; i++) x[i ? 'lineTo' : 'moveTo'](cx + p[i][0] * sc, cy + p[i][1] * sc); x.closePath(); };
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+  for (const d of dishes) { if (lit.has(d) || !d.poly || !d.poly.length) continue; tile(d); x.fillStyle = rgba(col[d.cuisine.region.id], 0.2); x.fill(); }
+  for (const c of cuisines) { if (!c.poly) continue; tile(c); x.strokeStyle = rgba(TC.ink, 0.22); x.lineWidth = 1; x.stroke(); }
+  for (const d of ty.dishes) { if (!d.poly || !d.poly.length) continue; tile(d); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.ink; x.lineWidth = 0.8; x.stroke(); }
+  for (const d of ty.dishes) { x.beginPath(); x.arc(cx + d.lx * sc, cy + d.ly * sc, 4.4, 0, 7); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.paper; x.lineWidth = 2; x.stroke(); }
+  x.restore();
+  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = rgba(TC.ink, 0.35); x.lineWidth = 2; x.stroke();
+  x.textAlign = 'center'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText(`${ty.dishes.length} dishes lit, out of ${dishes.length.toLocaleString()}`, W / 2, cy + r + 52);
+  x.fillStyle = TC.ink; x.font = `400 36px ${serif}`; x.fillText('Most at home in ' + ty.corner.map(c => c.name).join(', '), W / 2, 1262, W - 2 * M);
+  x.fillStyle = TC.faint; x.font = `500 26px ${sans}`; x.fillText('tryrecipedia.com', W / 2, 1318 - 4);
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+function tasteBlob(ty) { let p = tasteBlobs.get(ty.id); if (!p) { p = tasteCard(ty).catch(() => null); tasteBlobs.set(ty.id, p); } return p; }
+const tasteFile = async ty => { const b = await tasteBlob(ty); return b ? new File([b], 'recipedia-' + ty.id + '.png', { type: 'image/png' }) : null; };
+const tasteLink = ty => location.origin + location.pathname + '#y-' + ty.id;
+const tasteText = ty => `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
 async function shareTaste(ty, btn) {
-  const url = location.origin + location.pathname + '#y-' + ty.id, text = `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
-  track('Shared taste type', { type: ty.name });
+  const url = tasteLink(ty), text = tasteText(ty), say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  try { // the picture first, where the phone's share sheet takes files
+    const file = navigator.canShare && navigator.share ? await tasteFile(ty) : null;
+    if (file && navigator.canShare({ files: [file] })) { track('Shared taste type', { type: ty.name, as: 'image' }); await navigator.share({ files: [file], title: 'Recipedia', text: text + ' ' + url }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  track('Shared taste type', { type: ty.name, as: 'link' });
   try { if (navigator.share) { await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); if (btn) { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Share your type'; }, 2200); } LIVE.textContent = 'Link copied.'; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; }
   catch (e) { LIVE.textContent = 'Copy this link: ' + url; if (btn) btn.textContent = url; }
 }
+async function saveTasteImage(ty, btn) {
+  const b = await tasteBlob(ty); if (!b) { LIVE.textContent = 'Could not make the picture.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'recipedia-' + ty.id + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  track('Saved taste card', { type: ty.name }); LIVE.textContent = 'Picture saved.';
+}
+/* end v53: taste type card */
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-tpick],[data-tqx],[data-tquiz],[data-tadd],[data-tshare]'); if (!b) return;
+  const b = e.target.closest('[data-tpick],[data-tqx],[data-tquiz],[data-tadd],[data-tshare],[data-tsave]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if ('tquiz' in b.dataset) return openQuiz(b.dataset.tquiz || 'panel');
   if ('tqx' in b.dataset) { track('Closed taste quiz', { step: QUIZ ? QUIZ.step : 0 }); QUIZ = null; worldPanel = false; syncPanel(); renderPanel(-1); return; }
+  if ('tsave' in b.dataset) return S.mode === 'lens' && S.lens.type === 'taste' && saveTasteImage(S.lens.ref, b);
   if ('tshare' in b.dataset) return S.mode === 'lens' && S.lens.type === 'taste' && shareTaste(S.lens.ref, b);
   if ('tadd' in b.dataset) { if (!TASTE_PICKS) return; track('Added quiz picks to kitchen', { n: TASTE_PICKS.dishes.length }); for (const d of TASTE_PICKS.dishes) if (!KITCHEN.has(d)) setCook(d, true); return; }
   const d = dishById.get(b.dataset.tpick); if (!QUIZ || !d) return;
