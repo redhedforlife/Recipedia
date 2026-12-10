@@ -539,7 +539,7 @@ unadon,Unadon,1800,early 1800s,medium,,Edo cooks served grilled eel glazed in sa
 tendon,Tendon,1850,late Edo period,low,,"Tempura served over rice with a sweet soy sauce, from Edo tempura stalls."
 kaisendon,Kaisendon,1900,20th century,low,,"Raw seafood arranged over a bowl of vinegared rice, a market dish in Japan."
 butadon,Butadon,1933,1933,low,,"Said to be made in Obihiro, Hokkaido, with grilled pork in sweet soy sauce on rice."
-loco-moco,Loco moco,1949,1949,medium,,"Said to be made at Cafe 100 in Hilo, Hawaii, with a hamburger patty, egg and gravy over rice."
+loco-moco,Loco moco,1949,1949,medium,,"Said to be made in 1949 at the Lincoln Grill in Hilo, Hawaii: a patty, egg and gravy over rice."
 lu-rou-fan,Lu rou fan,1900,early 1900s,low,,"Taiwanese braised pork over rice, a basic street meal."
 kong-rou-fan,Kong rou fan,1900,early 1900s,low,,"Southern Taiwan name for braised pork over rice, in a soy sauce braise."
 taiwanese-pork-chop-rice,Taiwanese pork chop rice,1950,mid 1900s,low,,"A fried pork chop over rice with braised sauce, served in Taiwanese railway lunch boxes and cafes."
@@ -630,7 +630,7 @@ fougasse,Fougasse,1000,medieval,low,,"A flat Provencal bread cut in a leaf shape
 focaccia-di-recco,Focaccia di Recco,1800,by the 1800s,low,focaccia,"Two thin layers of dough with fresh cheese between them, from Recco near Genoa."
 schiacciata,Schiacciata,1500,by the 1500s,low,focaccia,Tuscan flat bread pressed flat and baked with oil and salt.
 ciabatta,Ciabatta,1982,1982,high,,"Baker Arnaldo Cavallari of Adria, Veneto, made ciabatta in 1982 to answer the French baguette."
-grissini,Grissini,1679,1679,medium,,"Said to be made by a baker in Turin in 1679 for the young Duke, who had a delicate stomach."
+grissini,Grissini,1640,by 1643,medium,,A bone-thin bread near Turin was described in 1643; tradition credits baker Antonio Brunero.
 taralli,Taralli,1400,by the 1400s,low,,"Southern Italian ring-shaped crackers, boiled then baked, in sweet and savory kinds."
 pane-carasau,Pane carasau,1000,medieval,low,,"Thin Sardinian flatbread baked twice so that it keeps for months, made by shepherds."
 pan-con-tomate,Pan con tomate,1900,early 1900s,low,,Catalan cooks rubbed grilled bread with ripe tomato and oil.
@@ -650,7 +650,7 @@ flour-tortillas,Flour tortillas,1600,by the 1600s,medium,corn-tortillas,"Wheat c
 frybread,Frybread,1864,1864,medium,,"Said to come from the Navajo Long Walk in 1864, when rations of flour and lard were all they had."
 bannock,Bannock,1700,fur trade era,low,,Scottish cooks made bannock; Scottish traders and Indigenous cooks in Canada baked it on fires.
 oatcakes,Oatcakes,1000,medieval,low,,Scottish flat bread of oatmeal baked on a griddle; no first date is known.
-scones,Scones,1513,1513,medium,,The word appears in 1513 in Scotland; early scones were oatmeal cakes cooked on a griddle.
+scones,Scones,1500,by the early 1500s,medium,,The word appears in records by the early 1500s; early scones were oatmeal cakes cooked on a griddle.
 tattie-scone,Tattie scone,1800,by the 1800s,low,,"Scottish potato and flour griddle bread, a breakfast food."
 yorkshire-pudding,Yorkshire pudding,1737,1737,medium,,"A 1737 English cookbook printed a dripping pudding baked under roasting meat, later named for Yorkshire."
 crumpets,Crumpets,1650,1600s,low,,"English griddle cakes of yeast batter with holes on top, toasted and buttered."
@@ -760,7 +760,7 @@ involtini,Involtini,1900,20th century,low,,"Thin slices of meat rolled around a 
 bollito-misto,Bollito misto,1500,by the 1500s,low,,"Northern Italian dish of several boiled meats, served with green sauce."
 spezzatino,Spezzatino,1900,20th century,low,,Italian stew of small pieces of beef or veal with tomato.
 chicken-cacciatore,Chicken cacciatore,1800,by the 1800s,low,,"Italian hunter style chicken braised with tomato, wine and herbs."
-moussaka,Moussaka,1920,1920s,medium,,The Greek baked dish with a white sauce was set by the chef Nikolaos Tselementes in the 1920s.
+moussaka,Moussaka,1920,1920s,medium,,The baked dish with a white sauce was set by the Greek chef Tselementes in the 1920s; older moussaka lacked it.
 stifado,Stifado,1600,by the 1600s,low,,"Greek stew of meat and small onions with wine and spice, with a Venetian name."
 adobo,Adobo,1600,by the 1600s,low,,"Filipino cooks stewed meat in vinegar, soy sauce and garlic; the name comes from Spanish."
 chicken-adobo,Chicken adobo,1900,20th century,low,adobo,"Chicken cooked in vinegar, soy sauce, garlic and bay leaf, the best known form of adobo."
