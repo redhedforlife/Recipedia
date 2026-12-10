@@ -129,6 +129,7 @@ button.row .rk{font-family:var(--sans)}
 .chip.on{color:var(--ink)}
 .chip .x{color:var(--graphite);font-size:13px;line-height:1;margin-left:1px}
 .spec .toggle{margin-top:12px}
+.spec .toggle + .toggle.shr{margin-left:6px}
 .top{padding-right:132px}
 .foot{position:absolute;left:20px;right:72px;bottom:calc(16px + var(--inset) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none;z-index:3;transition:bottom .3s var(--ease)}
 .foot>*{pointer-events:auto}
@@ -2859,6 +2860,7 @@ function paintHome() {
 
 /* the panel for the start view: add what you cook, then read what is one step away */
 const sugRow = (x, sub) => `<li><a class="row" href="${hD(x.d)}" data-d="${x.d.id}"><span class="g">${glyph(x.d, gsize(x.d.score, 100), rcVar(x.d))}</span><span class="nm">${esc(x.d.name)}${x.d.recipes.length ? `<span class="has">${plural(x.d.recipes.length, 'recipe')}</span>` : ''}</span><span class="rk"></span><span class="sub">${esc(sub)}</span></a></li>`;
+const SHARE_ICON = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.8v6.4M3.6 4.1L6 1.8l2.4 2.3M2.4 6.6v3.6h7.2V6.6"/></svg>';
 const COOK_ICON = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4l2.5 2.5 5.1-5.6"/></svg>';
 function kitchenPanel() {
   const mine = kitchen(), M = homeModel(), nSug = M.t ? TIERS.reduce((s, k) => s + M.t[k].length, 0) : 0;
@@ -3460,6 +3462,7 @@ function renderPanel(dir = 0) {
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
+    inner += `<button class="toggle shr" type="button" data-share="${d.id}" aria-label="Share a link to ${esc(d.name)}">${SHARE_ICON}Share</button>`; // share the dish's own page: it has a proper link preview, then opens the plate
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
     h += historySection(d); // v45: through time
@@ -3593,10 +3596,21 @@ P.addEventListener('click', e => {
   else if (how === 'cancel') box.outerHTML = addHtml();
   else if (how === 'copy') { const txt = JSON.stringify(MINE, null, 1); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Could not copy'; }); }
 });
+/* Share a dish: the link is the dish's own page (/dish/<id>/), which has a real title and preview card and a button
+   back to this spot on the plate. A #d- link would only ever show the home page's preview. */
+const dishPage = d => `${location.origin}${UAT ? '/uat' : ''}/dish/${encodeURIComponent(d.id)}/`;
+async function shareDish(d, btn) {
+  if (!d) return;
+  const url = dishPage(d), say = t => { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.innerHTML); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.innerHTML = o; }, 1800); };
+  try { if (navigator.share) { await navigator.share({ title: `${d.name} on Recipedia`, url }); track('Shared dish', { dish: d.name, cuisine: d.cuisine.name, as: 'share sheet' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); say('Link copied'); LIVE.textContent = 'Link copied.'; track('Shared dish', { dish: d.name, cuisine: d.cuisine.name, as: 'copy' }); }
+  catch (e) { say('Could not copy'); }
+}
 P.addEventListener('click', e => {
-  const t = e.target.closest('[data-show],[data-acc],[data-unrec],[data-region],[data-cook]');
+  const t = e.target.closest('[data-show],[data-acc],[data-unrec],[data-region],[data-cook],[data-share]');
   if (!t) return;
   const ds = t.dataset;
+  if (ds.share) { shareDish(dishById.get(ds.share), t); return; }
   if (ds.cook) { setCook(dishById.get(ds.cook)); if (ds.refocus) { const f = document.getElementById('kadd'); if (f) f.focus(); } return; }
   if (ds.show) { track('Expanded list', { list: ds.show, dish: S.dish && S.dish.name }); shown.add(ds.show); const top = P.scrollTop; renderPanel(0); P.scrollTop = top; return; }
   if (ds.unrec !== undefined) return setOnlyRec(false);
