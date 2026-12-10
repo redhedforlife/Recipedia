@@ -39,7 +39,8 @@ def main():
     if not a.src and not a.prod:
         src = os.path.join(ROOT, 'docs', 'uat', 'data.json')
     d = json.load(open(src, encoding='utf-8'))
-    D, P, L, Rc, H, G, KC, C, R, K, F = (d[k] for k in ('D', 'P', 'L', 'Rc', 'H', 'G', 'KC', 'C', 'R', 'K', 'F'))
+    D, P, L, Rc, G, KC, C, R, K, F = (d[k] for k in ('D', 'P', 'L', 'Rc', 'G', 'KC', 'C', 'R', 'K', 'F'))
+    H = d.get('H', [])  # histories: UAT only until the family tree is promoted
     if len(P) != len(D):
         sys.exit('profiles (%d) do not match dishes (%d)' % (len(P), len(D)))
 

@@ -8,7 +8,7 @@ import * as data from '../dist/index-data.js';
 import { createRecipedia } from '../src/core.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const raw = JSON.parse(readFileSync(join(here, '..', '..', 'docs', 'uat', 'data.json'), 'utf8'));
+const raw = JSON.parse(readFileSync(join(here, '..', '..', JSON.parse(data.CORE).source), 'utf8')); // the data.json the index was built from
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('  FAIL:', msg); } };
 const section = s => console.log('\n' + s);
@@ -120,8 +120,7 @@ ok(g.recipe_links.length > 0 && g.related.length > 0 && g.profile && g.url.inclu
 const rcUrls = new Set(raw.Rc.map(x => x[4]));
 ok(g.recipe_links.every(x => rcUrls.has(x.url) && x.cook && x.site), 'every recipe url exists in data.json with cook and site');
 ok(/credit/i.test(g.credit), 'credit reminder present');
-const histIdx = raw.H[0][0]; const hid = raw.D[histIdx][0];
-o = await call(url, 'get_dish', { dish: hid }); ok(o.structuredContent.history && o.structuredContent.history.story, `history shown for ${hid}`);
+if ((raw.H || []).length) { const hid = raw.D[raw.H[0][0]][0]; o = await call(url, 'get_dish', { dish: hid }); ok(o.structuredContent.history && o.structuredContent.history.story, `history shown for ${hid}`); } else console.log('  (no histories in this data.json, skipped)');
 o = await call(url, 'get_dish', { dish: 'jollof rice', max_recipes: 1 }); ok(o.structuredContent.recipe_links.length === 1, 'max_recipes');
 
 section('every dish link is tagged');
