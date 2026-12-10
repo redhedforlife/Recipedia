@@ -4445,8 +4445,8 @@ function wiModel(d) {
       }
     }
     st.sort((x, y) => (x.r === y.r ? 0 : y.r - x.r) || y.dp - x.dp);
-    let cx = 0, cy = w.f; const path = [[0, w.f]];
-    for (const s of st) { cx += s.dc; cy += s.dp; path.push([cx, cy]); }
+    const pick = axes.map(a => a.opts[0]); let cx = 0, cy = w.f; const path = [[0, w.f]];
+    for (const s of st) { pick[s.ai] = s.to; cx = wiCost(m, pick, by) - w.b[by]; cy += s.dp; path.push([cx, cy]); }
     const stops = new Set(path.map(p => +(p[0] + w.b[by]).toFixed(2)));
     if (by === 2) for (let v = Math.ceil(w.b[2]); v < w.b[2] + cx; v++) stops.add(v);
     else for (const v of [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480, 600, 720, 900, 1080, 1260, 1440]) if (v > w.b[by] && v < w.b[by] + cx) stops.add(v);
@@ -4456,12 +4456,22 @@ function wiModel(d) {
   }
   return w.model = m;
 }
-function wiPick(m, by, budget) { // the best-value upgrades that fit, one option per choice
-  const pick = m.axes.map(a => a.opts[0]), taken = new Set(); let used = 0;
-  for (const s of m.steps[by].st) { if ((s.prev && !taken.has(s.prev)) || used + s.dc > budget - m.base[by] + 1e-9) continue; taken.add(s); used += s.dc; pick[s.ai] = s.to; }
-  return { pick, used: used + m.base[by], score: m.floor + pick.reduce((s, o) => s + o.pay, 0) };
+function wiCost(m, pick, by) { // what a set of choices costs; in total time, things left overnight wait side by side, so only the longest counts
+  let c = m.base[by], wait = 0;
+  for (const o of pick) { if (by === 1 && o.plan) wait = Math.max(wait, o.c[1]); else c += o.c[by]; }
+  return c + wait;
 }
-const wiRecCost = (m, rc, by) => m.base[by] + rc.pick.reduce((s, o) => s + o.c[by], 0);
+function wiPick(m, by, budget) { // the best-value upgrades that fit, one option per choice
+  const pick = m.axes.map(a => a.opts[0]), taken = new Set(); let used = m.base[by];
+  for (const s of m.steps[by].st) {
+    if (s.prev && !taken.has(s.prev)) continue;
+    const was = pick[s.ai]; pick[s.ai] = s.to; const c = wiCost(m, pick, by);
+    if (c > budget + 1e-9) { pick[s.ai] = was; continue; }
+    taken.add(s); used = c;
+  }
+  return { pick, used, score: m.floor + pick.reduce((s, o) => s + o.pay, 0) };
+}
+const wiRecCost = (m, rc, by) => wiCost(m, rc.pick, by);
 const wiRecScore = (m, rc) => m.floor + rc.pick.reduce((s, o) => s + o.pay, 0);
 function wiClosest(m, pick, by, budget) { // most choices in common, then nearest in cost
   let best = null;
@@ -4493,7 +4503,7 @@ function wiChart(m, by, res, close) { // the dish's line from the shortcut (floo
 }
 function wiOut(m, by, v) { // everything under the slider
   const res = wiPick(m, by, v), close = wiClosest(m, res.pick, by, v), n = res.pick.filter(o => o.k).length;
-  let h = `<div class="wires"><span class="sc">${wiN(res.score)}</span><span class="of">out of 10${n ? ` with ${n === 1 ? '1 upgrade' : n + ' upgrades'}` : ', the shortcut version'}</span><span class="rng">Shortcut version ${wiN(m.floor)} · every upgrade ${wiN(m.ceil)}</span></div>`;
+  let h = `<div class="wires"><span class="sc">${wiN(res.score)}</span><span class="of">out of 10${n ? ` with ${n === 1 ? '1 upgrade' : n + ' upgrades'}` : ', the shortcut version'}</span><span class="rng">From ${wiN(m.floor)} for the shortcut version (${esc(m.short)}) to ${wiN(m.ceil)} with every upgrade.</span></div>`;
   const plan = res.pick.filter(o => o.plan);
   if (close) h += `<p class="wirec">Closest recipe: <a href="${esc(close.rc.r.url)}" target="_blank" rel="noopener noreferrer" data-wir="${esc(close.rc.r.author)}">${esc(close.rc.r.author)}</a> <span class="m">· same on ${close.same} of ${m.axes.length} choices · about ${wiN(wiRecScore(m, close.rc))}</span></p>`;
   if (plan.length && by !== 1) h += `<p class="wirec m">Start the day before: ${esc(plan.map(o => o.name).join(', '))}.</p>`;
@@ -4513,7 +4523,7 @@ function wiBody(m) {
   const by = WI.by, S = m.steps[by], key = m.d.id + by;
   let v = WI.at[key]; if (v === undefined || !S.stops.includes(v)) v = S.stops.reduce((a, s) => (a === null && s >= S.start - 1e-9 ? s : a), null) ?? S.stops[S.stops.length - 1];
   const i = S.stops.indexOf(v);
-  return `<p class="wilede">What each step costs and how much better it makes the dish. <b>The numbers are estimates</b> from cooking know-how, not a taste test. Shortcut version: ${esc(m.short)}.</p>`
+  return `<p class="wilede">What each step costs and how much better it makes the dish. <b>The numbers are estimates</b> from cooking know-how, not a taste test.</p>`
     + `<div class="wiby" role="group" aria-label="Cost by"><span>Cost by</span>${WI_BY.map(([t], k) => `<button type="button" data-wiby="${k}" aria-pressed="${k === by}">${t}</button>`).join('')}</div>`
     + `<label class="wihave" for="wislider" id="wihave">${wiHave(m, by, v)}</label><input type="range" id="wislider" min="0" max="${S.stops.length - 1}" step="1" value="${i}" aria-valuetext="${esc(wiHave(m, by, v).replace(/<[^>]+>/g, ''))}">`
     + `<div id="wiout">${wiOut(m, by, v)}</div>`;

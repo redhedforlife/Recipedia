@@ -13,6 +13,9 @@ Never edit data.json by hand or patch it with a one-off script: the next build w
 | dish-links.csv | Related dishes. `kind` is cousin, origin, sibling, pairs, version, variant, shares or cook |
 | comparisons.jsonl | One line per dish: the axes, then one entry per recipe url (values, minutes, serves, pick, basis) |
 | cookbooks.csv | Cookbooks. `cuisines` uses `general` for all-purpose books |
+| worth-floors.csv | Worth it (v48, optional): one row per dish in the pilot. `floor` is the shortcut version's score (0-10), with its stove minutes, total minutes, money and a short description |
+| upgrades.csv | Worth it: one row per option per choice (`axis`), the dish's rows together and in worth-floors order. Each axis starts with its shortcut row (is_shortcut yes, all zeros, no what_changes). Costs are extra over the shortcut; `skill` 0-2; `needs_plan` yes/no; `payoff` 0-4; `what_changes` up to 8 words. Numbers are written plainly (1, 1.5, never 1.0) |
+| worth-recipes.csv | Worth it: per compared recipe, the non-shortcut options it takes, joined by "; " (left out = the shortcut) |
 | regions.csv, courses.csv, families.csv, cuisines.csv | Small lookup tables |
 | profile-vocab.json | Allowed profile words |
 | geometry.json | Map shapes, keyed by id. Do not edit: the tiler that made them is lost and cannot rebuild them |
