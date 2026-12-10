@@ -637,6 +637,40 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pclose{top:4px;right:8px}
   .top .psearch{margin-top:14px} /* clears the 44px view button */
 }
+/* v49: Guided tours. A story card where the phone sheet sits (bottom left on a desktop), an ink line through the stops */
+.tour{position:absolute;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:380px;box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 36px rgba(var(--shadow),.18);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.tour[hidden]{display:none}
+.tour .trh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tour .trk{margin:0;font:500 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--graphite);padding-top:5px}
+.tour .trk b{font-weight:500;color:var(--ink)}
+.tour .trx{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--graphite);cursor:pointer;margin:-2px -4px 0 0}
+.tour .trx:hover{color:var(--ink);background:var(--hover)}
+.tour h3{margin:0;display:flex;align-items:center;gap:9px;font:400 25px/1.15 var(--serif);letter-spacing:-.01em}
+.tour h3 .g{flex:none;display:grid;place-items:center}
+.tour h3 small{font:400 13px var(--sans);color:var(--graphite);letter-spacing:0;align-self:flex-end;padding-bottom:3px;white-space:nowrap}
+.tour .trtx{margin:0;font:15px/1.5 var(--sans);color:var(--ink)}
+.tour .trmore{margin:0;font-size:12.5px;color:var(--graphite)}
+.tour .trmore a{color:var(--graphite);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.tour .trmore a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.tour .trlist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tour .trlist button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;border:1px solid var(--rule);border-radius:7px;padding:8px 11px;font:500 13.5px var(--sans);color:var(--ink)}
+.tour .trlist button span{display:block;font-weight:400;font-size:12px;color:var(--graphite);margin-top:1px}
+.tour .trlist button:hover,.tour .trlist button:focus-visible{border-color:var(--graphite);background:var(--hover)}
+.tour .trnav{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tour .trnav .btn{min-height:38px;padding:0 14px}
+.tour .trnav .btn[hidden]{display:none}
+.tour .trnav .trp{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font:12px var(--mono);color:var(--graphite);min-width:0}
+.tour .trnav .trp i{width:6px;height:6px;border-radius:50%;background:var(--rule);flex:none}
+.tour .trnav .trp i.on{background:var(--ink)}
+.tour .trnav .trp i.done{background:var(--graphite)}
+.tour .trnav .trp em{font-style:normal;margin-left:6px}
+body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.touron .coach{display:none!important}
+.vmenu{max-height:calc(100dvh - 90px);overflow-y:auto}
+@media (max-width:760px){
+  .tour{left:0;right:0;bottom:0;width:auto;border-radius:12px 12px 0 0;border-width:1px 0 0;box-shadow:0 -8px 24px rgba(var(--shadow),.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .tour h3{font-size:23px}
+  .tour .trtx{font-size:14.5px}
+}
 </style>
 <div class="app">
   <main class="stage" id="stage">
@@ -657,6 +691,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
     <svg class="dykl" id="dykl" aria-hidden="true"></svg>
     <div class="dyk" id="dyk" hidden><button type="button" id="dykb"></button></div>
     <div class="tree" id="tree" role="region" hidden><div class="teras" id="teras" aria-hidden="true"></div><div class="treein" id="treein"></div><div class="treetop" id="treetop"><div class="treet"><p id="treet"></p><p class="treekey">Solid line: came from · dashed line: also drew on · dashed box: date or line uncertain</p></div><button type="button" class="btn treex" id="treex">Back to the plate</button></div></div>
+    <section class="tour" id="tour" aria-label="Guided tour" hidden><div class="trh"><p class="trk" id="trk"></p><button type="button" class="trx" id="trx" aria-label="End the tour" title="End the tour (Esc)"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div id="trbody" aria-live="polite"></div><div class="trnav"><button type="button" class="btn" id="trback">Back</button><span class="trp" id="trp" aria-hidden="true"></span><button type="button" class="btn ink" id="trnext">Next</button></div></section><!-- v49: Guided tours -->
     <a class="rgo" id="rgo" target="_blank" rel="noopener noreferrer" hidden></a>
     <div class="coach" id="coach" aria-hidden="true" hidden>
       <svg class="cm" viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="9" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="32" y1="9" x2="32" y2="22" stroke="currentColor" stroke-width="1.6" opacity=".45"/><rect class="wheel" x="29.5" y="14" width="5" height="8" rx="2.5" fill="currentColor"/><path class="arr" d="M52 22 l4 -5 l4 5 M52 34 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1113,6 +1148,7 @@ function fitBox([x0, y0, x1, y1], pad = 40, maxK = Infinity, minK = 0, keyRoom =
 const unionBox = items => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const o of items) { x0 = Math.min(x0, o.bb[0]); y0 = Math.min(y0, o.bb[1]); x1 = Math.max(x1, o.bb[2]); y1 = Math.max(y1, o.bb[3]); } return [x0, y0, x1, y1]; };
 const plateBox = [-R * 1.1, -R * 1.1, R * 1.1, R * 1.1]; // leaves room for the region names on the rim
 function targetFor() {
+  if (tourOn && !tourBypass) { const tt = tourTarget(); if (tt) return tt; } // v49: on a desktop a tour frames the map beside its card
   if (S.mode === 'cuisine') return fitBox(S.cuisine.bb, 44);
   if (S.mode === 'course') return fitBox(S.kc.bb, 48);
   if (S.mode === 'group') return fitBox(S.group.bb, 52);
@@ -1144,6 +1180,7 @@ function settle() {
   if (GALAXY) return settleGal();
   if (HOME) return; // the start view has no levels to settle into
   if (S.mode === 'lens' || !W) return;
+  if (tourOn) return; // v49: panning around a tour stop keeps the tour
   const vh = Math.min(W, H - insetTop - insetBottom), cx = W / 2, cy = insetTop + (H - insetTop - insetBottom) / 2;
   const [wx, wy] = T.invert([cx, cy]);
   const inB = o => o && wx >= o.bb[0] && wx <= o.bb[2] && wy >= o.bb[1] && wy <= o.bb[3] && d3.polygonContains(o.poly, [wx, wy]);
@@ -1215,7 +1252,7 @@ const depthOf = s => s.mode === 'world' ? 0 : s.mode === 'lens' || s.mode === 'c
 let fList = false; // the filter's list panel, opened from the filter
 let panelShut = false, worldPanel = false, openDish = null, aboutFirst = false; // aboutFirst: the About button puts the about text at the top // the panel opens for a dish you picked, never for one you only zoomed onto
 function syncPanel() {
-  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut;
+  const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut && !tourOn; // v49: the tour card stands in for the panel
   if (document.body.classList.contains('nopanel') === !want) return;
   document.body.classList.toggle('nopanel', !want);
   if (want && mobile() && typeof snap !== 'undefined') snap = worldPanel ? 1 : 0; // on a phone the sheet opens small (About opens half way); drag or tap it to see more
@@ -1237,6 +1274,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
   if (S.mode !== 'world') QUIZ = null; // v43: going anywhere ends the taste questions
   if (treeOn) treeOn = S.mode === 'dish' && hasTree(S.dish) ? S.dish : null; // v45: the tree follows the dish, and closes when you leave dishes that have one
   if (treeAsk) { if (S.mode === 'dish' && S.dish === treeAsk) treeOn = treeAsk; treeAsk = null; }
+  tourStep(); // v49: Guided tours: a tour moves with its own steps, and going anywhere else ends it
   if (S.dish) { S.group = S.dish.group; S.sub = S.dish.sub; }
   if (S.sub) S.group = S.sub.g;
   if (S.group) S.kc = S.group.kc;
@@ -1299,6 +1337,7 @@ const colorOfHash = h => { const m = /(?:^|~)by-(heat|rich|effort|kitchen)$/.exe
 const stripColor = h => (h || '').replace(/(?:^|~)by-(?:heat|rich|effort|kitchen)$/, '');
 function hashFor(s = S) { const h = placeHash(s); return COLOR === 'region' ? h : (h ? h + '~' : '') + 'by-' + COLOR; }
 function placeHash(s) {
+  if (tourOn) return tourHash(); // v49: Guided tours
   if (s.mode === 'cuisine') return 'c-' + s.cuisine.id;
   if (s.mode === 'course') return 'k-' + s.cuisine.id + '.' + s.kc.course.id;
   if (s.mode === 'group') return 'g-' + s.cuisine.id + '.' + s.group.family.id;
@@ -1335,6 +1374,7 @@ function parseHash(h) {
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
   if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish && hasTree(s.dish)) treeAsk = s.dish; return s; } // v45: a family tree
   if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
+  if (p === 't' && tourParse(id)) return tourParse(id); // v49: Guided tours (#t-<tour>, #t-<tour>.<stop>, #t-<tour>.end; a regional style is #t-<cuisine>.<style>)
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
@@ -1650,6 +1690,7 @@ function paint() {
   }
   const ia = INTRO && !portalDepth ? introLabelA(t) : 1; if (ia < 1) more = true; // v43: names wait until the tiles are set
   ctx.globalAlpha = ia; if (ia > 0 && !portalDepth && k <= k0 * 2.4) drawRim(!calm); ctx.globalAlpha = 1;
+  if (!portalDepth && tourOn && tourPaint(t)) more = true; // v49: the tour's ink line
   if (!portalDepth && threadsPaint(t, lit)) more = true; // related dishes: hairlines from the selected dish, and markers at the edge for those off screen
 
   // labels: one level at a time, chosen by rank, sized to their cell, never overlapping
@@ -1708,6 +1749,7 @@ function paint() {
     if (drawLabel(o, level, lit)) budget--;
   }
   ownBox = null; ctx.globalAlpha = 1;
+  if (!portalDepth && tourOn) tourMarks(); // v49: the tour's numbered stops, above the names
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   if (PT && PT.sr > 3 && paintPortal(PT)) more = true;
   placeRgo();
@@ -3114,7 +3156,7 @@ canvas.addEventListener('keydown', e => {
 let threadT0 = 0, threadHot = null, edgeMarks = [];
 const DASH = { cousin: [], origin: [], variant: [5, 4], version: [5, 4], sibling: [5, 4], pairs: [1.5, 4.5], shares: [1.5, 4.5], cook: [1.5, 3.5] };
 function threadItems() {
-  if (S.mode !== 'dish') return [];
+  if (S.mode !== 'dish' || tourOn) return []; // v49: a tour draws its own ink line instead
   if (S.recipe) return S.recipe.who.recipes.filter(r => r.dish !== S.dish).map(r => ({ dish: r.dish, kind: 'cook', why: 'also by ' + r.who.name }));
   return S.dish.related;
 }
@@ -3924,7 +3966,7 @@ function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
+  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
   let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
@@ -4109,7 +4151,7 @@ function makeFacts() {
   return out;
 }
 function dykOk() {
-  return booted && !INTRO && !arriving && !QUIZ && VIEW === 'plate' && S.mode === 'world' && document.body.classList.contains('nopanel') && COACH.hidden && VMENU.hidden && FSHEET.hidden && SMENU.hidden && !document.hidden && !document.body.classList.contains('sopen');
+  return booted && !INTRO && !arriving && !QUIZ && !tourOn && VIEW === 'plate' && S.mode === 'world' && document.body.classList.contains('nopanel') && COACH.hidden && VMENU.hidden && FSHEET.hidden && SMENU.hidden && !document.hidden && !document.body.classList.contains('sopen');
 }
 function dykArm(ms) { clearTimeout(dykT); dykT = setTimeout(dykNext, ms || (dykShown ? DYK_EVERY : DYK_IDLE)); }
 function dykNext() {
@@ -4377,6 +4419,174 @@ document.addEventListener('click', e => {
   const d = dishById.get(b.dataset.tree); if (d) openTree(d, 'panel');
 }, true);
 
+/* ---------------- v49: Guided tours ---------------- */
+/* Story walks across the plate (RAW.T, from data/source/tours.json). A tour opens on the whole plate with its route dotted in
+   and a card with its title (#t-<tour>); each stop flies to its dish and the card tells its story (#t-<tour>.<n>); the end shows
+   the whole route inked on the plate (#t-<tour>.end). An ink line joins the stops walked so far. The card sits where the phone
+   sheet sits (bottom left on a desktop), and the dish panel stays shut while a tour is on. Back/Next, the arrow keys and the
+   browser's Back move through it; Escape or the X ends it on the whole plate; going anywhere else on the plate ends it too. */
+var tourOn = null, tourAsk = null; // { t: tour, i: -1 cover, 0..n-1 a stop, n the end }
+var tourSeg = null, tourBypass = false; // tourSeg: the segment being inked as the camera flies: { i, t0, ms }
+const TOURS = (RAW.T || []).map(([id, title, blurb, stops]) => ({ id, title, blurb, stops: stops.map(([di, text]) => ({ dish: dishes[di], text })).filter(s => s.dish) }));
+const tourById = new Map(TOURS.map(t => [t.id, t]));
+const TOUR = document.getElementById('tour'), TRBODY = document.getElementById('trbody');
+function tourParse(id) { // #t-<tour>, #t-<tour>.<stop from 1>, #t-<tour>.end
+  const m = /^([a-z0-9-]+)(?:\.(\d+|end))?$/.exec(id || ''), t = m && tourById.get(m[1]); if (!t) return null;
+  const n = t.stops.length, i = !m[2] ? -1 : m[2] === 'end' ? n : Math.max(0, Math.min(n - 1, +m[2] - 1));
+  tourAsk = { t, i };
+  return i >= 0 && i < n ? { mode: 'dish', dish: t.stops[i].dish } : { mode: 'world' };
+}
+function tourHash() { const { t, i } = tourOn, n = t.stops.length; return 't-' + t.id + (i < 0 ? '' : i >= n ? '.end' : '.' + (i + 1)); }
+function tourStep() { // inside setState: take up a step the tour asked for, or end the tour if the plate went somewhere else
+  if (tourAsk) {
+    const was = tourOn, via = tourAsk.via; tourOn = { t: tourAsk.t, i: tourAsk.i }; tourAsk = null; treeOn = null; QUIZ = null;
+    if (!via) { // a link, or the browser's Back and Forward
+      if (!was || was.t !== tourOn.t) track('Started tour', { tour: tourOn.t.title, from: 'link', at: tourAt() });
+      else if (was.i !== tourOn.i) track('Moved in tour', { tour: tourOn.t.title, to: tourAt(), how: 'history' });
+    }
+    tourSeg = was && was.t === tourOn.t && tourOn.i === was.i + 1 && tourOn.i > 0 ? { i: tourOn.i, t0: 0, ms: 0 } : null; // only a step forward inks a new line
+    tourRender();
+    return;
+  }
+  if (tourOn) { track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how: 'left' }); tourOff(); }
+}
+const tourAt = () => { const { t, i } = tourOn; return i < 0 ? 'start' : i >= t.stops.length ? 'end' : i + 1; };
+function tourOff() { tourOn = null; tourSeg = null; TOUR.hidden = true; document.body.classList.remove('touron'); if (booted) { applyInsets(); draw(); } }
+function tourGo(t, i, how) { // move to a step of a tour (the camera follows through setState)
+  if (VIEW !== 'plate') setView('plate', { save: false });
+  const n = t.stops.length; i = Math.max(-1, Math.min(n, i));
+  const fresh = !tourOn || tourOn.t !== t;
+  if (fresh && tourOn) track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how: 'switched' });
+  if (fresh) track('Started tour', { tour: t.title, from: how });
+  else if (how === 'next' || how === 'back') track('Moved in tour', { tour: t.title, to: i >= n ? 'end' : i < 0 ? 'start' : i + 1, dish: i >= 0 && i < n ? t.stops[i].dish.name : undefined, how });
+  if (!fresh && i >= n && tourOn.i < n) track('Finished tour', { tour: t.title });
+  tourAsk = { t, i, via: how };
+  setState(i >= 0 && i < n ? { mode: 'dish', dish: t.stops[i].dish } : { mode: 'world' });
+  if (tourSeg && !tourSeg.t0) { tourSeg.t0 = now(); tourSeg.ms = reduceMotion ? 0 : Math.max(650, lastFlyMs * 0.95); }
+}
+function tourClose(how) { // end the tour on the whole plate
+  if (!tourOn) return;
+  track('Closed tour', { tour: tourOn.t.title, at: tourAt(), how });
+  tourOff(); setState({ mode: 'world' });
+  try { canvas.focus({ preventScroll: true }); } catch (e) {}
+}
+function tourRender() {
+  const { t, i } = tourOn, n = t.stops.length, s = t.stops[i];
+  document.body.classList.add('touron'); TOUR.hidden = false;
+  document.getElementById('trk').innerHTML = `Tour · <b>${esc(t.title)}</b>`;
+  const back = document.getElementById('trback'), next = document.getElementById('trnext');
+  let h = '';
+  if (i < 0) {
+    h = `<h3>${esc(t.title)}</h3><p class="trtx">${esc(t.blurb)}</p><p class="trmore">${n} stops: ${t.stops.map(x => esc(x.dish.name)).join(', ')}.</p>`;
+    back.hidden = true; next.textContent = 'Start the tour';
+  } else if (i >= n) {
+    const others = TOURS.filter(x => x !== t);
+    h = `<h3>The end of the walk</h3><p class="trtx">${n} stops, from ${esc(t.stops[0].dish.name)} to ${esc(t.stops[n - 1].dish.name)}. The ink line shows the way you came across the plate.</p>`
+      + (others.length ? `<p class="trmore">Another tour:</p><ul class="trlist">${others.map(x => `<li><button type="button" data-tourgo="${x.id}">${esc(x.title)}<span>${tourSub(x)}</span></button></li>`).join('')}</ul>` : '');
+    back.hidden = false; next.textContent = 'Close';
+  } else {
+    const d = s.dish;
+    h = `<h3><span class="g">${glyph(d, 24, rcVar(d))}</span>${esc(d.name)}<small>${esc(d.cuisine.name)}</small></h3><p class="trtx">${esc(s.text)}</p><p class="trmore"><a href="${hD(d)}" data-trdish>Open ${esc(d.name)}${d.recipes.length ? ' and its recipes' : ''}</a></p>`;
+    back.hidden = false; next.textContent = i === n - 1 ? 'Finish' : 'Next';
+  }
+  TRBODY.innerHTML = h;
+  document.getElementById('trp').innerHTML = i < 0 ? '' : t.stops.map((_, k) => `<i class="${k === i ? 'on' : k < i || i >= n ? 'done' : ''}"></i>`).join('') + (i < n ? `<em>${i + 1}/${n}</em>` : '');
+  TOUR.setAttribute('aria-label', `Guided tour: ${t.title}` + (i >= 0 && i < n ? `, stop ${i + 1} of ${n}` : ''));
+  applyInsets();
+}
+const tourSub = t => `${t.stops.length} stops, ${esc(t.stops[0].dish.name)} to ${esc(t.stops[t.stops.length - 1].dish.name)}`;
+function tourInsets() { // on a phone the card covers the bottom of the map: the camera centers above it, and the zoom buttons ride over it
+  const h = TOUR.offsetHeight || 0;
+  if (mobile()) { insetBottom = h + 8; stage.style.setProperty('--inset', h + 'px'); }
+  else if (!tourSide()) insetBottom = Math.max(insetBottom, h + 28); // a narrow desktop window: above the card, as on a phone
+}
+const tourSide = () => { const L = TOUR.offsetLeft + TOUR.offsetWidth + 24; return W - L - 64 >= 380 ? L : 0; }; // a desktop wide enough to frame the map right of the card
+function tourTarget() { // a stop: the usual zoom, with the dish in the middle of the room the card leaves; on a desktop the whole plate moves beside the card
+  const L = mobile() ? 0 : tourSide(), w = L ? W - L - 64 : W, cx = L ? L + w / 2 : W / 2, h = H - insetTop - insetBottom, cy = insetTop + h / 2;
+  if (S.mode === 'world') { if (!L) return null; const k = Math.min(w, h - 24) / (R * 2.2); return d3.zoomIdentity.translate(cx, cy).scale(k); }
+  if (S.mode !== 'dish') return null;
+  tourBypass = true; const t = targetFor(); tourBypass = false;
+  const o = geom(S.dish) || S.dish;
+  return d3.zoomIdentity.translate(cx - o.lx * t.k, cy - o.ly * t.k).scale(t.k);
+}
+document.getElementById('trnext').onclick = () => { if (!tourOn) return; const { t, i } = tourOn; if (i >= t.stops.length) return tourClose('done'); tourGo(t, i + 1, 'next'); };
+document.getElementById('trback').onclick = () => { if (tourOn) tourGo(tourOn.t, tourOn.i - 1, 'back'); };
+document.getElementById('trx').onclick = () => tourClose('x');
+TOUR.addEventListener('click', e => { const b = e.target.closest('[data-tourgo]'); if (b && tourById.has(b.dataset.tourgo)) { e.preventDefault(); tourGo(tourById.get(b.dataset.tourgo), -1, 'end card'); } });
+document.addEventListener('keydown', e => {
+  if (!tourOn || e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey || !VMENU.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tourClose('escape'); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); const { t, i } = tourOn; if (e.key === 'ArrowRight' && i < t.stops.length) tourGo(t, i + 1, 'next'); else if (e.key === 'ArrowLeft' && i > -1) tourGo(t, i - 1, 'back'); }
+}, true);
+{ // the View menu lists the tours, above Browse
+  const br = VMENU.querySelector('[data-browse]'), at = br && br.previousElementSibling && br.previousElementSibling.classList.contains('vsep') ? br.previousElementSibling : br;
+  if (TOURS.length && at) {
+    const icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 15.5c2.2-.4 2.6-4.6 5-5.2 2.3-.6 3.2 2.3 5.4 1.4 1.7-.7 1.6-4.2 2.6-6.2" stroke-dasharray="0"/><circle cx="3.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="5.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
+    at.insertAdjacentHTML('beforebegin', '<div class="vsep" role="separator"></div><div class="vch" id="vtours">Guided tours</div>' + TOURS.map(t => `<button role="menuitem" data-tour="${t.id}">${icon}<b>${esc(t.title)}</b><span>${tourSub(t)}</span></button>`).join(''));
+    VMENU.addEventListener('click', e => { const b = e.target.closest('[data-tour]'); if (!b) return; openViews(false); const t = tourById.get(b.dataset.tour); if (t) tourGo(t, -1, 'menu'); });
+  }
+}
+/* the ink line: a pen stroke with a slight bend and wobble, the same for a segment at any zoom */
+function tourAnchor(d) { const o = geom(d) || d; return { o, x: T.applyX(o.lx), y: T.applyY(o.ly), r: o.lr * T.k }; }
+function inkEnd(a, b) { // where a line from stop a toward b starts: the dish's outline once it is big on screen, else just outside its numbered mark
+  if (a.r > 14 && a.o.poly) { const [x, y] = outlinePoint(a.o, b.x, b.y), dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [x + dx / L * 4, y + dy / L * 4]; }
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [a.x + dx / L * 10, a.y + dy / L * 10];
+}
+function inkPts(a, b, seed) {
+  const [x1, y1] = inkEnd(a, b), [x2, y2] = inkEnd(b, a), dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+  if (l < 8 || (dx * (b.x - a.x) + dy * (b.y - a.y)) <= 0) return null; // the two dishes touch or overlap on screen
+  const L = l, nx = -dy / l, ny = dx / l;
+  const bend = (seed % 2 ? 1 : -1) * Math.min(l * 0.13, 140), waves = 2 + (seed % 3), ph = seed * 1.913, N = Math.max(10, Math.min(90, Math.round(l / 10)));
+  const pts = [];
+  for (let j = 0; j <= N; j++) {
+    const u = j / N, w = (Math.sin(u * Math.PI * waves + ph) * 1.5 + Math.sin(u * Math.PI * (waves * 2.7) + ph * 2.3) * 0.7) * Math.min(1, l / 80) * Math.sin(Math.PI * u) ** 0.3;
+    const off = bend * 4 * u * (1 - u) + w;
+    pts.push([x1 + dx / L * l * u + nx * off, y1 + dy / L * l * u + ny * off]);
+  }
+  return pts;
+}
+function inkStroke(pts, p, w, a, jitter) { // p: how much of the stroke is drawn so far (0..1)
+  let tot = 0; const seg = []; for (let j = 1; j < pts.length; j++) { const s = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); seg.push(s); tot += s; }
+  let left = tot * p; ctx.beginPath(); ctx.moveTo(pts[0][0] + jitter, pts[0][1] - jitter);
+  for (let j = 1; j < pts.length && left > 0; j++) { const f = Math.min(1, left / (seg[j - 1] || 1)); ctx.lineTo(pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f + jitter, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f - jitter * (j % 2 ? 1 : 0.4)); left -= seg[j - 1]; }
+  ctx.lineWidth = w; ctx.strokeStyle = rgba(C.ink, a); ctx.stroke();
+}
+function tourPaint(t) {
+  const T0 = tourOn.t, i = tourOn.i, n = T0.stops.length, A = T0.stops.map(s => tourAnchor(s.dish));
+  const solidTo = i < 0 ? 0 : Math.min(i, n - 1); // segments 0..solidTo-1 are inked
+  let more = false;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let k = 0; k < n - 1; k++) {
+    const pts = inkPts(A[k], A[k + 1], k + T0.id.length); if (!pts) continue;
+    if (k < solidTo) {
+      let p = 1;
+      if (tourSeg && tourSeg.i === k + 1 && tourSeg.t0) { p = tourSeg.ms ? easeOut((t - tourSeg.t0) / tourSeg.ms) : 1; if (p < 1) more = true; else tourSeg = null; }
+      inkStroke(pts, p, 2.2, 0.8, 0); inkStroke(pts, p, 0.9, 0.32, 0.8);
+    } else if (i < 0 || (k === solidTo && i < n && !(tourSeg && tourSeg.t0))) { // the route ahead: dotted, the whole of it on the opening card, the next leg at a stop
+      ctx.setLineDash([1.5, 5.5]); inkStroke(pts, 1, 1.5, i < 0 ? 0.55 : 0.4, 0); ctx.setLineDash([]);
+    }
+  }
+  ctx.restore();
+  return more;
+}
+function tourMarks() { // numbered marks at the stops (not on the dish you are at: its outline says where you are)
+  const T0 = tourOn.t, i = tourOn.i, n = T0.stops.length, A = T0.stops.map(s => tourAnchor(s.dish));
+  ctx.save(); ctx.font = `600 10.5px ${FONT.sans}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const put = [];
+  for (const a of A) { for (const b of put) { const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy); if (d < 17) { const ux = d ? dx / d : 0.8, uy = d ? dy / d : 0.6; a.x = b.x + ux * 17; a.y = b.y + uy * 17; } } put.push(a); } // two stops close together on screen: the later mark steps aside
+  A.forEach((a, k) => {
+    if (k === i || (i >= 0 && i < n && k > i + 1)) return;
+    if (a.x < -20 || a.x > W + 20 || a.y < -20 || a.y > H + 20) return;
+    const r = a.r > 40 ? 0 : 8.5; if (!r) return; // a dish big on screen has its own name
+    const ahead = i < 0 || (i < n && k > i);
+    ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, 7);
+    if (ahead) { ctx.fillStyle = rgba(C.plate, 0.92); ctx.fill(); ctx.lineWidth = 1.3; ctx.strokeStyle = rgba(C.ink, 0.7); ctx.stroke(); ctx.fillStyle = C.ink; }
+    else { ctx.fillStyle = rgba(C.ink, 0.88); ctx.fill(); ctx.fillStyle = C.plate; }
+    ctx.fillText(String(k + 1), a.x, a.y + 0.5);
+  });
+  ctx.restore();
+}
+
 let booted = false;
 function applyInsets() { // phone: the sheet and the map key both take room from the bottom of the map
   const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
@@ -4385,6 +4595,7 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
+  if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
 }
 let lastInset = -1, lastW = 0, arriving = false; // arriving: holding the whole plate before a shared link's fly-in
 new ResizeObserver(() => {
@@ -4410,6 +4621,7 @@ if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
 threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
+if (tourOn) v0 = 'plate'; // v49: a tour link opens on the plate
 if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false }); syncColorUI();
 if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 900);
@@ -4418,7 +4630,7 @@ if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 
   const force = /[?&]intro\b/.test(location.search), quizLink = QUIZ_ON && stripColor(lastHash) === 'y-quiz';
   if (!QUIZ_ON && /^y-/.test(stripColor(lastHash))) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } // v44: quiz links land on the plate while the quiz is off
   if (quizLink) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => openQuiz('link'), 250); }
-  else if ((force || !seen) && TODAY && !arrive && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
+  else if ((force || !seen) && TODAY && !arrive && !tourOn && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
 }
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
