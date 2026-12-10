@@ -31,6 +31,8 @@ jobs:
         run: |
           python3 pipeline/build_data.py --out /tmp/data.json
           cmp /tmp/data.json docs/uat/data.json || { echo "docs/uat/data.json is out of date. Run: python3 pipeline/build_data.py --uat"; exit 1; }
+          python3 pipeline/split_data.py /tmp/data.json
+          cmp /tmp/data-core.json docs/uat/data-core.json && cmp /tmp/data-more.json docs/uat/data-more.json || { echo "docs/uat/data-core.json or data-more.json is out of date. Run: python3 pipeline/build_data.py --uat"; exit 1; }
 
       - name: UAT dish pages match data/source
         run: |

@@ -14,7 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3efe6' stroke='%23c9c1b0'/%3E%3Cpath d='M16 16V2A14 14 0 0 1 29.3 11.7Z' fill='%23d9a9a0'/%3E%3Cpath d='M16 16L29.3 11.7A14 14 0 0 1 22 28.6Z' fill='%23e8d48f'/%3E%3Cpath d='M16 16L22 28.6A14 14 0 0 1 3.4 22Z' fill='%23a9c4b4'/%3E%3Cpath d='M16 16L3.4 22A14 14 0 0 1 16 2Z' fill='%23b9b4d6'/%3E%3C/svg%3E">
 <style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preload" href="data-core.json" as="fetch" crossorigin>
+<link rel="preload" href="data-more.json" as="fetch" crossorigin>
 <link rel="preload" href="d3.min.js" as="script">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -864,7 +865,11 @@ async function loadJSON(id, url) {
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   return r.json();
 }
-const RAW = await loadJSON('data', 'data.json');
+// v55: the plate needs data-core.json; recipe titles and notes, comparisons and Worth it come in data-more.json,
+// fetched at the same time and filled in when it lands (see moreLanded). The offline file still carries everything inline.
+const inlined = (document.getElementById('data') || {}).textContent || '';
+const MORE_P = inlined.trim()[0] === '{' ? Promise.resolve(null) : fetch('data-more.json').then(r => r.ok ? r.json() : null).catch(() => null);
+const RAW = await loadJSON('data', 'data-core.json');
 const HEAT = window.HEAT_MODE ? await fetch('heat.json').then(r => r.ok ? r.json() : null).catch(() => null) : null; // the private heatmap copy only
 const R = 1000, TOP = 5;
 const TEST = document.documentElement.hasAttribute('data-test'); // the test build exposes a little state for scripted checks
@@ -982,7 +987,7 @@ const books = RAW.B.map(([title, author, year, why, cs, fs, ds, tag], i) => {
   return b;
 });
 const generalBooks = books.filter(b => b.general);
-const CMP = RAW.X || {};
+const CMP = Object.assign({}, RAW.X); // v55: filled from data-more.json when it lands
 function cmpHtml(r) { // the choices this recipe makes, where the dish's recipes differ, then who it suits
   const c = CMP[r.dish.id], v = c && c.r[r.url]; if (!v) return '';
   const n = c.a.length, mins = v[n], serves = v[n + 1], pick = v[n + 2];
@@ -3454,7 +3459,7 @@ function renderPanel(dir = 0) {
     h += sec(`More ${g.family.name.toLowerCase()}`, g.subs.length - 1) + `<ul class="list">${g.subs.filter(x => x !== sg).map(x => `<li><a class="row" href="${hS(x)}" data-s="${x.i}"><span class="g">${glyph(x, gsize(x.weight, maxW), rcVar(x))}</span><span class="nm">${esc(x.name)}</span><span class="rk">${x.dishes.length}</span><span class="sub">${esc(x.dishes.slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('')}</ul>`;
   } else if (S.mode === 'dish' && S.recipe) {
     const r = S.recipe, more = r.who.recipes.filter(x => x !== r), others = r.dish.recipes.filter(x => x !== r);
-    h += head(rcVar(r.dish), `<a class="back" href="${hD(r.dish)}">${ICON.back}${esc(r.dish.name)}</a><h2 class="sm">${esc(r.title)}</h2><p class="meta"><a href="${hA(r.who)}">${esc(r.author)}</a> · ${r.site ? `<a href="${hW(r.site)}">${esc(r.source)}</a>` : esc(r.source)}</p>${r.note ? `<p class="gloss">${esc(r.note)}</p>` : ''}<a class="cta" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open recipe on ${esc(r.source)} ${ICON.ext}</a>`, specimen(geom(r.dish) || r.dish, recipeTiles(r.dish).length ? recipeTiles(r.dish).map(t => ({ poly: t.poly, w: t.r === r ? 4 : 1 })) : [{ poly: (geom(r.dish) || r.dish).poly, w: 1 }], rcVar(r.dish)));
+    h += head(rcVar(r.dish), `<a class="back" href="${hD(r.dish)}">${ICON.back}${esc(r.dish.name)}</a><h2 class="sm">${esc(r.title || r.source)}</h2><p class="meta"><a href="${hA(r.who)}">${esc(r.author)}</a> · ${r.site ? `<a href="${hW(r.site)}">${esc(r.source)}</a>` : esc(r.source)}</p>${r.note ? `<p class="gloss">${esc(r.note)}</p>` : ''}<a class="cta" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open recipe on ${esc(r.source)} ${ICON.ext}</a>`, specimen(geom(r.dish) || r.dish, recipeTiles(r.dish).length ? recipeTiles(r.dish).map(t => ({ poly: t.poly, w: t.r === r ? 4 : 1 })) : [{ poly: (geom(r.dish) || r.dish).poly, w: 1 }], rcVar(r.dish)));
     if (more.length) h += sec(`More from ${r.author}`, more.length) + `<ul class="list">${more.map(x => recipeRow(x, '', `${x.dish.cuisine.name} · ${x.title}`)).join('')}</ul>`;
     if (others.length) h += sec('Other versions', others.length) + `<ul class="list">${others.map(x => `<li><a class="row" href="${hR(x)}" data-r="${x.i}"><span class="g">${glyph(x.dish, 16, rcVar(x.dish))}</span><span class="nm">${esc(x.author)}</span><span class="rk"></span><span class="sub">${esc(x.source)}${x.note ? ' · ' + esc(x.note) : ''}</span></a></li>`).join('')}</ul>`;
   } else if (S.mode === 'dish') {
@@ -4846,7 +4851,7 @@ document.addEventListener('click', e => {
    flavor profiles. The panel's "I have __" slider spends a budget in the cost the cook picked on the best-value upgrades
    first (one option per choice), shows the score that buys and the closest real recipe. Groups use hands-on time and
    planning only, so rows do not jump between groups when the cost switch changes. */
-const WORTH = RAW.W || {};
+const WORTH = Object.assign({}, RAW.W); // v55: filled from data-more.json when it lands
 const WI_BY = [['At the stove', 'stove'], ['Total time', 'total'], ['Money', 'money']];
 const WI_GROUPS = ['Do every time', 'Worth it tonight', 'Plan ahead', 'Skip unless you love it'];
 const WI = { by: 0, at: {} }; // the cost picked (0 stove, 1 total, 2 money) and each dish's slider value per cost
@@ -5195,7 +5200,16 @@ if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 
 }
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
-{ const e = performance.getEntriesByType('resource').find(r => /\/data\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive }); } // load health
+/* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
+   comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */
+MORE_P.then(m => {
+  if (!m) return;
+  for (let i = 0; i < MINE0 && i < m.t.length; i++) { recipes[i].title = m.t[i]; recipes[i].note = m.n[i]; }
+  Object.assign(CMP, m.X || {}); Object.assign(WORTH, m.W || {});
+  const typing = [...P.querySelectorAll('input,textarea')].some(x => x.value && x.type !== 'hidden') || (P.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)); // never redraw under someone typing
+  if (S.mode !== 'world' && !QUIZ && !typing) { const st = P.scrollTop; renderPanel(); P.scrollTop = st; }
+}).catch(() => {});
+{ const e = performance.getEntriesByType('resource').find(r => /\/data(-core)?\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive }); } // load health
 setTimeout(showCoach, 1200);
 dykArm();
 })().catch(e => bootFail(e.message || String(e)));

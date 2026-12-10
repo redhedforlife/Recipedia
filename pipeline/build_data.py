@@ -616,6 +616,10 @@ def main():
         json.dump(d, f, separators=(',', ':'), ensure_ascii=False)
     os.replace(tmp, out)
     print(f'wrote {out}')
+    if a.uat or a.prod:  # v55: the two files the app loads (see split_data.py)
+        from split_data import split
+        for p in split(out):
+            print(f'wrote {p}')
 
 
 if __name__ == '__main__':
