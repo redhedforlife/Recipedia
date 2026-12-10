@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipedia connector for Claude and ChatGPT | Recipedia</title>
+<meta name="description" content="Use Recipedia in Claude or ChatGPT to find dishes to cook, compare flavors and get links to the original cooks' recipes. Free, read-only, no account.">
+<link rel="canonical" href="https://tryrecipedia.com/mcp/">
+<meta property="og:title" content="Recipedia connector for Claude and ChatGPT | Recipedia">
+<meta property="og:description" content="Use Recipedia in Claude or ChatGPT to find dishes to cook, compare flavors and get links to the original cooks' recipes. Free, read-only, no account.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Recipedia">
+<meta property="og:url" content="https://tryrecipedia.com/mcp/">
+<meta property="og:image" content="https://tryrecipedia.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3efe6' stroke='%23c9c1b0'/%3E%3Cpath d='M16 16V2A14 14 0 0 1 29.3 11.7Z' fill='%23d9a9a0'/%3E%3Cpath d='M16 16L29.3 11.7A14 14 0 0 1 22 28.6Z' fill='%23e8d48f'/%3E%3Cpath d='M16 16L22 28.6A14 14 0 0 1 3.4 22Z' fill='%23a9c4b4'/%3E%3Cpath d='M16 16L3.4 22A14 14 0 0 1 16 2Z' fill='%23b9b4d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<style>:root{--paper:#F4EFE6;--card:#FCFAF6;--ink:#1E1B16;--mute:#665F54;--rule:#E2DACB;--sel:#E4D9C3}@media(prefers-color-scheme:dark){:root{--paper:#15130F;--card:#1D1A15;--ink:#EEE7DA;--mute:#ADA597;--rule:#342E26;--sel:#3D3529;color-scheme:dark}}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}::selection{background:var(--sel)}a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--mute)}a:hover{text-decoration-color:var(--ink)}:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}header{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;padding-bottom:6px;font-size:15px}.brand{font:500 22px 'Newsreader',Georgia,serif;text-decoration:none}.crumbs{font-size:14px;color:var(--mute);margin:14px 0 0}.crumbs a{color:var(--mute)}h1,h2{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:500;line-height:1.15}h1{font-size:2.4rem;margin:.35em 0 .2em}h2{font-size:1.4rem;margin:1.9em 0 .5em;padding-top:.6em;border-top:1px solid var(--rule)}.lede{font-size:1.1rem;margin:0 0 1em}.mute{color:var(--mute)}.small{font-size:14px}.go{display:inline-block;background:var(--ink);color:var(--paper);padding:.55em 1.1em;border-radius:6px;text-decoration:none;font-weight:500}.go:hover{opacity:.88}dl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.2em;margin:0}dt{color:var(--mute)}dd{margin:0}ul{padding-left:1.1em;margin:0}li{margin:.5em 0}ul.plain{list-style:none;padding:0}ul.cols{columns:2 240px;column-gap:2em}ul.cols li{break-inside:avoid}.note{display:block;color:var(--mute);font-size:15px}footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}.srv{display:block;overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.6em .8em;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:.5em .6em .5em 0;border-top:1px solid var(--rule)}th{color:var(--mute);font-weight:500;border-top:0}td code{font-size:14px}ol li{margin:.6em 0}@media(max-width:520px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:.1em 0}tr{border-top:1px solid var(--rule);padding:.6em 0}}</style>
+</head>
+<body>
+<header><a class="brand" href="/">Recipedia</a><a href="/dishes/">All dishes</a></header>
+<main>
+<h1>Recipedia for Claude and ChatGPT</h1>
+<p class="lede">Ask your AI chat what to cook and get dishes from Recipedia, with links to the original cooks' recipes.</p>
+<p class="mute">Free. Read-only. No account. Every recipe links to the cook's own site and names them.</p>
+
+<h2>What it does</h2>
+<p>Recipedia is a map of 11,534 dishes from 66 cuisines. Each dish has a flavor profile (heat, richness, effort, key flavors, ingredients, techniques), a short history where we know it, and links to recipes on the original cooks' sites. The connector gives your AI chat the same data, so it can find a dish, compare flavors and point you to a good recipe. It does not copy recipes. It sends you to them.</p>
+
+<h2>Who it is for</h2>
+<p>Home cooks who are tired of the same five dinners and want something new that still tastes like what they like. For example, a leap from chili to a dish from another cuisine with a similar flavor.</p>
+
+<h2>Server URL</h2>
+<!-- TODO: replace https://SERVER-URL/mcp with the deployed server URL after deploy. Replace it in the code block below and in the two how-to lists. -->
+<code class="srv" id="server-url">https://SERVER-URL/mcp</code>
+<p class="small mute">No sign-in is needed. Authentication: none.</p>
+
+<h2>Add it in Claude</h2>
+<ol>
+<li>Open Settings, then Connectors.</li>
+<li>Choose Add custom connector.</li>
+<li>Enter the name Recipedia and paste the server URL above (<code>https://SERVER-URL/mcp</code>).</li>
+<li>Save, then turn it on in a chat from the connectors menu.</li>
+</ol>
+
+<h2>Add it in ChatGPT</h2>
+<ol>
+<li>On the web, open chatgpt.com/plugins and select the plus button, then Add custom MCP server.</li>
+<li>Enter the name Recipedia and the server URL (<code>https://SERVER-URL/mcp</code>).</li>
+<li>Set authentication to No authentication.</li>
+<li>Read the risk note, select I understand and want to continue, then create it.</li>
+<li>In a new chat, type @ and pick Recipedia.</li>
+</ol>
+<p class="small mute">ChatGPT's menu names change often. If yours differ, look for custom MCP servers or connectors in settings. On Business and Enterprise plans an admin may need to allow it.</p>
+
+<h2>Tools</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Try asking</th></tr></thead>
+<tbody>
+<tr><td><code>search_dishes</code></td><td>Find dishes by name, ingredient, cuisine or region, with filters for course, heat, effort and vegetarian.</td><td>"Find a quick vegetarian dish from West Africa."</td></tr>
+<tr><td><code>get_dish</code></td><td>Everything on one dish: description, flavor profile, history, related dishes and recipe links with the cook and site.</td><td>"Tell me about jollof rice and where to find a good recipe."</td></tr>
+<tr><td><code>similar_dishes</code></td><td>Dishes with a similar flavor profile, in the same cuisine or a different one.</td><td>"I love chili. What is something like it from another cuisine?"</td></tr>
+<tr><td><code>surprise_me</code></td><td>A random well-liked dish that has recipes. You can narrow by cuisine, course, heat or effort.</td><td>"Surprise me with a mild weeknight dinner."</td></tr>
+<tr><td><code>todays_dish</code></td><td>The dish of the day, the same as on tryrecipedia.com.</td><td>"What should I cook today?"</td></tr>
+</tbody>
+</table>
+
+<h2>What to know</h2>
+<ul>
+<li>Free to use. No account, no sign-in, no payment.</li>
+<li>Read-only. The connector only looks things up. It cannot change anything.</li>
+<li>Recipes stay on the cooks' sites. Answers link to them and name the cook and site.</li>
+<li>Vegetarian means no meat, fish, shrimp paste or fish sauce in the dish profile. Eggs and dairy are allowed. Check the recipe itself for details.</li>
+<li>Links to dishes open the plate on tryrecipedia.com.</li>
+</ul>
+<p>See the <a href="/privacy/">privacy policy</a>. Questions or problems: <a href="/support/">support</a>.</p>
+<p style="margin-top:2em"><a class="go" href="/">Open the plate</a></p>
+</main>
+<footer>Recipedia is a free map of 11,534 dishes from 66 cuisines. We link to recipes on the cooks' own sites and credit each one. <a href="/">Open the plate</a> &middot; <a href="/mcp/">Connector</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/support/">Support</a></footer>
+</body>
+</html>
