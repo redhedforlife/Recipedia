@@ -16,20 +16,26 @@ power-diagram cell clipped to its parent. Rules measured from the existing geome
                       "more" tile weighted 0.9 x the 5th dish (0.6 x when 6 or fewer dishes are left)
 
 The tiler never redraws the whole plate. It finds the smallest area that has to change and only
-re-tiles inside it, starting each existing tile's seed where its label is now, so the rest of the
-plate keeps its exact shapes and the tiles near the change move as little as they can:
+re-tiles inside it. There it first redraws the stored tiles exactly (fit_power finds the weights
+that drew them), starts each new tile as a dot at a free corner, and takes the room it needs from
+the nearest tiles only. Everything outside that area keeps its exact shape:
 
   - a new, moved or removed dish re-tiles only its sub-group (or its family, if it has none)
   - a family's compact layout is redrawn only if its top 5 changed
-  - a new cuisine/family pair re-tiles that cuisine's course, then the dishes inside it
+  - a new cuisine/family pair re-tiles that cuisine's course, then the families inside it
   - a new course in a cuisine re-tiles the cuisine; a new cuisine re-tiles its region
-  - a family growing past 11 dishes gets its sub-group layer drawn
+  - a family crossing 12 dishes gets (or loses) its sub-group layer
+  - a new region is not supported (it would redraw the whole plate)
+
+Stored tiles keep their drawn size, even where popularity has changed since they were drawn.
+--rebalance sizes every re-tiled tile by today's popularity instead (more tiles move).
 
 Usage:
   python3 pipeline/tiler.py              # report what would change, write nothing
   python3 pipeline/tiler.py --write      # update data/source/geometry.json
-  python3 pipeline/tiler.py --test 40    # re-tile 40 existing families from their own seeds and
-                                         # report how close the result is to the stored tiles
+  python3 pipeline/tiler.py --test 100   # check on 100 stored families: redraw them, add a dish
+Try a new dish in a copy first: cp -r data/source /tmp/src, edit /tmp/src/dishes.csv, then
+  python3 pipeline/tiler.py --src /tmp/src --write && python3 pipeline/build_data.py --src /tmp/src --check
 Then rebuild as usual: python3 pipeline/build_data.py --uat and python3 pipeline/build_pages.py.
 Pure Python (no numpy), so it runs wherever the rest of the pipeline does.
 """
@@ -273,7 +279,7 @@ def free_spot(container, taken, rng):
     return best or centroid(container)
 
 
-def treemap(container, targets, sites, weights=None, iters=400, tol=0.004, move=0.5, clamp=True):
+def treemap(container, targets, sites, weights=None, iters=400, tol=0.002, move=0.5, clamp=True):
     """Weighted Voronoi cells inside a convex container with areas proportional to targets.
 
     sites: starting point per item; weights: optional starting power weights (from fit_power).
@@ -530,7 +536,8 @@ class Tiler:
         tw = float(sum(w for _, w, _ in items))
         share = [w / tw for _, w, _ in items]
         olds = [i for i, (_, _, old) in enumerate(items) if old is not None and inside(container, old[1] / 10, old[2] / 10)]
-        fit = fit_power([cell_poly(items[i][2]) for i in olds]) if len(olds) >= 2 else None
+        hinted = any(items[i][2][0] is None for i in olds)  # seed-only hints, no stored tile
+        fit = None if hinted else fit_power([cell_poly(items[i][2]) for i in olds]) if len(olds) >= 2 else None
         if fit:
             sites, weights = [None] * n, [0.0] * n
             for k, i in enumerate(olds):
@@ -724,7 +731,13 @@ class Tiler:
         prev = {r['dish_id']: geo['dishes'][r['dish_id']] for r in ds if r['dish_id'] in geo['dishes']}
         old = {d: e[0] for d, e in prev.items()}            # stored full-layout tile
         old_comp = {d: e[1] for d, e in prev.items() if e[1]}  # stored compact tile
-        want_subs = len(ds) >= SUBS_MIN and len({r['sub_group'] for r in ds}) > 1
+        # keep a family's sub-group layer as it is (some big families are drawn without one) unless
+        # the family crosses SUBS_MIN dishes now
+        n_before = sum(1 for e in self.before.values() if self._in(gpoly, e[0]))
+        if old and (n_before >= SUBS_MIN) == (len(ds) >= SUBS_MIN) and not full_redraw:
+            want_subs = bool(entry[4])
+        else:
+            want_subs = len(ds) >= SUBS_MIN and len({r['sub_group'] for r in ds}) > 1
         old_subs = dict((n, sc) for n, sc in (entry[4] or []))
         # which sub-group each dish is drawn in: keep the drawn one unless the sub-group layer is new
         sub_of = {}
@@ -748,8 +761,14 @@ class Tiler:
                 changed_subs = None  # a sub-group emptied out: redraw the layer
         if want_subs and changed_subs is None:
             names = [n for n in self.fams[f]['sub_groups'].split('; ') if n in set(sub_of.values())]
+            def hint(n):  # a new sub-group starts where its dishes are now
+                pts = [(old[d][1], old[d][2], W[d]) for d, s in sub_of.items() if s == n and d in old and self._in(gpoly, old[d])]
+                if not pts:
+                    return None
+                tw = sum(w for _, _, w in pts)
+                return [None, sum(x * w for x, _, w in pts) / tw, sum(y * w for _, y, w in pts) / tw, 0]
             res = self.run_treemap(f'sub-groups of {c}/{f}', gpoly,
-                                   [(n, sum(W[d] for d, s in sub_of.items() if s == n), old_subs.get(n)) for n in names])
+                                   [(n, sum(W[d] for d, s in sub_of.items() if s == n), old_subs.get(n) or hint(n)) for n in names])
             subs_cells = res
             new_subs_entry = [[n, make_cell(res[n])] for n in names]
             changed_subs = set(names)
@@ -814,34 +833,51 @@ def iou(a, b):
 
 
 def self_test(geo, cuis, fams, dishes, n, seed):
-    """Re-tile n families from their stored seeds and compare with the stored tiles."""
+    """Two checks on n random families or sub-groups (8+ dishes), writing nothing:
+    1. redraw: fit the stored tiles and redraw them; how close is that to what is stored?
+    2. insert: add a made-up dish with the family's median popularity; how much do the stored
+       tiles move, and how close are the areas?"""
     t = Tiler(geo, cuis, fams, dishes, seed=seed, log=lambda *a: None)
     rng = random.Random(seed)
-    keys = [k for k in t.by_group if k in t.g_at and len(t.by_group[k]) >= 3]
-    rng.shuffle(keys)
-    scores, ws = [], []
+    boxes = []  # (container polygon, its dishes): families without sub-groups, and sub-groups
+    for key, ds in t.by_group.items():
+        e = geo['groups'][t.g_at[key]]
+        if not e[4]:
+            boxes.append((cell_poly(e[2]), ds))
+            continue
+        for name, sc in e[4]:
+            sp = cell_poly(sc)
+            boxes.append((sp, [r for r in ds if geo['dishes'][r['dish_id']][2] == name and Tiler._in(sp, geo['dishes'][r['dish_id']][0])]))
+    boxes = [b for b in boxes if len(b[1]) >= 8]
+    rng.shuffle(boxes)
+    keys = boxes[:n]
+    fit_s, ins_s, ins_w, far = [], [], [], []
     t0 = time.time()
-    for key in keys[:n]:
-        entry = geo['groups'][t.g_at[key]]
-        container = cell_poly(entry[2])
-        ds = t.by_group[key]
-        if entry[4]:
-            continue  # families with sub-groups: covered by testing one sub-group level at a time below
-        items = [(r['dish_id'], dish_w(int(r['popularity_1_100'])), geo['dishes'][r['dish_id']][0]) for r in ds]
+    for container, ds in keys:
+        cells = [geo['dishes'][r['dish_id']][0] for r in ds]
+        polys = [cell_poly(c) for c in cells]
+        f = fit_power(polys)
+        if f:
+            fit_s += [iou(a, b) if len(a) > 2 else 0.0 for a, b in zip(power_cells(container, *f), polys)]
+        ws = sorted(dish_w(int(r['popularity_1_100'])) for r in ds)
+        items = [(r['dish_id'], dish_w(int(r['popularity_1_100'])), c) for r, c in zip(ds, cells)]
+        items.append(('\0new', ws[len(ws) // 2], None))
         res = t.run_treemap('test', container, items)
-        for d, _, cell in items:
-            a, b = res[d], cell_poly(cell)
-            s = iou(a, b)
-            scores.append(s)
-            ws.append(area(b))
-    scores_s = sorted(scores)
-    q = lambda f: scores_s[min(len(scores_s) - 1, int(len(scores_s) * f))]
-    wavg = sum(s * w for s, w in zip(scores, ws)) / sum(ws)
-    print(f'self-test: {len(scores)} dish tiles in {min(n, len(keys))} families, {time.time() - t0:.0f}s')
-    print(f'  overlap with the stored tile (1 = identical): area-weighted mean {wavg:.3f}, '
-          f'median {q(.5):.3f}, 10th percentile {q(.1):.3f}, worst {scores_s[0]:.3f}')
+        lx, ly = centroid(res['\0new'])
+        for (d, _, c), p in zip(items, polys):
+            s = iou(res[d], p)
+            ins_s.append(s)
+            ins_w.append(area(p))
+            far.append((math.hypot(c[1] / 10 - lx, c[2] / 10 - ly) / math.sqrt(area(container)), s))
+    q = lambda v, f: sorted(v)[min(len(v) - 1, int(len(v) * f))]
+    print(f'self-test on {len(keys)} families or sub-groups of 8+ dishes, {time.time() - t0:.1f}s (1 = identical to the stored tile)')
+    print(f'  redraw: {len(fit_s)} tiles, mean overlap {sum(fit_s) / len(fit_s):.3f}, '
+          f'1st percentile {q(fit_s, .01):.3f}')
+    near = [s for d, s in far if d < 0.35]
+    away = [s for d, s in far if d >= 0.35]
+    print(f'  insert: other tiles keep {sum(s * w for s, w in zip(ins_s, ins_w)) / sum(ins_w):.3f} overlap (area-weighted); '
+          f'near the new tile {sum(near) / max(1, len(near)):.3f}, farther away {sum(away) / max(1, len(away)):.3f}')
     print(f'  worst area miss in any family: {t.worst * 100:.2f}%')
-    return wavg
 
 
 def main():
@@ -850,12 +886,15 @@ def main():
     ap.add_argument('--write', action='store_true', help='update geometry.json')
     ap.add_argument('--test', type=int, metavar='N', help='re-tile N existing families and compare')
     ap.add_argument('--seed', type=int, default=1, help='random seed for where brand-new tiles start')
+    ap.add_argument('--rebalance', action='store_true',
+                    help='size every re-tiled tile by today\'s popularity (moves more tiles; default keeps drawn sizes)')
     a = ap.parse_args()
     geo, cuis, fams, dishes = load(a.src)
     if a.test:
         self_test(geo, cuis, fams, dishes, a.test, a.seed)
         return
     t = Tiler(geo, cuis, fams, dishes, seed=a.seed)
+    t.rebalance = a.rebalance
     pl = t.plan()
     lines = []
     if pl['new_dishes']:

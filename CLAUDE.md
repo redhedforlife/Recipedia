@@ -8,7 +8,7 @@ Read HANDOFF.md first, in full: what Recipedia is, hosting, services, decisions 
 - Work on a branch and open a pull request. Don't push to `main` directly.
 - This repo is public and `docs/` is served publicly. Never commit secrets, private notes, contact lists or outreach details. Secrets go in a gitignored `.env`.
 - Never copy recipe text, steps or ingredient lists from other sites. Facts in our own words; link out and credit the cook.
-- New dishes can't be added: the tiler that drew the plate's tile shapes was lost. Don't try without asking.
+- New dishes get their tiles from `pipeline/tiler.py` (rebuilt Dec 10; see pipeline/README.md). Adding dishes is still an editorial job: ask Andrew before adding any.
 - Never edit `data.json` by hand. Edit `data/source/` and rebuild with `pipeline/build_data.py`.
 - Ask Andrew before anything external or hard to undo: sending email, posting, deploying the MCP server, changing Supabase tables, policies or settings, creating accounts, deleting data.
 - In Playwright, block Supabase and PostHog with a predicate route (`page.route(u => /supabase|posthog/.test(u.toString()), r => r.abort())`). A glob once failed to block them and test items landed in the real review queue.

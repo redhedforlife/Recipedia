@@ -219,8 +219,8 @@ def load_sources(src, pr):
             pr.err(f'{w}: unknown family_id {fid!r}')
         gi = g_at.get((cid, fid))
         if gi is None and cid in ci and fid in fi:
-            pr.err(f'{w}: no map area for {cid}/{fid} in geometry.json (the tiler is lost, so a dish can '
-                   f'only go into a cuisine/family pair that is already on the map)')
+            pr.err(f'{w}: no map area for {cid}/{fid} in geometry.json. Run python3 pipeline/tiler.py --write '
+                   f'to draw it')
         score = to_int(r['popularity_1_100'], w, pr)
         if not 1 <= score <= 100:
             pr.err(f'{w}: popularity {score} not in 1-100')
@@ -242,7 +242,7 @@ def load_sources(src, pr):
         g = geo['dishes'].get(did)
         cell, comp, si = None, 0, -1
         if g is None:
-            pr.err(f'{w}: no cell in geometry.json')
+            pr.err(f'{w}: no cell in geometry.json. Run python3 pipeline/tiler.py --write to draw one')
         else:
             cell, comp, map_sub = g
             comp = comp if comp else 0
