@@ -43,7 +43,7 @@ a{color:var(--ink)}
     <form id="lf">
       <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
       <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required minlength="8">
-      <div class="row" style="margin-top:14px"><button class="pri" type="submit">Sign in</button><button type="button" id="su">Create account</button></div>
+      <div class="row" style="margin-top:14px"><button class="pri" type="submit">Sign in</button></div>
     </form>
     <p class="msg" id="lm"></p>
   </section>
@@ -140,11 +140,6 @@ document.querySelector('.tabs').addEventListener('click', e => {
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); $('lm').textContent = 'Signing in…';
   try { save(await auth('token?grant_type=password', { email: $('em').value.trim(), password: $('pw').value })); $('lm').textContent = ''; show(); }
-  catch (err) { $('lm').textContent = err.message; }
-});
-$('su').addEventListener('click', async () => {
-  if (!$('lf').reportValidity()) return; $('lm').textContent = 'Creating your account…';
-  try { const j = await auth('signup', { email: $('em').value.trim(), password: $('pw').value }); if (j.access_token) { save(j); show(); } else $('lm').textContent = 'Account created. Tell Claude, so it can confirm it and make you an admin, then sign in.'; }
   catch (err) { $('lm').textContent = err.message; }
 });
 $('out').addEventListener('click', signOut);

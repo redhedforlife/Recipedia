@@ -845,9 +845,11 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 
 <script>
 /* if anything stops the map from starting, say so on the page instead of leaving it blank */
-window.bootFail = m => { const b = document.getElementById('boot'); if (b) { b.innerHTML = 'The map could not load. Check your connection, then <button type="button" class="btn" onclick="location.reload()">Reload</button>'; b.title = String(m); b.classList.add('err'); document.body.classList.add('bootfail'); } };
+window.bootFail = m => { const b = document.getElementById('boot'); if (b && !b.classList.contains('err')) track('Map failed', { why: String(m).slice(0, 120), ms: Math.round(performance.now()) }); /* load health */ if (b) { b.innerHTML = 'The map could not load. Check your connection, then <button type="button" class="btn" onclick="location.reload()">Reload</button>'; b.title = String(m); b.classList.add('err'); document.body.classList.add('bootfail'); } };
 window.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT') bootFail('a script did not load'); else if (e.message) bootFail(e.message); }, true);
 window.addEventListener('unhandledrejection', e => bootFail((e.reason && e.reason.message) || 'data did not load'));
+// load health: someone who leaves before the map shows (only counted once PostHog itself has loaded)
+addEventListener('pagehide', () => { try { const b = document.getElementById('boot'); if (PH_ON && b && !b.classList.contains('err') && window.posthog && posthog.__loaded) posthog.capture('Left while loading', { ms: Math.round(performance.now()) }, { transport: 'sendBeacon' }); } catch (e) {} }, { once: true });
 </script>
 <script src="d3.min.js"></script>
 <script id="data" type="application/json"></script>
@@ -5190,6 +5192,7 @@ if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 
 }
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 document.getElementById('boot').remove();
+{ const e = performance.getEntriesByType('resource').find(r => /\/data\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive }); } // load health
 setTimeout(showCoach, 1200);
 dykArm();
 })().catch(e => bootFail(e.message || String(e)));

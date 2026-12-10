@@ -1,2 +1,8 @@
 heat/rows-*
 heat/out/
+__pycache__/
+*.pyc
+.env
+node_modules/
+mcp/dist/
+tests/out/
