@@ -1,0 +1,60 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Data sources are valid
+        run: python3 pipeline/build_data.py --check --strict
+
+      - name: UAT data.json matches data/source
+        run: |
+          python3 pipeline/build_data.py --out /tmp/data.json
+          cmp /tmp/data.json docs/uat/data.json || { echo "docs/uat/data.json is out of date. Run: python3 pipeline/build_data.py --uat"; exit 1; }
+
+      - name: UAT dish pages match data/source
+        run: |
+          python3 pipeline/build_pages.py
+          git diff --quiet -- docs/uat || { echo "Dish pages are out of date. Run: python3 pipeline/build_pages.py"; git status --short docs/uat | head -20; exit 1; }
+          test -z "$(git status --porcelain -- docs/uat)" || { echo "Dish pages are out of date (new or removed files). Run: python3 pipeline/build_pages.py"; exit 1; }
+
+      - name: MCP server tests
+        run: |
+          python3 mcp/build_index.py
+          node mcp/test/run.mjs
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Smoke test (phone and desktop, light and dark)
+        run: node tests/smoke.mjs
+
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: tests/out/
+          retention-days: 14
