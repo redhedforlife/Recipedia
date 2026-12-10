@@ -1,0 +1,4 @@
+project_id = "recipedia"
+
+[functions.recipedia-mcp]
+verify_jwt = false
