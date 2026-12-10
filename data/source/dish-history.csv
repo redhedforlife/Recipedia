@@ -7,7 +7,7 @@ baozi,Baozi,1000,by the Song dynasty,medium,,"Chinese filled steamed buns, with 
 bocadillo,Bocadillo,1850,19th century,low,,A Spanish bread roll sandwich with a simple filling.
 achar-gosht,Achar gosht,1900,early 1900s,low,,"Meat cooked with pickling spices, a North Indian and Pakistani home dish."
 aloo-gosht,Aloo gosht,1900,early 1900s,low,,Meat and potatoes cooked in a spiced gravy in Punjabi and Pakistani homes.
-balti,Balti,1975,1970s,low,mutton-karahi,"Said to come from Birmingham curry houses, adapting karahi-style cooking to a steel bowl."
+balti,Balti,1975,1970s,low,mutton-karahi,"Pakistani restaurateurs in Birmingham are credited with it, cooked in a karahi-like pot; a Kashmir link is doubted."
 bhuna,Bhuna,1850,by the 1800s,low,,"Bengali cooking method of frying meat down in thick spice paste, later a curry house dish."
 bunny-chow,Bunny chow,1945,1940s,medium,,Indian South Africans in Durban served curry in a hollowed bread loaf.
 butter-chicken,Butter chicken,1950,1950s,medium,tandoori-chicken,Said to be made at Moti Mahal in Delhi by simmering leftover tandoori chicken in tomato butter sauce.
@@ -16,7 +16,7 @@ chicken-chettinad,Chicken chettinad,1900,early 1900s,low,,Cooks of the Chettiar 
 chicken-curry,Chicken curry,1750,18th century,medium,,Indian home cooks simmered chicken in a spiced onion gravy; tomato joined it once the plant reached India.
 chicken-handi,Chicken handi,1980,late 20th century,low,,Creamy chicken curry cooked and served in a clay or metal handi pot.
 chicken-karahi,Chicken karahi,1950,20th century,low,mutton-karahi,Chicken cooked in the same karahi style as the older mutton version.
-chicken-tikka-masala,Chicken tikka masala,1975,1970s,low,chicken-tikka,Said to be invented in Britain by South Asian cooks who added a spiced tomato cream sauce to chicken tikka.
+chicken-tikka-masala,Chicken tikka masala,1975,1970s,low,chicken-tikka,"Said to be a British curry house dish, claimed by Glasgow restaurants: chicken tikka in a spiced tomato cream sauce."
 chingri-malai-curry,Chingri malai curry,1850,19th century,low,,Bengali dish of prawns cooked in coconut milk.
 curry-chicken,Curry chicken,1850,19th century,medium,chicken-curry,Indian indentured workers brought chicken curry to the Caribbean and used local spices.
 curry-goat,Curry goat,1850,19th century,medium,,"Indian indentured workers brought curry to the Caribbean, where goat was used."
@@ -89,7 +89,7 @@ mantu,Mantu,1300,Middle Ages,low,,"Steamed meat dumplings of Central Asia and Af
 marillenknodel,Marillenknödel,1850,19th century,low,kartoffelknodel,"Austrian cooks wrapped a whole apricot in dough, boiled it and rolled it in buttered crumbs."
 maultaschen,Maultaschen,1650,said 1600s,low,,"Said to come from Maulbronn monastery in Swabia, where meat was hidden in pasta pockets."
 modak,Modak,500,ancient,low,,"Sweet steamed rice dumplings with coconut and jaggery, linked in Indian tradition to the god Ganesha."
-momo,Momo,1500,by the 1500s,low,,"Steamed filled dumplings of the Himalayan region, with Tibet and Nepal both said to be the source."
+momo,Momo,1300,13th century or later,low,,"Steamed filled dumplings of Nepal and Tibet; historians disagree which came first, and Newar traders carried them."
 pelmeni,Pelmeni,1500,by the 1500s,medium,,"Small meat dumplings of the Urals and Siberia, boiled and carried across Russia."
 pierogi,Pierogi,1250,13th century,low,,"Filled dough half-moons eaten in Poland for centuries, with the exact origin unclear."
 pierogi-ruskie,Pierogi ruskie,1850,by the 1800s,low,pierogi,"Pierogi filled with potato and farmer's cheese, named for the Rus lands of eastern Poland."
@@ -264,7 +264,7 @@ pasta-primavera,Pasta primavera,1975,1970s,medium,,"A New York restaurant dish o
 pastina,Pastina,1800,by the 1800s,low,,"Tiny pasta cooked in broth, a simple Italian home dish for children and the sick."
 pastitsio,Pastitsio,1920,early 1900s,medium,pasta-al-forno,"Greek cooks adapted Italian baked pasta, and chef Nikolaos Tselementes helped fix the recipe."
 penne-all-arrabbiata,Penne all'arrabbiata,1950,mid 1900s,low,,"A Roman pasta with a sharp chili and garlic tomato sauce, of unclear age."
-penne-alla-vodka,Penne alla vodka,1978,late 1970s,low,,A pasta in tomato cream with vodka that appeared in the 1970s. Where it began is disputed.
+penne-alla-vodka,Penne alla vodka,1974,1970s,low,,First printed in Italy in 1974; New York and Bologna cooks also claim it. Tomato cream sauce with vodka.
 ravioli,Ravioli,1350,14th century,medium,,Filled pasta parcels appear in Italian writing of the 1300s.
 spaghetti-aglio-e-olio,Spaghetti aglio e olio,1800,by the 1800s,low,,"A plain southern Italian pasta of garlic, oil and chili, of unclear age."
 spaghetti-al-limone,Spaghetti al limone,1950,mid 1900s,low,,"A pasta from the Amalfi coast with lemon, butter and cheese."
@@ -283,7 +283,7 @@ tortellini,Tortellini,1550,by the 1500s,medium,,"Small filled rings of pasta fro
 tortellini-in-brodo,Tortellini in brodo,1600,by the 1600s,medium,tortellini,Emilian cooks served tortellini in meat broth as a festive dish.
 tortelloni,Tortelloni,1800,by the 1800s,low,,"A larger kind of filled pasta from Emilia, usually with ricotta and spinach."
 trofie-al-pesto,Trofie al pesto,1900,early 1900s,low,pesto-alla-genovese,Twisted Ligurian pasta was paired with the local basil sauce.
-khachapuri,Khachapuri,1600,by the 1600s,low,,Georgian cooks filled bread with cheese; its early history is poorly recorded.
+khachapuri,Khachapuri,1150,"12th century, probably",low,,"Georgian cheese bread; one cookbook author dates it to the 1100s, and its first form is unclear."
 adjaruli-khachapuri,Adjaruli khachapuri,1950,20th century,low,khachapuri,"Georgian cooks shaped khachapuri like a boat from Adjara, adding egg and butter."
 banh-trang-nuong,Bánh tráng nướng,1995,1990s,low,,"Vietnamese street vendors grilled rice paper with egg and toppings, often called Vietnamese pizza."
 barbecue-chicken-pizza,Barbecue chicken pizza,1985,1980s,low,california-style-pizza,California restaurants topped pizza with barbecue sauce and chicken; the first maker is debated.
@@ -360,7 +360,7 @@ durum,Dürüm,1960,1960s,low,doner-kebab,Turkish cooks wrapped doner meat in thi
 egg-salad-sandwich,Egg salad sandwich,1900,early 1900s,low,,Chopped boiled eggs with mayonnaise spread on bread.
 fischbrotchen,Fischbrötchen,1900,early 1900s,low,,A North German bread roll with pickled or fried fish.
 francesinha,Francesinha,1953,1953,medium,croque-monsieur,A Porto cook who knew the croque monsieur is said to have built a meat and cheese sandwich with sauce.
-french-dip,French dip,1915,1910s,low,roast-beef-sandwich,Two Los Angeles restaurants claim it: roast beef on a roll dipped in meat juices.
+french-dip,French dip,1915,1910s,low,roast-beef-sandwich,"Two Los Angeles restaurants claim it, in 1908 and 1918: roast beef on a roll dipped in meat juices."
 fried-chicken-sandwich,Fried chicken sandwich,1960,1960s,medium,fried-chicken,Fast food cooks put fried chicken on a bun with pickles.
 fried-fish-sandwich,Fried fish sandwich,1950,1950s,low,,"Fried fish on a bun, common in the US for Friday meals."
 fruit-sando,Fruit sando,1990,1990s,low,,Japanese cafes put fruit and whipped cream between slices of soft bread.
@@ -378,7 +378,7 @@ jibarito,Jibarito,1996,1996,high,,A Chicago Puerto Rican restaurant used fried p
 jucy-lucy,Jucy Lucy,1955,1950s,medium,cheeseburger,Minneapolis bars sealed cheese inside the beef patty; two bars claim it.
 kathi-roll,Kathi roll,1930,1930s,medium,,A Kolkata restaurant is said to have wrapped skewered kebab in paratha.
 katsu-sando,Katsu sando,1948,1940s,medium,tonkatsu,Tokyo cooks put a pork cutlet and sauce between slices of soft bread.
-kaya-toast,Kaya toast,1930,1930s,low,,Hainanese coffee shop cooks in Singapore spread kaya on toast with butter.
+kaya-toast,Kaya toast,1910,early 1900s,low,,Hainanese cooks in Singapore put kaya coconut jam on toast in place of Western jam.
 khao-jee-pate,Khao jee pâté,1930,1930s,low,jambon-beurre,French colonial baguette sandwiches were adapted in Laos with pate and vegetables.
 korean-street-toast,Korean street toast,1980,1980s,low,,Korean street stalls grill egg and cabbage with sugar between toast.
 lobster-roll,Lobster roll,1925,1920s,medium,,"New England cooks served lobster meat in a split roll, said to begin at a Connecticut restaurant."
