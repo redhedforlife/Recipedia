@@ -7,7 +7,7 @@ baozi,Baozi,1000,by the Song dynasty,medium,,"Chinese filled steamed buns, with 
 bocadillo,Bocadillo,1850,19th century,low,,A Spanish bread roll sandwich with a simple filling.
 achar-gosht,Achar gosht,1900,early 1900s,low,,"Meat cooked with pickling spices, a North Indian and Pakistani home dish."
 aloo-gosht,Aloo gosht,1900,early 1900s,low,,Meat and potatoes cooked in a spiced gravy in Punjabi and Pakistani homes.
-balti,Balti,1975,1970s,low,mutton-karahi,"Said to come from Birmingham curry houses, adapting karahi-style cooking to a steel bowl."
+balti,Balti,1975,1970s,low,mutton-karahi,"Pakistani restaurateurs in Birmingham are credited with it, cooked in a karahi-like pot; a Kashmir link is doubted."
 bhuna,Bhuna,1850,by the 1800s,low,,"Bengali cooking method of frying meat down in thick spice paste, later a curry house dish."
 bunny-chow,Bunny chow,1945,1940s,medium,,Indian South Africans in Durban served curry in a hollowed bread loaf.
 butter-chicken,Butter chicken,1950,1950s,medium,tandoori-chicken,Said to be made at Moti Mahal in Delhi by simmering leftover tandoori chicken in tomato butter sauce.
@@ -16,7 +16,7 @@ chicken-chettinad,Chicken chettinad,1900,early 1900s,low,,Cooks of the Chettiar 
 chicken-curry,Chicken curry,1750,18th century,medium,,Indian home cooks simmered chicken in a spiced onion gravy; tomato joined it once the plant reached India.
 chicken-handi,Chicken handi,1980,late 20th century,low,,Creamy chicken curry cooked and served in a clay or metal handi pot.
 chicken-karahi,Chicken karahi,1950,20th century,low,mutton-karahi,Chicken cooked in the same karahi style as the older mutton version.
-chicken-tikka-masala,Chicken tikka masala,1975,1970s,low,chicken-tikka,Said to be invented in Britain by South Asian cooks who added a spiced tomato cream sauce to chicken tikka.
+chicken-tikka-masala,Chicken tikka masala,1975,1970s,low,chicken-tikka,"Said to be a British curry house dish, claimed by Glasgow restaurants: chicken tikka in a spiced tomato cream sauce."
 chingri-malai-curry,Chingri malai curry,1850,19th century,low,,Bengali dish of prawns cooked in coconut milk.
 curry-chicken,Curry chicken,1850,19th century,medium,chicken-curry,Indian indentured workers brought chicken curry to the Caribbean and used local spices.
 curry-goat,Curry goat,1850,19th century,medium,,"Indian indentured workers brought curry to the Caribbean, where goat was used."
@@ -41,7 +41,7 @@ katsu-curry,Katsu curry,1945,1940s,medium,japanese-curry; tonkatsu,Japanese cook
 korma,Korma,1600,Mughal era,medium,,"Mughal court cooks braised meat in yogurt, cream and ground nuts."
 laal-maas,Laal maas,1700,18th century,low,,"Rajasthani meat curry, said to have started as a hunters' dish with red chilies."
 machher-jhol,Machher jhol,1500,by the 1500s,low,,"Everyday Bengali fish stew, thin and light, with potatoes."
-madras-curry,Madras curry,1970,1970s,low,chicken-curry,"British curry house version of a South Indian style curry, made hot with red chili."
+madras-curry,Madras curry,1895,by the 1890s,medium,chicken-curry,Anglo-Indian cooks named a curry for Madras; British curry houses later made it hot.
 malai-kofta,Malai kofta,1950,20th century,low,,North Indian restaurant dish of paneer and potato dumplings in a cream gravy.
 massaman-curry,Massaman curry,1800,by the 1800s,medium,,"Thai Muslim cooks made a mild curry with dry spices, potatoes and peanuts."
 matar-paneer,Matar paneer,1900,early 1900s,low,,Punjabi home dish of paneer and peas in a spiced tomato gravy.
@@ -49,7 +49,7 @@ mutton-karahi,Mutton karahi,1900,early 1900s,low,,"Meat cooked quickly in a wide
 navratan-korma,Navratan korma,1950,20th century,low,korma,Mixed vegetable korma; said to be named for the nine courtiers of Akbar.
 opor-ayam,Opor ayam,1800,by the 1800s,low,gulai,Javanese cooks made a mild white coconut version of gulai with chicken.
 palak-paneer,Palak paneer,1950,20th century,low,,Punjabi dish of paneer cubes in a spiced spinach puree.
-panang-curry,Panang curry,1950,20th century,low,red-curry,"Thicker, drier red curry with ground peanuts, named for Penang."
+panang-curry,Panang curry,1889,by 1889,medium,red-curry,"Made from red curry paste, milder and richer with coconut milk; the name may relate to Penang."
 paneer-butter-masala,Paneer butter masala,1980,late 20th century,low,butter-chicken,Vegetarian take on butter chicken that swaps the chicken for paneer.
 paneer-tikka-masala,Paneer tikka masala,1995,1990s,low,chicken-tikka-masala,Vegetarian version of chicken tikka masala made with grilled paneer.
 pasanda,Pasanda,1650,Mughal era,low,korma,"Mughlai dish of thin lamb slices in a mild yogurt and almond sauce, a korma-style gravy."
@@ -89,16 +89,16 @@ mantu,Mantu,1300,Middle Ages,low,,"Steamed meat dumplings of Central Asia and Af
 marillenknodel,Marillenknödel,1850,19th century,low,kartoffelknodel,"Austrian cooks wrapped a whole apricot in dough, boiled it and rolled it in buttered crumbs."
 maultaschen,Maultaschen,1650,said 1600s,low,,"Said to come from Maulbronn monastery in Swabia, where meat was hidden in pasta pockets."
 modak,Modak,500,ancient,low,,"Sweet steamed rice dumplings with coconut and jaggery, linked in Indian tradition to the god Ganesha."
-momo,Momo,1500,by the 1500s,low,,"Steamed filled dumplings of the Himalayan region, with Tibet and Nepal both said to be the source."
+momo,Momo,1300,13th century or later,low,,"Steamed filled dumplings of Nepal and Tibet; historians disagree which came first, and Newar traders carried them."
 pelmeni,Pelmeni,1500,by the 1500s,medium,,"Small meat dumplings of the Urals and Siberia, boiled and carried across Russia."
-pierogi,Pierogi,1250,13th century,low,,"Filled dough half-moons eaten in Poland for centuries, with the exact origin unclear."
+pierogi,Pierogi,1650,by the 1600s,low,,"Poland's first cookbook, in 1682, has pierogi; the tale of a 13th century saint bringing them is a legend."
 pierogi-ruskie,Pierogi ruskie,1850,by the 1800s,low,pierogi,"Pierogi filled with potato and farmer's cheese, named for the Rus lands of eastern Poland."
 potstickers,Potstickers,1750,Qing dynasty,low,jiaozi,"Jiaozi fried then steamed in the pan until the bottoms turned crisp, known in Chinese as guotie."
 semmelknodel,Semmelknödel,1400,by the 1400s,medium,,"Southern German cooks used stale bread, milk and egg to make dumplings."
 siu-mai,Siu mai,1850,19th century,low,,Open-topped steamed dumpling of pork and shrimp that took its Cantonese form in dim sum teahouses.
 tangyuan,Tangyuan,1100,Song dynasty,medium,,"Glutinous rice balls in sweet soup, eaten at the Lantern Festival since the Song."
 varenyky,Varenyky,1650,by the 1600s,low,,"Boiled filled dumplings of Ukraine, made with potato, cheese or fruit."
-wonton-soup,Wonton soup,1000,Song dynasty,low,jiaozi,"Small filled wrappers served in broth, a lighter relative of jiaozi in southern China."
+wonton-soup,Wonton soup,0,Han dynasty,low,,Filled wrappers called hundun appear in Han writing; the Cantonese wonton soup took shape later.
 xiaolongbao,Xiaolongbao,1875,1870s,medium,baozi,"Said to come from Nanxiang near Shanghai, as a steamed bun with thin skin and a soup filling."
 chicken-parmesan,Chicken parmesan,1930,1930s,low,,Italian-American cooks topped fried chicken cutlets with tomato sauce and cheese.
 fried-chicken,Fried chicken,1750,18th century,medium,,"Southern US cooks fried chicken, mixing Scottish frying and West African seasoning."
@@ -135,7 +135,7 @@ curry-laksa,Curry laksa,1900,by the 1900s,low,laksa,"A coconut curry version of 
 curry-udon,Curry udon,1910,1910s,low,japanese-curry; udon,Noodle shops poured Japanese curry into udon broth.
 dan-dan-noodles,Dan dan noodles,1841,1841,medium,,"Said to have started with a street vendor in Zigong, Sichuan, carrying noodles on a shoulder pole."
 danzai-noodles,Danzai noodles,1895,1895,medium,,"Said to have started in Tainan as a fisherman's off-season food, in small bowls."
-drunken-noodles,Drunken noodles,1970,1970s,low,pad-see-ew,Thai cooks added chili and holy basil to stir-fried wide noodles.
+drunken-noodles,Drunken noodles,1970,1970s,low,,"A Thai stir-fry of wide rice noodles with chili and holy basil, grown from a stir-fry served without noodles."
 fideua,Fideuà,1920,early 1900s,low,,"Said to have been created near Gandia, Spain, as a paella made with noodles instead of rice."
 fish-ball-noodles,Fish ball noodles,1900,by the 1900s,low,,"Teochew cooks served noodles with handmade fish balls, either in broth or dry."
 hakata-ramen,Hakata ramen,1945,1940s,medium,tonkotsu-ramen,Fukuoka stalls served tonkotsu ramen with thin noodles that cook fast.
@@ -165,7 +165,7 @@ kuy-teav,Kuy teav,1900,early 1900s,low,,"Chinese migrants brought rice noodle so
 laghman,Laghman,1600,by the 1600s,low,lamian,Uyghur cooks in Xinjiang made hand-pulled noodles topped with lamb and vegetables.
 lagman,Lagman,1600,by the 1600s,low,lamian,Hand-pulled noodles travelled west along trade routes and became a Central Asian stew of noodles and meat.
 laksa,Laksa,1850,by the 1800s,low,,"Peranakan cooks in Malaya and Singapore made spicy noodle soups, hard to date closely."
-lamian,Lamian,1400,by the Ming dynasty,low,,"Hand-pulled wheat noodles are a long-running northern Chinese craft, hard to date exactly."
+lamian,Lamian,1500,by 1504,medium,,"Hand-pulled wheat noodles; the earliest known description is from 1504, though the craft is likely older."
 lanzhou-beef-noodles,Lanzhou beef noodles,1915,1915,medium,lamian,"Said to have been refined in Lanzhou in the early 1900s, using hand-pulled noodles in clear beef broth."
 liangpi,Liangpi,1700,by the 1700s,low,,"Shaanxi cooks steamed wheat starch dough into chewy cold noodles, said to be much older."
 lo-mein,Lo mein,1900,early 1900s,low,,"A Cantonese style of boiling noodles then tossing them in sauce, popular in Chinese American kitchens."
@@ -184,7 +184,7 @@ niku-udon,Niku udon,1900,early 1900s,low,udon,"Cooks put sweet simmered beef on 
 nom-banh-chok,Nom banh chok,1800,by the 1800s,low,,Khmer cooks pressed fresh rice noodles and topped them with green fish curry.
 ohn-no-khauk-swe,Ohn no khauk swè,1900,by the 1900s,low,,A Burmese coconut milk chicken noodle soup.
 oyster-vermicelli,Oyster vermicelli,1900,by the 1900s,low,,A Taiwanese street snack of thick vermicelli and oysters in thick broth.
-pad-see-ew,Pad see ew,1950,mid-1900s,low,beef-chow-fun,Chinese Thai cooks stir-fried wide rice noodles with dark soy sauce.
+pad-see-ew,Pad see ew,1950,mid-1900s,low,,Chinese migrants in Thailand stir-fried wide rice noodles with dark soy sauce.
 pad-thai,Pad thai,1945,1940s,medium,,Promoted in Thailand in the 1930s and 1940s as a national noodle dish.
 pad-woon-sen,Pad woon sen,1950,mid-1900s,low,,Thai cooks stir-fried glass noodles with egg and vegetables.
 pancit,Pancit,1600,1600s,low,,"Chinese traders brought noodles to the Philippines, where cooks made many local pancit."
@@ -264,7 +264,7 @@ pasta-primavera,Pasta primavera,1975,1970s,medium,,"A New York restaurant dish o
 pastina,Pastina,1800,by the 1800s,low,,"Tiny pasta cooked in broth, a simple Italian home dish for children and the sick."
 pastitsio,Pastitsio,1920,early 1900s,medium,pasta-al-forno,"Greek cooks adapted Italian baked pasta, and chef Nikolaos Tselementes helped fix the recipe."
 penne-all-arrabbiata,Penne all'arrabbiata,1950,mid 1900s,low,,"A Roman pasta with a sharp chili and garlic tomato sauce, of unclear age."
-penne-alla-vodka,Penne alla vodka,1978,late 1970s,low,,A pasta in tomato cream with vodka that appeared in the 1970s. Where it began is disputed.
+penne-alla-vodka,Penne alla vodka,1974,1970s,low,,First printed in Italy in 1974; New York and Bologna cooks also claim it. Tomato cream sauce with vodka.
 ravioli,Ravioli,1350,14th century,medium,,Filled pasta parcels appear in Italian writing of the 1300s.
 spaghetti-aglio-e-olio,Spaghetti aglio e olio,1800,by the 1800s,low,,"A plain southern Italian pasta of garlic, oil and chili, of unclear age."
 spaghetti-al-limone,Spaghetti al limone,1950,mid 1900s,low,,"A pasta from the Amalfi coast with lemon, butter and cheese."
@@ -283,7 +283,7 @@ tortellini,Tortellini,1550,by the 1500s,medium,,"Small filled rings of pasta fro
 tortellini-in-brodo,Tortellini in brodo,1600,by the 1600s,medium,tortellini,Emilian cooks served tortellini in meat broth as a festive dish.
 tortelloni,Tortelloni,1800,by the 1800s,low,,"A larger kind of filled pasta from Emilia, usually with ricotta and spinach."
 trofie-al-pesto,Trofie al pesto,1900,early 1900s,low,pesto-alla-genovese,Twisted Ligurian pasta was paired with the local basil sauce.
-khachapuri,Khachapuri,1600,by the 1600s,low,,Georgian cooks filled bread with cheese; its early history is poorly recorded.
+khachapuri,Khachapuri,1150,"12th century, probably",low,,"Georgian cheese bread; one cookbook author dates it to the 1100s, and its first form is unclear."
 adjaruli-khachapuri,Adjaruli khachapuri,1950,20th century,low,khachapuri,"Georgian cooks shaped khachapuri like a boat from Adjara, adding egg and butter."
 banh-trang-nuong,Bánh tráng nướng,1995,1990s,low,,"Vietnamese street vendors grilled rice paper with egg and toppings, often called Vietnamese pizza."
 barbecue-chicken-pizza,Barbecue chicken pizza,1985,1980s,low,california-style-pizza,California restaurants topped pizza with barbecue sauce and chicken; the first maker is debated.
@@ -294,7 +294,7 @@ chicago-deep-dish-pizza,Chicago deep-dish pizza,1943,1940s,medium,neapolitan-piz
 detroit-style-pizza,Detroit-style pizza,1946,1940s,medium,neapolitan-pizza,"Detroit bar bakers used square industrial pans, giving thick dough and crisp cheese edges."
 flammkuchen,Flammkuchen,1850,1800s,low,,Farm households in the Alsace and Palatinate region made thin dough with cream and bacon.
 hawaiian-pizza,Hawaiian pizza,1962,1962,medium,neapolitan-pizza,"Sam Panopoulos, a Greek-born cook in Ontario, is said to have first put pineapple and ham on pizza."
-lahmacun,Lahmacun,1800,Ottoman era,low,,Cooks in the Levant and Anatolia spread spiced minced meat on thin flatbread.
+lahmacun,Lahmacun,1250,13th century,medium,,Spiced minced meat on thin dough is in a 13th century Aleppo cookbook; Levant and Anatolia both make it.
 manakish,Manakish,1000,medieval,low,,"Levantine bakers topped flatbread with za'atar and oil, a long-standing breakfast food."
 neapolitan-pizza,Neapolitan pizza,1750,18th century,medium,focaccia,"Naples bakers topped flatbread with tomato and cheese, selling it as cheap street food."
 new-haven-style-pizza,New Haven-style pizza,1925,1920s,medium,neapolitan-pizza,"Italian immigrants in New Haven baked thin coal-fired pizza, with Pepe's opening in 1925."
@@ -303,7 +303,7 @@ pan-pizza,Pan pizza,1950,1950s,low,neapolitan-pizza,"American pizzerias baked th
 panzerotti,Panzerotti,1900,early 1900s,low,calzone,Southern Italian cooks made small fried turnovers from pizza dough; the exact start is unclear.
 pepperoni-pizza,Pepperoni pizza,1925,1920s,medium,new-york-style-pizza,"American pizzerias topped pizza with pepperoni, an Italian-American spiced salami."
 pide,Pide,1600,Ottoman era,low,,Turkish bakers shaped flatbread into boats around cheese or meat and baked it in wood ovens.
-pissaladiere,Pissaladière,1800,by the 1800s,low,focaccia,"Cooks in Nice and Liguria topped focaccia-style dough with onions, olives and anchovies."
+pissaladiere,Pissaladière,1800,by the 1800s,low,,"Cooks in Nice and Liguria topped bread dough with onions, olives and anchovies."
 pizza-al-taglio,Pizza al taglio,1950,mid 1900s,low,pizza-bianca,"Roman bakeries sold tray-baked pizza cut by weight, growing from pizza bianca."
 pizza-bianca,Pizza bianca,1800,by the 1800s,low,focaccia,"Roman bakers made a flat oil-and-salt bread in the focaccia style, sold by weight."
 pizza-capricciosa,Pizza capricciosa,1950,20th century,low,neapolitan-pizza,"An Italian pizzeria pizza with ham, mushrooms, artichokes and olives; its start is not well recorded."
@@ -315,7 +315,7 @@ pizza-prosciutto-e-funghi,Pizza prosciutto e funghi,1950,20th century,low,neapol
 pizza-quattro-formaggi,Pizza quattro formaggi,1950,20th century,low,neapolitan-pizza,Italian pizzerias made a white pizza with four cheeses; its start is not well recorded.
 pizza-quattro-stagioni,Pizza quattro stagioni,1950,20th century,low,neapolitan-pizza,"Pizza makers split the pizza into four toppings, one per season; its start is not well recorded."
 sfiha,Sfiha,1000,medieval,low,,Levantine cooks baked small open pies of spiced meat on flatbread rounds.
-sfincione,Sfincione,1700,by the 1700s,low,focaccia,"Sicilian bakers made a thick, soft focaccia-style bread with onions, tomato and breadcrumbs."
+sfincione,Sfincione,1700,by the 1700s,low,,"Sicilian bakers made a thick, soft bread with onions, tomato and breadcrumbs."
 stromboli,Stromboli,1950,1950s,medium,calzone,Italian-American pizzerias in Pennsylvania rolled pizza dough around meat and cheese.
 stuffed-crust-pizza,Stuffed crust pizza,1995,1990s,medium,pan-pizza,"US chains put cheese inside the crust edge, with a big national launch in the mid 1990s."
 tarte-flambee,Tarte flambée,1850,1800s,low,,Farmers in Alsace baked bread dough thin with cream and onions to test the oven.
@@ -346,7 +346,7 @@ chip-butty,Chip butty,1900,early 1900s,low,,"Hot chips in buttered bread, a Brit
 chivito,Chivito,1946,1940s,medium,,Said to have been first made at a Punta del Este restaurant with a steak sandwich.
 chopped-cheese,Chopped cheese,1975,1970s,low,,New York bodegas chop ground beef on the griddle with cheese on a roll.
 choripan,Choripán,1850,19th century,low,,"Grilled chorizo in bread, a street and barbecue food of the Rio de la Plata."
-club-sandwich,Club sandwich,1895,1890s,low,,"A triple-decker of toast, poultry, bacon and salad, with unclear origins in US clubs or hotels."
+club-sandwich,Club sandwich,1889,by 1889,low,,Printed in 1889 as a Union Club sandwich in New York; Saratoga Springs also claims it.
 completo,Completo,1950,1950s,low,hot-dog,"Chilean hot dogs came with avocado, tomato and mayonnaise."
 coney-island-hot-dog,Coney Island hot dog,1915,1910s,medium,hot-dog,"Immigrant diners in Michigan topped hot dogs with meat sauce, onions and mustard."
 croque-madame,Croque madame,1960,1960s,medium,croque-monsieur,Cooks topped the croque monsieur with a fried egg.
@@ -360,7 +360,7 @@ durum,Dürüm,1960,1960s,low,doner-kebab,Turkish cooks wrapped doner meat in thi
 egg-salad-sandwich,Egg salad sandwich,1900,early 1900s,low,,Chopped boiled eggs with mayonnaise spread on bread.
 fischbrotchen,Fischbrötchen,1900,early 1900s,low,,A North German bread roll with pickled or fried fish.
 francesinha,Francesinha,1953,1953,medium,croque-monsieur,A Porto cook who knew the croque monsieur is said to have built a meat and cheese sandwich with sauce.
-french-dip,French dip,1915,1910s,low,roast-beef-sandwich,Two Los Angeles restaurants claim it: roast beef on a roll dipped in meat juices.
+french-dip,French dip,1915,1910s,low,roast-beef-sandwich,"Two Los Angeles restaurants claim it, in 1908 and 1918: roast beef on a roll dipped in meat juices."
 fried-chicken-sandwich,Fried chicken sandwich,1960,1960s,medium,fried-chicken,Fast food cooks put fried chicken on a bun with pickles.
 fried-fish-sandwich,Fried fish sandwich,1950,1950s,low,,"Fried fish on a bun, common in the US for Friday meals."
 fruit-sando,Fruit sando,1990,1990s,low,,Japanese cafes put fruit and whipped cream between slices of soft bread.
@@ -378,7 +378,7 @@ jibarito,Jibarito,1996,1996,high,,A Chicago Puerto Rican restaurant used fried p
 jucy-lucy,Jucy Lucy,1955,1950s,medium,cheeseburger,Minneapolis bars sealed cheese inside the beef patty; two bars claim it.
 kathi-roll,Kathi roll,1930,1930s,medium,,A Kolkata restaurant is said to have wrapped skewered kebab in paratha.
 katsu-sando,Katsu sando,1948,1940s,medium,tonkatsu,Tokyo cooks put a pork cutlet and sauce between slices of soft bread.
-kaya-toast,Kaya toast,1930,1930s,low,,Hainanese coffee shop cooks in Singapore spread kaya on toast with butter.
+kaya-toast,Kaya toast,1910,early 1900s,low,,Hainanese cooks in Singapore put kaya coconut jam on toast in place of Western jam.
 khao-jee-pate,Khao jee pâté,1930,1930s,low,jambon-beurre,French colonial baguette sandwiches were adapted in Laos with pate and vegetables.
 korean-street-toast,Korean street toast,1980,1980s,low,,Korean street stalls grill egg and cabbage with sugar between toast.
 lobster-roll,Lobster roll,1925,1920s,medium,,"New England cooks served lobster meat in a split roll, said to begin at a Connecticut restaurant."
@@ -415,7 +415,7 @@ shawarma,Shawarma,1850,19th century,medium,,Levantine cooks used the Ottoman ver
 slider,Slider,1921,1921,high,burger,White Castle began selling small steamed burgers in Wichita in 1921.
 sloppy-joe,Sloppy joe,1930,1930s,medium,,"Loose ground beef in sauce on a bun, from the American Midwest."
 small-sausage-in-large-sausage,Small sausage in large sausage,1985,1980s,medium,,Taiwanese night markets serve a grilled sausage inside a sticky rice sausage.
-smash-burger,Smash burger,1970,1970s,low,burger,Cooks pressed a ball of beef hard on a hot griddle for a crisp edge.
+smash-burger,Smash burger,1960,by the 1960s,low,burger,Cooks press a ball of beef flat on a hot griddle; claims of the first one range from the 1930s to the 1960s.
 smorgastarta,Smörgåstårta,1960,1960s,low,,A Swedish cake-like layered sandwich served at parties.
 smorrebrod,Smørrebrød,1850,19th century,medium,,Danish open sandwiches on rye bread grew from workers' lunches.
 sonoran-hot-dog,Sonoran hot dog,1980,late 1900s,low,hot-dog,"Street vendors in Sonora, Mexico, wrapped hot dogs in bacon with beans and salsa, and the style spread to Tucson."
@@ -440,3 +440,522 @@ zapiekanka,Zapiekanka,1970,1970s,medium,,"Polish street food of a halved baguett
 pesto-alla-genovese,Pesto alla genovese,1850,19th century,medium,,"A Genoa sauce of basil, nuts and cheese pounded in a mortar, first printed in the 1800s."
 tteokbokki,Tteokbokki,1955,1950s,medium,,The spicy gochujang version of rice cakes appeared in Seoul in the 1950s.
 carne-de-vinha-d-alhos,Carne de vinha d'alhos,1500,by the 1500s,medium,,Portuguese dish of meat marinated in wine and garlic.
+plov,Plov,1000,medieval,low,,Cooks in Persia and Central Asia made rice with meat and carrots in one pot; the first form is hard to date.
+pilav,Pilav,1400,Ottoman era,low,plov,"Turkish cooks made pilav with butter and stock, often served beside meat."
+kabuli-palaw,Kabuli palaw,1800,by the 1800s,low,plov,"Afghan cooks topped palaw with carrots, raisins and lamb, a version named for Kabul."
+pulao,Pulao,1500,Mughal era,medium,plov,Persian style rice cooked in stock reached India with Mughal court cooks and took on Indian spices.
+yakhni-pulao,Yakhni pulao,1600,Mughal era,low,pulao,"Rice cooked in meat stock (yakhni) with whole spices, a Mughal style pulao."
+jeera-rice,Jeera rice,1900,20th century,low,pulao,"Basmati rice tempered with cumin seeds, a plain North Indian side."
+biryani,Biryani,1600,Mughal era,medium,pulao,"Said to blend Persian pulao with Indian spices at Mughal courts, with rice and meat layered and steamed."
+hyderabadi-biryani,Hyderabadi biryani,1750,18th century,medium,biryani,Cooks of the Nizams of Hyderabad layered marinated meat and rice and sealed the pot.
+lucknowi-biryani,Lucknowi biryani,1780,18th century,medium,biryani,Cooks at the court of Awadh in Lucknow made a milder biryani cooked by slow steaming.
+kolkata-biryani,Kolkata biryani,1860,1800s,low,lucknowi-biryani,"Said to come from cooks of the exiled Awadh nawab in Calcutta, who added potato to the pot."
+kacchi-biryani,Kacchi biryani,1900,20th century,low,biryani,"Raw marinated meat and rice cooked together in one sealed pot, made in Bangladesh."
+sindhi-biryani,Sindhi biryani,1900,20th century,low,biryani,A spicy Sindhi biryani with potatoes and dried plums; its start is not well recorded.
+danbauk,Danbauk,1900,early 1900s,low,biryani,Indian migrants in Burma shaped a biryani cooked with chicken and served with pickles.
+khao-mok-gai,Khao mok gai,1900,early 1900s,low,biryani,Thai Muslim cooks made a yellow chicken rice in the manner of biryani.
+khichdi,Khichdi,1000,medieval,medium,,"Rice and lentils cooked together in India for many centuries, eaten as plain comfort food."
+kedgeree,Kedgeree,1790,late 1700s,medium,khichdi,"British cooks in India turned khichdi into a rice dish with fish and eggs, later a breakfast in Britain."
+koshari,Koshari,1880,late 1800s,low,khichdi,"Said to grow from khichdi that reached Egypt, then mixed with pasta, lentils and tomato sauce."
+pongal,Pongal,500,ancient,low,,South Indian rice and lentil dish made at the harvest festival; no first date is known.
+curd-rice,Curd rice,1000,medieval,low,,"South Indian rice mixed with yogurt, a cooling meal; no first date is known."
+lemon-rice,Lemon rice,1900,20th century,low,,"South Indian rice tempered with mustard seeds, curry leaves and lemon juice."
+poha,Poha,1900,20th century,low,,"Flattened rice cooked with onions, turmeric and peanuts, a breakfast of Maharashtra and central India."
+maqluba,Maqluba,1250,13th century,medium,,A medieval Arab dish of rice and meat cooked in a pot and turned upside down to serve.
+kabsa,Kabsa,1800,by the 1800s,low,,Rice with spices and meat from the Arabian Peninsula; the exact start is not recorded.
+mandi,Mandi,1700,by the 1700s,low,,"Meat and rice from Hadramawt in Yemen, cooked with spices over a pit or in a sealed pot."
+machboos,Machboos,1800,by the 1800s,low,,Gulf rice cooked with spiced meat or fish and dried lime; its start is not well recorded.
+mansaf,Mansaf,1800,by the 1800s,low,,A Bedouin feast dish of lamb cooked in dried yogurt sauce and served over rice.
+quzi,Quzi,1900,early 1900s,low,,"Roast lamb on spiced rice with nuts, a festive dish of Iraq and the Levant."
+fattah,Fattah,1000,medieval,low,,"Toasted bread, rice and meat with garlic and vinegar, a long-standing Egyptian feast dish."
+chelow,Chelow,1600,Safavid era,medium,,"Persian rice boiled then steamed to be fluffy with a crust, a method set down at the Safavid court."
+tahdig,Tahdig,1600,Safavid era,low,chelow,"The golden crust of rice scraped from the pot, a part of Persian steamed rice."
+sabzi-polo,Sabzi polo,1600,Safavid era,low,,"Persian rice mixed with green herbs, often served for the Persian New Year."
+baghali-polo,Baghali polo,1600,Safavid era,low,,"Persian rice with dill and fava beans, served with lamb."
+lubia-polo,Lubia polo,1700,by the 1700s,low,,"Persian rice cooked with green beans, meat and tomato."
+zereshk-polo,Zereshk polo,1700,by the 1700s,low,,"Persian rice with barberries and saffron, often served with chicken."
+jeweled-rice,Jeweled rice,1700,by the 1700s,low,,"A Persian rice dish with nuts, dried fruit and orange peel, served for celebrations."
+tahchin,Tahchin,1700,by the 1700s,low,,"A Persian baked rice cake of yogurt, saffron and chicken, with a crisp crust."
+paella-valenciana,Paella valenciana,1840,mid 1800s,medium,,"Farm workers near Valencia cooked rice with chicken, rabbit and beans in a wide pan over a wood fire."
+paella,Paella,1850,1850s,medium,paella-valenciana,"Cooks outside Valencia made the pan with other meats and seafood, and the name spread."
+seafood-paella,Seafood paella,1920,early 1900s,low,paella,Coastal cooks made paella with shellfish and fish instead of meat.
+arroz-negro,Arroz negro,1900,early 1900s,low,paella,"Rice cooked in the paella style with squid ink and seafood, from the Spanish Mediterranean coast."
+arroz-con-pollo,Arroz con pollo,1800,by the 1800s,low,,"Rice cooked with chicken in Spain, later taken to Latin America and the Caribbean."
+arroz-de-marisco,Arroz de marisco,1900,20th century,low,,"Wet Portuguese rice cooked with shellfish, tomato and coriander."
+arroz-de-pato,Arroz de pato,1800,by the 1800s,low,,"A Portuguese dish of duck baked with rice and chorizo, linked to Braga."
+jambalaya,Jambalaya,1850,1850s,low,paella,"Said to be a New Orleans take on Spanish paella, with French and West African influence."
+dirty-rice,Dirty rice,1900,early 1900s,low,,"Louisiana cooks stirred chicken livers and spices into rice, giving it a dark color."
+mexican-rice,Mexican rice,1850,by the 1850s,low,,"Rice fried then cooked with tomato and onion in Mexican kitchens, following Spanish rice cooking."
+spanish-rice,Spanish rice,1900,early 1900s,low,mexican-rice,"American cooks baked or simmered rice with tomato, peppers and onion."
+moros-y-cristianos,Moros y cristianos,1800,by the 1800s,low,,"Cuban black beans and white rice cooked together, with a name that points to the Moors and the Christians."
+gallo-pinto,Gallo pinto,1900,20th century,low,,"Rice and beans fried together in Costa Rica and Nicaragua, both of which claim it."
+arroz-e-feijao,Arroz e feijão,1600,colonial era,low,,"Rice and beans as the everyday Brazilian meal, shaped by Portuguese and African cooking."
+arroz-con-gandules,Arroz con gandules,1900,20th century,low,,"Puerto Rican rice with pigeon peas, pork and sofrito."
+asopao,Asopao,1900,20th century,low,,"A soupy Puerto Rican rice stew, made with chicken or seafood."
+rice-and-peas,Rice and peas,1850,1800s,low,,"Caribbean rice cooked with beans in coconut milk, with roots in West African cooking."
+pelau,Pelau,1850,1800s,low,pulao,"Said to be linked to Indian pilau in Trinidad, cooked with browned meat and pigeon peas."
+burrito-bowl,Burrito bowl,1995,1990s,low,,"Burrito fillings served in a bowl over rice, with no tortilla, from American Mexican chains."
+cilantro-lime-rice,Cilantro lime rice,1995,1990s,low,,"White rice stirred with lime and cilantro, popular at American burrito chains."
+jollof-rice,Jollof rice,1900,early 1900s,low,thieboudienne,"Said to spread from the Senegambia region, where rice cooked in tomato with fish or meat."
+thieboudienne,Thieboudienne,1850,1850s,low,,"Said to be created in Saint-Louis, Senegal, with fish and vegetables cooked in tomato and rice."
+waakye,Waakye,1900,20th century,low,,Ghanaian rice and beans cooked with dried sorghum leaves for a reddish color.
+nigerian-fried-rice,Nigerian fried rice,1950,mid 1900s,low,fried-rice,"Nigerian cooks fried rice with curry powder, thyme and vegetables."
+fried-rice,Fried rice,600,Sui dynasty or earlier,low,,Cooks in China fried leftover rice with egg and scraps; an exact start is not known.
+egg-fried-rice,Egg fried rice,1800,by the 1800s,low,fried-rice,The plainest fried rice: day-old rice and egg tossed in a hot wok.
+yangzhou-fried-rice,Yangzhou fried rice,1800,Qing dynasty,low,fried-rice,Said to be named for the Qing official Yi Bingshou of Yangzhou; the story is not well documented.
+salted-fish-and-chicken-fried-rice,Salted fish and chicken fried rice,1950,mid 1900s,low,fried-rice,Cantonese cooks fried rice with salted fish and diced chicken.
+spam-fried-rice,Spam fried rice,1950,mid 1900s,low,fried-rice,Cooks in Hawaii and Asia added canned Spam to fried rice after World War II.
+nasi-goreng,Nasi goreng,1900,by the 1900s,low,fried-rice,"Said to come from Chinese fried rice in Java, then seasoned with sweet soy sauce and shrimp paste."
+nasi-goreng-pattaya,Nasi goreng pattaya,1950,mid 1900s,low,nasi-goreng,Fried rice wrapped in a thin omelet in Malaysia; the name is not well explained.
+khao-pad,Khao pad,1800,by the 1800s,low,fried-rice,"Thai cooks adapted Chinese fried rice with fish sauce, garlic and lime."
+khao-pad-pu,Khao pad pu,1900,by the 1900s,low,khao-pad,"Thai fried rice with crab meat, served with lime and cucumber."
+pineapple-fried-rice,Pineapple fried rice,1950,mid 1900s,low,khao-pad,Thai fried rice served in a pineapple with raisins and cashews.
+sinangag,Sinangag,1900,by the 1900s,low,,"Filipino garlic fried rice made from day-old rice, eaten at breakfast."
+chahan,Chahan,1900,early 1900s,low,fried-rice,Chinese cooks in Japanese port towns fried rice; Japanese cooks made it their own.
+kimchi-bokkeumbap,Kimchi bokkeumbap,1950,mid 1900s,low,,"Korean fried rice made with kimchi, a quick way to use old rice and kimchi."
+com-chien,Cơm chiên,1900,early 1900s,low,fried-rice,"Chinese migrants in Vietnam fried rice, which Vietnamese cooks then adapted."
+arroz-chaufa,Arroz chaufa,1900,early 1900s,medium,fried-rice,"Chinese migrants in Peru fried rice with soy sauce and local ingredients, a dish of chifa cooking."
+arroz-con-mariscos,Arroz con mariscos,1900,20th century,low,paella,"Peruvian rice with seafood, said to be shaped by Spanish paella."
+hainanese-chicken-rice,Hainanese chicken rice,1920,early 1900s,medium,,Hainanese migrants in Malaya and Singapore served poached chicken with rice cooked in chicken stock.
+khao-man-gai,Khao man gai,1930,1930s,low,hainanese-chicken-rice,Hainanese migrants in Thailand served chicken rice with a ginger and soybean sauce.
+com-ga,Cơm gà,1900,early 1900s,low,,"Vietnamese chicken rice with shredded chicken and herbs, strongly linked to Hoi An."
+claypot-rice,Claypot rice,1950,mid 1900s,low,,Cantonese cooks cooked rice and toppings in a clay pot over a charcoal flame.
+claypot-chicken-rice,Claypot chicken rice,1950,mid 1900s,low,claypot-rice,Malaysian Chinese cooks made claypot rice with chicken and sausage.
+bibimbap,Bibimbap,1800,by the 1800s,medium,,"Korean cooks mixed rice with vegetables, meat and chili paste, recorded in writing by the 1800s."
+dolsot-bibimbap,Dolsot bibimbap,1960,20th century,low,bibimbap,Bibimbap served in a hot stone pot so the rice forms a crust.
+maki,Maki,1750,Edo period,medium,,Edo cooks rolled vinegared rice and fillings in dried seaweed; the first roll is not recorded.
+kimbap,Kimbap,1930,1930s,low,maki,"Said to come from Japanese rolled sushi in the colonial period, then changed with sesame oil and Korean fillings."
+samgak-kimbap,Samgak kimbap,1990,1990s,low,kimbap,Korean convenience stores sold triangle kimbap in a plastic wrap; it recalls onigiri.
+mayak-kimbap,Mayak kimbap,1990,late 20th century,low,kimbap,"Tiny kimbap dipped in a mustard soy sauce, named for being addictive; its start is not well recorded."
+onigiri,Onigiri,1000,Heian period,medium,,"Japanese rice balls have been eaten for around a thousand years, carried as travel food."
+yaki-onigiri,Yaki onigiri,1900,20th century,low,onigiri,Rice balls brushed with soy sauce and grilled until crisp.
+takikomi-gohan,Takikomi gohan,1700,Edo period,low,,"Japanese rice cooked with dashi, soy sauce and seasonal vegetables or meat in one pot."
+ochazuke,Ochazuke,1750,Edo period,low,,"Rice with hot green tea or broth poured over it, a common simple meal in Japan."
+spam-musubi,Spam musubi,1980,1980s,low,onigiri,"Hawaii cooks put grilled Spam on a block of rice and wrapped it in nori, like onigiri."
+gyudon,Gyudon,1899,1899,medium,sukiyaki,Yoshinoya sold beef hot pot over rice in 1899; the modern bowl took shape around 1923.
+oyakodon,Oyakodon,1891,1891,medium,,"Said to be made in 1891 at the Tamahide chicken restaurant in Tokyo, with chicken and egg over rice."
+katsudon,Katsudon,1920,early 1900s,low,tonkatsu,"Pork cutlet, egg and onion over rice; several Japanese restaurants claim the first one, in the 1910s and 1920s."
+unadon,Unadon,1800,early 1800s,medium,,Edo cooks served grilled eel glazed in sauce over rice in a bowl.
+tendon,Tendon,1850,late Edo period,low,,"Tempura served over rice with a sweet soy sauce, from Edo tempura stalls."
+kaisendon,Kaisendon,1900,20th century,low,,"Raw seafood arranged over a bowl of vinegared rice, a market dish in Japan."
+butadon,Butadon,1933,1933,low,,"Said to be made in Obihiro, Hokkaido, with grilled pork in sweet soy sauce on rice."
+loco-moco,Loco moco,1949,1949,medium,,"Said to be made in 1949 at the Lincoln Grill in Hilo, Hawaii: a patty, egg and gravy over rice."
+lu-rou-fan,Lu rou fan,1900,early 1900s,low,,"Taiwanese braised pork over rice, a basic street meal."
+kong-rou-fan,Kong rou fan,1900,early 1900s,low,,"Southern Taiwan name for braised pork over rice, in a soy sauce braise."
+taiwanese-pork-chop-rice,Taiwanese pork chop rice,1950,mid 1900s,low,,"A fried pork chop over rice with braised sauce, served in Taiwanese railway lunch boxes and cafes."
+turkey-rice,Turkey rice,1950,mid 1900s,low,,"Shredded turkey over rice with drippings, a street food of Chiayi in Taiwan."
+baked-pork-chop-rice,Baked pork chop rice,1950,mid 1900s,low,,Hong Kong cafes baked a fried pork chop on rice with tomato sauce and cheese.
+zongzi,Zongzi,300,by the Jin dynasty,medium,,Sticky rice wrapped in leaves is recorded by the Jin dynasty; the Qu Yuan story is a tale.
+lo-mai-gai,Lo mai gai,1900,early 1900s,low,,"Cantonese dim sum of sticky rice, chicken and sausage steamed in a lotus leaf."
+char-siu-rice,Char siu rice,1900,20th century,low,,"Cantonese roast pork sliced over rice, a common restaurant lunch."
+khao-kha-moo,Khao kha moo,1900,20th century,low,,Chinese Thai cooks stewed pork leg in soy and spices and served it on rice.
+khao-mu-daeng,Khao mu daeng,1900,20th century,low,,Chinese Thai cooks served red roast pork over rice with sauce.
+khao-niao,Khao niao,-500,ancient,low,,"Sticky rice steamed in a basket is the staple of Laos and northern Thailand, and very old."
+xoi,Xôi,-500,ancient,low,,Vietnamese sticky rice steamed with toppings; sticky rice has been grown there for a very long time.
+banh-chung,Bánh chưng,1000,said to be ancient,low,,"A Vietnamese Lunar New Year cake of sticky rice, pork and mung bean, tied to a legend of a prince."
+ketupat,Ketupat,1500,by the 1500s,low,,"Rice cooked in a woven palm leaf pouch, linked in Southeast Asia to Islamic festivals."
+lontong,Lontong,1500,by the 1500s,low,,"Rice pressed into a roll in banana leaf and steamed, served in slices."
+nasi-uduk,Nasi uduk,1900,20th century,low,,"Rice cooked in coconut milk, the Jakarta Betawi version of the coconut rice of the region."
+nasi-kuning,Nasi kuning,1600,by the 1600s,low,,"Indonesian yellow rice cooked with turmeric and coconut milk, served at ceremonies."
+nasi-kerabu,Nasi kerabu,1900,20th century,low,,"Blue rice from Kelantan, colored with butterfly pea flowers and eaten with herbs."
+bai-sach-chrouk,Bai sach chrouk,1900,20th century,low,,"Grilled pork and rice, a common Cambodian breakfast."
+lamprais,Lamprais,1800,by the 1800s,low,,"Sri Lankan Dutch Burgher dish of rice and curries baked in a banana leaf, from the Dutch lumprijs."
+risotto-alla-milanese,Risotto alla milanese,1800,early 1800s,medium,,"Saffron risotto from Milan, said to begin in a 1574 glassmaker tale; recipes appear in the 1800s."
+mushroom-risotto,Mushroom risotto,1900,by the 1900s,low,,Italian cooks stirred stock into rice with mushrooms until creamy.
+seafood-risotto,Seafood risotto,1900,20th century,low,,Italian coastal cooks made risotto with shellfish and fish stock.
+risotto-al-nero-di-seppia,Risotto al nero di seppia,1900,20th century,low,,A Venetian risotto colored and flavored with cuttlefish ink.
+crni-rizot,Crni rižot,1900,20th century,low,risotto-al-nero-di-seppia,"Dalmatian coast black risotto, from Venetian influence on the Adriatic."
+pumpkin-risotto,Pumpkin risotto,1900,20th century,low,,"Northern Italian risotto with pumpkin, found in Lombardy and the Veneto."
+asparagus-risotto,Asparagus risotto,1900,20th century,low,,A spring risotto with asparagus in northern Italy.
+truffle-risotto,Truffle risotto,1900,20th century,low,,"Risotto finished with shaved truffle, from truffle regions of Italy."
+spanakorizo,Spanakorizo,1900,20th century,low,,"Greek rice cooked with spinach, dill and lemon."
+chicken-over-rice,Chicken over rice,1990,1990s,low,,"New York halal carts sold chicken over rice with white sauce, from around 1990."
+com-tam,Cơm tấm,1900,early 1900s,low,,"Southern Vietnamese broken rice served with grilled pork, a meal of Saigon."
+chapati,Chapati,-1000,ancient,low,,"Flat griddle bread of wheat, eaten in India for a very long time; no first date is known."
+paratha,Paratha,1000,medieval,low,chapati,"Indian cooks folded ghee into chapati dough to make a layered, pan-fried bread."
+aloo-paratha,Aloo paratha,1900,20th century,low,paratha,Punjabi cooks stuffed paratha with spiced mashed potato.
+lachha-paratha,Lachha paratha,1900,20th century,low,paratha,"Paratha rolled and coiled into many thin layers, often cooked in a tandoor."
+keema-paratha,Keema paratha,1900,20th century,low,paratha,"Paratha stuffed with spiced minced meat, from North India and Pakistan."
+parotta,Parotta,1900,20th century,low,paratha,"Kerala and Tamil cooks made a layered flatbread of refined flour, tossed and fried on a griddle."
+roti-canai,Roti canai,1900,early 1900s,low,paratha,"Indian Muslim migrants in Malaya made a flaky, flipped paratha, served with dhal or curry."
+puri,Puri,500,ancient,low,,"Wheat dough rolled thin and deep fried until it puffs, a festival bread across India."
+bhatura,Bhatura,1900,20th century,low,,"Puffed fried bread of leavened dough, eaten in Punjab with chickpea curry."
+dhalpuri,Dhalpuri,1850,1800s,low,puri,Indian indentured workers in Trinidad made flatbread stuffed with ground split peas.
+thepla,Thepla,1800,by the 1800s,low,,"Gujarati flatbread of wheat flour and fenugreek, made for travel."
+makki-di-roti,Makki di roti,1700,by the 1700s,low,,"Punjabi cornmeal flatbread, made once maize had spread across the region."
+puran-poli,Puran poli,1100,medieval,low,,Maharashtrian flatbread stuffed with sweet lentil and jaggery filling; no first date is known.
+pav,Pav,1600,Portuguese era,low,,"Soft bread rolls of Goa and Mumbai, from the Portuguese word for bread."
+rumali-roti,Rumali roti,1700,by the 1700s,low,,"A very thin, large flatbread folded like a handkerchief, tied to Mughal cooking."
+tandoori-roti,Tandoori roti,1900,20th century,low,,Wholemeal flatbread baked on the wall of a clay tandoor in Punjab.
+papadum,Papadum,1000,medieval,low,,"Thin lentil wafers, roasted or fried, eaten across India; no first date is known."
+idli,Idli,920,by about 920,low,,"Steamed rice and lentil cakes, named in a Kannada text of around 920; some say they came from Indonesia."
+naan,Naan,1300,by the 1300s,medium,,"Leavened flatbread baked in a clay oven, named in Delhi in the 1300s and linked to Persian bread."
+garlic-naan,Garlic naan,1980,late 20th century,low,naan,"Indian restaurants brushed naan with garlic and butter, a style popular outside India."
+butter-naan,Butter naan,1950,mid 1900s,low,naan,"Naan brushed with butter after baking, a Punjabi restaurant style."
+peshawari-naan,Peshawari naan,1950,mid 1900s,low,naan,"Naan stuffed with coconut, nuts and raisins, linked to Peshawar; its start is not well recorded."
+keema-naan,Keema naan,1950,mid 1900s,low,naan,"Naan stuffed with spiced minced meat, from North Indian and Pakistani restaurants."
+kulcha,Kulcha,1300,Mughal era,low,naan,"A soft leavened bread of North India, related to naan and often stuffed."
+amritsari-kulcha,Amritsari kulcha,1900,20th century,low,kulcha,"Stuffed kulcha from Amritsar, baked in a tandoor and served with chickpeas."
+pita,Pita,-1000,ancient,low,,"Round pocket-forming flatbread of the Middle East, baked in hot ovens; no first date is known."
+lavash,Lavash,-500,ancient,low,,Thin flatbread of Armenia and Iran baked on the wall of a tandoor-like oven.
+sangak,Sangak,1000,medieval,low,,Persian whole wheat flatbread baked on a bed of hot stones.
+barbari-bread,Barbari bread,1500,Safavid era,low,,"A thick, oval Persian flatbread with a ridged top, baked in a stone oven."
+afghan-bread,Afghan bread,1000,medieval,low,,Long oval flatbread baked on the wall of a tandoor in Afghanistan.
+uzbek-non,Uzbek non,1000,medieval,low,,"Round stamped flatbread baked in a clay tandoor, a staple of Uzbekistan."
+simit,Simit,1600,Ottoman era,low,,Sesame-crusted bread ring sold on the streets of Istanbul; Ottoman records place it in the 1500s.
+koulouri,Koulouri,1900,20th century,low,,Greek sesame bread ring sold by street vendors in Thessaloniki.
+pretzels,Pretzels,1200,by about 1200,medium,,Twisted bread appears in German writing of the 1100s and was glazed in lye by cooks and bakers.
+bagels,Bagels,1610,1610,medium,,"Bagels are named in a 1610 rule of the Jewish community of Krakow, as a gift for women in childbirth."
+new-york-style-bagel,New York-style bagel,1900,early 1900s,medium,bagels,"Jewish immigrant bakers in New York boiled then baked bagels, which grew into a city staple."
+montreal-style-bagel,Montreal-style bagel,1919,1910s,low,bagels,"Jewish bakers in Montreal made thinner, sweeter bagels, boiled in honey water and baked in wood ovens."
+everything-bagel,Everything bagel,1980,1980s,low,new-york-style-bagel,Said to be made around 1980 in Queens by a baker who rolled bagels in leftover seeds.
+bagel-and-cream-cheese,Bagel and cream cheese,1900,early 1900s,low,new-york-style-bagel,New York Jewish delis served bagels with cream cheese and smoked salmon.
+jerusalem-bagel,Jerusalem bagel,1900,20th century,low,,"Long oval sesame bread sold on the streets of Jerusalem, also called ka'ak."
+bialy,Bialy,1800,by the 1800s,low,,"A chewy roll with a baked-in center of onions, tied to the city of Bialystok."
+matzo,Matzo,-1200,ancient,low,,"Flat unleavened bread tied to the Passover story, said to date from the Exodus; no firm date is known."
+challah,Challah,1400,by the 1400s,low,,"Braided egg bread for the Jewish Sabbath, recorded in Germany by the 1400s."
+zopf,Zopf,1400,by the 1400s,low,,"Swiss braided Sunday bread of milk, butter and eggs."
+tsoureki,Tsoureki,1800,by the 1800s,low,,Greek sweet braided Easter bread flavored with mastic and orange.
+kubaneh,Kubaneh,1900,20th century,low,,"Yemenite Jewish bread baked overnight in a pot, eaten on Sabbath morning."
+jachnun,Jachnun,1900,20th century,low,,Yemenite Jewish rolled pastry slow baked overnight for Sabbath morning.
+malawach,Malawach,1900,20th century,low,,"Yemenite Jewish layered fried flatbread, brought to Israel in the 1900s."
+msemen,Msemen,1500,by the 1500s,low,,"Layered, folded pan-fried square bread of Morocco and Algeria."
+feteer-meshaltet,Feteer meshaltet,1000,medieval,low,,"Egyptian layered flaky pastry, stretched thin with ghee; it is claimed to be very old."
+injera,Injera,-500,ancient,low,,"Sour spongy flatbread of Ethiopian and Eritrean teff, cooked on a clay griddle; no first date is known."
+baguette,Baguette,1920,early 1900s,medium,,Long French loaves existed earlier; the baguette name and shape settled after a 1920 French law on baking hours.
+pain-de-campagne,Pain de campagne,1000,medieval,low,,French country bread made with a sourdough starter and a mix of flours.
+pain-de-mie,Pain de mie,1800,by the 1800s,low,,"French square loaf baked in a closed tin for a soft crust, used for sandwiches."
+brioche,Brioche,1400,by the 1400s,medium,,"Rich French bread of butter and eggs, named in writing by the 1400s."
+fougasse,Fougasse,1000,medieval,low,,"A flat Provencal bread cut in a leaf shape, said to be related to Roman hearth bread."
+focaccia-di-recco,Focaccia di Recco,1800,by the 1800s,low,focaccia,"Two thin layers of dough with fresh cheese between them, from Recco near Genoa."
+schiacciata,Schiacciata,1500,by the 1500s,low,focaccia,Tuscan flat bread pressed flat and baked with oil and salt.
+ciabatta,Ciabatta,1982,1982,high,,"Baker Arnaldo Cavallari of Adria, Veneto, made ciabatta in 1982 to answer the French baguette."
+grissini,Grissini,1640,by 1643,medium,,A bone-thin bread near Turin was described in 1643; tradition credits baker Antonio Brunero.
+taralli,Taralli,1400,by the 1400s,low,,"Southern Italian ring-shaped crackers, boiled then baked, in sweet and savory kinds."
+pane-carasau,Pane carasau,1000,medieval,low,,"Thin Sardinian flatbread baked twice so that it keeps for months, made by shepherds."
+pan-con-tomate,Pan con tomate,1900,early 1900s,low,,Catalan cooks rubbed grilled bread with ripe tomato and oil.
+garlic-bread,Garlic bread,1940,1940s,low,,"Italian American cooks brushed split loaves with garlic and butter, a version of grilled garlic toast."
+garlic-knots,Garlic knots,1980,1980s,low,,American pizzerias tied leftover pizza dough in knots and baked them with garlic and butter.
+pandesal,Pandesal,1800,by the 1800s,low,,"Filipino bakers made soft salted rolls with crumbs on top, a Spanish era bread."
+pao-de-queijo,Pão de queijo,1750,18th century,low,,Cooks in Minas Gerais made cheese rolls with cassava starch.
+pandebono,Pandebono,1900,20th century,low,,"Colombian cheese bread of cassava starch, corn flour and cheese, from the Valle del Cauca."
+broa-de-milho,Broa de milho,1600,by the 1600s,low,,"Portuguese cornbread, made once maize arrived from the Americas."
+bolo-do-caco,Bolo do caco,1800,by the 1800s,low,,Madeira bread baked on a basalt stone slab and eaten with garlic butter.
+pan-de-muerto,Pan de muerto,1800,by the 1800s,low,,"Sweet bread for the Day of the Dead in Mexico, from a mix of Spanish bread and Indigenous custom."
+rosca-de-reyes,Rosca de reyes,1600,colonial era,low,,"Ring of sweet bread eaten on Epiphany in Mexico, from the Spanish roscon, with a hidden figure."
+concha,Concha,1850,by the 1850s,low,,"Mexican sweet roll with a patterned sugar crust, shaped like a shell."
+bolillo,Bolillo,1865,1860s,low,,Said to come from French style bread during French rule in Mexico in the 1860s.
+corn-tortillas,Corn tortillas,-500,ancient,medium,,"Mesoamerican cooks soaked corn in lime, ground it and pressed flat cakes for the griddle."
+flour-tortillas,Flour tortillas,1600,by the 1600s,medium,corn-tortillas,"Wheat came with the Spanish, and northern Mexican cooks made wheat tortillas in the corn tortilla style."
+frybread,Frybread,1864,1864,low,,Native peoples moved onto poor land made bread from government flour and lard; the Navajo Long Walk of 1864 is the usual story.
+bannock,Bannock,1700,fur trade era,low,,Scottish cooks made bannock; Scottish traders and Indigenous cooks in Canada baked it on fires.
+oatcakes,Oatcakes,1000,medieval,low,,Scottish flat bread of oatmeal baked on a griddle; no first date is known.
+scones,Scones,1500,by the early 1500s,medium,,The word appears in records by the early 1500s; early scones were oatmeal cakes cooked on a griddle.
+tattie-scone,Tattie scone,1800,by the 1800s,low,,"Scottish potato and flour griddle bread, a breakfast food."
+yorkshire-pudding,Yorkshire pudding,1737,1737,medium,,"A 1737 English cookbook printed a dripping pudding baked under roasting meat, later named for Yorkshire."
+crumpets,Crumpets,1650,1600s,low,,"English griddle cakes of yeast batter with holes on top, toasted and buttered."
+english-muffin,English muffin,1800,by the 1800s,medium,,Griddle-baked muffins in England; a New York baker began selling his version in 1880.
+hot-cross-buns,Hot cross buns,1733,by 1733,medium,,"Spiced buns marked with a cross for Good Friday, sold on London streets by the early 1700s."
+soda-bread,Soda bread,1840,1840s,medium,,Irish home cooks raised bread with baking soda after it arrived in the 1840s.
+irish-brown-bread,Irish brown bread,1850,1800s,low,soda-bread,"Irish wholemeal version of soda bread, baked in a tin or round."
+potato-bread,Potato bread,1800,by the 1800s,low,,"Irish potato bread cooked on a griddle, made when potatoes became the main food."
+barmbrack,Barmbrack,1800,by the 1800s,low,,"Irish fruit loaf, made with tea-soaked dried fruit and eaten at Halloween."
+damper,Damper,1820,early 1800s,medium,,Australian drovers and settlers baked flour and water bread in camp ashes.
+stuffing,Stuffing,1400,by the 1400s,low,,Bread and herbs stuffed into poultry or baked alongside it; Roman cooks also stuffed meat.
+cornbread,Cornbread,1600,colonial era,medium,,Colonists learned from Native American cooks to make bread from ground corn.
+corn-muffin,Corn muffin,1850,1800s,low,cornbread,American cooks baked cornbread batter in muffin tins.
+cornbread-dressing,Cornbread dressing,1850,1800s,low,stuffing; cornbread,Southern cooks used crumbled cornbread in place of wheat bread for stuffing.
+drop-biscuits,Drop biscuits,1900,early 1900s,low,buttermilk-biscuits,"A quicker biscuit dropped from a spoon, without rolling or cutting."
+biscuits-and-gravy,Biscuits and gravy,1900,early 1900s,low,buttermilk-biscuits,"Split biscuits under sausage gravy, a cheap, filling breakfast in the American South."
+banana-bread,Banana bread,1930,1930s,medium,,American home cooks baked overripe bananas in quick bread once baking powder and soda were common.
+zucchini-bread,Zucchini bread,1960,1960s,low,,American home cooks baked grated zucchini into a sweet quick bread.
+pumpkin-bread,Pumpkin bread,1900,20th century,low,,American sweet quick bread of pumpkin and spices.
+raisin-bread,Raisin bread,1800,by the 1800s,low,,"A sweet loaf with raisins, sold in American bakeries."
+monkey-bread,Monkey bread,1950,1950s,low,,American pull-apart sweet bread baked in a ring pan; the first maker is unclear.
+blueberry-muffin,Blueberry muffin,1850,by the 1850s,low,,"American cooks baked blueberries into muffins in the 1800s, after baking powder became common."
+chocolate-chip-muffin,Chocolate chip muffin,1980,late 20th century,low,,American bakeries and cafes baked muffins with chocolate chips in the late 1900s.
+banana-muffin,Banana muffin,1950,mid 1900s,low,banana-bread,American bakers baked banana bread batter in muffin cups.
+lemon-poppy-seed-muffin,Lemon poppy seed muffin,1980,late 20th century,low,,American bakeries and cafes baked lemon and poppy seed muffins.
+texas-toast,Texas toast,1941,1941,medium,,"Said to have been first sliced thick at the Pig Stand, a Texas diner chain, in 1941."
+saltines,Saltines,1876,1876,medium,,A Missouri baker made a thin cracker with salt on top in the 1870s.
+hot-dog-bun,Hot dog bun,1900,early 1900s,low,,"American bakers made soft, long rolls for frankfurters from the early 1900s."
+avocado-toast,Avocado toast,1993,1993,low,,Said to have been put on a Sydney cafe menu in 1993; people in California claim older versions.
+vegemite-on-toast,Vegemite on toast,1923,1923,medium,,"Australians spread Vegemite, launched in 1923, on buttered toast."
+fairy-bread,Fairy bread,1929,by 1929,medium,,"Australian children's party food of white bread, butter and sprinkles, named in a 1929 Hobart newspaper."
+melonpan,Melonpan,1920,1920s,low,,Japanese sweet bun with a cookie crust scored like a melon rind.
+shokupan,Shokupan,1900,early 1900s,low,,"Japanese soft white milk bread loaf, shaped on the model of British bread."
+gyeran-ppang,Gyeran-ppang,1980,1980s,low,,Korean street food of a small loaf with whole egg baked in.
+mantou,Mantou,200,by the 200s,low,,"Steamed wheat bread of northern China; a story credits the general Zhuge Liang, which is unverified."
+shaobing,Shaobing,100,Han dynasty,low,,"Baked sesame flatbread of northern China, linked to wheat breads that arrived along the Silk Road."
+coco-bread,Coco bread,1950,mid 1900s,low,,Soft sweet Jamaican bread folded around a patty or filled with sandwich meat.
+festival,Festival,1950,mid 1900s,low,,Jamaican fried sweet dough sticks served with fried fish.
+cuban-bread,Cuban bread,1890,1890s,low,,Cuban immigrants in Florida baked light bread with a palm frond down the center.
+pumpernickel,Pumpernickel,1450,by the 1400s,low,,"Dark, dense rye bread of Westphalia, steamed or baked for many hours."
+rugbrod,Rugbrød,1000,medieval,low,,"Dense Danish rye bread with seeds, eaten with toppings in Nordic cooking."
+knackebrod,Knäckebröd,1500,by the 1500s,low,,"Swedish crispbread, dried so that it keeps well; claims go back much earlier."
+lefse,Lefse,1700,by the 1700s,low,,"Norwegian soft flatbread, cooked on a griddle, now commonly made of potato."
+brotchen,Brötchen,1500,by the 1500s,low,,Small German bread rolls eaten at breakfast.
+pogacsa,Pogácsa,1500,Ottoman era,low,,"Hungarian baked scones with cheese or pork crackling, a name from Turkish and southern Slavic words for bread."
+pampushky,Pampushky,1800,by the 1800s,low,,"Ukrainian yeast buns brushed with garlic and oil, served with borscht."
+jewish-rye-bread,Jewish rye bread,1900,early 1900s,low,,"A rye loaf with caraway, sold by Jewish bakers in New York and Europe."
+san-francisco-sourdough,San Francisco sourdough,1849,1849,medium,,"Gold Rush bakers in San Francisco made sourdough with local wild yeast, still used today."
+pot-au-feu,Pot-au-feu,1600,by the 1600s,medium,,"French boiled beef and vegetables, served as broth and meat; a plain family meal for centuries."
+boeuf-bourguignon,Boeuf bourguignon,1900,early 1900s,medium,,"Burgundy beef stewed in red wine, set down as a restaurant dish in the early 1900s."
+coq-au-vin,Coq au vin,1900,early 1900s,low,,"Chicken braised in wine; tales tie it to Julius Caesar, but it is recorded only in the 1900s."
+daube-provencale,Daube provençale,1700,by the 1700s,low,,"Beef braised for hours in red wine, garlic and herbs in a daubiere pot, from Provence."
+poulet-basquaise,Poulet basquaise,1900,20th century,low,,"Chicken stewed with peppers and tomatoes, Basque style."
+chicken-fricassee,Chicken fricassee,1650,1650s,medium,,Chicken cooked in white sauce; French cookbooks printed fricassee recipes by the mid 1600s.
+blanquette-de-veau,Blanquette de veau,1850,by the 1800s,medium,chicken-fricassee,"Veal simmered in white stock and finished with cream and egg, a fricassee style of French home cooking."
+chicken-chasseur,Chicken chasseur,1850,by the 1800s,low,,"Chicken stewed with mushrooms, shallots and white wine, in the hunter style."
+navarin-d-agneau,Navarin d'agneau,1850,by the 1800s,low,,French lamb and spring vegetable stew; the name is said to nod to the 1827 battle of Navarino.
+lapin-a-la-moutarde,Lapin à la moutarde,1900,20th century,low,,"Rabbit braised in a sauce of mustard and cream, from Burgundy and Dijon."
+cassoulet,Cassoulet,1700,by the 1700s,low,,"Bean and meat stew of Languedoc, named for the cassole pot; a story ties it to a siege."
+waterzooi,Waterzooi,1500,by the 1500s,low,,"A creamy Ghent stew, first made with fish and later with chicken."
+carbonade-flamande,Carbonade flamande,1800,by the 1800s,low,,Flemish beef braised with beer and onions.
+beef-stew,Beef stew,1500,by the 1500s,low,,"Beef simmered with vegetables in a pot, made in many kitchens; no single start."
+pot-roast,Pot roast,1800,by the 1800s,low,,American cooks braised cheap cuts of beef in a pot with vegetables.
+braised-short-ribs,Braised short ribs,1900,20th century,low,,American cooks braised beef short ribs in wine and stock.
+swiss-steak,Swiss steak,1900,early 1900s,low,,"American cooks pounded steak and braised it in tomato sauce; the name comes from swissing, pounding meat flat."
+irish-stew,Irish stew,1800,early 1800s,medium,,"Irish cooks simmered mutton, potatoes and onions; printed recipes appear in the early 1800s."
+beef-and-guinness-stew,Beef and Guinness stew,1950,mid 1900s,low,,"Beef stewed in stout, a pub dish that followed the rise of Irish stout."
+dublin-coddle,Dublin coddle,1700,by the 1700s,low,,"Dublin dish of sausage, bacon and potato simmered together, named in the 1700s."
+lancashire-hotpot,Lancashire hotpot,1800,by the 1800s,low,,"Lamb or mutton and onions under sliced potatoes, slow baked in the Lancashire towns."
+chili-con-carne,Chili con carne,1857,by 1857,medium,,"Chili stews are old in Mexico; the name chile con carne is printed by 1857, and San Antonio stalls sold it."
+cincinnati-chili,Cincinnati chili,1922,1922,medium,chili-con-carne,Macedonian immigrant brothers in Cincinnati sold a Greek-spiced chili over spaghetti from 1922.
+vegetarian-chili,Vegetarian chili,1970,1970s,low,chili-con-carne,Cooks left out the meat and used beans and vegetables in chili.
+white-chicken-chili,White chicken chili,1980,1980s,low,chili-con-carne,"American cooks used chicken, white beans and green chilies in place of beef and red chilies."
+chile-verde,Chile verde,1900,20th century,low,,"Pork stewed in green chilies and tomatillos, from Mexico and the American Southwest."
+carne-guisada,Carne guisada,1900,20th century,low,,"Tex-Mex beef stewed with tomato, onion and spices."
+chicken-tinga,Chicken tinga,1900,20th century,low,,"Shredded chicken in a smoky chipotle and tomato sauce, linked to Puebla."
+birria,Birria,1600,by the 1600s,low,,"Goat stewed in chilies in Jalisco, said to have started after the Spanish brought goats to Mexico."
+gumbo,Gumbo,1800,early 1800s,medium,,"Louisiana stew thickened with okra, filé or roux, shaped by West African, French and Choctaw cooks."
+seafood-gumbo,Seafood gumbo,1900,20th century,low,gumbo,"Coastal Louisiana cooks made gumbo with shrimp, crab and oysters."
+etouffee,Étouffée,1920,1920s,low,,Louisiana crawfish or shrimp smothered in a roux and vegetable sauce; its first cook is not clear.
+smothered-pork-chops,Smothered pork chops,1900,20th century,low,,Southern cooks seared pork chops and braised them in onion gravy.
+smothered-chicken,Smothered chicken,1900,20th century,low,,Southern cooks fried chicken then braised it in onion gravy.
+cioppino,Cioppino,1880,1880s,medium,,Italian fishermen in San Francisco made a tomato fish stew from the day's catch.
+tuna-casserole,Tuna casserole,1940,1940s,low,,American home cooks baked canned tuna with noodles and canned soup.
+chicken-a-la-king,Chicken à la King,1900,around 1900,low,,Said to be made in New York or Brighton Beach around 1900; the first cook is disputed.
+ropa-vieja,Ropa vieja,1800,by the 1800s,low,,"Shredded beef in tomato sauce, said to come from a Canary Islands and Spanish stew."
+sancocho,Sancocho,1800,by the 1800s,low,,"Caribbean stew of meat and root vegetables, thought to come from the Spanish olla."
+pastel-de-choclo,Pastel de choclo,1800,by the 1800s,low,,"Chilean beef, chicken and olive filling under a crust of sweet corn."
+pepian,Pepián,1550,colonial era,low,,Maya cooks ground seeds and chilies into a sauce; Spanish meat was added after the conquest.
+aji-de-gallina,Ají de gallina,1800,by the 1800s,low,,"Peruvian shredded chicken in a creamy yellow chili sauce, said to come from Spanish sweet and nut sauces."
+goulash,Goulash,1800,early 1800s,medium,,"Hungarian herdsmen's beef stew, with paprika added in later times."
+porkolt,Pörkölt,1800,by the 1800s,low,,"Hungarian meat stew with onions and paprika, made without added liquid at first."
+chicken-paprikash,Chicken paprikash,1800,by the 1800s,low,,Hungarian chicken stewed with paprika and finished with sour cream.
+beef-stroganoff,Beef stroganoff,1871,1871,medium,,A Russian cookbook printed it in 1871; it is said to be named for the Stroganov family.
+svickova,Svíčková,1800,by the 1800s,low,,"Czech braised beef sirloin in a creamy root vegetable sauce, served with dumplings."
+tafelspitz,Tafelspitz,1850,by the 1800s,low,,"Boiled beef served in Vienna, tied to the Habsburg court."
+rouladen,Rouladen,1800,by the 1800s,low,,"German beef slices rolled around bacon, onion and pickle and braised."
+sauerbraten,Sauerbraten,1400,medieval,low,,"Beef pickled in vinegar and spices then braised, a German dish with old claims."
+eisbein,Eisbein,1900,20th century,low,,Cured pork knuckle simmered and served with sauerkraut in Berlin and northern Germany.
+zurcher-geschnetzeltes,Zürcher Geschnetzeltes,1940,1940s,low,,"Sliced veal in cream and mushroom sauce, named for Zurich and recorded in the mid 1900s."
+bigos,Bigos,1600,by the 1600s,low,,"Polish hunter's stew of sauerkraut and meats, kept and reheated for days."
+cholent,Cholent,1200,by the 1200s,low,,"Jewish Sabbath stew, left to cook slowly overnight because cooking is not allowed on the Sabbath."
+braised-brisket,Braised brisket,1900,20th century,low,,"Jewish cooks in America braised brisket for holidays, using a cheaper cut of beef."
+osso-buco,Osso buco,1850,by the 1800s,medium,,"Milan veal shank braised with wine and broth, recorded in 1800s cookbooks."
+braciole,Braciole,1900,20th century,low,,"Southern Italian rolled beef or pork, filled with cheese and herbs and cooked in tomato sauce."
+involtini,Involtini,1900,20th century,low,,"Thin slices of meat rolled around a filling, browned and cooked in sauce."
+bollito-misto,Bollito misto,1500,by the 1500s,low,,"Northern Italian dish of several boiled meats, served with green sauce."
+spezzatino,Spezzatino,1900,20th century,low,,Italian stew of small pieces of beef or veal with tomato.
+chicken-cacciatore,Chicken cacciatore,1800,by the 1800s,low,,"Italian hunter style chicken braised with tomato, wine and herbs."
+moussaka,Moussaka,1920,1920s,medium,,The baked dish with a white sauce was set by the Greek chef Tselementes in the 1920s; older moussaka lacked it.
+stifado,Stifado,1600,by the 1600s,low,,"Greek stew of meat and small onions with wine and spice, with a Venetian name."
+adobo,Adobo,1600,by the 1600s,low,,"Filipino cooks stewed meat in vinegar, soy sauce and garlic; the name comes from Spanish."
+chicken-adobo,Chicken adobo,1900,20th century,low,adobo,"Chicken cooked in vinegar, soy sauce, garlic and bay leaf, the best known form of adobo."
+pork-adobo,Pork adobo,1900,20th century,low,adobo,"Pork cooked in vinegar, soy sauce, garlic and pepper, braised until the fat melts."
+kaldereta,Kaldereta,1800,by the 1800s,low,,"Filipino goat or beef stew in tomato and liver sauce, from the Spanish caldereta."
+bicol-express,Bicol express,1970,1970s,low,,"Said to be made in Manila in the 1970s, with pork in coconut milk and chilies in the style of Bicol."
+kare-kare,Kare-kare,1800,by the 1800s,low,,Filipino oxtail stew in peanut sauce; its origin is debated.
+dinuguan,Dinuguan,1700,by the 1700s,low,,Filipino pork stewed in pig's blood and vinegar.
+sukiyaki,Sukiyaki,1860,1860s,medium,,"Japanese beef simmered in soy sauce and sugar, popular after Japan began eating beef in the 1860s."
+shabu-shabu,Shabu-shabu,1952,1952,medium,,Suehiro in Osaka named it in 1952; it may come from Beijing mutton hot pot.
+oden,Oden,1700,Edo period,low,,"Japanese stew of eggs, radish and fish cakes in dashi, from dengaku skewers of the earlier era."
+nikujaga,Nikujaga,1900,early 1900s,low,beef-stew,"Said to be a cook's try at a British beef stew for a Japanese navy officer, using soy sauce."
+hayashi-rice,Hayashi rice,1900,early 1900s,low,,Japanese beef in a demi-glace style sauce over rice; the name's origin is unclear.
+kakuni,Kakuni,1800,by the 1800s,low,,"Japanese pork belly simmered in soy sauce, sugar and sake until tender."
+chashu,Chashu,1900,20th century,low,,"Japanese simmered pork belly, named for Chinese char siu though it is cooked differently."
+kimchi-jjigae,Kimchi jjigae,1800,by the 1800s,low,,"Korean stew of aged kimchi and pork, made after chili peppers took hold in Korea."
+doenjang-jjigae,Doenjang jjigae,1800,by the 1800s,low,,Korean stew of soybean paste with tofu and vegetables.
+sundubu-jjigae,Sundubu jjigae,1900,20th century,low,,Korean stew of soft tofu in a chili broth.
+budae-jjigae,Budae jjigae,1955,1950s,medium,,"Cooks near US army bases after the Korean War made a stew from surplus ham, sausage and canned goods."
+galbijjim,Galbijjim,1700,Joseon period,low,,"Korean braised short ribs in soy sauce, a dish of the Joseon royal court."
+gamjatang,Gamjatang,1950,mid 1900s,low,,Korean pork bone stew with potatoes and perilla seeds.
+jokbal,Jokbal,1950,mid 1900s,low,,Korean pig's feet braised in soy sauce and spices.
+andong-jjimdak,Andong jjimdak,1980,1980s,low,,"Korean braised chicken with potato and glass noodles, made in the Andong market."
+dakdoritang,Dakdoritang,1980,late 20th century,low,,Korean spicy braised chicken with potatoes in a gochujang sauce.
+red-braised-pork-belly,Red-braised pork belly,1700,Qing dynasty,low,,"Chinese pork belly braised in soy sauce, sugar and rice wine until glossy."
+mao-s-red-braised-pork,Mao's red-braised pork,1950,mid 1900s,low,red-braised-pork-belly,"Hunan red-braised pork, a dish named for Mao Zedong, who is said to have liked it."
+dongpo-pork,Dongpo pork,1090,Song dynasty,low,,"Named for the poet Su Dongpo, who wrote about slow cooking pork; the dish itself is later."
+three-cup-chicken,Three-cup chicken,1900,20th century,low,,"Chicken cooked with a cup each of soy sauce, rice wine and sesame oil, in Taiwan and Jiangxi."
+soy-sauce-chicken,Soy sauce chicken,1900,20th century,low,,Cantonese chicken poached in a soy sauce braise.
+white-cut-chicken,White cut chicken,1900,20th century,low,,"Cantonese chicken poached whole, cooled and served plain with ginger and scallion oil."
+drunken-chicken,Drunken chicken,1800,by the 1800s,low,,"Cold poached chicken steeped in Shaoxing wine, from the lower Yangtze region."
+steamed-spare-ribs-with-black-bean,Steamed spare ribs with black bean,1900,20th century,low,,Cantonese teahouses steamed pork ribs with fermented black beans and chili.
+sweet-and-sour-spare-ribs,Sweet and sour spare ribs,1900,20th century,low,,"Chinese pork ribs fried, then glazed in a sweet and sour sauce."
+sichuan-boiled-beef,Sichuan boiled beef,1980,late 20th century,low,,Sichuan beef slices poached in chili oil broth with Sichuan pepper.
+mao-xue-wang,Mao xue wang,1940,mid 1900s,low,,"Chongqing stew of duck blood, tripe and pork in a hot chili broth."
+braised-beef-brisket,Braised beef brisket,1900,20th century,low,,Cantonese beef brisket braised with spices and radish.
+da-pan-ji,Da pan ji,1980,1980s,medium,,"Xinjiang cooks stewed chicken and potatoes with chilies and served it on a big plate to share, in the 1980s."
+big-plate-chicken,Big plate chicken,1980,1980s,low,da-pan-ji,"The same big-plate chicken stew, found in Central Asian restaurants."
+chicken-tagine,Chicken tagine,1300,medieval,low,,"North African chicken stewed in a conical clay pot, often with olives and lemon."
+lamb-tagine,Lamb tagine,1300,medieval,low,,"North African lamb slow-cooked in a clay tagine, often with dried fruit and spice."
+ghormeh-sabzi,Ghormeh sabzi,1700,Safavid era,low,,"Persian herb stew of lamb, kidney beans and dried lime, with a name from the Turkish for fried meat."
+fesenjan,Fesenjan,1700,Safavid era,low,,Persian stew of chicken or duck in walnut and pomegranate sauce; its age is debated.
+gheymeh,Gheymeh,1700,Safavid era,low,,"Persian split pea and meat stew with dried lime, topped with fries."
+khoresh-bademjan,Khoresh bademjan,1700,Safavid era,low,,Persian lamb and eggplant stew in a tomato sauce.
+abgoosht,Abgoosht,1700,Safavid era,low,,"Persian lamb and chickpea stew served in two courses, the broth and the mashed meat."
+hunkar-begendi,Hünkar beğendi,1869,1869,low,,Lamb stew on smoked eggplant puree; said to be made for a French empress visit to Istanbul in 1869.
+testi-kebabi,Testi kebabı,1900,20th century,low,,Cappadocian meat and vegetables sealed in a clay jug and cracked open at the table.
+bamia,Bamia,1500,by the 1500s,low,,"Egyptian stew of okra, tomato and lamb or beef."
+nihari,Nihari,1800,by the 1800s,low,,"Slow-cooked beef shank stew of Delhi and Lucknow, eaten early in the morning."
+haleem,Haleem,1800,by the 1800s,low,,"A stew of wheat, lentils and meat beaten smooth, tied to Arab harees and made in Hyderabad."
+paya,Paya,1800,by the 1800s,low,,"South Asian stew of trotters, simmered overnight, eaten at breakfast."
+doro-wat,Doro wat,1600,by the 1600s,low,,"Ethiopian chicken stew with berbere spice and hard boiled eggs, made after chilies arrived."
+groundnut-stew,Groundnut stew,1700,by the 1700s,low,,"West African stew of peanuts, tomatoes and meat, made after the peanut came from the Americas."
+chicken-yassa,Chicken yassa,1900,20th century,low,,"Chicken marinated in onions and lemon and then braised, from Casamance in Senegal."
+bo-kho,Bò kho,1900,early 1900s,low,pot-au-feu,"Vietnamese beef stew with lemongrass and star anise, shaped by French stewing."
+thit-kho,Thịt kho,1800,by the 1800s,low,,"Vietnamese pork braised in caramel and fish sauce, often with eggs."
+jamaican-oxtail,Jamaican oxtail,1900,20th century,low,,Oxtail stewed with butter beans and allspice in Jamaican homes.
+brown-stew-chicken,Brown stew chicken,1900,20th century,low,,Jamaican chicken browned in sugar and stewed with thyme and scallion.
+laulau,Laulau,1500,before European contact,low,,Hawaiian pork wrapped in taro leaves and steamed in an underground oven.
+cocido-madrileno,Cocido madrileño,1700,by the 1700s,low,,"Madrid stew of chickpeas, meat and vegetables, served in courses; a link to Sephardic stews is said."
+fabada-asturiana,Fabada asturiana,1800,by the 1800s,low,,"Asturian bean stew with chorizo and morcilla, made after beans arrived from the Americas."
+callos-a-la-madrilena,Callos a la madrileña,1600,by the 1600s,low,,Madrid tripe stew with chorizo and paprika.
+rabo-de-toro,Rabo de toro,1850,by the 1800s,low,,"Spanish oxtail stew of Cordoba, said to come from bullring leftovers."
+marmitako,Marmitako,1800,by the 1800s,low,,"Basque tuna and potato stew, once cooked aboard fishing boats."
+cozido-a-portuguesa,Cozido à portuguesa,1700,by the 1700s,low,,"Portuguese boiled meats, sausages and vegetables, served as one large meal."
+caldeirada,Caldeirada,1800,by the 1800s,low,,"Portuguese fish stew layered with potatoes, tomatoes and peppers."
+carne-de-porco-a-alentejana,Carne de porco à alentejana,1900,20th century,low,,Pork and clams cooked together in the Alentejo style of Portugal.
+cataplana-de-marisco,Cataplana de marisco,1900,20th century,low,,Seafood steamed in a hinged copper pan in the Algarve.
+dashi,Dashi,1000,medieval,low,,"Japanese soup stock of kelp and dried bonito; kelp stock is very old, with no single first date."
+miso-soup,Miso soup,1200,by the 1200s,medium,dashi,Japanese cooks stirred fermented soybean paste into stock; monks ate it in the Kamakura period.
+tonjiru,Tonjiru,1900,20th century,low,miso-soup,Japanese miso soup made with pork and root vegetables.
+consomme,Consommé,1700,by the 1700s,low,,"Clarified French broth, made clear by simmering with egg white to catch the cloudiness."
+potage-parmentier,Potage Parmentier,1800,early 1800s,medium,,"French soup of potato and leek, named for Parmentier, who promoted the potato."
+vichyssoise,Vichyssoise,1917,1917,low,potage-parmentier,"Chef Louis Diat of the New York Ritz-Carlton said it came from his mother's soup; 1917 is the usual year, not proven."
+french-onion-soup,French onion soup,1700,by the 1700s,low,,Paris cooks served onion soup with bread and cheese; stories of a king are not backed by records.
+lobster-bisque,Lobster bisque,1850,by the 1800s,low,,"French bisque of shellfish, thickened with rice and finished with cream."
+soupe-de-poisson,Soupe de poisson,1700,by the 1700s,low,,"Provencal fish soup made from small rockfish, served with rouille and toast."
+bouillabaisse,Bouillabaisse,1800,by the 1800s,medium,,Marseille fishermen stewed unsold rockfish in saffron and tomato broth.
+soupe-au-pistou,Soupe au pistou,1800,by the 1800s,low,,Provencal vegetable and bean soup with basil paste stirred in; a cousin of Genoese pesto.
+tomato-soup,Tomato soup,1897,1897,medium,,Home cooks made tomato soup in the 1800s; Campbell's began selling it condensed in 1897.
+tomato-bisque,Tomato bisque,1900,20th century,low,tomato-soup,"American cooks made a creamy smooth tomato soup, called a bisque in the French style."
+cream-of-mushroom-soup,Cream of mushroom soup,1934,1934,medium,,"Campbell's began selling condensed cream of mushroom soup in 1934, used as a sauce in casseroles."
+potato-soup,Potato soup,1800,by the 1800s,low,,"A plain soup of potato, onion and milk or stock, made in many countries."
+baked-potato-soup,Baked potato soup,1980,late 20th century,low,potato-soup,American restaurants turned baked potato toppings into a soup.
+broccoli-cheddar-soup,Broccoli cheddar soup,1980,1980s,low,,"American cafes made broccoli and cheese soup, popular from the late 1900s."
+butternut-squash-soup,Butternut squash soup,1980,late 20th century,low,,A smooth roasted squash soup common in American restaurants.
+black-bean-soup,Black bean soup,1900,20th century,low,,"Black beans simmered with onion and spices, a soup of the Americas."
+navy-bean-soup,Navy bean soup,1900,early 1900s,low,,"White beans cooked with ham in a soup, served at the US Senate and in American homes."
+vegetable-beef-soup,Vegetable beef soup,1900,20th century,low,,"American home cooks simmered beef, vegetables and tomato together."
+beef-barley-soup,Beef barley soup,1900,20th century,low,,"Beef and barley simmered in stock, a hearty American and European soup."
+chicken-and-rice-soup,Chicken and rice soup,1900,20th century,low,,"Chicken, rice and vegetables simmered in broth, a common home soup."
+clam-chowder,Clam chowder,1800,by the 1800s,medium,,"New England cooks made chowder with clams, salt pork and milk; fish chowder came earlier."
+manhattan-clam-chowder,Manhattan clam chowder,1890,1890s,low,clam-chowder,"A tomato version of clam chowder, once mocked in New England; its first cook is unknown."
+corn-chowder,Corn chowder,1850,1800s,low,clam-chowder,American cooks made chowder with corn and potatoes in place of clams.
+irish-seafood-chowder,Irish seafood chowder,1950,mid 1900s,low,,Irish coastal pubs and homes made creamy chowder with local fish and shellfish.
+cullen-skink,Cullen skink,1800,by the 1800s,low,,"Smoked haddock soup with potatoes and milk, named for the town of Cullen in Scotland."
+scotch-broth,Scotch broth,1800,by the 1800s,low,,Scottish mutton broth with barley and root vegetables.
+cock-a-leekie,Cock-a-leekie,1600,by the 1600s,low,,"Scottish soup of chicken and leeks, sometimes with prunes."
+cawl,Cawl,1500,by the 1500s,low,,Welsh stew-like soup of lamb or bacon with leeks and potatoes.
+mulligatawny-soup,Mulligatawny soup,1784,1780s,medium,rasam,"British cooks in India made a soup from the Tamil pepper water, adding meat and rice."
+rasam,Rasam,1500,by the 1500s,low,,"South Indian thin soup of tamarind, tomato and pepper, eaten with rice."
+minestrone,Minestrone,1600,by the 1600s,low,,Italian vegetable soup with beans and pasta or rice; the tomato version came after tomatoes spread.
+pasta-e-fagioli,Pasta e fagioli,1700,by the 1700s,low,,"Italian bean and pasta soup, a peasant meal of beans, a little pork and short pasta."
+pasta-e-ceci,Pasta e ceci,1700,by the 1700s,low,,"Italian chickpea and pasta soup, found in Rome and southern Italy."
+ribollita,Ribollita,1500,by the 1500s,low,,"Tuscan soup of bread, beans and kale, reboiled the next day; its age is claimed to be medieval."
+pappa-al-pomodoro,Pappa al pomodoro,1900,early 1900s,low,,"Tuscan bread and tomato soup, a way to use stale bread."
+italian-wedding-soup,Italian wedding soup,1900,early 1900s,low,,"Italian American cooks served greens and small meatballs in broth, from a southern Italian soup."
+stracciatella-soup,Stracciatella soup,1800,by the 1800s,low,,"Roman broth with egg stirred in to form rags, the meaning of stracciatella."
+zuppa-toscana,Zuppa toscana,1990,1990s,low,,"Said to have been created by Olive Garden in the 1990s, with sausage, potato and kale."
+gazpacho,Gazpacho,1700,by the 1700s,low,ajoblanco,Andalusian cold soup; the tomato form came after tomatoes arrived from the Americas.
+ajoblanco,Ajoblanco,1000,medieval,low,,"Cold almond, bread and garlic soup of southern Spain, linked to Moorish cooking."
+salmorejo,Salmorejo,1900,20th century,low,gazpacho,"Thick Cordoba tomato and bread soup, served cold with ham and egg."
+sopa-de-ajo,Sopa de ajo,1500,by the 1500s,low,,"Spanish garlic and bread soup, a thrifty Castilian dish."
+caldo-gallego,Caldo gallego,1800,by the 1800s,low,,"Galician soup of white beans, greens and pork."
+caldo-verde,Caldo verde,1800,by the 1800s,low,,"Portuguese soup of potato, kale and sausage, from the Minho."
+canja-de-galinha,Canja de galinha,1800,by the 1800s,low,,"Portuguese chicken and rice soup, given to people who are ill."
+acorda,Açorda,1500,by the 1500s,low,,"Portuguese bread soup with garlic, coriander and egg, eaten in the Alentejo."
+borscht,Borscht,1500,by the 1500s,low,,Beet soup of Ukraine and nearby lands; the earliest forms are unclear.
+solyanka,Solyanka,1800,by the 1800s,low,,"Russian sour and salty soup with pickles, olives and meats."
+shchi,Shchi,1000,medieval,low,,"Cabbage soup of Russia, eaten for a very long time and known by name in medieval Rus."
+okroshka,Okroshka,1800,by the 1800s,low,,Russian cold soup of vegetables and meat in kvass.
+chlodnik,Chłodnik,1900,early 1900s,low,,Polish cold beet soup with buttermilk and herbs.
+zurek,Żurek,1500,by the 1500s,low,,"Polish soup of soured rye flour, with sausage and egg."
+rosol,Rosół,1500,by the 1500s,low,,"Polish chicken broth with noodles, served on Sundays."
+kartoffelsuppe,Kartoffelsuppe,1800,by the 1800s,low,,"German potato soup, made once potatoes became a common food."
+frittatensuppe,Frittatensuppe,1800,by the 1800s,low,,Austrian broth with strips of pancake.
+artsoppa,Ärtsoppa,1500,by the 1500s,low,,"Swedish yellow pea soup, eaten on Thursdays."
+erwtensoep,Erwtensoep,1600,by the 1600s,low,,"Dutch thick pea soup with smoked sausage, called snert."
+split-pea-soup,Split pea soup,1700,by the 1700s,low,,French Canadian cooks simmered dried peas with salt pork into a thick soup.
+lohikeitto,Lohikeitto,1950,mid 1900s,low,,Finnish salmon and potato soup with cream.
+halaszle,Halászlé,1800,by the 1800s,low,,Hungarian fishermen's soup of river fish and paprika.
+avgolemono,Avgolemono,1800,by the 1800s,low,,Greek soup thickened with egg and lemon; its path from older sauces is unclear.
+fasolada,Fasolada,-400,ancient,low,,Greek bean soup; bean soups are named in ancient Greek writing.
+fakes,Fakes,-400,ancient,low,,Greek lentil soup; lentils were eaten in ancient Greece.
+mercimek-corbasi,Mercimek çorbası,1500,Ottoman era,low,,"Turkish red lentil soup, served with lemon."
+ezogelin-corbasi,Ezogelin çorbası,1900,early 1900s,low,,"Turkish lentil, bulgur and rice soup, said to be named for a bride called Ezo."
+yayla-corbasi,Yayla çorbası,1900,20th century,low,,Turkish yogurt and rice soup with mint.
+iskembe-corbasi,İşkembe çorbası,1600,Ottoman era,low,,"Turkish tripe soup with garlic and vinegar, eaten late at night."
+harira,Harira,1000,medieval,low,,"Moroccan tomato and lentil soup, eaten to break the Ramadan fast."
+ash-reshteh,Ash reshteh,1800,by the 1800s,low,,Persian noodle and bean soup with herbs and whey.
+molokhia,Molokhia,1000,medieval,low,,"Egyptian soup of jute leaves; stories link it to pharaohs, but written records are medieval."
+shurpa,Shurpa,1000,medieval,low,,"Central Asian meat and vegetable soup, from a Persian word for soup."
+egusi-soup,Egusi soup,1800,by the 1800s,low,,Nigerian soup thickened with ground melon seeds and cooked with greens and meat.
+ogbono-soup,Ogbono soup,1800,by the 1800s,low,,Nigerian soup thickened with ground wild mango seeds.
+okra-soup,Okra soup,1800,by the 1800s,low,,"West African soup of okra with fish or meat, eaten with fufu."
+pepper-soup,Pepper soup,1800,by the 1800s,low,,"Nigerian spicy broth of goat, fish or chicken with pepper and spices."
+soup-joumou,Soup joumou,1804,1804,medium,,Haitians eat squash soup on New Year's Day to mark independence on 1 January 1804.
+hot-and-sour-soup,Hot and sour soup,1800,by the 1800s,low,,Chinese soup of pepper and vinegar with tofu and mushrooms; its start is not well recorded.
+egg-drop-soup,Egg drop soup,1800,by the 1800s,low,,Chinese broth with egg stirred in to form ribbons.
+chicken-and-sweetcorn-soup,Chicken and sweetcorn soup,1900,20th century,low,,Chinese restaurants in Hong Kong and the West thickened chicken broth with corn.
+shark-fin-soup,Shark fin soup,1500,Ming dynasty,low,,Chinese banquet soup of shark fin in a rich broth; stories place it in the Song or Ming eras.
+bird-s-nest-soup,Bird's nest soup,1400,Ming dynasty,low,,"Chinese soup of swiftlet nests, a banquet dish tied to the Ming era."
+buddha-jumps-over-the-wall,Buddha jumps over the wall,1850,Qing dynasty,medium,,"Said to be made in Fuzhou in the Qing dynasty, with many costly foods simmered together in a jar."
+sichuan-hot-pot,Sichuan hot pot,1900,early 1900s,low,,"Said to start with river boat workers in Chongqing, who cooked offal in spicy broth."
+yuanyang-hot-pot,Yuanyang hot pot,1980,late 20th century,low,sichuan-hot-pot,A hot pot split between a spicy red broth and a mild clear broth.
+malatang,Malatang,1900,20th century,low,,"Chinese street food of skewers or ingredients boiled in a numbing, spicy broth."
+shuan-yangrou,Shuan yangrou,1850,by the 1800s,low,,Beijing hot pot of thinly sliced mutton rinsed in boiling water; stories of Mongol roots are unproven.
+yangrou-paomo,Yangrou paomo,1000,Song dynasty,low,,"Xi'an lamb soup with torn flatbread, said to date from the Song dynasty."
+ginger-duck,Ginger duck,1950,mid 1900s,low,,"Taiwanese duck stewed in sesame oil, ginger and rice wine, a winter dish."
+sesame-oil-chicken,Sesame oil chicken,1950,mid 1900s,low,,"Taiwanese chicken cooked in sesame oil and rice wine, eaten in winter and after childbirth."
+tom-yum-goong,Tom yum goong,1900,20th century,low,,"Thai hot and sour soup with shrimp, lemongrass and lime leaf; no single first cook is known."
+tom-kha-gai,Tom kha gai,1900,20th century,low,,Thai coconut milk soup with chicken and galangal.
+tom-saep,Tom saep,1900,20th century,low,,Thai hot and sour soup of pork ribs or beef in a northeastern style.
+tom-jued,Tom jued,1900,20th century,low,,"Plain Thai clear soup with tofu and minced pork, a mild everyday dish."
+thai-suki,Thai suki,1960,1960s,low,,"Thai cooks served Chinese style hot pot with a spicy dipping sauce, from the 1960s, under a Japanese name."
+canh-chua,Canh chua,1900,20th century,low,,"Southern Vietnamese sour soup with fish, pineapple and tamarind."
+lau,Lẩu,1900,20th century,low,,"Vietnamese hot pot, in sour or spicy broths with seafood or beef."
+sinigang,Sinigang,1500,before Spanish times,low,,Filipino sour soup with tamarind; sour soups were made before the Spanish arrived.
+bulalo,Bulalo,1900,20th century,low,,"Filipino beef shank and bone marrow soup, from Batangas."
+tinola,Tinola,1887,by 1887,low,,"Filipino chicken soup with ginger, green papaya and chili leaves, named in a novel of 1887."
+bak-kut-teh,Bak kut teh,1900,early 1900s,low,,Hokkien and Teochew migrants in Malaya made pork rib soup in herbs and pepper.
+soto-ayam,Soto ayam,1800,by the 1800s,low,,"Indonesian chicken soup with turmeric, tied to Chinese noodle soup traders."
+soto-betawi,Soto betawi,1900,20th century,low,,Jakarta beef soup in coconut milk or milk.
+rawon,Rawon,1500,by the 1500s,low,,"East Javanese black beef soup, colored with keluak nuts."
+sop-buntut,Sop buntut,1900,20th century,low,,"Indonesian oxtail soup, shaped by Dutch soup cooking."
+samgyetang,Samgyetang,1960,1960s,low,,"Korean whole young chicken stuffed with rice in broth, eaten in summer; its modern form dates from the 1960s."
+tteokguk,Tteokguk,1850,19th century,medium,,"Korean rice cake soup eaten on New Year's morning, described in the 19th century book Dongguk Sesigi."
+mandu-guk,Mandu-guk,1800,by the 1800s,low,,"Korean soup of dumplings in broth, eaten at New Year."
+miyeok-guk,Miyeok-guk,1000,medieval,low,,"Korean seaweed soup eaten after childbirth and on birthdays, with old roots."
+yukgaejang,Yukgaejang,1800,by the 1800s,low,,Korean spicy beef and scallion soup.
+seolleongtang,Seolleongtang,1600,Joseon period,low,,"Korean ox bone soup, said to come from royal ritual feasts; its origin is debated."
+galbitang,Galbitang,1900,20th century,low,,Korean short rib soup in a clear broth.
+sujebi,Sujebi,1900,20th century,low,,Korean hand-torn dough flakes in broth.
+haejang-guk,Haejang-guk,1800,by the 1800s,low,,"Korean hangover soup of ox blood, cabbage and bone broth."
+dwaeji-gukbap,Dwaeji gukbap,1950,1950s,low,,"Busan pork and rice soup, said to be made by refugees in the Korean War."
+pozole,Pozole,1550,by the 1500s,low,,Mexican hominy stew; Spanish writers of the 1500s describe Aztec dishes of hominy.
+menudo,Menudo,1800,by the 1800s,low,,"Mexican tripe soup in chili broth, eaten as a weekend cure."
+tortilla-soup,Tortilla soup,1900,20th century,low,,"Mexican tomato broth with fried tortilla strips, avocado and cheese."
+sopa-de-lima,Sopa de lima,1900,20th century,low,,Yucatan chicken soup with lime and tortilla strips.
+caldo-de-res,Caldo de res,1900,20th century,low,,"Mexican beef and vegetable soup, served with lime and tortillas."
+caldo-de-pollo,Caldo de pollo,1900,20th century,low,,"Mexican chicken and vegetable soup, a family meal."
+albondigas-soup,Albóndigas soup,1900,20th century,low,,"Mexican soup of meatballs and vegetables, from Spanish albondigas."
+cazuela,Cazuela,1800,by the 1800s,low,,"Chilean soup of meat, potato, squash and corn, from Spanish and Mapuche cooking."
+mondongo,Mondongo,1800,by the 1800s,low,,Colombian tripe soup with vegetables.
+ajiaco,Ajiaco,1700,by the 1700s,low,,"Bogota chicken and potato soup, shaped by Indigenous and Spanish cooking."
+chupe-de-camarones,Chupe de camarones,1900,20th century,low,,"Peruvian river shrimp soup from Arequipa with potato, corn and cheese."
+kharcho,Kharcho,1900,20th century,low,,"Georgian beef soup with walnuts, rice and plum paste."
+matzo-ball-soup,Matzo ball soup,1800,by the 1800s,low,,Ashkenazi Jewish chicken soup with dumplings of matzo meal.
