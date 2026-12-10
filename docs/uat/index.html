@@ -689,7 +689,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .quiet{display:none}
   .vbtn{min-height:44px}
   .pclose{width:44px;height:44px;top:2px;right:6px}
-  .grab{height:28px}
+  .grab{height:48px} /* Dec 10: as tall as the close button, so scrolled panel text never slides under it */
   .fsheet .fo{padding:9px 12px}
 }
 @media (max-width:760px){
@@ -702,6 +702,7 @@ body.bootfail .foot,body.bootfail .viewsw,body.bootfail .zoom{display:none}
   .pclose{top:4px;right:8px}
   .top .psearch{margin-top:14px} /* clears the 44px view button */
 }
+.toggle.dshare{margin-left:6px} /* Dec 10: dish Share button */
 /* v48: Worth it. In the dish panel: cost against payoff, an "I have __" slider, upgrades grouped, a small chart */
 .wi{margin:4px 0 0}
 .wi .wilede{margin:0 0 12px;font-size:13px;line-height:1.45;color:var(--graphite)}
@@ -3458,6 +3459,7 @@ function renderPanel(dir = 0) {
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
+    inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`; // Dec 10: shares the dish's own page, which has its own preview card
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
     h += historySection(d); // v45: through time
@@ -4646,6 +4648,15 @@ function tasteBlob(ty) { let p = tasteBlobs.get(ty.id); if (!p) { p = tasteCard(
 const tasteFile = async ty => { const b = await tasteBlob(ty); return b ? new File([b], 'recipedia-' + ty.id + '.png', { type: 'image/png' }) : null; };
 const tasteLink = ty => location.origin + location.pathname + '#y-' + ty.id;
 const tasteText = ty => `I'm a ${ty.name} on Recipedia. ${ty.desc} What's your taste type?`;
+/* Dec 10: share a dish. The link is the dish's own page (dish/<id>/), whose preview card names the dish; ?s=1 sends a person
+   who opens it straight on to the dish on the plate, while crawlers and the canonical URL keep the plain page. */
+async function shareDish(d, btn) {
+  const say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  const url = new URL('dish/' + d.id + '/?s=1', location.href.split('#')[0]).href, text = `${d.name}, on Recipedia`;
+  try { if (navigator.share) { track('Shared dish', { dish: d.name, as: 'sheet' }); await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); track('Shared dish', { dish: d.name, as: 'copy' }); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { say('Could not copy the link'); }
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dshare]'); if (!b) return; e.preventDefault(); const d = dishById.get(b.dataset.dshare); if (d) shareDish(d, b); });
 async function shareTaste(ty, btn) {
   const url = tasteLink(ty), text = tasteText(ty), say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
   try { // the picture first, where the phone's share sheet takes files
