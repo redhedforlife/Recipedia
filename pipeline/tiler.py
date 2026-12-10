@@ -54,6 +54,7 @@ COMPACT_TOP = 5     # dishes drawn in the compact layout
 SUBS_MIN = 12       # a family with at least this many dishes draws its sub-groups
 EXP_GROUP = 0.82
 EXP_CUISINE = 0.55
+MOVE = 0        # how far seeds drift toward their tile centres per step when re-tiling around stored tiles
 
 
 def dish_w(score):
@@ -272,65 +273,203 @@ def free_spot(container, taken, rng):
     return best or centroid(container)
 
 
-def treemap(container, targets, seeds, iters=400, tol=0.004, move=0.5):
+def treemap(container, targets, sites, weights=None, iters=400, tol=0.004, move=0.5, clamp=True):
     """Weighted Voronoi cells inside a convex container with areas proportional to targets.
 
-    seeds: starting point per item (inside the container). Returns (cells, error), where error is
-    half the summed area miss as a share of the container."""
+    sites: starting point per item; weights: optional starting power weights (from fit_power).
+    Returns (cells, error, sites, weights), where error is half the summed area miss as a share
+    of the container."""
     n = len(targets)
     total = area(container)
     if n == 1:
-        return [list(container)], 0.0
+        return [list(container)], 0.0, list(sites), [0.0]
     tsum = float(sum(targets))
     want = [total * t / tsum for t in targets]
-    sites = [nudge_inside(container, *s) for s in seeds]
-    # break exact ties so the diagram is defined
-    seen = set()
+    sites = [nudge_inside(container, *s) for s in sites]
+    seen = set()  # break exact ties so the diagram is defined
     for i, (x, y) in enumerate(sites):
         while (round(x, 6), round(y, 6)) in seen:
             x += 1e-3
             y += 7e-4
         seen.add((round(x, 6), round(y, 6)))
         sites[i] = (x, y)
-    weights = [total / n / 2] * n
+    weights = list(weights) if weights else [0.0] * n
     best = None
-    flicker = 0.4
+    step = 0.7
     prev_err = 1.0
     for it in range(iters):
         cells = power_cells(container, sites, weights)
         areas = [area(c) for c in cells]
         err = sum(abs(a - t) for a, t in zip(areas, want)) / total / 2
         if best is None or err < best[1]:
-            best = ([list(c) for c in cells], err)
+            best = ([list(c) for c in cells], err, list(sites), list(weights))
         if err < tol:
             break
         if err > prev_err:
-            flicker = max(0.05, flicker * 0.8)
+            step = max(0.1, step * 0.7)
         prev_err = err
-        # move each seed halfway to its cell's centroid: keeps tiles compact, and halfway (not all the
-        # way) keeps re-tiled shapes closest to the stored ones (self-test 0.94 overlap vs 0.92)
+        # move each seed part way to its cell's centroid: keeps tiles compact without drifting far
+        # from where they were
         for i, c in enumerate(cells):
-            if c:
+            if c and move:
                 cx, cy = centroid(c)
                 sites[i] = (sites[i][0] + (cx - sites[i][0]) * move, sites[i][1] + (cy - sites[i][1]) * move)
-        # grow or shrink weights toward the target area
+        # push each weight toward its target area. A weight change dw moves the cell's edges out by
+        # about dw / (2 d), d the distance to the neighbouring seed (about 2 r), so the area grows by
+        # about perimeter * dw / (4 r)
         for i in range(n):
-            r = want[i] / areas[i] if areas[i] > 0 else 1 + flicker
-            r = max(1 - flicker, min(1 + flicker, r))
-            weights[i] = max(weights[i] * r, 1e-6)
-        # a seed must stay in its own cell: no weight may outrun a neighbour's by more than d^2
-        for i in range(n):
+            c = cells[i]
+            a = areas[i]
+            if a > 0:
+                r = math.sqrt(a / math.pi)
+                per = sum(math.hypot(c[k][0] - c[k - 1][0], c[k][1] - c[k - 1][1]) for k in range(len(c)))
+                weights[i] += step * (want[i] - a) * 4 * r / per
+            else:
+                weights[i] += step * want[i] / math.pi
+        # a seed must stay in its own cell: no weight may outrun a neighbour's by more than d^2.
+        # Not needed (and harmful) when starting from fitted stored tiles, whose seeds can sit outside
+        # their own tile
+        for i in range(n if clamp else 0):
             for j in range(n):
-                if i == j:
-                    continue
-                d2 = (sites[i][0] - sites[j][0]) ** 2 + (sites[i][1] - sites[j][1]) ** 2
-                over = weights[i] - weights[j] - d2
-                if over > 0:
-                    weights[i] -= over + 1e-6
-                    if weights[i] < 1e-6:
-                        weights[j] += 1e-6 - weights[i]
-                        weights[i] = 1e-6
+                if i != j:
+                    d2 = (sites[i][0] - sites[j][0]) ** 2 + (sites[i][1] - sites[j][1]) ** 2
+                    if weights[i] - weights[j] > d2:
+                        weights[i] = weights[j] + d2 * 0.999
     return best
+
+
+def fit_power(polys):
+    """Sites and weights whose power diagram redraws the given convex tiling (the stored tiles).
+
+    A power diagram is the top of one plane per cell, z_i(x) = 2 p_i.x - |p_i|^2 + w_i. Across each
+    shared edge the two planes meet on the edge's line, so a_j = a_i + l n and c_j = c_i - l h
+    (a = 2p, c = w - |p|^2, edge line n.x = h, n from i to j, l > 0). Where three cells meet, the
+    three l's must close up (l1 n1 + l2 n2 + l3 n3 = 0), which fixes their ratios. Solve the l's,
+    walk the planes out from one cell, then pick the scale and shift that keep each site near its
+    tile's centre. Returns (sites, weights) or None if the tiles don't form one connected piece."""
+    n = len(polys)
+    key = lambda p: (round(p[0] * 10), round(p[1] * 10))
+    cen = [centroid(p) for p in polys]
+    edges = {}
+    for i, p in enumerate(polys):
+        for k in range(len(p)):
+            u, v = key(p[k - 1]), key(p[k])
+            if u != v:
+                edges.setdefault(frozenset((u, v)), []).append((i, p[k - 1], p[k]))
+    adj = {}  # (i, j) i < j -> (n from i to j, h, endpoints)
+    for e, lst in edges.items():
+        if len(lst) != 2:
+            continue
+        (i, P, Q), (j, _, _) = lst
+        if i == j:
+            continue
+        if i > j:
+            i, j = j, i
+        dx, dy = Q[0] - P[0], Q[1] - P[1]
+        L = math.hypot(dx, dy)
+        nx, ny = dy / L, -dx / L
+        if nx * (cen[j][0] - cen[i][0]) + ny * (cen[j][1] - cen[i][1]) < 0:
+            nx, ny = -nx, -ny
+        adj[(i, j)] = ((nx, ny), nx * P[0] + ny * P[1], tuple(e))
+    if n > 1 and not adj:
+        return None
+    # ratios of l where three cells meet
+    at_vertex = {}
+    for ij, (_, _, ends) in adj.items():
+        for v in ends:
+            at_vertex.setdefault(v, []).append(ij)
+    logl = {ij: math.log(2 * math.hypot(cen[ij[1]][0] - cen[ij[0]][0], cen[ij[1]][1] - cen[ij[0]][1]) + 1e-9) for ij in adj}
+    prior = dict(logl)
+    cons = []  # (vertex, [(edge, log c)])
+    for v, es in at_vertex.items():
+        if len(es) != 3:
+            continue
+        cells = set(x for e in es for x in e)
+        if len(cells) != 3:
+            continue
+        # orient each edge around the cycle: the sum of signed l n is zero in any orientation where
+        # each normal points from the cell before to the cell after; use the cross products of the
+        # other two normals (law of sines)
+        ns = [adj[e][0] for e in es]
+        cs = []
+        for k in range(3):
+            a, b = ns[(k + 1) % 3], ns[(k + 2) % 3]
+            cr = abs(a[0] * b[1] - a[1] * b[0])
+            cs.append(math.log(cr + 1e-12))
+        cons.append(list(zip(es, cs)))
+    for _ in range(200):
+        mu = [sum(logl[e] - c for e, c in con) / 3 for con in cons]
+        acc = {e: [prior[e] * 1e-3, 1e-3] for e in adj}
+        for m, con in zip(mu, cons):
+            for e, c in con:
+                acc[e][0] += m + c
+                acc[e][1] += 1
+        logl = {e: s / w for e, (s, w) in acc.items()}
+    # walk the planes out from cell 0, then smooth over every path
+    a = [None] * n
+    cc = [None] * n
+    nb = {}
+    for (i, j), ((nx, ny), h, _) in adj.items():
+        l = math.exp(logl[(i, j)])
+        nb.setdefault(i, []).append((j, l * nx, l * ny, -l * h))
+        nb.setdefault(j, []).append((i, -l * nx, -l * ny, l * h))
+    a[0], cc[0] = (0.0, 0.0), 0.0
+    queue = [0]
+    while queue:
+        i = queue.pop()
+        for j, ax, ay, dc in nb.get(i, []):
+            if a[j] is None:
+                a[j] = (a[i][0] + ax, a[i][1] + ay)
+                cc[j] = cc[i] + dc
+                queue.append(j)
+    if any(x is None for x in a):
+        return None
+    for _ in range(50):
+        for j in range(1, n):
+            lst = nb[j]
+            a[j] = (sum(a[i][0] - ax for i, ax, ay, dc in lst) / len(lst), sum(a[i][1] - ay for i, ax, ay, dc in lst) / len(lst))
+            cc[j] = sum(cc[i] - dc for i, ax, ay, dc in lst) / len(lst)
+    # gauge: planes s z + 2 t.x + c0 draw the same diagram. Choose s, t so sites s a/2 + t sit near
+    # the tile centres
+    q = [(x / 2, y / 2) for x, y in a]
+    mqx, mqy = sum(x for x, _ in q) / n, sum(y for _, y in q) / n
+    mgx, mgy = sum(x for x, _ in cen) / n, sum(y for _, y in cen) / n
+    num = sum((q[i][0] - mqx) * (cen[i][0] - mgx) + (q[i][1] - mqy) * (cen[i][1] - mgy) for i in range(n))
+    den = sum((q[i][0] - mqx) ** 2 + (q[i][1] - mqy) ** 2 for i in range(n))
+    if den <= 0 or num <= 0:
+        return None
+    sc = num / den
+    tx, ty = mgx - sc * mqx, mgy - sc * mqy
+    sites = [(sc * x + tx, sc * y + ty) for x, y in q]
+    # c' = s c + 2... (the shift adds 2 t.x to every plane, which leaves c alone) ; w = c' + |p'|^2
+    weights = [sc * cc[i] + sites[i][0] ** 2 + sites[i][1] ** 2 for i in range(n)]
+    m = min(weights)
+    weights = [w - m for w in weights]
+    return sites, weights
+
+
+def new_site(container, sites, weights, cells, edge=False, retry=True):
+    """Where to start a new tile: the tile corner farthest from any seed, with a weight that makes
+    its cell start as a dot there. edge=True picks a corner on the container's rim (small dishes sit
+    along the rim in the stored layouts, big ones inside)."""
+    best, bd = None, -1.0
+    for c in cells:
+        for x, y in c:
+            on_rim = abs(edge_dist(container, x, y)) < 0.05
+            if on_rim != edge:
+                continue
+            d = min(math.hypot(x - a, y - b) for a, b in sites)
+            if d > bd:
+                best, bd = (x, y), d
+    if best is None:
+        if retry:
+            return new_site(container, sites, weights, cells, not edge, False)
+        best = centroid(container)
+    cx, cy = centroid(container)
+    x, y = best[0] + (cx - best[0]) * 0.02, best[1] + (cy - best[1]) * 0.02  # just inside the rim
+    # power of the point to the diagram, minus a little: the new cell is tiny around the point
+    pw = min((x - a) ** 2 + (y - b) ** 2 - w for (a, b), w in zip(sites, weights))
+    return best, -pw - 1e-3
 
 
 # ---------------------------------------------------------------- data
@@ -367,6 +506,9 @@ class Tiler:
         self.kc_at = {(c, k): i for i, (c, k, _) in enumerate(geo['kc'])}
         self.g_at = {(c, f): i for i, (c, f, *_) in enumerate(geo['groups'])}
         self.worst = 0.0
+        self.rebalance = False  # True: size every re-tiled tile by today's popularity
+        self.before = dict(geo['dishes'])  # dish tiles as stored, before any change
+        self.reshaped = set()  # families whose own tile was redrawn
 
     # weights
     def gw(self, key):
@@ -375,30 +517,96 @@ class Tiler:
     def cuisine_w(self, c):
         return sum(self.gw(k) for k in self.by_group if k[0] == c) ** EXP_CUISINE
 
-    def run_treemap(self, what, container, items):
-        """items: list of (key, weight, old_cell or None). Returns {key: poly}."""
-        taken = []
-        seeds = []
-        for key, w, old in items:
-            if old is not None:
-                s = (old[1] / 10, old[2] / 10)
-                taken.append(s)
-                seeds.append(s)
-            else:
-                seeds.append(None)
-        for i, s in enumerate(seeds):
-            if s is None:
-                s = free_spot(container, taken, self.rng)
-                taken.append(s)
-                seeds[i] = s
+    def run_treemap(self, what, container, items, holes=()):
+        """items: list of (key, weight, old_cell or None); holes: labels of stored tiles that are
+        going away. Returns {key: poly}.
+
+        Stored tiles inside the container are first redrawn exactly (fit_power). New tiles start as
+        dots at free corners. Unless --rebalance is given, stored tiles keep their drawn sizes and
+        only the tiles nearest a change give up (or take) area, so the rest barely move. Then every
+        weight is nudged until the areas are right; seeds stay put (MOVE)."""
         t0 = time.time()
-        cells, err = treemap(container, [w for _, w, _ in items], seeds)
+        n = len(items)
+        tw = float(sum(w for _, w, _ in items))
+        share = [w / tw for _, w, _ in items]
+        olds = [i for i, (_, _, old) in enumerate(items) if old is not None and inside(container, old[1] / 10, old[2] / 10)]
+        fit = fit_power([cell_poly(items[i][2]) for i in olds]) if len(olds) >= 2 else None
+        if fit:
+            sites, weights = [None] * n, [0.0] * n
+            for k, i in enumerate(olds):
+                sites[i], weights[i] = fit[0][k], fit[1][k]
+            placed = list(olds)
+            mid = sorted(share[j] for j in olds)[len(olds) // 2]
+            for i in range(n):
+                if sites[i] is None:
+                    cells = power_cells(container, [sites[j] for j in placed], [weights[j] for j in placed])
+                    sites[i], weights[i] = new_site(container, [sites[j] for j in placed], [weights[j] for j in placed],
+                                                    cells, edge=share[i] < mid)
+                    placed.append(i)
+            how = 'kept stored tiles'
+        else:
+            taken, sites = [], []
+            for i, (_, _, old) in enumerate(items):
+                s = (old[1] / 10, old[2] / 10) if i in olds else None
+                if s:
+                    taken.append(s)
+                sites.append(s)
+            for i, s in enumerate(sites):
+                if s is None:
+                    sites[i] = free_spot(container, taken, self.rng)
+                    taken.append(sites[i])
+            weights = None
+            how = 'new layout'
+        targets = share
+        if fit and not self.rebalance:
+            targets = self.local_targets(container, items, olds, share, sites, holes)
+        cells, err, _, _ = treemap(container, targets, sites, weights, move=MOVE if fit else 0.5, clamp=not fit)
         self.worst = max(self.worst, err)
-        self.log(f'  tiled {what}: {len(items)} tiles, area off by {err * 100:.2f}%, {time.time() - t0:.1f}s')
+        self.log(f'  tiled {what}: {n} tiles ({how}), area off by {err * 100:.2f}%, {time.time() - t0:.1f}s')
         bad = [items[i][0] for i, c in enumerate(cells) if len(c) < 3]
         if bad:
             raise SystemExit(f'tiler: no room for {bad} in {what}; try again with --seed')
         return {items[i][0]: c for i, c in enumerate(cells)}
+
+    def holes(self, container, keep, layer):
+        """Labels of stored dish tiles (layer 0 full, 1 compact) in the container that are not in keep."""
+        keep = set(keep)
+        out = []
+        for d, e in self.before.items():
+            cell = e[layer]
+            if d not in keep and cell and inside(container, cell[1] / 10, cell[2] / 10):
+                out.append((cell[1] / 10, cell[2] / 10))
+        return out
+
+    @staticmethod
+    def local_targets(container, items, olds, share, sites, holes):
+        """Area targets that keep stored tiles at their drawn size, except near a change.
+
+        New tiles get their true share of the container. The room they need (or the room a removed
+        tile frees) is taken from (or given to) the stored tiles nearest the change, so tiles far
+        away keep their exact shape. If the container itself changed size, every tile scales."""
+        C = area(container)
+        stored = {i: area(cell_poly(items[i][2])) for i in olds}
+        new = [i for i in range(len(items)) if i not in stored]
+        if not new and not holes:
+            # nothing added or removed here: the container was reshaped, so scale every tile
+            ssum = sum(stored.values())
+            return [stored[i] / ssum * C for i in range(len(items))]
+        want = {i: share[i] * C for i in new}
+        delta = C - sum(stored.values()) - sum(want.values())   # < 0: stored tiles must give room
+        spots = [sites[i] for i in new] + list(holes)
+        near = sorted(olds, key=lambda i: min(math.hypot(sites[i][0] - x, sites[i][1] - y) for x, y in spots))
+        donors, got = [], 0.0
+        for i in near:
+            donors.append(i)
+            got += stored[i]
+            if len(donors) >= 3 and got >= 4 * abs(delta):
+                break
+        t = dict(stored)
+        for i in donors:
+            t[i] = stored[i] + delta * stored[i] / got
+        t.update(want)
+        return [t[i] for i in range(len(items))]
 
     # which dish tile sits in which family, from where its label is
     def where(self):
@@ -493,6 +701,7 @@ class Tiler:
                     geo['groups'].insert(pos, [c, f, make_cell(res[f]), None, None])
                     self.g_at = {(cc, ff): i for i, (cc, ff, *_) in enumerate(geo['groups'])}
                 pl['groups'].add((c, f))
+                self.reshaped.add((c, f))
         for key in pl['dead_groups']:
             geo['groups'] = [e for e in geo['groups'] if (e[0], e[1]) != key]
         self.g_at = {(c, f): i for i, (c, f, *_) in enumerate(geo['groups'])}
@@ -500,9 +709,8 @@ class Tiler:
         for did in pl['gone']:
             geo['dishes'].pop(did, None)
         # families -> sub-groups -> dishes
-        forced = bool(pl['regions'] or pl['cuisines'] or pl['kcs'])
         for key in sorted(pl['groups']):
-            self.tile_group(key, full_redraw=forced and key in pl['groups'])
+            self.tile_group(key, full_redraw=key in self.reshaped)
         # dishes.csv order for the dish entries
         geo['dishes'] = {r['dish_id']: geo['dishes'][r['dish_id']] for r in self.rows if r['dish_id'] in geo['dishes']}
 
@@ -513,7 +721,9 @@ class Tiler:
         gpoly = cell_poly(entry[2])
         ds = self.by_group[key]
         W = {r['dish_id']: dish_w(int(r['popularity_1_100'])) for r in ds}
-        old = {r['dish_id']: geo['dishes'][r['dish_id']] for r in ds if r['dish_id'] in geo['dishes']}
+        prev = {r['dish_id']: geo['dishes'][r['dish_id']] for r in ds if r['dish_id'] in geo['dishes']}
+        old = {d: e[0] for d, e in prev.items()}            # stored full-layout tile
+        old_comp = {d: e[1] for d, e in prev.items() if e[1]}  # stored compact tile
         want_subs = len(ds) >= SUBS_MIN and len({r['sub_group'] for r in ds}) > 1
         old_subs = dict((n, sc) for n, sc in (entry[4] or []))
         # which sub-group each dish is drawn in: keep the drawn one unless the sub-group layer is new
@@ -521,7 +731,7 @@ class Tiler:
         if want_subs:
             for r in ds:
                 d = r['dish_id']
-                drawn = old[d][2] if d in old else None
+                drawn = prev[d][2] if d in prev else None
                 sub_of[d] = drawn if (drawn in old_subs and not full_redraw and d in old) else r['sub_group']
         changed_subs = None   # None = every container
         if want_subs and old_subs and not full_redraw and set(sub_of.values()) <= set(old_subs):
@@ -529,7 +739,7 @@ class Tiler:
             changed_subs = set()
             for n in old_subs:
                 now = {d for d, s in sub_of.items() if s == n}
-                was = {d for d, (cell, comp, s) in geo['dishes'].items() if s == n and self._in(gpoly, cell)}
+                was = {d for d, (cell, comp, s) in self.before.items() if s == n and self._in(gpoly, cell)}
                 if now != was:
                     changed_subs.add(n)
             subs_cells = {n: cell_poly(sc) for n, sc in old_subs.items() if any(s == n for s in sub_of.values())}
@@ -547,33 +757,39 @@ class Tiler:
             entry[4] = new_subs_entry
             for n in changed_subs:
                 mine = [d for d, s in sub_of.items() if s == n]
-                res = self.run_treemap(f'{c}/{f} > {n}', subs_cells[n], [(d, W[d], old.get(d)) for d in mine])
+                res = self.run_treemap(f'{c}/{f} > {n}', subs_cells[n], [(d, W[d], old.get(d)) for d in mine],
+                                       self.holes(subs_cells[n], mine, 0))
                 for d in mine:
                     geo['dishes'][d] = [make_cell(res[d]), None, n]
         else:
             entry[4] = None
-            res = self.run_treemap(f'family {c}/{f}', gpoly, [(r['dish_id'], W[r['dish_id']], old.get(r['dish_id'])) for r in ds])
+            res = self.run_treemap(f'family {c}/{f}', gpoly, [(r['dish_id'], W[r['dish_id']], old.get(r['dish_id'])) for r in ds],
+                                   self.holes(gpoly, [r['dish_id'] for r in ds], 0))
             for r in ds:
                 geo['dishes'][r['dish_id']] = [make_cell(res[r['dish_id']]), None, None]
         # compact layout
         if len(ds) > FULL_MAX:
             top = sorted(ds, key=lambda r: -int(r['popularity_1_100']))[:COMPACT_TOP]
             ids = [r['dish_id'] for r in top]
-            had = [d for d in old if old[d][1]]
+            had = list(old_comp)
             if set(had) == set(ids) and entry[3] and not full_redraw:
                 for d in ids:
-                    geo['dishes'][d][1] = old[d][1]
+                    geo['dishes'][d][1] = old_comp[d]
             else:
                 rest = [W[r['dish_id']] for r in ds if r['dish_id'] not in ids]
                 mw = W[ids[-1]] * (0.9 if len(rest) > FULL_MAX else 0.6)
-                items = [(d, W[d], old[d][1] if d in old and old[d][1] else None) for d in ids]
+                items = [(d, W[d], old_comp.get(d)) for d in ids]
                 items.append(('\0more', mw, entry[3]))
-                res = self.run_treemap(f'compact {c}/{f}', gpoly, items)
+                res = self.run_treemap(f'compact {c}/{f}', gpoly, items, self.holes(gpoly, ids, 1))
                 entry[3] = make_cell(res['\0more'])
                 for d in ids:
                     geo['dishes'][d][1] = make_cell(res[d])
         else:
+            ids = []
             entry[3] = None
+        for r in ds:
+            if r['dish_id'] not in ids:
+                geo['dishes'][r['dish_id']][1] = None
 
     @staticmethod
     def _in(poly, cell):
