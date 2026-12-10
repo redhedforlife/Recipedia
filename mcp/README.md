@@ -70,8 +70,8 @@ python3 mcp/build_index.py --prod && node mcp/test/run.mjs && (cd mcp && npx wra
 ## Deploy: Supabase (no new account)
 
 1. Install the Supabase CLI and log in (`supabase login`). The project is "recipedia"; you need its project ref.
-2. `python3 mcp/build_index.py --prod && node mcp/scripts/package.mjs`
-3. `cd mcp && supabase functions deploy recipedia-mcp --no-verify-jwt --project-ref <ref>` (the CLI finds `mcp/supabase/`)
+2. `python3 mcp/build_index.py --prod && node mcp/scripts/package.mjs` (the built files are committed, so a fresh clone can skip this step until the next promote)
+3. `cd mcp && supabase functions deploy recipedia-mcp --no-verify-jwt --use-api --project-ref <ref>` (`--use-api` bundles on Supabase's side, so Docker is not needed) (the CLI finds `mcp/supabase/`)
    `--no-verify-jwt` matters: without it Supabase demands a login token and Claude and ChatGPT get 401.
 4. The server is at `https://<ref>.supabase.co/functions/v1/recipedia-mcp` (it answers on that path and on `/mcp` under it). Check `GET` on that URL returns the health JSON, then add it to Claude as a custom connector (below).
 

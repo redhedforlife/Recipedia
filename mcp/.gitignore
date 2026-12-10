@@ -1,5 +1,3 @@
 node_modules/
 .wrangler/
 dist/
-supabase/functions/recipedia-mcp/core.js
-supabase/functions/recipedia-mcp/index-data.js
