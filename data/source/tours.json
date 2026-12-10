@@ -1,0 +1,180 @@
+[
+ {
+  "tour_id": "dumplings",
+  "title": "One dumpling, many names",
+  "blurb": "Dough folded around a filling turns up from Beijing to Bologna. Eight stops, eight names, one idea.",
+  "stops": [
+   {
+    "dish_id": "jiaozi",
+    "dish": "Jiaozi",
+    "text": "Start in northern China. Jiaozi are thin wheat wrappers pleated around pork and cabbage, then boiled. Dried dumplings like these were dug up from tombs near Turpan dated to the Tang dynasty, more than 1,000 years old."
+   },
+   {
+    "dish_id": "mandu",
+    "dish": "Mandu",
+    "text": "In Korea they are mandu. They are thought to have come from China in the 1300s, while Goryeo was under Mongol rule, though some say earlier. Korean cooks fill them with pork, tofu, glass noodles and later kimchi."
+   },
+   {
+    "dish_id": "gyoza",
+    "dish": "Gyoza",
+    "text": "In Japan, jiaozi became gyoza. They caught on after 1945, when Japanese settlers coming home from Manchuria cooked what they had eaten there. Most are pan-fried, crisp on the bottom and soft on top, and served beside ramen."
+   },
+   {
+    "dish_id": "momo",
+    "dish": "Momo",
+    "text": "In the Himalaya the dumpling is momo. Nepal and Tibet both claim it; one common account has Newar merchants who traded in Tibet bringing it home. In Nepal it comes steamed, with a tomato or sesame achar for dipping."
+   },
+   {
+    "dish_id": "manti",
+    "dish": "Manti",
+    "text": "Turkic peoples carried manti across Central Asia, and the name is a cousin of mandu. In Kayseri, Turkey, cooks say a good batch is so small that 40 fit on a spoon. They come under garlic yogurt and hot butter."
+   },
+   {
+    "dish_id": "pelmeni",
+    "dish": "Pelmeni",
+    "text": "In the Urals and Siberia they are pelmeni, a name thought to come from Komi and Udmurt words for 'ear bread'. Siberians froze them outdoors in winter, and hunters carried sacks of them into the forest."
+   },
+   {
+    "dish_id": "pierogi",
+    "dish": "Pierogi",
+    "text": "In Poland the dough folds into half-moons. Pierogi are in Poland's first cookbook, from 1682, but how the dumpling got there is not known. Ruskie, with potato and curd cheese, are named for Ruthenia, not Russia."
+   },
+   {
+    "dish_id": "ravioli",
+    "dish": "Ravioli",
+    "text": "Italy's ravioli end the walk. They are named in writing from the 1300s, including a Venetian recipe filled with herbs, egg and fresh cheese. No one has shown they came from the eastern dumplings; they may be the same idea found twice."
+   }
+  ]
+ },
+ {
+  "tour_id": "noodles",
+  "title": "How the noodle traveled",
+  "blurb": "Pulled wheat noodles left northern China by road and by sea. Follow them west to Central Asia, then east and south as far as Peru.",
+  "stops": [
+   {
+    "dish_id": "lamian",
+    "dish": "Lamian",
+    "text": "Start with a lump of wheat dough in northern China. Lamian makers stretch it, fold it and stretch it again, doubling the strands each time. The method is first described in a Ming dynasty food book from 1504."
+   },
+   {
+    "dish_id": "laghman",
+    "dish": "Laghman",
+    "text": "In Xinjiang, Uyghur cooks pull noodles the same way and top them with lamb or beef, peppers, onion and garlic. The name laghman is likely borrowed from the Chinese lamian, but the dish is Uyghur through and through."
+   },
+   {
+    "dish_id": "lagman",
+    "dish": "Lagman",
+    "text": "Uyghur and Dungan cooks took lagman further west, and it is now everyday food in Kazakhstan, Kyrgyzstan and Uzbekistan. In northeastern Afghanistan cooks add chickpeas to the noodles, meat and vegetables."
+   },
+   {
+    "dish_id": "jjajangmyeon",
+    "dish": "Jjajangmyeon",
+    "text": "By sea to Korea. Gonghwachun, a Chinese restaurant in the port of Incheon that opened between 1905 and 1908, is thought to be the first to serve jjajangmyeon. Korean cooks made the black bean sauce sweeter."
+   },
+   {
+    "dish_id": "ramen",
+    "dish": "Ramen",
+    "text": "In Japan, ramen began as Chinese noodle soup. Rairaiken, opened in Tokyo's Asakusa in 1910 with cooks from Yokohama's Chinatown, is called the first ramen shop. Now nearly every region has its own bowl."
+   },
+   {
+    "dish_id": "pancit",
+    "dish": "Pancit",
+    "text": "Chinese immigrants brought noodles to the Philippines, and the word pancit comes from Hokkien. Pancit is cooked for birthdays, since long noodles stand for a long life, a custom from Chinese Filipino homes."
+   },
+   {
+    "dish_id": "hakka-noodles",
+    "dish": "Hakka noodles",
+    "text": "The first Chinese settler near Kolkata arrived in 1778, and many later restaurant owners in India were Hakka. Their cooking became Indian Chinese food, and Hakka noodles, stir-fried with vegetables, soy, vinegar and chili, are sold across India."
+   },
+   {
+    "dish_id": "tallarin-saltado",
+    "dish": "Tallarín saltado",
+    "text": "The longest trip ends in Peru. From 1849 to 1874 some 80,000 to 100,000 Cantonese workers came to its plantations, and their cooking became chifa. Tallarín saltado is chow mein Peruvian style, with beef, onion and tomato."
+   }
+  ]
+ },
+ {
+  "tour_id": "chiles",
+  "title": "Chiles go round the world",
+  "blurb": "Every chile comes from the Americas. After 1492 they rode Spanish and Portuguese ships and changed kitchens from Goa to Budapest.",
+  "stops": [
+   {
+    "dish_id": "mole-poblano",
+    "dish": "Mole poblano",
+    "text": "Chiles are native to the Americas, and people in Mexico were eating them thousands of years before 1492. Mole poblano grinds several dried kinds with spices, nuts, bread and chocolate. The tale that nuns in a Puebla convent invented it is a legend."
+   },
+   {
+    "dish_id": "piri-piri-chicken",
+    "dish": "Piri-piri chicken",
+    "text": "Portuguese ships carried chiles to Africa and Asia in the 1500s. In Portugal's African colonies, Mozambique above all, a small hot chile became piri-piri, from a local word for pepper. Chicken grilled in its sauce is now a Portuguese favorite."
+   },
+   {
+    "dish_id": "vindaloo",
+    "dish": "Vindaloo",
+    "text": "The Portuguese had brought chiles to India's west coast by 1528. In Goa their pork in wine and garlic, carne de vinha d'alhos, met local cooks: palm vinegar replaced the wine, chiles and spices went in, and the name became vindaloo."
+   },
+   {
+    "dish_id": "som-tam",
+    "dish": "Som tam",
+    "text": "Spanish and Portuguese traders brought chiles and papaya, another American plant, to Southeast Asia. Som tam, thought to be a Lao dish and loved in northeast Thailand, pounds green papaya with chile, lime, fish sauce and palm sugar."
+   },
+   {
+    "dish_id": "mapo-tofu",
+    "dish": "Mapo tofu",
+    "text": "Chiles are first written about in China in 1591, but in Sichuan they show up in local records only in the 1800s. Then they took over. Mapo tofu, 'pockmarked grandma's tofu', likely began at a Chengdu restaurant in the 1860s or 1870s."
+   },
+   {
+    "dish_id": "kimchi",
+    "dish": "Kimchi",
+    "text": "Chiles reached Korea by way of Japan in the late 1500s. Kimchi is much older: for centuries it was salted and fermented without them. Red pepper only became common in kimchi in the 1800s."
+   },
+   {
+    "dish_id": "goulash",
+    "dish": "Goulash",
+    "text": "Chile plants also reached Hungary, probably with the Ottoman Turks. Cowherds swapped black pepper for ground dried chiles in their beef stew, gulyás, and by the end of the 1800s paprika had become the taste of Hungary."
+   }
+  ]
+ },
+ {
+  "tour_id": "flatbread",
+  "title": "Flatbread to pizza",
+  "blurb": "Bakers around the Mediterranean have long put something on top of flat bread. Pizza is the branch that went round the world.",
+  "stops": [
+   {
+    "dish_id": "manakish",
+    "dish": "Manakish",
+    "text": "Start in the Levant. Manakish dough is rolled flat and pressed with the fingertips, leaving dips for za'atar and olive oil or cheese; the name comes from an Arabic verb for engraving. It is a breakfast favorite."
+   },
+   {
+    "dish_id": "lahmacun",
+    "dish": "Lahmacun",
+    "text": "Lahmacun takes its name from Arabic for 'dough with meat'. The dough is rolled thin, spread with minced beef or lamb, onion, tomato, pepper and parsley, and baked hot. People wrap it around salad and herbs."
+   },
+   {
+    "dish_id": "focaccia",
+    "dish": "Focaccia",
+    "text": "In Italy the flat oven bread is focaccia, from the Latin focus, the hearth; Romans had panis focacius. It differs from pizza mostly in timing: focaccia rises again after it is shaped, pizza goes straight into the oven."
+   },
+   {
+    "dish_id": "neapolitan-pizza",
+    "dish": "Neapolitan pizza",
+    "text": "In Naples pizza was cheap street food for the poor. The plainest had only garlic and oil; others had lard, cheese and basil. By the late 1700s poor Neapolitans were adding tomato, a plant from the Americas."
+   },
+   {
+    "dish_id": "pizza-margherita",
+    "dish": "Pizza Margherita",
+    "text": "The legend says that in 1889 Raffaele Esposito baked tomato, mozzarella and basil for Queen Margherita, in the colors of the Italian flag. No paper of the time reported the visit, and the toppings were in use decades before."
+   },
+   {
+    "dish_id": "new-york-style-pizza",
+    "dish": "New York-style pizza",
+    "text": "Italian immigrants brought pizza to New York. Lombardi's, licensed in 1905 with a coal oven, was long called the first US pizzeria, though older ones have since turned up. Big thin pies sold by the slice became the New York style."
+   },
+   {
+    "dish_id": "chicago-deep-dish-pizza",
+    "dish": "Chicago deep-dish pizza",
+    "text": "Chicago turned pizza into a pie: a tall crust, cheese first and tomato sauce on top. It is said to have started at Pizzeria Uno in 1943; whether Ric Riccardo, Ike Sewell or a cook created it is still argued over."
+   }
+  ]
+ }
+]

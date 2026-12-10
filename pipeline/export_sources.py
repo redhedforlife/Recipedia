@@ -66,7 +66,7 @@ def main():
     with open(a.src, encoding='utf-8') as f:
         d = json.load(f)
     expected = ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H']
-    if list(d) not in (expected, expected[:-1]):  # H (dish histories) arrived in v45
+    if [k for k in d if k != 'T'] not in (expected, expected[:-1]):  # H (dish histories) arrived in v45; T (tours, v49) is optional and last
         raise SystemExit(f'unexpected keys {list(d)}; update export/build for the new shape')
     os.makedirs(a.dst, exist_ok=True)
     P = lambda *p: os.path.join(a.dst, *p)
@@ -157,7 +157,14 @@ def main():
         ('dishes', geo_dishes),
     ])
 
-    print(f'exported {a.src} -> {a.dst}: {len(D)} dishes, {len(d["Rc"])} recipes, {len(d["P"])} profiles, '
+    if d.get('T'):  # v49: Guided tours, one entry per tour with its stops in order
+        with open(P('tours.json'), 'w', encoding='utf-8') as f:
+            json.dump([{'tour_id': tid, 'title': title, 'blurb': blurb,
+                        'stops': [{'dish_id': D[di][0], 'dish': D[di][1], 'text': text} for di, text in stops]}
+                       for tid, title, blurb, stops in d['T']], f, ensure_ascii=False, indent=1)
+            f.write('\n')
+
+    print(f'exported {a.src} -> {a.dst}:{len(D)} dishes, {len(d["Rc"])} recipes, {len(d["P"])} profiles, '
           f'{len(d["L"])} links, {len(d["X"])} comparisons, {len(d["B"])} cookbooks')
 
 
