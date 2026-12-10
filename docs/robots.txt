@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /uat/
+
+Sitemap: https://tryrecipedia.com/sitemap.xml
