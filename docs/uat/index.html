@@ -3361,7 +3361,7 @@ function renderPanel(dir = 0) {
     } else if (L.type === 'family') {
       const f = L.ref, cs = new Set(f.dishes.map(d => d.cuisine));
       h += head('var(--graphite)', `<h2>${esc(f.name)} everywhere</h2><p class="meta"><span class="nw"><b>${f.dishes.length}</b> dishes</span> across <span class="nw"><b>${cs.size}</b> cuisines</span>, lit on the plate</p>`);
-      h += recNote();
+      h += recNote() + famTreesHtml(f);
       const gs = f.groups.filter(g => F(g.dishes).length).sort((a, b) => b.weight - a.weight), allG = shown.has('fgroups'), maxG = gs.length ? gs[0].weight : 1;
       h += sec('By cuisine', gs.length) + `<ul class="list">${gs.slice(0, allG ? 999 : 5).map((g, k) => `<li><a class="row" href="${hG(g)}"><span class="g">${glyph(g, gsize(g.weight, maxG), rcVar(g.cuisine))}</span><span class="nm">${esc(g.cuisine.name)}</span><span class="rk">${k + 1}</span><span class="sub">${plural(F(g.dishes).length, 'dish')} · ${esc(F(g.dishes).slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('')}</ul>`;
       h += moreRow('fgroups', gs, 5);
@@ -4359,6 +4359,14 @@ TREEIN.addEventListener('click', e => {
 document.getElementById('treex').onclick = () => { track('Closed family tree'); closeTree(); };
 document.addEventListener('keydown', e => { if (treeOn && e.key === 'Escape' && !e.target.closest('input,textarea')) { e.preventDefault(); e.stopPropagation(); closeTree(); } }, true);
 addEventListener('resize', () => { if (treeOn) focusTree(treeOn, false); });
+function famTreesHtml(f) { // v47: a family's biggest family trees, as links that open the tree (#h-<dish>)
+  const cnt = d => { const seen = new Set(), q = [d]; while (q.length) for (const k of q.shift().kids) if (!seen.has(k)) { seen.add(k); q.push(k); } return seen; };
+  const ranked = f.dishes.filter(d => d.hist && d.kids.length).map(d => [d, cnt(d)]).filter(([, ks]) => ks.size >= 3).sort((a, b) => b[1].size - a[1].size || byScore(a[0], b[0]));
+  const out = [];
+  for (const [d, ks] of ranked) { if (out.some(([o, oks]) => oks.has(d) || ks.has(o))) continue; out.push([d, ks]); if (out.length === 5) break; }
+  if (!out.length) return '';
+  return sec('Family trees') + `<div class="chips">${out.map(([d, ks]) => `<a class="chip" href="#h-${d.id}" data-tree="${d.id}">${esc(d.name)} <span class="n">${ks.size}</span></a>`).join('')}</div>`;
+}
 function historySection(d) { // in the dish panel: when it began, how, where it came from and what came from it
   const hs = d.hist; if (!hs) return '';
   const link = x => `<a href="${hD(x)}" data-d="${x.id}">${esc(x.name)}</a>`, kids = d.kids.slice().sort(byScore);
