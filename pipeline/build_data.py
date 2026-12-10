@@ -26,6 +26,30 @@ PROFILE_COLS = ['dish_id', 'dish', 'cuisine', 'form', 'base', 'protein', 'flavor
 SCALES = {'heat_0_3': (0, 3), 'richness_0_3': (0, 3), 'effort_1_3': (1, 3)}
 HISTORY_COLS = ['dish_id', 'dish', 'year', 'when', 'confidence', 'parents', 'story']  # dish-history.csv (optional)
 CONFIDENCE = ['high', 'medium', 'low']
+# v48: Worth it (optional files). A floor per dish, then one row per option per upgrade axis, then each recipe's picks.
+WORTH_FLOOR_COLS = ['dish_id', 'dish', 'floor', 'stove_min', 'total_min', 'money_usd', 'shortcut']
+UPGRADE_COLS = ['dish_id', 'axis', 'option', 'is_shortcut', 'stove_min', 'total_min', 'money_usd', 'skill', 'gear',
+                'needs_plan', 'payoff', 'what_changes']
+WORTH_RECIPE_COLS = ['dish_id', 'url', 'picks']
+YESNO = ['no', 'yes']
+
+
+def num_str(v):
+    """The one way a Worth it number is written: 3, 1.5, 0.3 (never 1.0 or .5)."""
+    return str(int(v)) if float(v) == int(v) else repr(float(v))
+
+
+def to_num(s, where, pr, lo, hi):
+    try:
+        v = float(s)
+    except ValueError:
+        pr.err(f'{where}: {s!r} is not a number')
+        return 0
+    if num_str(v) != s:
+        pr.err(f'{where}: write {s!r} as {num_str(v)!r}')
+    if not lo <= v <= hi:
+        pr.err(f'{where}: {s} must be {lo}-{hi}')
+    return int(v) if v == int(v) else v
 
 
 class Problems:
@@ -395,8 +419,110 @@ def load_sources(src, pr):
                 rows[u] = [*rec['values'], rec['minutes'], rec['serves'], rec['pick'], rec['basis']]
             d['X'][did] = {'a': axes, 'r': rows}
 
+    # W (v48): Worth it, cost against payoff. {dish_id: {f: floor 0-10, b: [stove, total, money] of the shortcut version,
+    # s: what the shortcut version is, a: [[axis, [[option, stove, total, money, skill, gear, plan 0/1, payoff, what], ...]]],
+    # r: {recipe url: [non-shortcut options it takes]}}. Each axis's first option is its shortcut, with all zeros.
+    d['W'] = {}
+    fp = P('worth-floors.csv')
+    if os.path.exists(fp):
+        W = d['W']
+        for n, r in read_csv(fp, WORTH_FLOOR_COLS):
+            w = f'worth-floors.csv line {n} ({r["dish_id"]})'
+            dish_ref(r['dish_id'], r['dish'], w)
+            if r['dish_id'] in W:
+                pr.err(f'{w}: second floor for this dish')
+            if not r['shortcut'].strip():
+                pr.err(f'{w}: say what the shortcut version is')
+            W[r['dish_id']] = {'f': to_num(r['floor'], w + ' floor', pr, 0, 10),
+                               'b': [to_int(r['stove_min'], w, pr), to_int(r['total_min'], w, pr),
+                                     to_num(r['money_usd'], w + ' money_usd', pr, 0, 500)],
+                               's': r['shortcut'], 'a': [], 'r': {}}
+        order, done, last, opts = list(W), set(), None, {}
+        for n, r in read_csv(P('upgrades.csv'), UPGRADE_COLS):
+            did, w = r['dish_id'], f'upgrades.csv line {n} ({r["dish_id"]}, {r["axis"]})'
+            if did not in W:
+                pr.err(f'{w}: no floor for this dish in worth-floors.csv')
+                continue
+            if did != last:
+                if did in done:
+                    pr.err(f'{w}: keep each dish\'s rows together')
+                elif len(done) < len(order) and order[len(done)] != did:
+                    pr.err(f'{w}: dishes must come in the same order as worth-floors.csv')
+                done.add(did)
+                last = did
+            e = W[did]
+            short = r['is_shortcut'] == 'yes'
+            if r['is_shortcut'] not in YESNO or r['needs_plan'] not in YESNO:
+                pr.err(f'{w}: is_shortcut and needs_plan must be yes or no')
+            if not e['a'] or e['a'][-1][0] != r['axis']:
+                if any(a[0] == r['axis'] for a in e['a']):
+                    pr.err(f'{w}: keep each axis\'s rows together')
+                if not short:
+                    pr.err(f'{w}: an axis starts with its shortcut row (is_shortcut yes)')
+                e['a'].append([r['axis'], []])
+            elif short:
+                pr.err(f'{w}: a second shortcut on this axis')
+            row = [r['option'], to_int(r['stove_min'], w, pr), to_int(r['total_min'], w, pr),
+                   to_num(r['money_usd'], w + ' money_usd', pr, 0, 500), to_int(r['skill'], w, pr), r['gear'],
+                   YESNO.index(r['needs_plan']) if r['needs_plan'] in YESNO else 0,
+                   to_num(r['payoff'], w + ' payoff', pr, 0, 4), r['what_changes']]
+            if not r['option'].strip() or ';' in r['option']:
+                pr.err(f'{w}: option must be set and have no ";"')
+            if not short and r['option'] in opts.setdefault(did, set()):  # recipes pick upgrades by name
+                pr.err(f'{w}: option {r["option"]!r} is used twice in this dish')
+            opts.setdefault(did, set()).add(r['option'])
+            if short:
+                if row[1:5] != [0, 0, 0, 0] or r['gear'] or row[6] or row[7] or r['what_changes']:
+                    pr.err(f'{w}: the shortcut row has zero cost, payoff 0 and no gear or what_changes')
+            else:
+                if row[1] < 0 or row[2] < row[1]:
+                    pr.err(f'{w}: total_min must be at least stove_min, both >= 0')
+                if not 0 <= row[4] <= 2:
+                    pr.err(f'{w}: skill must be 0, 1 or 2')
+                if not r['what_changes'].strip():
+                    pr.err(f'{w}: what_changes is empty')
+                elif len(r['what_changes'].split()) > 8:
+                    pr.warn(f'{w}: what_changes is over 8 words')
+            e['a'][-1][1].append(row)
+        for did, e in W.items():
+            if len(e['a']) < 2:
+                pr.err(f'upgrades.csv: {did} needs at least two upgrade axes')
+            for ax in e['a']:
+                if len(ax[1]) < 2:
+                    pr.err(f'upgrades.csv: {did} axis {ax[0]!r} has no upgrade beyond its shortcut')
+            top = e['f'] + sum(max(o[7] for o in ax[1]) for ax in e['a'])
+            if top > 10:
+                pr.err(f'upgrades.csv: {did} goes above 10 with every upgrade ({top:.1f})')
+        rp = P('worth-recipes.csv')
+        last, done = None, set()
+        for n, r in (read_csv(rp, WORTH_RECIPE_COLS) if os.path.exists(rp) else []):
+            did, u, w = r['dish_id'], r['url'], f'worth-recipes.csv line {n} ({r["dish_id"]})'
+            if did not in W:
+                pr.err(f'{w}: no floor for this dish in worth-floors.csv')
+                continue
+            if did != last:
+                if did in done:
+                    pr.err(f'{w}: keep each dish\'s rows together')
+                done.add(did)
+                last = did
+            if u not in recipe_urls.get(did, ()):
+                pr.err(f'{w}: {did} has no recipe with url {u}')
+            if u in W[did]['r']:
+                pr.err(f'{w}: {u} listed twice')
+            picks, axes_hit = split(r['picks']), set()
+            for p in picks:
+                ax = next((a[0] for a in W[did]['a'] for o in a[1][1:] if o[0] == p), None)
+                if ax is None:
+                    pr.err(f'{w}: pick {p!r} is not an upgrade option of {did}')
+                elif ax in axes_hit:
+                    pr.err(f'{w}: two picks on axis {ax!r}')
+                axes_hit.add(ax)
+            W[did]['r'][u] = picks
+        if [k for k in W if W[k]['r']] != [k for k in W if k in done]:
+            pr.err('worth-recipes.csv: dishes must come in the same order as worth-floors.csv')
+
     # same key order as the app's data.json
-    return {k: d[k] for k in ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H']}
+    return {k: d[k] for k in ['Rg', 'R', 'K', 'F', 'C', 'KC', 'G', 'D', 'L', 'Rc', 'B', 'P', 'X', 'H', 'W']}
 
 
 def main():
@@ -427,7 +553,7 @@ def main():
     with_recipe = len({r[0] for r in d['Rc']})
     print(f'dishes {len(d["D"]):,} | recipes {len(d["Rc"]):,} | dishes with a recipe {with_recipe:,} | '
           f'profiles {len(d["P"]):,} | links {len(d["L"]):,} | comparisons {len(d["X"]):,} | '
-          f'cookbooks {len(d["B"]):,} | histories {len(d["H"]):,} | warnings {len(pr.warnings)}')
+          f'cookbooks {len(d["B"]):,} | histories {len(d["H"]):,} | worth it {len(d["W"]):,} | warnings {len(pr.warnings)}')
     if a.check:
         return
     out = a.out or os.path.join(ROOT, 'docs', 'uat' if a.uat else '', 'data.json')

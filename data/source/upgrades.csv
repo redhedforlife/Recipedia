@@ -1,0 +1,269 @@
+dish_id,axis,option,is_shortcut,stove_min,total_min,money_usd,skill,gear,needs_plan,payoff,what_changes
+chili-con-carne,meat,ground beef,yes,0,0,0,0,,no,0,
+chili-con-carne,meat,cubed chuck,no,15,90,4,0,,no,1,tender chunks instead of grainy crumbles
+chili-con-carne,chile,chili powder,yes,0,0,0,0,,no,0,
+chili-con-carne,chile,"toasted dried chiles, blended",no,15,30,3,1,blender,no,1.5,"deep, fruity chile flavor, not dusty"
+chili-con-carne,browning,just cooked through,yes,0,0,0,0,,no,0,
+chili-con-carne,browning,brown hard in batches,no,10,10,0,0,,no,0.7,"darker, beefier base"
+chili-con-carne,spices,stirred in with the liquid,yes,0,0,0,0,,no,0,
+chili-con-carne,spices,bloom spices in the fat,no,1,1,0,0,,no,0.5,"rounder, toastier spice"
+chili-con-carne,liquid,water,yes,0,0,0,0,,no,0,
+chili-con-carne,liquid,beef or chicken stock,no,0,0,3,0,,no,0.5,fuller body
+chili-con-carne,thickener,none,yes,0,0,0,0,,no,0,
+chili-con-carne,thickener,masa harina at the end,no,1,5,1,0,,no,0.3,"silky body, a corn note"
+chili-con-carne,rest,served right away,yes,0,0,0,0,,no,0,
+chili-con-carne,rest,rest overnight,no,5,720,0,0,,yes,0.4,flavors settle and deepen
+spaghetti-carbonara,pork,bacon,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,pork,pancetta,no,0,0,3,0,,no,0.5,"cleaner pork taste, less smoke"
+spaghetti-carbonara,pork,guanciale,no,0,0,7,0,,no,1,"sweeter fat, chewy-crisp bits"
+spaghetti-carbonara,cheese,pre-grated parmesan,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,cheese,freshly grated parmigiano,no,2,2,3,0,,no,0.7,"melts smooth, nutty"
+spaghetti-carbonara,cheese,freshly grated pecorino,no,2,2,3,0,,no,1,"sharper, saltier, the Roman taste"
+spaghetti-carbonara,egg,whole eggs,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,egg,extra yolks,no,0,0,1,0,,no,0.5,"richer, silkier, more golden sauce"
+spaghetti-carbonara,sauce,eggs into the hot pan,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,sauce,off the heat with pasta water,no,2,2,0,1,,no,1.5,"glossy sauce, no scrambled bits"
+spaghetti-carbonara,pepper,pre-ground pepper,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,pepper,toasted cracked pepper,no,1,1,0,0,,no,0.3,fragrant pepper bite
+spaghetti-carbonara,pasta,any dried spaghetti,yes,0,0,0,0,,no,0,
+spaghetti-carbonara,pasta,bronze-cut spaghetti,no,0,0,2,0,,no,0.3,sauce clings better
+ramen,broth,store-bought soup base,yes,0,0,0,0,,no,0,
+ramen,broth,pressure-cooker pork broth,no,40,180,8,1,pressure cooker,no,1.5,"rich, creamy pork body"
+ramen,broth,"pork bone broth, 12 hours",no,90,840,10,2,,yes,2,"milky, deep, the real tonkotsu"
+ramen,tare,packet seasoning,yes,0,0,0,0,,no,0,
+ramen,tare,homemade soy tare,no,10,15,3,0,,no,0.8,seasoning tuned to your broth
+ramen,aroma oil,none,yes,0,0,0,0,,no,0,
+ramen,aroma oil,black garlic or scallion oil,no,10,10,1,0,,no,0.5,"a fragrant, roasty top note"
+ramen,egg,soft-boiled egg,yes,0,0,0,0,,no,0,
+ramen,egg,marinated ajitama egg,no,10,480,0,0,,yes,0.5,"seasoned, jammy yolk"
+ramen,pork,bought sliced pork,yes,0,0,0,0,,no,0,
+ramen,pork,homemade chashu,no,20,180,8,1,,no,0.6,"melting, soy-braised pork belly"
+ramen,noodles,dried noodles,yes,0,0,0,0,,no,0,
+ramen,noodles,fresh ramen noodles,no,0,0,3,0,,no,0.5,"springy, chewy bite"
+fried-rice,rice,fresh-cooked rice,yes,0,0,0,0,,no,0,
+fried-rice,rice,fresh rice spread out to dry,no,2,20,0,0,,no,1,drier grains without planning
+fried-rice,rice,day-old chilled rice,no,0,0,0,0,,yes,1.5,"separate, chewy grains, not mush"
+fried-rice,heat,"crowded pan, medium heat",yes,0,0,0,0,,no,0,
+fried-rice,heat,"small batches, very hot",no,5,5,0,1,wok or cast iron,no,1,"smoky, toasty wok flavor"
+fried-rice,protein,leftover meat or none,yes,0,0,0,0,,no,0,
+fried-rice,protein,shrimp,no,5,5,6,0,,no,0.5,"sweet, snappy bites"
+fried-rice,protein,store-bought char siu,no,0,0,6,0,,no,0.7,"sweet, savory pork in every bite"
+fried-rice,egg,scrambled and mixed in,yes,0,0,0,0,,no,0,
+fried-rice,egg,"thin omelet, cut and folded in",no,3,3,0,0,,no,0.3,egg in tender ribbons
+fried-rice,seasoning,soy sauce only,yes,0,0,0,0,,no,0,
+fried-rice,seasoning,"soy, Shaoxing and white pepper",no,0,0,1,0,,no,0.6,"rounder, takeout taste"
+fried-rice,seasoning,a seasoning mix with MSG,no,1,1,1,0,,no,0.9,"savory depth, evenly seasoned"
+fried-rice,aromatics,none,yes,0,0,0,0,,no,0,
+fried-rice,aromatics,scallion and garlic,no,3,3,1,0,,no,0.5,"fresh, fragrant lift"
+pad-thai,sauce,bottled pad thai sauce,yes,0,0,0,0,,no,0,
+pad-thai,sauce,"tamarind, fish sauce and sugar",no,5,5,3,0,,no,1.5,"tangy and balanced, less candy-sweet"
+pad-thai,sugar,brown sugar,yes,0,0,0,0,,no,0,
+pad-thai,sugar,palm sugar,no,0,0,1,0,,no,0.3,rounder caramel sweetness
+pad-thai,sugar,caramelized palm sugar,no,5,5,1,1,,no,0.5,"deeper, toffee-like sauce"
+pad-thai,noodles,boiled noodles,yes,0,0,0,0,,no,0,
+pad-thai,noodles,"soaked, not boiled",no,0,15,0,0,,no,0.8,chewy noodles that don't clump
+pad-thai,extras,none,yes,0,0,0,0,,no,0,
+pad-thai,extras,dried shrimp and sweet radish,no,3,3,4,0,,no,0.8,"funky, savory, the Bangkok taste"
+pad-thai,batches,one big batch,yes,0,0,0,0,,no,0,
+pad-thai,batches,"two small batches, hot pan",no,8,8,0,1,wok,no,0.8,noodles sear instead of steam
+pad-thai,garnish,lime and peanuts,yes,0,0,0,0,,no,0,
+pad-thai,garnish,bean sprouts and garlic chives too,no,2,2,3,0,,no,0.4,crunch and freshness
+lasagna,sauce,jarred sauce with browned beef,yes,0,0,0,0,,no,0,
+lasagna,sauce,"quick meat sauce, 45 minutes",no,20,45,5,0,,no,0.8,"fresher, meatier sauce"
+lasagna,sauce,"slow ragù, 3 hours",no,30,180,10,0,,no,1.6,"deep, meaty sauce with real body"
+lasagna,meat,beef only,yes,0,0,0,0,,no,0,
+lasagna,meat,pork and pancetta too,no,3,3,6,0,,no,0.5,"sweeter, richer ragù"
+lasagna,filling,ricotta,yes,0,0,0,0,,no,0,
+lasagna,filling,béchamel,no,15,15,3,1,,no,1,"creamy, silky layers, not grainy"
+lasagna,pasta,no-boil sheets,yes,0,0,0,0,,no,0,
+lasagna,pasta,"fresh sheets, parboiled",no,10,10,4,0,,no,0.6,"thinner, more tender layers"
+lasagna,pasta,homemade egg pasta,no,60,90,1,2,pasta machine,no,1,"delicate, silky layers"
+lasagna,cheese,pre-shredded cheese,yes,0,0,0,0,,no,0,
+lasagna,cheese,freshly grated parmigiano,no,3,3,5,0,,no,0.5,"nutty, savory top that melts clean"
+lasagna,rest,cut right away,yes,0,0,0,0,,no,0,
+lasagna,rest,rest 30 minutes before cutting,no,0,30,0,0,,no,0.3,clean slices that hold
+butter-chicken,sauce,jarred sauce,yes,0,0,0,0,,no,0,
+butter-chicken,sauce,"tomato, butter and spice sauce from scratch",no,20,40,4,0,,no,1.5,"brighter, fresher, less sugary"
+butter-chicken,chicken cut,breast,yes,0,0,0,0,,no,0,
+butter-chicken,chicken cut,boneless thighs,no,0,0,0,0,,no,0.8,"juicy, forgiving, more flavor"
+butter-chicken,marinade,none,yes,0,0,0,0,,no,0,
+butter-chicken,marinade,"yogurt and spice, 30 minutes",no,5,35,1,0,,no,0.6,"seasoned, tender chicken"
+butter-chicken,marinade,"yogurt and spice, overnight",no,5,720,1,0,,yes,0.9,"seasoned through, very tender"
+butter-chicken,chicken cooking,simmered in the sauce,yes,0,0,0,0,,no,0,
+butter-chicken,chicken cooking,broiled or grilled first,no,5,15,0,0,broiler or grill,no,0.9,"smoky, charred edges"
+butter-chicken,finish,none,yes,0,0,0,0,,no,0,
+butter-chicken,finish,kasuri methi and a knob of butter,no,1,1,3,0,,no,0.5,the restaurant aroma
+butter-chicken,texture,unstrained sauce,yes,0,0,0,0,,no,0,
+butter-chicken,texture,blended and strained,no,8,8,0,0,blender,no,0.4,velvet-smooth sauce
+mac-and-cheese,sauce,cheese melted into milk,yes,0,0,0,0,,no,0,
+mac-and-cheese,sauce,roux béchamel,no,8,8,1,1,,no,1,smooth sauce that holds
+mac-and-cheese,sauce,evaporated milk or sodium citrate,no,2,2,3,0,,no,1.2,"glossy, never grainy"
+mac-and-cheese,cheese,pre-shredded cheddar,yes,0,0,0,0,,no,0,
+mac-and-cheese,cheese,"block sharp cheddar, grated",no,5,5,2,0,,no,1,"melts smooth, sharper taste"
+mac-and-cheese,cheese,cheddar plus gruyère,no,5,5,7,0,,no,1.4,"deeper, nutty, stretchy"
+mac-and-cheese,seasoning,salt only,yes,0,0,0,0,,no,0,
+mac-and-cheese,seasoning,mustard powder and cayenne,no,0,0,1,0,,no,0.4,the cheese tastes cheesier
+mac-and-cheese,finish,"stovetop, no bake",yes,0,0,0,0,,no,0,
+mac-and-cheese,finish,baked under buttered crumbs,no,10,35,1,0,,no,0.8,"crisp golden top, creamy middle"
+mac-and-cheese,pasta,cooked soft,yes,0,0,0,0,,no,0,
+mac-and-cheese,pasta,pulled just before al dente,no,0,0,0,0,,no,0.3,pasta keeps its bite
+bolognese,meat,ground beef,yes,0,0,0,0,,no,0,
+bolognese,meat,beef and pork,no,0,0,2,0,,no,0.5,"sweeter, more tender"
+bolognese,meat,"beef, pork and pancetta",no,3,3,6,0,,no,0.8,"rich, savory depth"
+bolognese,soffritto,just onion,yes,0,0,0,0,,no,0,
+bolognese,soffritto,"carrot, celery and onion, cooked slowly",no,15,20,1,0,,no,0.8,"sweet, rounded base"
+bolognese,browning,meat cooked grey,yes,0,0,0,0,,no,0,
+bolognese,browning,brown the meat well,no,5,5,0,0,,no,0.5,"deeper, roasty flavor"
+bolognese,dairy,none,yes,0,0,0,0,,no,0,
+bolognese,dairy,milk simmered in before the tomato,no,2,30,1,0,,no,0.7,"tender meat, softer sauce"
+bolognese,wine,none,yes,0,0,0,0,,no,0,
+bolognese,wine,dry white wine,no,2,15,4,0,,no,0.4,brightness and depth
+bolognese,simmer,30 minutes,yes,0,0,0,0,,no,0,
+bolognese,simmer,3 hours or more,no,10,150,0,0,,no,1.5,"deep, melded, velvety sauce"
+chow-mein,noodle prep,"boiled, still wet",yes,0,0,0,0,,no,0,
+chow-mein,noodle prep,"boiled, drained and dried well",no,2,10,0,0,,no,0.6,noodles fry instead of steam
+chow-mein,noodle prep,"steamed, then dried",no,10,20,0,0,steamer,no,0.8,springy noodles that crisp well
+chow-mein,noodle finish,"soft, tossed",yes,0,0,0,0,,no,0,
+chow-mein,noodle finish,crisp pan-fried noodle cake,no,10,10,0,1,,no,1.2,"crisp golden edges, soft centers"
+chow-mein,sauce,bottled stir-fry sauce,yes,0,0,0,0,,no,0,
+chow-mein,sauce,"oyster, soy, dark soy and sesame",no,2,2,2,0,,no,0.8,"savory, balanced, glossy color"
+chow-mein,heat,crowded pan,yes,0,0,0,0,,no,0,
+chow-mein,heat,hot wok in batches,no,5,5,0,1,wok,no,0.8,smoky wok flavor
+chow-mein,protein,none,yes,0,0,0,0,,no,0,
+chow-mein,protein,velveted chicken,no,5,10,5,0,,no,0.6,"silky, tender chicken"
+chow-mein,veg,whatever is around,yes,0,0,0,0,,no,0,
+chow-mein,veg,"bean sprouts and scallions, added last",no,1,1,2,0,,no,0.4,fresh crunch
+kung-pao-chicken,sichuan pepper,none,yes,0,0,0,0,,no,0,
+kung-pao-chicken,sichuan pepper,ground sichuan pepper,no,0,0,1,0,,no,0.5,a light tingle
+kung-pao-chicken,sichuan pepper,"whole peppercorns, toasted",no,1,1,1,0,,no,0.9,"the tingly, numbing buzz"
+kung-pao-chicken,chile,chili garlic sauce,yes,0,0,0,0,,no,0,
+kung-pao-chicken,chile,whole dried chiles fried in oil,no,2,2,1,0,,no,0.8,"smoky, fragrant heat"
+kung-pao-chicken,sauce,soy and sugar,yes,0,0,0,0,,no,0,
+kung-pao-chicken,sauce,"black vinegar, soy and sugar sauce",no,2,2,2,0,,no,0.9,"the sweet, sour, savory balance"
+kung-pao-chicken,chicken,"breast, plain",yes,0,0,0,0,,no,0,
+kung-pao-chicken,chicken,thighs marinated in soy and starch,no,3,15,0,0,,no,0.8,"juicy, silky bites"
+kung-pao-chicken,peanuts,roasted salted peanuts,yes,0,0,0,0,,no,0,
+kung-pao-chicken,peanuts,"raw peanuts, fried",no,5,5,0,0,,no,0.3,"crisper, fresher peanuts"
+kung-pao-chicken,heat,crowded pan,yes,0,0,0,0,,no,0,
+kung-pao-chicken,heat,"hot wok, fast",no,2,2,0,1,wok,no,0.6,"seared, not stewed"
+roast-chicken,salt,salted just before,yes,0,0,0,0,,no,0,
+roast-chicken,salt,dry-brined overnight,no,3,720,0,0,,yes,1.5,"seasoned through, crackly skin"
+roast-chicken,oven heat,375F,yes,0,0,0,0,,no,0,
+roast-chicken,oven heat,"high heat, 425 to 450F",no,0,0,0,0,,no,0.8,"browner, crisper skin"
+roast-chicken,doneness,by eye,yes,0,0,0,0,,no,0,
+roast-chicken,doneness,pulled at the right temperature,no,0,0,0,0,thermometer,no,0.7,"juicy breast, never dry"
+roast-chicken,fat,oil,yes,0,0,0,0,,no,0,
+roast-chicken,fat,"butter, some under the skin",no,5,5,1,0,,no,0.5,"richer, basted flavor"
+roast-chicken,aromatics,none,yes,0,0,0,0,,no,0,
+roast-chicken,aromatics,"lemon, garlic and thyme inside",no,3,3,2,0,,no,0.3,a gentle herb and lemon scent
+roast-chicken,shape,whole,yes,0,0,0,0,,no,0,
+roast-chicken,shape,spatchcocked,no,5,5,0,0,kitchen shears,no,0.4,"even cooking, crisp skin all over"
+roast-chicken,rest,carved right away,yes,0,0,0,0,,no,0,
+roast-chicken,rest,"rested, with pan juices",no,5,15,0,0,,no,0.6,juicier meat and a quick gravy
+pho,broth,boxed broth,yes,0,0,0,0,,no,0,
+pho,broth,"beef bones, 3 hours",no,30,240,10,1,,no,2,"clear, deep, beefy broth"
+pho,broth,"mixed bones and oxtail, 4 hours or more",no,35,330,18,1,,no,2.4,"the deepest, silkiest broth"
+pho,aromatics,raw onion and ginger,yes,0,0,0,0,,no,0,
+pho,aromatics,charred onion and ginger,no,10,15,0,0,gas flame or broiler,no,0.8,"sweet, smoky depth"
+pho,spices,spice packet,yes,0,0,0,0,,no,0,
+pho,spices,"toasted whole star anise, cinnamon, clove",no,3,3,3,0,,no,0.6,"warm, clear spice aroma"
+pho,bones,straight into the pot,yes,0,0,0,0,,no,0,
+pho,bones,blanched and rinsed first,no,10,20,0,0,,no,0.4,"clear, clean-tasting broth"
+pho,seasoning,salt,yes,0,0,0,0,,no,0,
+pho,seasoning,fish sauce and rock sugar,no,0,0,1,0,,no,0.4,"rounder, savory-sweet broth"
+pho,beef,pre-sliced beef,yes,0,0,0,0,,no,0,
+pho,beef,"eye of round, half-frozen, sliced thin",no,5,30,2,0,,no,0.4,tender beef that cooks in the bowl
+pho,herbs,none,yes,0,0,0,0,,no,0,
+pho,herbs,"thai basil, culantro, lime, chiles",no,2,2,4,0,,no,0.5,"bright, fresh lift"
+fajitas,meat,chicken breast,yes,0,0,0,0,,no,0,
+fajitas,meat,chicken thighs,no,0,0,0,0,,no,0.6,"juicier, more flavor"
+fajitas,meat,skirt steak,no,0,0,8,0,,no,1,"beefy and tender, the classic"
+fajitas,marinade,seasoning packet,yes,0,0,0,0,,no,0,
+fajitas,marinade,"lime, garlic, cumin and chile, 1 to 3 hours",no,5,90,2,0,,yes,0.8,"bright, deeply seasoned meat"
+fajitas,cooking,crowded skillet,yes,0,0,0,0,,no,0,
+fajitas,cooking,smoking-hot cast iron in batches,no,5,5,0,0,cast iron,no,0.9,real char on the meat
+fajitas,cooking,over a hot grill,no,10,25,0,0,grill,no,1.1,smoky char
+fajitas,slicing,sliced right away,yes,0,0,0,0,,no,0,
+fajitas,slicing,"rested, sliced across the grain",no,1,10,0,0,,no,0.5,tender strips
+fajitas,tortillas,cold from the bag,yes,0,0,0,0,,no,0,
+fajitas,tortillas,warmed in a dry pan,no,3,3,0,0,,no,0.4,"soft, toasty, pliable"
+fajitas,tortillas,homemade flour tortillas,no,30,60,0,1,,no,0.9,"tender, buttery, fresh"
+green-curry,paste,jarred paste,yes,0,0,0,0,,no,0,
+green-curry,paste,homemade pounded paste,no,30,35,6,1,mortar or blender,no,1.5,"bright, grassy, fragrant heat"
+green-curry,frying,paste stirred into the milk,yes,0,0,0,0,,no,0,
+green-curry,frying,paste fried in oil,no,3,3,0,0,,no,0.6,"toastier, more aromatic"
+green-curry,frying,paste fried in cracked coconut cream,no,5,5,1,1,,no,1,"fragrant, with red oil on top"
+green-curry,seasoning,salt,yes,0,0,0,0,,no,0,
+green-curry,seasoning,fish sauce and palm sugar,no,1,1,1,0,,no,0.6,salty-sweet balance
+green-curry,aromatics,none,yes,0,0,0,0,,no,0,
+green-curry,aromatics,makrut lime leaves and thai basil,no,1,1,3,0,,no,0.8,the citrus and anise perfume
+green-curry,eggplant,zucchini or none,yes,0,0,0,0,,no,0,
+green-curry,eggplant,thai eggplant,no,0,0,3,0,,no,0.3,"crunchy, slightly bitter bites"
+green-curry,eggplant,thai and pea eggplants,no,0,0,4,0,,no,0.4,"little bitter pops, like Bangkok"
+green-curry,chicken,breast,yes,0,0,0,0,,no,0,
+green-curry,chicken,thighs,no,0,0,0,0,,no,0.5,"juicier, more flavor"
+mapo-tofu,sauce,jarred mapo sauce,yes,0,0,0,0,,no,0,
+mapo-tofu,sauce,"Pixian bean paste, fried until red",no,5,5,3,1,,no,1.5,"deep, red, savory heat"
+mapo-tofu,sichuan pepper,none,yes,0,0,0,0,,no,0,
+mapo-tofu,sichuan pepper,ground roasted sichuan pepper,no,3,3,1,0,,no,0.9,the numbing tingle
+mapo-tofu,black beans,none,yes,0,0,0,0,,no,0,
+mapo-tofu,black beans,fermented black beans,no,0,0,1,0,,no,0.4,"funky, salty depth"
+mapo-tofu,tofu prep,straight from the pack,yes,0,0,0,0,,no,0,
+mapo-tofu,tofu prep,simmered in salted water,no,3,5,0,0,,no,0.6,"tofu holds together, seasoned"
+mapo-tofu,meat,"ground pork, cooked through",yes,0,0,0,0,,no,0,
+mapo-tofu,meat,"beef mince, fried crisp",no,3,3,1,0,,no,0.5,"crisp, savory meat bits"
+mapo-tofu,chili oil,none,yes,0,0,0,0,,no,0,
+mapo-tofu,chili oil,homemade chili oil,no,10,15,2,0,,no,0.6,"fragrant, glossy red oil"
+mapo-tofu,thickening,one big pour,yes,0,0,0,0,,no,0,
+mapo-tofu,thickening,starch in two or three additions,no,2,2,0,1,,no,0.4,sauce clings to every cube
+chicken-parmesan,cutlet,frozen breaded cutlets,yes,0,0,0,0,,no,0,
+chicken-parmesan,cutlet,pounded thin and breaded by hand,no,20,20,0,0,,no,1.5,"thin, juicy, really crisp"
+chicken-parmesan,crumbs,plain dried crumbs,yes,0,0,0,0,,no,0,
+chicken-parmesan,crumbs,panko,no,0,0,1,0,,no,0.4,"lighter, crunchier crust"
+chicken-parmesan,crumbs,crumbs mixed with parmesan,no,1,1,2,0,,no,0.5,"savory, golden crust"
+chicken-parmesan,cooking,baked,yes,0,0,0,0,,no,0,
+chicken-parmesan,cooking,shallow-fried,no,10,10,2,1,,no,0.8,"crisp, golden, deeply browned"
+chicken-parmesan,sauce,jarred marinara,yes,0,0,0,0,,no,0,
+chicken-parmesan,sauce,quick homemade tomato sauce,no,10,30,2,0,,no,0.8,"brighter, fresher tomato"
+chicken-parmesan,cheese,pre-shredded mozzarella,yes,0,0,0,0,,no,0,
+chicken-parmesan,cheese,fresh mozzarella and parmigiano,no,3,3,4,0,,no,0.6,"creamy melt, nutty top"
+chicken-parmesan,finish,baked under the sauce,yes,0,0,0,0,,no,0,
+chicken-parmesan,finish,"sauce under, quick broil on top",no,0,0,0,0,,no,0.4,the crust stays crisp
+french-onion-soup,onions,"20 minutes, medium-high",yes,0,0,0,0,,no,0,
+french-onion-soup,onions,"slow-caramelized, about an hour",no,15,45,0,0,,no,1.5,"sweet, deep, jammy onions"
+french-onion-soup,onions,roasted covered in the oven,no,10,120,0,0,,no,1.5,deep and mostly hands-off
+french-onion-soup,onions,"3 hours, low and slow",no,25,160,0,0,,yes,1.8,"mahogany onions, very deep"
+french-onion-soup,fond,left in the pan,yes,0,0,0,0,,no,0,
+french-onion-soup,fond,scrape the browned bits back in,no,5,5,0,0,,no,0.6,"darker, richer onion flavor"
+french-onion-soup,broth,boxed beef broth,yes,0,0,0,0,,no,0,
+french-onion-soup,broth,good beef and chicken stock,no,0,0,4,0,,no,0.5,"fuller, less salty body"
+french-onion-soup,broth,homemade dark stock,no,30,300,8,1,,yes,1.2,"rich, gelatinous body"
+french-onion-soup,deglaze,none,yes,0,0,0,0,,no,0,
+french-onion-soup,deglaze,"dry white wine, port or sherry",no,2,5,3,0,,no,0.5,"brighter, layered depth"
+french-onion-soup,topping,sliced bread and Swiss,yes,0,0,0,0,,no,0,
+french-onion-soup,topping,"toasted baguette, gruyère, broiled",no,8,8,6,0,oven-safe bowls,no,1,"crusty, bubbling, nutty cheese lid"
+burger,beef,frozen pre-formed patties,yes,0,0,0,0,,no,0,
+burger,beef,fresh 80/20 ground chuck,no,3,3,3,0,,no,1.2,"juicier, beefier, looser texture"
+burger,beef,freshly ground chuck and brisket,no,20,20,6,1,meat grinder,no,1.8,"the beefiest, juiciest patty"
+burger,patty,"thick, pressed",yes,0,0,0,0,,no,0,
+burger,patty,smashed thin on a hot surface,no,0,0,0,0,heavy spatula,no,0.8,"lacy, crisp, deeply browned edges"
+burger,surface,nonstick pan,yes,0,0,0,0,,no,0,
+burger,surface,ripping-hot cast iron or griddle,no,2,2,0,0,cast iron or griddle,no,0.6,a real crust
+burger,salt,mixed into the meat,yes,0,0,0,0,,no,0,
+burger,salt,"salt only the outside, just before",no,0,0,0,0,,no,0.4,"tender, not sausage-like"
+burger,cheese,none,yes,0,0,0,0,,no,0,
+burger,cheese,american cheese,no,0,0,2,0,,no,0.5,"melty, savory, holds it together"
+burger,bun,cold bun,yes,0,0,0,0,,no,0,
+burger,bun,toasted buttered potato bun,no,2,2,2,0,,no,0.5,"soft and warm, doesn't go soggy"
+fried-chicken,soak,none,yes,0,0,0,0,,no,0,
+fried-chicken,soak,"buttermilk, 1 to 4 hours",no,5,150,3,0,,yes,0.8,"tender, tangy, craggy crust"
+fried-chicken,soak,"salt brine, overnight",no,5,720,0,0,,yes,1,"seasoned, juicy meat"
+fried-chicken,soak,"seasoned buttermilk, overnight",no,5,720,3,0,,yes,1.3,"seasoned through, tender, craggy crust"
+fried-chicken,coating,plain flour,yes,0,0,0,0,,no,0,
+fried-chicken,coating,spiced flour with cornstarch,no,2,2,1,0,,no,0.8,"crisper, well-seasoned crust"
+fried-chicken,fat,neutral oil,yes,0,0,0,0,,no,0,
+fried-chicken,fat,"lard, butter or bacon fat in the oil",no,0,0,5,0,,no,0.6,"richer, old-fashioned taste"
+fried-chicken,frying,by eye,yes,0,0,0,0,,no,0,
+fried-chicken,frying,held at 325 to 350F,no,0,0,0,1,thermometer,no,0.8,"golden, cooked through, not greasy"
+fried-chicken,rest,straight to the plate,yes,0,0,0,0,,no,0,
+fried-chicken,rest,rested on a rack,no,0,10,0,0,,no,0.3,the crust stays crisp
