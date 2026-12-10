@@ -41,7 +41,7 @@ katsu-curry,Katsu curry,1945,1940s,medium,japanese-curry; tonkatsu,Japanese cook
 korma,Korma,1600,Mughal era,medium,,"Mughal court cooks braised meat in yogurt, cream and ground nuts."
 laal-maas,Laal maas,1700,18th century,low,,"Rajasthani meat curry, said to have started as a hunters' dish with red chilies."
 machher-jhol,Machher jhol,1500,by the 1500s,low,,"Everyday Bengali fish stew, thin and light, with potatoes."
-madras-curry,Madras curry,1970,1970s,low,chicken-curry,"British curry house version of a South Indian style curry, made hot with red chili."
+madras-curry,Madras curry,1895,by the 1890s,medium,chicken-curry,Anglo-Indian cooks named a curry for Madras; British curry houses later made it hot.
 malai-kofta,Malai kofta,1950,20th century,low,,North Indian restaurant dish of paneer and potato dumplings in a cream gravy.
 massaman-curry,Massaman curry,1800,by the 1800s,medium,,"Thai Muslim cooks made a mild curry with dry spices, potatoes and peanuts."
 matar-paneer,Matar paneer,1900,early 1900s,low,,Punjabi home dish of paneer and peas in a spiced tomato gravy.
@@ -49,7 +49,7 @@ mutton-karahi,Mutton karahi,1900,early 1900s,low,,"Meat cooked quickly in a wide
 navratan-korma,Navratan korma,1950,20th century,low,korma,Mixed vegetable korma; said to be named for the nine courtiers of Akbar.
 opor-ayam,Opor ayam,1800,by the 1800s,low,gulai,Javanese cooks made a mild white coconut version of gulai with chicken.
 palak-paneer,Palak paneer,1950,20th century,low,,Punjabi dish of paneer cubes in a spiced spinach puree.
-panang-curry,Panang curry,1950,20th century,low,red-curry,"Thicker, drier red curry with ground peanuts, named for Penang."
+panang-curry,Panang curry,1889,by 1889,medium,red-curry,"Made from red curry paste, milder and richer with coconut milk; the name may relate to Penang."
 paneer-butter-masala,Paneer butter masala,1980,late 20th century,low,butter-chicken,Vegetarian take on butter chicken that swaps the chicken for paneer.
 paneer-tikka-masala,Paneer tikka masala,1995,1990s,low,chicken-tikka-masala,Vegetarian version of chicken tikka masala made with grilled paneer.
 pasanda,Pasanda,1650,Mughal era,low,korma,"Mughlai dish of thin lamb slices in a mild yogurt and almond sauce, a korma-style gravy."
@@ -98,7 +98,7 @@ semmelknodel,Semmelknödel,1400,by the 1400s,medium,,"Southern German cooks used
 siu-mai,Siu mai,1850,19th century,low,,Open-topped steamed dumpling of pork and shrimp that took its Cantonese form in dim sum teahouses.
 tangyuan,Tangyuan,1100,Song dynasty,medium,,"Glutinous rice balls in sweet soup, eaten at the Lantern Festival since the Song."
 varenyky,Varenyky,1650,by the 1600s,low,,"Boiled filled dumplings of Ukraine, made with potato, cheese or fruit."
-wonton-soup,Wonton soup,1000,Song dynasty,low,jiaozi,"Small filled wrappers served in broth, a lighter relative of jiaozi in southern China."
+wonton-soup,Wonton soup,0,Han dynasty,low,,Filled wrappers called hundun appear in Han writing; the Cantonese wonton soup took shape later.
 xiaolongbao,Xiaolongbao,1875,1870s,medium,baozi,"Said to come from Nanxiang near Shanghai, as a steamed bun with thin skin and a soup filling."
 chicken-parmesan,Chicken parmesan,1930,1930s,low,,Italian-American cooks topped fried chicken cutlets with tomato sauce and cheese.
 fried-chicken,Fried chicken,1750,18th century,medium,,"Southern US cooks fried chicken, mixing Scottish frying and West African seasoning."
@@ -135,7 +135,7 @@ curry-laksa,Curry laksa,1900,by the 1900s,low,laksa,"A coconut curry version of 
 curry-udon,Curry udon,1910,1910s,low,japanese-curry; udon,Noodle shops poured Japanese curry into udon broth.
 dan-dan-noodles,Dan dan noodles,1841,1841,medium,,"Said to have started with a street vendor in Zigong, Sichuan, carrying noodles on a shoulder pole."
 danzai-noodles,Danzai noodles,1895,1895,medium,,"Said to have started in Tainan as a fisherman's off-season food, in small bowls."
-drunken-noodles,Drunken noodles,1970,1970s,low,pad-see-ew,Thai cooks added chili and holy basil to stir-fried wide noodles.
+drunken-noodles,Drunken noodles,1970,1970s,low,,"A Thai stir-fry of wide rice noodles with chili and holy basil, grown from a stir-fry served without noodles."
 fideua,Fideuà,1920,early 1900s,low,,"Said to have been created near Gandia, Spain, as a paella made with noodles instead of rice."
 fish-ball-noodles,Fish ball noodles,1900,by the 1900s,low,,"Teochew cooks served noodles with handmade fish balls, either in broth or dry."
 hakata-ramen,Hakata ramen,1945,1940s,medium,tonkotsu-ramen,Fukuoka stalls served tonkotsu ramen with thin noodles that cook fast.
@@ -184,7 +184,7 @@ niku-udon,Niku udon,1900,early 1900s,low,udon,"Cooks put sweet simmered beef on 
 nom-banh-chok,Nom banh chok,1800,by the 1800s,low,,Khmer cooks pressed fresh rice noodles and topped them with green fish curry.
 ohn-no-khauk-swe,Ohn no khauk swè,1900,by the 1900s,low,,A Burmese coconut milk chicken noodle soup.
 oyster-vermicelli,Oyster vermicelli,1900,by the 1900s,low,,A Taiwanese street snack of thick vermicelli and oysters in thick broth.
-pad-see-ew,Pad see ew,1950,mid-1900s,low,beef-chow-fun,Chinese Thai cooks stir-fried wide rice noodles with dark soy sauce.
+pad-see-ew,Pad see ew,1950,mid-1900s,low,,Chinese migrants in Thailand stir-fried wide rice noodles with dark soy sauce.
 pad-thai,Pad thai,1945,1940s,medium,,Promoted in Thailand in the 1930s and 1940s as a national noodle dish.
 pad-woon-sen,Pad woon sen,1950,mid-1900s,low,,Thai cooks stir-fried glass noodles with egg and vegetables.
 pancit,Pancit,1600,1600s,low,,"Chinese traders brought noodles to the Philippines, where cooks made many local pancit."
@@ -303,7 +303,7 @@ pan-pizza,Pan pizza,1950,1950s,low,neapolitan-pizza,"American pizzerias baked th
 panzerotti,Panzerotti,1900,early 1900s,low,calzone,Southern Italian cooks made small fried turnovers from pizza dough; the exact start is unclear.
 pepperoni-pizza,Pepperoni pizza,1925,1920s,medium,new-york-style-pizza,"American pizzerias topped pizza with pepperoni, an Italian-American spiced salami."
 pide,Pide,1600,Ottoman era,low,,Turkish bakers shaped flatbread into boats around cheese or meat and baked it in wood ovens.
-pissaladiere,Pissaladière,1800,by the 1800s,low,focaccia,"Cooks in Nice and Liguria topped focaccia-style dough with onions, olives and anchovies."
+pissaladiere,Pissaladière,1800,by the 1800s,low,,"Cooks in Nice and Liguria topped bread dough with onions, olives and anchovies."
 pizza-al-taglio,Pizza al taglio,1950,mid 1900s,low,pizza-bianca,"Roman bakeries sold tray-baked pizza cut by weight, growing from pizza bianca."
 pizza-bianca,Pizza bianca,1800,by the 1800s,low,focaccia,"Roman bakers made a flat oil-and-salt bread in the focaccia style, sold by weight."
 pizza-capricciosa,Pizza capricciosa,1950,20th century,low,neapolitan-pizza,"An Italian pizzeria pizza with ham, mushrooms, artichokes and olives; its start is not well recorded."
@@ -315,7 +315,7 @@ pizza-prosciutto-e-funghi,Pizza prosciutto e funghi,1950,20th century,low,neapol
 pizza-quattro-formaggi,Pizza quattro formaggi,1950,20th century,low,neapolitan-pizza,Italian pizzerias made a white pizza with four cheeses; its start is not well recorded.
 pizza-quattro-stagioni,Pizza quattro stagioni,1950,20th century,low,neapolitan-pizza,"Pizza makers split the pizza into four toppings, one per season; its start is not well recorded."
 sfiha,Sfiha,1000,medieval,low,,Levantine cooks baked small open pies of spiced meat on flatbread rounds.
-sfincione,Sfincione,1700,by the 1700s,low,focaccia,"Sicilian bakers made a thick, soft focaccia-style bread with onions, tomato and breadcrumbs."
+sfincione,Sfincione,1700,by the 1700s,low,,"Sicilian bakers made a thick, soft bread with onions, tomato and breadcrumbs."
 stromboli,Stromboli,1950,1950s,medium,calzone,Italian-American pizzerias in Pennsylvania rolled pizza dough around meat and cheese.
 stuffed-crust-pizza,Stuffed crust pizza,1995,1990s,medium,pan-pizza,"US chains put cheese inside the crust edge, with a big national launch in the mid 1990s."
 tarte-flambee,Tarte flambée,1850,1800s,low,,Farmers in Alsace baked bread dough thin with cream and onions to test the oven.
@@ -346,7 +346,7 @@ chip-butty,Chip butty,1900,early 1900s,low,,"Hot chips in buttered bread, a Brit
 chivito,Chivito,1946,1940s,medium,,Said to have been first made at a Punta del Este restaurant with a steak sandwich.
 chopped-cheese,Chopped cheese,1975,1970s,low,,New York bodegas chop ground beef on the griddle with cheese on a roll.
 choripan,Choripán,1850,19th century,low,,"Grilled chorizo in bread, a street and barbecue food of the Rio de la Plata."
-club-sandwich,Club sandwich,1895,1890s,low,,"A triple-decker of toast, poultry, bacon and salad, with unclear origins in US clubs or hotels."
+club-sandwich,Club sandwich,1889,by 1889,low,,Printed in 1889 as a Union Club sandwich in New York; Saratoga Springs also claims it.
 completo,Completo,1950,1950s,low,hot-dog,"Chilean hot dogs came with avocado, tomato and mayonnaise."
 coney-island-hot-dog,Coney Island hot dog,1915,1910s,medium,hot-dog,"Immigrant diners in Michigan topped hot dogs with meat sauce, onions and mustard."
 croque-madame,Croque madame,1960,1960s,medium,croque-monsieur,Cooks topped the croque monsieur with a fried egg.
@@ -415,7 +415,7 @@ shawarma,Shawarma,1850,19th century,medium,,Levantine cooks used the Ottoman ver
 slider,Slider,1921,1921,high,burger,White Castle began selling small steamed burgers in Wichita in 1921.
 sloppy-joe,Sloppy joe,1930,1930s,medium,,"Loose ground beef in sauce on a bun, from the American Midwest."
 small-sausage-in-large-sausage,Small sausage in large sausage,1985,1980s,medium,,Taiwanese night markets serve a grilled sausage inside a sticky rice sausage.
-smash-burger,Smash burger,1970,1970s,low,burger,Cooks pressed a ball of beef hard on a hot griddle for a crisp edge.
+smash-burger,Smash burger,1960,by the 1960s,low,burger,Cooks press a ball of beef flat on a hot griddle; claims of the first one range from the 1930s to the 1960s.
 smorgastarta,Smörgåstårta,1960,1960s,low,,A Swedish cake-like layered sandwich served at parties.
 smorrebrod,Smørrebrød,1850,19th century,medium,,Danish open sandwiches on rye bread grew from workers' lunches.
 sonoran-hot-dog,Sonoran hot dog,1980,late 1900s,low,hot-dog,"Street vendors in Sonora, Mexico, wrapped hot dogs in bacon with beans and salsa, and the style spread to Tucson."
