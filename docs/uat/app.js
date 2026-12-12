@@ -562,7 +562,7 @@ document.addEventListener('click', e => { // links out: recipes, Wikipedia, cook
   const a = e.target.closest('a[target="_blank"]'); if (!a) return;
   let host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
   const kind = a.closest('.buy') ? 'book' : a.closest('.out') ? 'recipe search' : /wikipedia\.org$/.test(host) ? 'wikipedia' : 'recipe';
-  track('Clicked out', { kind, site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
+  track('Clicked out', { kind, ...(a.dataset.fv ? { via: 'first visit' } : {}), site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
 }, true);
 const goWorld = () => setState({ mode: 'world' });
 const goCuisine = c => setState({ mode: 'cuisine', cuisine: c });
@@ -2623,6 +2623,11 @@ function renderPanel(dir = 0) {
   } else if (S.mode === 'dish') {
     const d = S.dish, gd = geom(d) || d, tiles = d.recipes.length > 1 ? recipeTiles(d) : [];
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
+    if (introRan && d === TODAY) { // v58: a first visit says what Recipedia is for and puts one recipe in reach
+      const r0 = d.recipes[0];
+      inner += `<p class="fvnote">New here? Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`;
+      if (r0) inner += `<a class="cta fvcta" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-fv="1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</a>`;
+    }
     inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     { const sv = SAVED.includes(d); inner += `<button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save'}</button>`; } // v57
@@ -2630,8 +2635,7 @@ function renderPanel(dir = 0) {
     if (SAVED.includes(d)) inner += `<p class="svnote"><a href="#l-saved" data-svopen="panel">Your saved dishes <span class="n">${SAVED.length}</span></a></p>`; // v57
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
-    h += historySection(d); // v45: through time
-    h += sec('Recipes', d.recipes.length || '');
+    h += sec('Recipes', d.recipes.length || ''); // v58: recipes come before Through time
     if (d.recipes.length) {
       const tbl = cmpTable(d);
       // one row per recipe: who, how long, and the one thing that sets it apart; the whole row opens the recipe
@@ -2641,6 +2645,7 @@ function renderPanel(dir = 0) {
       if (tbl) h += `<div class="cmpbox" id="cmpbox" hidden>${tbl}</div>`;
       h += searchLine(d.name);
     } else h += addHtml() + searchOut(d.name, 'No recipe is linked here yet. Search trusted sites:');
+    h += historySection(d); // v45: through time (v58: after the recipes)
     h += worthSection(d); /* v48: Worth it */
     h += `<div id="vrec" data-d="${d.id}"></div>` + tweaksHtml(d);
     const near = d.sub || d.group, nearList = F(near.dishes).filter(x => x !== d);
@@ -3502,6 +3507,7 @@ function startIntro() {
     if (!INTRO) return; INTRO = null; removeEventListener('wheel', skip, true); removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true);
     arriving = true; // hold the whole plate while the panel opens, then fly
     setState({ mode: 'dish', dish: TODAY }, { camera: false }); threadsStart(6e4);
+    if (mobile()) setSnap(1, false); // v58: on a phone the sheet opens half way, so the recipes show, not just the name
     // a touch before the flight leaves the camera where it is; one during it stops the camera there (d3's own interrupt), and the tap picks what is under it
     for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; threadsStart(0); } }, { passive: true, capture: true, once: true });
     setTimeout(() => flyInNow('Saw opener'), 380);

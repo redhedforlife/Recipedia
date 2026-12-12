@@ -725,7 +725,7 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 }
 
 /* v57: Save for later */
-.spec .toggle.dsave{margin-right:6px}
+.spec .toggle[data-cook],.spec .toggle.dsave{margin-right:6px}
 .svnote{margin:8px 0 0;font-size:12.5px}
 .svnote a{color:var(--graphite);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
 .svnote a:hover{color:var(--ink)}
@@ -735,3 +735,7 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 .svx{flex:none;width:32px;height:32px;display:grid;place-items:center;border:0;background:none;color:var(--graphite);cursor:pointer;border-radius:4px}
 .svx:hover{color:var(--ink);background:var(--rule)}
 .svx .i{width:14px;height:14px}
+
+/* v58: first visit note in today's dish */
+.fvnote{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--graphite)}
+.fvcta{margin:10px 0 4px}
