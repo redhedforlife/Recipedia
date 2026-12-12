@@ -10,6 +10,11 @@ It reads data/source/ through build_data.load_sources, so it checks the data the
 Styles live in one shared pages.css (written next to the pages) so each page stays small.
 Output is deterministic and files are only rewritten when their text changes. Pages for dishes or
 cuisines that no longer exist are deleted. No JavaScript, no PostHog.
+
+v62: sitemap.xml lists only dishes with SITEMAP_MIN_RECIPES or more recipes, prod dish pages with no recipe get
+noindex, and dishes with CARD_MIN_RECIPES or more get their own preview image at og/dish/<id>.png, drawn by
+pipeline/og/cards.py (needs Pillow: pip install -r pipeline/requirements.txt). All three are counted from the data
+on each build, so they grow as recipes are added.
 """
 import argparse
 import html
@@ -26,6 +31,11 @@ import build_data  # noqa: E402
 
 ROOT = build_data.ROOT
 SITE = 'https://tryrecipedia.com'
+
+# v62: which dish pages we ask search engines for. Counted from the data on every build, so the lists grow as recipes land.
+SITEMAP_MIN_RECIPES = 2   # sitemap.xml lists dishes with at least this many recipes (plus cuisines, the index and cooks with 2+)
+INDEX_MIN_RECIPES = 1     # dish pages with fewer recipes than this get noindex (they are still built and linked)
+CARD_MIN_RECIPES = 2      # dishes with at least this many recipes get their own preview image; the rest use preview.png
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
 RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
@@ -132,8 +142,8 @@ def jsonld(obj):
 
 
 class Site:
-    def __init__(self, d, base, prod):
-        self.d, self.base, self.prod = d, base, prod  # base: '' for prod, '/uat' for uat
+    def __init__(self, d, base, prod, cards=False):
+        self.d, self.base, self.prod, self.cards = d, base, prod, cards  # base: '' for prod, '/uat' for uat; cards: preview images on
         D, F, C, R, G, KC = d['D'], d['F'], d['C'], d['R'], d['G'], d['KC']
         self.n = len(D)
         self.ids = [x[0] for x in D]
@@ -161,6 +171,22 @@ class Site:
             k = cook_slug(cook)
             if k:
                 self.cooks.setdefault(k, {'name': cook, 'recipes': []})['recipes'].append((di, t, src, url, note))
+
+    # v62: what is asked of search engines, by recipe count
+    def n_recipes(self, i):
+        return len(self.recipes.get(i, []))
+
+    def in_sitemap(self, i):
+        return self.n_recipes(i) >= SITEMAP_MIN_RECIPES
+
+    def indexable(self, i):
+        return self.n_recipes(i) >= INDEX_MIN_RECIPES
+
+    def has_card(self, i):
+        return self.cards and self.n_recipes(i) >= CARD_MIN_RECIPES
+
+    def card_path(self, i):  # under the build root
+        return f'og/dish/{self.ids[i]}.png'
 
     # urls
     def canon_dish(self, i):
@@ -202,9 +228,14 @@ class Site:
         return f'{a_an(c)} {c} {self.noun(i)}'
 
     # shared page shell
-    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website'):
+    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True):
         canon = f'{SITE}{path}'
-        robots = '' if self.prod else '<meta name="robots" content="noindex">\n'
+        if not self.prod:
+            robots = '<meta name="robots" content="noindex">\n'  # all of UAT
+        else:
+            robots = '' if index else '<meta name="robots" content="noindex, follow">\n'  # v62: kept out of search, links still followed
+        img = image or f'{SITE}/preview.png'
+        alt = f'<meta property="og:image:alt" content="{esc(image_alt)}">\n' if image_alt else ''
         e = esc
         return (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -213,8 +244,8 @@ class Site:
             f'<link rel="canonical" href="{e(canon)}">\n'
             f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
             f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Recipedia">\n'
-            f'<meta property="og:url" content="{e(canon)}">\n<meta property="og:image" content="{SITE}/preview.png">\n'
-            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta property="og:url" content="{e(canon)}">\n<meta property="og:image" content="{e(img)}">\n'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n{alt}'
             '<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="icon" href="data:,">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -381,7 +412,15 @@ class Site:
               'description': meta_desc,
               'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
               'breadcrumb': bc}
-        return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
+        img = f'{SITE}{self.base}/{self.card_path(i)}' if self.has_card(i) else None
+        alt = f'{name}, {kind}, lit on the Recipedia plate' if img else ''
+        return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
+                          image=img, image_alt=alt, index=self.indexable(i))
+
+    def card(self, cards, i):  # v62: the dish's preview image (PNG bytes)
+        recs = self.recipes.get(i, [])
+        kind = self.kind_phrase(i)
+        return cards.card(i, self.d['D'][i][1], kind[0].upper() + kind[1:], len(recs), [c for c, _ in self.recipe_cooks(i, recs)])
 
     # v60: cook page, one per cook or site credited on a recipe
     def cook_page(self, k):
@@ -481,7 +520,7 @@ class Site:
     def sitemap(self):
         urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
-        urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
+        urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids[i] for i in range(self.n) if self.in_sitemap(i))]  # v62
         urls += [f'{SITE}{self.base}/cook/{k}/' for k in sorted(self.cooks) if len(self.cooks[k]['recipes']) >= 2]  # v60: one-recipe cooks are built but left out
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + ''.join(f'<url><loc>{esc(u)}</loc></url>\n' for u in urls) + '</urlset>\n')
@@ -526,6 +565,18 @@ def write(path, text, keep):
     return 1
 
 
+def write_bytes(path, data, keep):
+    keep.add(os.path.abspath(path))
+    if os.path.exists(path):
+        with open(path, 'rb') as f:
+            if f.read() == data:
+                return 0
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:
+        f.write(data)
+    return 1
+
+
 def prune(top, keep):
     """Delete files and now-empty folders under top that this run did not write."""
     gone = 0
@@ -549,6 +600,7 @@ def main():
     g.add_argument('--uat', action='store_true', help='write docs/uat/ (noindex); the default')
     g.add_argument('--prod', action='store_true', help='write docs/ (indexable)')
     g.add_argument('--out', help='write under this folder (noindex)')
+    ap.add_argument('--no-cards', action='store_true', help='skip the dish preview images (pages then point at preview.png)')
     a = ap.parse_args()
 
     pr = build_data.Problems()
@@ -564,9 +616,23 @@ def main():
         root, base, prod = os.path.abspath(a.out), '/uat', False
     else:
         root, base, prod = os.path.join(ROOT, 'docs', 'uat'), '/uat', False
-    s = Site(d, base, prod)
+    cards = None
+    if not a.no_cards:
+        try:
+            sys.path.insert(0, os.path.join(HERE, 'og'))
+            from cards import Cards  # noqa: E402
+            cards = Cards(d)
+        except ImportError as e:
+            sys.exit(f'Preview images need Pillow ({e}). Run: pip install -r pipeline/requirements.txt  (or pass --no-cards)')
+    s = Site(d, base, prod, cards=bool(cards))
 
     keep, changed = set(), 0
+    n_cards = 0
+    if cards:
+        for i in range(s.n):
+            if s.has_card(i):
+                changed += write_bytes(os.path.join(root, s.card_path(i)), s.card(cards, i), keep)
+                n_cards += 1
     for i in range(s.n):
         changed += write(os.path.join(root, 'dish', s.ids[i], 'index.html'), s.dish_page(i), keep)
     for c in d['C']:
@@ -577,7 +643,7 @@ def main():
     changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
     changed += write(os.path.join(root, 'sitemap.xml'), s.sitemap(), keep)
     changed += write(os.path.join(root, 'llms.txt'), s.llms(), keep)
-    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook'))
+    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook') + (('og',) if cards else ()))
 
     if prod:
         rp = os.path.join(root, 'robots.txt')
@@ -590,7 +656,10 @@ def main():
             print('added the Sitemap line to', rp)
 
     total = sum(os.path.getsize(p) for p in keep)
-    print(f'{s.n:,} dish pages, {len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
+    in_map = sum(1 for i in range(s.n) if s.in_sitemap(i))
+    no_index = sum(1 for i in range(s.n) if not s.indexable(i))
+    print(f'{s.n:,} dish pages ({in_map:,} in the sitemap, {no_index:,} noindex), {n_cards:,} preview images, '
+          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
           f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
           f'{"" if prod else " | noindex (UAT)"}')
 

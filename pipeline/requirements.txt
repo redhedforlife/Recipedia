@@ -1,0 +1,4 @@
+# Only build_pages.py needs these, for the dish preview images (pipeline/og/cards.py).
+# Pinned so a rebuild gives byte-identical PNGs here and in CI.
+pillow==13.0.0
+fonttools==4.69.1
