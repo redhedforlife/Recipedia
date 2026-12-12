@@ -552,6 +552,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
   const p = { how: auto ? 'zoom' : 'pick', view: wantView || 'plate' }, nm = x => x && (x.name || x.title || (x.family && x.family.name) || x.id || '');
+  if (S.mode === 'dish' && !S.recipe && window.wkNote) wkNote('o', S.dish); // v67
   if (S.mode === 'dish') track(S.recipe ? 'Opened recipe' : 'Opened dish', Object.assign(p, { dish: S.dish.name, cuisine: S.cuisine && S.cuisine.name, recipes: S.dish.recipes.length }, S.recipe ? { cook: S.recipe.author } : {}));
   else if (S.mode === 'lens') track('Opened list', Object.assign(p, { type: S.lens.type, name: nm(S.lens.ref) }));
   else if (S.mode === 'cuisine') track('Opened cuisine', Object.assign(p, { cuisine: S.cuisine.name }));
@@ -1836,6 +1837,7 @@ function setSaved(d, on = !SAVED.includes(d)) {
 }
 const STARTERS = (() => { const seen = new Set(), out = []; for (const d of dishRank) { if (seen.has(d.cuisine) || !d.recipes.length) continue; seen.add(d.cuisine); out.push(d); if (out.length === 14) break; } return out; })(); // one well-known dish from each of the best-known cuisines
 function setCook(d, on = !KITCHEN.has(d)) {
+  if (on && !KITCHEN.has(d) && window.wkNote) wkNote('c', d); // v67
   if (on) KITCHEN.add(d); else KITCHEN.delete(d);
   kitV++; try { localStorage.setItem('recipedia.kitchen', JSON.stringify(kitchen().map(x => x.id))); } catch (e) {}
   const top = P.scrollTop; renderPanel(0); P.scrollTop = top;
@@ -3480,6 +3482,7 @@ const TLINE = document.getElementById('tline');
 function syncToday() {
   if (window.lnSync) lnSync(); /* v50 */
   if (window.mkSync) mkSync(); /* v66 */
+  if (window.wkSync) wkSync(); /* v67 */
   if (window.svSync) svSync(); /* v57 */
   if (window.gmSync) gmSync(); /* v59 */
   const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
@@ -4603,6 +4606,54 @@ function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() |
   mkSync();
 }
 /* end v66 */
+/* v67: Your week (mockup 14). A log of the last fourteen days on this device (recipedia.week, keyed by local date): the
+   daily game played (and its score once all five are done, read from play/'s recipedia.play), dishes opened, and dishes
+   added to Your kitchen. Once two or more of the last seven days have something in them, a line under the wordmark on the
+   whole plate shows seven small squares, one a day; tapping it opens a card with the week as three rows (Played, Opened,
+   Cooked), a streak count, today's game if it is still open, and one line of totals. No account; it stays on this device. */
+{
+  const pad = n => String(n).padStart(2, '0'), dkey = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`, today = dkey(new Date());
+  const read = () => { try { return JSON.parse(localStorage.getItem('recipedia.week') || '{}') || {}; } catch (e) { return {}; } };
+  const write = w => { const keep = dkey(new Date(Date.now() - 13 * 864e5)); for (const k of Object.keys(w)) if (k < keep) delete w[k]; try { localStorage.setItem('recipedia.week', JSON.stringify(w)); } catch (e) {} };
+  const W = read();
+  try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d && Array.isArray(g.r) && g.r.length) { const e = W[g.d] = W[g.d] || {}; e.p = 1; if (g.r.length >= 5) e.s = g.r.reduce((a, r) => a + (r.p || 0), 0); } } catch (e) {}
+  write(W);
+  let seen = new Set();
+  window.wkNote = (k, d) => { if (k === 'o') { if (seen.has(d)) return; seen.add(d); } const e = W[today] = W[today] || {}; e[k] = (e[k] || 0) + 1; if (k === 'c' && d) e.cn = d.name; write(W); };
+  const LINE = document.createElement('button'); LINE.type = 'button'; LINE.className = 'tline wkline'; LINE.id = 'wkline'; LINE.hidden = true;
+  document.getElementById('under').appendChild(LINE);
+  const CARD = document.createElement('div'); CARD.className = 'wkcard'; CARD.id = 'wkcard'; CARD.setAttribute('role', 'dialog'); CARD.setAttribute('aria-labelledby', 'wkt'); CARD.hidden = true;
+  document.getElementById('stage').appendChild(CARD);
+  const days = () => { const out = []; for (let i = 6; i >= 0; i--) { const dt = new Date(Date.now() - i * 864e5), k = dkey(dt); out.push({ k, dt, e: W[k] || {} }); } return out; };
+  const any = e => !!(e.p || e.o || e.c);
+  const streak = () => { let n = 0; for (let i = 0; i < 14; i++) { const e = W[dkey(new Date(Date.now() - i * 864e5))]; if (e && any(e)) n++; else if (i > 0) break; } return n; };
+  const open = on => { CARD.hidden = !on; LINE.setAttribute('aria-expanded', String(on)); if (on) { draw7(); track('Opened your week', { streak: streak() }); } };
+  function draw7() {
+    const ds = days(), st = streak(), L = 'MTWTFSS', played = ds.filter(x => x.e.p), best = Math.max(0, ...ds.map(x => x.e.s || 0));
+    const nO = ds.reduce((a, x) => a + (x.e.o || 0), 0), cooked = ds.filter(x => x.e.c), nC = ds.reduce((a, x) => a + (x.e.c || 0), 0);
+    const row = (lab, f) => `<div class="wkr"><span class="wkl">${lab}</span>${ds.map(x => `<i class="${f(x.e) ? 'on' : ''}${x.k === today ? ' now' : ''}" title="${x.dt.toLocaleDateString('en-US', { weekday: 'long' })}"></i>`).join('')}</div>`;
+    const gameOpen = !(W[today] && W[today].s);
+    CARD.innerHTML = `<div class="wkh"><p id="wkt">Your week</p>${st > 1 ? `<span class="wks">${st} day streak</span>` : ''}<button type="button" class="mkx" data-wk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
+      + `<div class="wkg"><div class="wkr wkdl"><span class="wkl"></span>${ds.map(x => `<b>${L[(x.dt.getDay() + 6) % 7]}</b>`).join('')}</div>${row('Played', e => e.p)}${row('Opened', e => e.o)}${row('Cooked', e => e.c)}</div>`
+      + (gameOpen ? `<div class="wkplay"><span>${W[today] && W[today].p ? 'Finish today\'s game' : 'Today\'s game is still open'}</span><button type="button" class="btn ink" data-wk="play">Play</button></div>` : '')
+      + `<p class="wksum">This week: ${played.length} ${played.length === 1 ? 'game' : 'games'}${best ? `, best <b>${best.toLocaleString()}</b>` : ''} · ${nO} ${nO === 1 ? 'dish' : 'dishes'} opened · ${nC} cooked${cooked.length && cooked[cooked.length - 1].e.cn ? ` (${esc(cooked[cooked.length - 1].e.cn)})` : ''}</p>`;
+  }
+  window.wkSync = () => {
+    const ds = days(), active = ds.filter(x => any(x.e)).length;
+    const others = mobile() ? [...LINE.parentElement.children].filter(el => el !== LINE && !el.hidden && getComputedStyle(el).display !== 'none').length : 0; // a phone keeps to three lines under the wordmark
+    const on = active >= 2 && others < 3 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE;
+    if (on) LINE.innerHTML = `<em>Your week</em><span class="wkd" aria-hidden="true">${ds.map(x => `<i class="${any(x.e) ? 'on' : ''}${x.k === today ? ' now' : ''}"></i>`).join('')}</span><span class="vh">${active} of the last 7 days</span>`;
+    if (LINE.hidden !== !on) LINE.hidden = !on;
+    document.body.classList.toggle('wkon', on);
+    if (!on && !CARD.hidden) open(false);
+  };
+  LINE.onclick = () => open(CARD.hidden);
+  CARD.addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; if (b.dataset.wk === 'play') { track('Opened daily game', { via: 'week' }); location.href = 'play/'; } else open(false); });
+  document.addEventListener('pointerdown', e => { if (!CARD.hidden && !e.target.closest('#wkcard,#wkline')) open(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !CARD.hidden) { open(false); LINE.focus(); } });
+  wkSync();
+}
+/* end v67 */
 document.getElementById('boot').remove();
 /* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
    comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */

@@ -815,3 +815,23 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 .mkdone{margin:2px 0;display:flex;align-items:center;gap:8px;font:14px var(--sans)}
 body.treeon .mkcard{display:none!important}
 @media (prefers-reduced-motion:reduce){.mkcard{transition:none}}
+/* v67: Your week */
+.wkline .wkd{display:inline-flex;gap:3px;align-self:center}
+.wkd i,.wkg i{display:block;width:9px;height:9px;border-radius:2px;background:var(--rule)}
+.wkd i.on,.wkg i.on{background:var(--ink)}
+.wkd i.now,.wkg i.now{box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.5px var(--edge)}
+.wkcard{box-sizing:border-box;position:absolute;left:20px;top:calc(150px + env(safe-area-inset-top,0px));z-index:8;width:min(340px,calc(100% - 24px));background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 32px rgba(var(--shadow),.18);padding:12px 14px 12px 16px}
+.wkh{display:flex;align-items:center;gap:10px}
+.wkh p{margin:0;flex:1;font:400 20px/1.2 var(--serif)}
+.wks{font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.wkg{margin:10px 0 4px;display:flex;flex-direction:column;gap:7px}
+.wkr{display:grid;grid-template-columns:64px repeat(7,1fr);align-items:center;justify-items:center}
+.wkr .wkl{justify-self:start;font-size:12.5px;color:var(--graphite)}
+.wkg i{width:22px;height:14px;border-radius:3px}
+.wkdl b{font:400 11px var(--mono);color:var(--graphite)}
+.wkplay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13.5px}
+.wkplay .btn{min-height:38px}
+.wksum{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--graphite)}
+.wksum b{font:400 12px var(--mono);color:var(--ink)}
+@media (max-width:760px){.wkcard{left:12px;top:calc(140px + env(safe-area-inset-top,0px))} body.tabon.wkon #kline{display:none!important}}
+body.treeon .wkcard{display:none!important}
