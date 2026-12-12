@@ -785,3 +785,16 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 .rsort button+button{border-left:1px solid var(--rule)}
 .rsort button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 @media (max-width:760px){.rsort button{min-height:40px}}
+/* v64: the dish at a glance */
+.glance{margin:14px 0 4px;padding:12px 0 4px;border-top:1px solid var(--rule)}
+.grow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gc{display:flex;flex-direction:column;gap:5px}
+.gk{display:block;font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.gm{display:flex;gap:3px}
+.gm i{width:14px;height:6px;border-radius:2px;background:var(--rule)}
+.gm i.on{background:var(--ink)}
+.gw{font-size:13px;color:var(--ink)}
+.gn{font:400 15px/6px var(--mono);height:6px;display:flex;align-items:center;color:var(--ink)}
+.gl{margin:12px 0 0;font-size:14px;line-height:1.4}
+.gl .gk{margin-bottom:3px}
+.gl i{font-family:var(--serif);font-size:15px}

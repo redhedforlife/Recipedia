@@ -2562,6 +2562,22 @@ function aboutHTML() {
     h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
+/* v64: the dish at a glance (mockup 7). Four small readings in one row (heat, richness, effort from the flavor profile,
+   and how many recipes), then the key ingredients and the tastes in a line each. Every dish has a profile; a dish
+   without one shows nothing here. It sits under Cook it and Save (v61), not above them, so the recipe button stays in
+   the sheet's first screen. */
+function glanceHtml(d) {
+  const p = d.prof; if (!p) return '';
+  const meter = (n, of) => `<span class="gm" aria-hidden="true">${[0, 1, 2].map(i => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
+  const cell = (k, n, word) => `<div class="gc"><span class="gk">${k}</span>${meter(n)}<span class="gw">${word}</span></div>`;
+  const H = LENSES.heat.steps, Rr = LENSES.rich.steps, E = LENSES.effort.steps, nr = d.recipes.length;
+  const ing = [...(p.base || []), ...(p.protein || []).filter(x => x !== 'veg')].map(x => x.replace(/-/g, ' ')).filter((x, i, a) => a.indexOf(x) === i);
+  let h = `<div class="glance"><div class="grow">${cell('Heat', p.heat, H[p.heat] || '')}${cell('Rich', p.rich, Rr[p.rich] || '')}${cell('Effort', p.effort, E[p.effort - 1] || '')}<div class="gc"><span class="gk">Recipes</span><span class="gn">${nr}</span><span class="gw">${nr === 1 ? 'cook' : 'cooks'}</span></div></div>`;
+  if (ing.length) h += `<p class="gl"><span class="gk">Key ingredients</span>${esc(ing.join(' · ').replace(/^./, c => c.toUpperCase()))}</p>`;
+  if (p.flavor && p.flavor.length) h += `<p class="gl"><span class="gk">Tastes</span><i>${esc(p.flavor.join(', '))}</i></p>`;
+  return h + `</div>`;
+}
+/* end v64 */
 /* v63: labels on a dish's recipes (mockup 6), so the list says why you might pick each one. Built only from facts we
    already hold, in our own words: the time from the recipe comparisons (Quickest and Longest when two or more recipes
    have a time and they differ), and a few plain tags found in our own note and comparison line for the recipe (pressure
@@ -2666,6 +2682,7 @@ function renderPanel(dir = 0) {
     if (r0) { const c = CMP[d.id], v = c && c.r[r0.url], tm = v ? cmpTime(v[c.a.length]) : '', sub = [tm, r0.note].filter(Boolean).join(' · ');
       inner += `<a class="cta dcook${fv ? ' fvcta' : ''}" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-via="cook it"${fv ? ' data-fv="1"' : ''}><span class="l1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</span>${sub ? `<span class="l2">${esc(sub)}</span>` : ''}</a>`; }
     { const sv = SAVED.includes(d), n = d.recipes.length - 1; inner += `<div class="drow"><button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save for later'}</button>${n > 0 ? `<button type="button" class="qlink" data-morerec>${n} more recipe${n > 1 ? 's' : ''}</button>` : ''}</div>`; } // v57 save, v61 moved up
+    inner += glanceHtml(d); // v64: the dish at a glance, just under Cook it and Save
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`;
     inner += `<p class="dline dtags">${more.join(' · ')}</p>`; // v61: the rest of the old chips, below the fold // Dec 10: shares the dish's own page, which has its own preview card
