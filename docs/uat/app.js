@@ -2032,6 +2032,7 @@ function kitchenPanel() {
   h += `<div class="kadd"><input class="filter" id="kadd" type="search" placeholder="Add a dish you love" aria-label="Add a dish you love" autocomplete="off" spellcheck="false"><ul class="list" id="kres"></ul></div>`;
   if (!mine.length) return h + TASTE_CARD + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
   h += `<div class="chips">${mine.map(d => `<button class="chip on" data-cook="${d.id}" data-d="${d.id}" aria-label="Remove ${esc(d.name)}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}<span class="x" aria-hidden="true">×</span></button>`).join('')}</div>`;
+  h += `<div class="tacts kacts"><button type="button" class="btn ink" data-kshare>Share my plate</button><button type="button" class="btn" data-ksave>Save image</button></div>`; // v65
   h += recNote();
   for (const k of TIERS) if (M.t[k].length) h += sec(TIER[k][0], M.t[k].length) + `<ul class="list">${M.t[k].map(x => sugRow(x, mine.length > 1 ? `${x.d.cuisine.name} · like your ${x.from.name}` : `${x.d.cuisine.name} · ${x.why}`)).join('')}</ul>`;
   if (!nSug) h += `<p class="empty" style="margin-top:20px">Nothing close yet${onlyRec ? ' with a recipe' : ''}. Add another dish.</p>`;
@@ -3921,6 +3922,58 @@ async function shareTaste(ty, btn) {
   try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; }
   catch (e) { LIVE.textContent = 'Copy this link: ' + url; if (btn) btn.textContent = url; }
 }
+/* v65: Your plate, as a picture to share (mockup 19). A story-sized 1080 x 1920 picture of Your kitchen, drawn on a canvas
+   in the light theme like the taste card (v53): the wordmark and month, the whole plate with the cuisines you cook washed in
+   and your dishes lit, "I cook N dishes from M cuisines.", the biggest region you have not touched yet, and the address.
+   Share puts the picture in the phone's share sheet where it takes files, else shares or copies the link; Save image
+   downloads it. Made fresh each time, since Your kitchen changes. */
+async function kitchenCard() {
+  try { await Promise.all([document.fonts.load('400 96px Newsreader'), document.fonts.load('italic 400 40px Newsreader'), document.fonts.load('500 28px "Schibsted Grotesk"'), document.fonts.load('400 26px "IBM Plex Mono"')]); } catch (e) {}
+  const mine = kitchen(), cs = new Set(mine.map(d => d.cuisine)), rs = new Set(mine.map(d => d.cuisine.region));
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), col = tasteLightTokens();
+  const serif = 'Newsreader, Georgia, serif', sans = '"Schibsted Grotesk", system-ui, sans-serif', mono = '"IBM Plex Mono", ui-monospace, monospace', M = 90;
+  x.fillStyle = TC.paper; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = TC.ink; x.font = `400 84px ${serif}`; x.fillText('Recipedia', W / 2, 250);
+  const mo = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  x.fillStyle = TC.graphite; x.font = `400 28px ${mono}`; x.fillText(`MY PLATE · ${mo}`, W / 2, 320);
+  const r = 430, cx = W / 2, cy = 860, sc = r / R, lit = new Set(mine);
+  x.beginPath(); x.arc(cx, cy, r + 12, 0, 7); x.fillStyle = TC.plate; x.fill(); x.strokeStyle = TC.rule; x.lineWidth = 2; x.stroke();
+  const tile = o => { x.beginPath(); const p = o.poly; for (let i = 0; i < p.length; i++) x[i ? 'lineTo' : 'moveTo'](cx + p[i][0] * sc, cy + p[i][1] * sc); x.closePath(); };
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+  for (const d of dishes) { if (lit.has(d) || !d.poly || !d.poly.length) continue; tile(d); x.fillStyle = rgba(col[d.cuisine.region.id], cs.has(d.cuisine) ? 0.5 : 0.16); x.fill(); }
+  for (const c of cuisines) { if (!c.poly) continue; tile(c); x.strokeStyle = rgba(TC.ink, cs.has(c) ? 0.5 : 0.18); x.lineWidth = cs.has(c) ? 1.6 : 1; x.stroke(); }
+  for (const d of mine) { if (!d.poly || !d.poly.length) continue; tile(d); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.ink; x.lineWidth = 1; x.stroke(); }
+  for (const d of mine) { x.beginPath(); x.arc(cx + d.lx * sc, cy + d.ly * sc, 6, 0, 7); x.fillStyle = TC.ink; x.fill(); x.strokeStyle = TC.paper; x.lineWidth = 2.5; x.stroke(); }
+  x.restore();
+  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = rgba(TC.ink, 0.35); x.lineWidth = 2; x.stroke();
+  const line1 = `I cook ${mine.length} ${mine.length === 1 ? 'dish' : 'dishes'} from ${cs.size} ${cs.size === 1 ? 'cuisine' : 'cuisines'}.`;
+  const gap = regions.filter(rg => !rs.has(rg)).sort((a, b) => dishes.filter(d => d.cuisine.region === b).length - dishes.filter(d => d.cuisine.region === a).length)[0];
+  x.fillStyle = TC.ink; x.font = `400 58px ${serif}`; let y = 1450;
+  for (const l of tasteWrap(x, line1, W - 2 * M)) { x.fillText(l, W / 2, y); y += 70; }
+  x.fillStyle = TC.graphite; x.font = `italic 400 46px ${serif}`; x.fillText(gap ? `Nothing from ${gap.name} yet.` : 'Something from every region.', W / 2, y + 14, W - 2 * M);
+  x.strokeStyle = TC.rule; x.lineWidth = 2; x.beginPath(); x.moveTo(M, 1760); x.lineTo(W - M, 1760); x.stroke();
+  x.fillStyle = TC.faint; x.font = `400 30px ${mono}`; x.fillText('TRYRECIPEDIA.COM', W / 2, 1830);
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+async function shareKitchen(btn) {
+  const mine = kitchen(), cs = new Set(mine.map(d => d.cuisine)), url = location.origin + location.pathname, text = `I cook ${mine.length} ${mine.length === 1 ? 'dish' : 'dishes'} from ${cs.size} ${cs.size === 1 ? 'cuisine' : 'cuisines'}. What's on your plate?`;
+  const say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  try {
+    if (navigator.canShare && navigator.share) { const b = await kitchenCard(); const file = b && new File([b], 'recipedia-my-plate.png', { type: 'image/png' });
+      if (file && navigator.canShare({ files: [file] })) { track('Shared my plate', { as: 'image', dishes: mine.length, cuisines: cs.size }); await navigator.share({ files: [file], title: 'Recipedia', text: text + ' ' + url }); return; } }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  track('Shared my plate', { as: 'link', dishes: mine.length, cuisines: cs.size });
+  try { if (navigator.share) { await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { LIVE.textContent = 'Copy this link: ' + url; }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-kshare],[data-ksave]'); if (!b) return; e.preventDefault();
+  if ('kshare' in b.dataset) return shareKitchen(b);
+  const bl = await kitchenCard().catch(() => null); if (!bl) { LIVE.textContent = 'Could not make the picture.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'recipedia-my-plate.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  track('Saved my plate image', { dishes: kitchen().length }); LIVE.textContent = 'Picture saved.';
+}, true); // capture: the panel's own click handler stops some clicks
+/* end v65 */
 async function saveTasteImage(ty, btn) {
   const b = await tasteBlob(ty); if (!b) { LIVE.textContent = 'Could not make the picture.'; return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'recipedia-' + ty.id + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
