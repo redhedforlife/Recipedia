@@ -2562,6 +2562,39 @@ function aboutHTML() {
     h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
+/* v63: labels on a dish's recipes (mockup 6), so the list says why you might pick each one. Built only from facts we
+   already hold, in our own words: the time from the recipe comparisons (Quickest and Longest when two or more recipes
+   have a time and they differ), and a few plain tags found in our own note and comparison line for the recipe (pressure
+   cooker, weeknight, traditional, vegetarian and so on). At most three per recipe. "Quickest first" sorts by that time;
+   recipes with no time keep their order after the timed ones. The choice is kept on this device (recipedia.rsort). */
+var RSORT = 'list'; try { RSORT = localStorage.getItem('recipedia.rsort') || 'list'; } catch (e) {}
+const REC_TAGS = [[/pressure cooker|instant pot/, 'Pressure cooker'], [/slow cooker|crock ?pot/, 'Slow cooker'], [/air[- ]fr/, 'Air fryer'], [/no[- ]oven|without an oven|no[- ]bake/, 'No oven'],
+  [/weeknight|quick|fast|shortcut|30[- ]minute|in minutes/, 'Weeknight'], [/\beasy\b|simple|beginner|foolproof/, 'Easy'], [/traditional|classic|authentic|old[- ]style|old[- ]school|heritage|grandmother|nonna/, 'Traditional'],
+  [/\bvegan\b|plant[- ]based/, 'Vegan'], [/vegetarian|meatless|meat[- ]free/, 'Vegetarian'], [/gluten[- ]free/, 'Gluten free'], [/make[- ]ahead|overnight/, 'Make ahead'], [/crowd|big batch|large batch|party/, 'For a crowd']];
+function recLabels(d) {
+  const c = CMP[d.id], n = c ? c.a.length : 0, mins = new Map(), out = new Map();
+  for (const r of d.recipes) { const v = c && c.r[r.url]; if (v && v[n] > 0) mins.set(r, v[n]); }
+  const ts = [...mins.values()], lo = Math.min(...ts), hi = Math.max(...ts), spread = ts.length > 1 && hi > lo;
+  for (const r of d.recipes) {
+    const v = c && c.r[r.url], txt = [r.note, r.title, v && v[n + 2]].filter(Boolean).join(' ').toLowerCase(), l = [];
+    if (spread && mins.get(r) === lo) l.push('Quickest'); else if (spread && ts.length > 2 && mins.get(r) === hi) l.push('Longest');
+    for (const [re, tag] of REC_TAGS) { if (l.length >= 3) break; if (re.test(txt) && !(tag === 'Weeknight' && l.includes('Quickest')) && !(tag === 'Vegetarian' && l.includes('Vegan'))) l.push(tag); }
+    if (l.length) out.set(r, l);
+  }
+  out.timed = ts.length; out.mins = mins;
+  return out;
+}
+function recOrder(d, RL) { if (RSORT !== 'time' || RL.timed < 2) return d.recipes; const m = RL.mins; return d.recipes.slice().sort((a, b) => (m.has(a) ? m.get(a) : 1e9) - (m.has(b) ? m.get(b) : 1e9)); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-rsort]'); if (!b) return; e.preventDefault();
+  const want = b.dataset.rsort; if (want === RSORT) return; RSORT = want; try { localStorage.setItem('recipedia.rsort', want); } catch (x) {}
+  const d = S.mode === 'dish' && S.dish, ul = b.closest('.rpick') && b.closest('.rpick').nextElementSibling; if (!d || !ul) return;
+  const lis = new Map([...ul.children].map(li => [li.dataset.r, li]));
+  for (const r of recOrder(d, recLabels(d))) { const li = lis.get(String(r.i)); if (li) ul.appendChild(li); }
+  b.parentElement.querySelectorAll('[data-rsort]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.rsort === want)));
+  track('Sorted recipes', { by: want, dish: d.name });
+});
+/* end v63 */
 function renderPanel(dir = 0) {
   let h = '';
   if (QUIZ) h += quizPanel();
@@ -2643,8 +2676,10 @@ function renderPanel(dir = 0) {
     if (d.recipes.length) {
       const tbl = cmpTable(d);
       // one row per recipe: who, how long, and the one thing that sets it apart; the whole row opens the recipe
-      h += `<ul class="recipes">${d.recipes.map(r => { const c = CMP[d.id], v = c && c.r[r.url], tm = v ? cmpTime(v[c.a.length]) : ''; const diff = r.note || (r.author.includes(r.source) || r.source.includes(r.author) ? '' : r.source);
-        return `<li class="rc" data-r="${r.i}"><a class="rrow" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="who">${esc(r.author)}</span>${tm ? `<span class="tm">${tm}</span>` : '<span></span>'}<span class="ext">${ICON.ext}</span>${diff ? `<span class="diff${r.note ? '' : ' q'}">${esc(diff)}</span>` : ''}</a>${mineHtml(r)}</li>`; }).join('')}</ul>`;
+      const RL = recLabels(d); // v63: a short label on each recipe that helps you pick one, and a switch to put the quickest first
+      if (d.recipes.length > 1) h += `<div class="rpick"><p>${d.recipes.length} recipes. Which one fits tonight?</p>${RL.timed > 1 ? `<div class="rsort" role="group" aria-label="Order"><button type="button" data-rsort="list" aria-pressed="${RSORT !== 'time'}">As listed</button><button type="button" data-rsort="time" aria-pressed="${RSORT === 'time'}">Quickest first</button></div>` : ''}</div>`;
+      h += `<ul class="recipes">${recOrder(d, RL).map(r => { const c = CMP[d.id], v = c && c.r[r.url], tm = v ? cmpTime(v[c.a.length]) : ''; const diff = r.note || (r.author.includes(r.source) || r.source.includes(r.author) ? '' : r.source), lb = RL.get(r) || [];
+        return `<li class="rc" data-r="${r.i}"><a class="rrow" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${lb.length ? `<span class="rlab">${lb.map(esc).join(' · ')}</span>` : ''}<span class="who">${esc(r.author)}</span>${tm ? `<span class="tm">${tm}</span>` : '<span></span>'}<span class="ext">${ICON.ext}</span>${diff ? `<span class="diff${r.note ? '' : ' q'}">${esc(diff)}</span>` : ''}</a>${mineHtml(r)}</li>`; }).join('')}</ul>`;
       h += `<div class="rfoot">${tbl ? `<button type="button" class="qlink" data-cmp="${d.id}" aria-expanded="false" aria-controls="cmpbox">Compare side by side</button>` : ''}${addHtml()}</div>`;
       if (tbl) h += `<div class="cmpbox" id="cmpbox" hidden>${tbl}</div>`;
       h += searchLine(d.name);

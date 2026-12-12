@@ -776,3 +776,12 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
   body.tabon #favbtn,body.tabon #gmline{display:none!important}
 }
 @media (max-width:760px){body.tabon .foot>.hint{display:none}}
+/* v63: labels on recipes, and the order switch */
+.rrow .rlab{grid-column:1/-1;font:400 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.rpick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 0 4px}
+.rpick p{margin:0;font:italic 400 15px/1.3 var(--serif);color:var(--graphite)}
+.rsort{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.rsort button{font:12.5px var(--sans);color:var(--ink);background:var(--card);border:0;padding:6px 10px;min-height:34px;cursor:pointer}
+.rsort button+button{border-left:1px solid var(--rule)}
+.rsort button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+@media (max-width:760px){.rsort button{min-height:40px}}
