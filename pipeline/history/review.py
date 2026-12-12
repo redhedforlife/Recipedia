@@ -156,6 +156,8 @@ def merge():
     log = rd(LOG) if os.path.exists(LOG) else []
     n = 0
     for nm in names:
+        if all(r['dish_id'] in done for r in rd(os.path.join(WORK, 'in', nm + '.csv'))):
+            continue
         errs, rows = check(nm, HV)
         if errs:
             print(f'{nm}: {len(errs)} problems, not merged'); print('  ' + '\n  '.join(errs[:8])); continue

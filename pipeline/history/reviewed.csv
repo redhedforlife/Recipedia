@@ -858,3 +858,903 @@ petits-pois-a-la-francaise,new-20,softened,medium,low,when confidence story,"whe
 japanese-mayonnaise,new-20,fixed,high,high,story,Kewpie did not launch with rice vinegar; dropped that claim
 alabama-white-sauce,new-20,softened,high,medium,when confidence story,"sauce date is tied to his 1925 start, not a dated record; 1920s, medium, said to"
 english-mustard,new-20,fixed,high,medium,year when confidence story,Colman's 1814 was not the start; Durham mustard flour came about a century earlier
+filet-mignon,old-01,softened,low,low,when,Date is a guess; when made vaguer
+steak-au-poivre,old-01,ok,low,low,,
+piri-piri-chicken,old-01,softened,low,low,year when story,"Retornado origin is a common claim; said to, when vaguer"
+samgyeopsal,old-01,ok,low,low,,
+barbecue-chicken,old-01,ok,low,low,,
+ribeye-steak,old-01,ok,low,low,,
+bistecca-alla-fiorentina,old-01,ok,low,low,,
+churrasco,old-01,fixed,low,low,parents,"Asado and churrasco share the gaucho fire tradition; cousins, parent dropped"
+paneer-tikka,old-01,ok,low,low,,
+t-bone-steak,old-01,fixed,low,low,year when,"Name T-bone is recorded from the 1910s, not the 1850s"
+yakiniku,old-01,ok,low,low,,
+baby-back-ribs,old-01,softened,low,low,when,When the name began is unclear; when vaguer
+picanha,old-01,ok,low,low,,
+peri-peri-chicken,old-01,softened,low,low,when story,Start date unknown; when vaguer
+new-york-strip-steak,old-01,ok,low,low,,
+chateaubriand,old-01,fixed,low,low,parents,"Same tenderloin cut, not descended from filet mignon; parent dropped"
+gai-yang,old-01,softened,low,low,when story,"Likely older than 1900; Lao roots added, when vaguer"
+porterhouse-steak,old-01,softened,low,low,story,Name origin disputed; said to
+tagliata,old-01,ok,low,low,,
+memphis-style-barbecue,old-01,ok,low,low,,
+sirloin-steak,old-01,ok,low,low,,
+crying-tiger,old-01,softened,low,low,when,Date a guess; when vaguer
+beer-can-chicken,old-01,softened,low,low,year when story,1980s start not documented; when vaguer
+tri-tip,old-01,ok,low,low,,
+bife-de-chorizo,old-01,ok,low,low,,
+moo-kratha,old-01,uncertain,low,low,story,Origin and date unclear; said to
+st-louis-style-ribs,old-01,softened,low,low,story,Claim it became the usual St. Louis rib dropped
+skirt-steak,old-01,ok,low,low,,
+chuleton,old-01,ok,low,low,,
+gopchang,old-01,ok,low,low,,
+chicken-inasal,old-01,ok,low,low,,
+smoked-beef-ribs,old-01,softened,low,low,when story,"Odd wording fixed; date a guess, when vaguer"
+smoked-turkey-leg,old-01,ok,low,low,,
+london-broil,old-01,ok,low,low,,
+tournedos-rossini,old-01,fixed,low,low,parents,"Tournedos is a tenderloin cut, not descended from filet mignon; parent dropped"
+tomahawk-steak,old-01,ok,low,low,,
+pollo-alla-diavola,old-01,fixed,low,low,year when story,Artusi has pollo al diavolo (1891); was dated early 1900s
+secreto-iberico,old-01,ok,low,low,,
+arrachera,old-01,ok,low,low,,
+tea-smoked-duck,old-01,ok,low,low,,
+thit-nuong,old-01,softened,low,low,when,Likely older; when vaguer
+ayam-bakar,old-01,softened,low,low,when,Likely older; when vaguer
+nyama-choma,old-01,softened,low,low,when,Grilling meat here is much older; when vaguer
+flank-steak,old-01,ok,low,low,,
+paidakia,old-01,softened,low,low,when,Likely older; when vaguer
+khorkhog,old-02,softened,low,low,when,no evidence for a medieval date; when made vaguer
+smoked-turkey,old-02,softened,low,low,story,"dropped unsupported ""long before"" claim"
+buldak,old-02,fixed,low,low,year when story,"buldak craze dates to about 2000, not 1990s"
+kor-moo-yang,old-02,softened,low,low,when,mid-century date is a guess; vaguer when
+asado-de-tira,old-02,ok,low,low,,
+dwaeji-galbi,old-02,ok,low,low,,
+chadolbaegi,old-02,softened,low,low,when,1990s too precise; date unclear
+suon-nuong,old-02,ok,low,low,,
+smoked-chicken-wings,old-02,ok,low,low,,
+cote-de-boeuf,old-02,softened,low,low,when,cut is older than early 1900s; vaguer when
+zwiebelrostbraten,old-02,ok,low,low,,
+poc-chuc,old-02,fixed,low,low,year when story,"dish credited to Los Almendros, 1960s; said to"
+fish-tikka,old-02,ok,low,low,,
+inihaw-na-liempo,old-02,ok,low,low,,
+memphis-style-dry-ribs,old-02,fixed,low,medium,year when confidence story,"Rendezvous dry rub, late 1940s, widely documented"
+country-style-ribs,old-02,ok,low,low,,
+rib-tips,old-02,ok,low,low,,
+steak-diane,old-02,ok,low,low,,
+gammon-steak,old-02,ok,low,low,,
+vacio,old-02,softened,low,low,when,20th century start is a guess
+entrana,old-02,softened,low,low,when,20th century start is a guess
+pollo-asado,old-02,ok,low,low,,
+ayam-taliwang,old-02,fixed,low,low,year when story,usually dated to about 1970 in Karang Taliwang; said to
+ayam-percik,old-02,ok,low,low,,
+entrecote-bordelaise,old-02,softened,low,low,year when,"bordelaise sauce is in 19th century French cookbooks; date moved earlier, hedged"
+mollejas,old-02,softened,low,low,when,offal was grilled by gauchos long before; date unknown
+makchang-gui,old-02,ok,low,low,,
+tandoori-prawns,old-02,ok,low,low,,
+ga-nuong-sa,old-02,ok,low,low,,
+flame-grilled-beef-cubes,old-02,softened,low,low,year when,night market trend date is a guess
+choila,old-02,ok,low,low,,
+dal-tadka,old-02,ok,low,low,,
+rajma,old-02,softened,low,low,when,"""by the 1800s"" not supported; date unclear"
+mushy-peas,old-02,ok,low,low,,
+misal-pav,old-02,softened,low,low,when,mid-century too precise
+frijoles-negros,old-02,ok,low,low,,
+gigantes-plaki,old-02,ok,low,low,,
+fatteh,old-02,ok,low,low,,
+kuru-fasulye,old-02,softened,low,low,when,mid 1800s too precise
+misir-wat,old-02,softened,low,low,when,1700s date is a guess; tied to chili arrival
+chana-dal,old-02,ok,low,low,,
+charro-beans,old-02,ok,low,low,,
+frijoles-charros,old-02,ok,low,low,,
+espinacas-con-garbanzos,old-02,ok,low,low,,
+mercimek-koftesi,old-02,ok,low,low,,
+shiro,old-03,ok,low,low,,
+habichuelas-guisadas,old-03,ok,low,low,,
+lobio,old-03,ok,low,low,,
+msabbaha,old-03,ok,low,low,,
+moi-moi,old-03,ok,low,low,,
+moong-dal,old-03,ok,low,low,,
+masoor-dal,old-03,fixed,low,low,story,Lentils are not native to South Asia; reworded
+parippu,old-03,ok,low,low,,
+frijoles-de-la-olla,old-03,ok,low,low,,
+petit-sale-aux-lentilles,old-03,ok,low,low,,
+linseneintopf,old-03,ok,low,low,,
+lentejas-con-chorizo,old-03,ok,low,low,,
+pasulj,old-03,ok,low,low,,
+borracho-beans,old-03,softened,low,low,story,Not only Texan; noted Mexican frijoles borrachos
+feijao-tropeiro,old-03,ok,low,low,,
+tacu-tacu,old-03,softened,low,low,story,Afro-Peruvian origin is a common claim; hedged
+red-red,old-03,ok,low,low,,
+ginisang-monggo,old-03,ok,low,low,,
+dal-fry,old-03,softened,low,low,story,Not only a restaurant style; dropped claim
+barbecue-beans,old-03,ok,low,low,,
+stew-peas,old-03,ok,low,low,,
+revithada,old-03,ok,low,low,,
+bissara,old-03,ok,low,low,,
+cowboy-beans,old-03,ok,low,low,,
+tavce-gravce,old-03,ok,low,low,,
+fasolia,old-03,ok,low,low,,
+fabes-con-almejas,old-03,ok,low,low,,
+frijoles-antioquenos,old-03,ok,low,low,,
+kik-alicha,old-03,ok,low,low,,
+ewa-agoyin,old-03,ok,low,low,,
+butter-beans,old-03,ok,low,low,,
+beanie-weenies,old-03,ok,low,low,,
+fasolka-po-bretonsku,old-03,fixed,low,low,when story,Name traces to French haricots a la bretonne; when made vaguer
+loubia,old-03,ok,low,low,,
+kongjaban,old-03,softened,low,low,story,Long-standing claim unsupported; hedged
+ghugni,old-03,ok,low,low,,
+soup-beans,old-03,ok,low,low,,
+tutu-de-feijao,old-03,ok,low,low,,
+porotos-granados,old-03,fixed,low,low,story,Corn and beans are not only Andean crops
+prebranac,old-03,ok,low,low,,
+barbunya-pilaki,old-03,ok,low,low,,
+linsen-mit-spatzle,old-03,ok,low,low,,
+frijol-con-puerco,old-03,ok,low,low,,
+pindi-chana,old-03,softened,low,low,when story,"1940s too exact; by the 1940s, Partition hedged"
+dal-dhokli,old-03,ok,low,low,,
+daal-mash,old-04,ok,low,low,,
+bagila-bil-dihin,old-04,ok,low,low,,
+githeri,old-04,ok,low,low,,
+fave-e-cicoria,old-04,ok,low,low,,
+kadala-curry,old-04,ok,low,low,,
+dalma,old-04,uncertain,low,low,,temple link and 1500s date unverified; left as written
+lobia,old-04,ok,low,low,,
+guiso-de-lentejas,old-04,ok,low,low,,
+samp-and-beans,old-04,ok,low,low,,
+judiones-de-la-granja,old-04,uncertain,low,low,when,date is a guess; when matched to year 1750
+potaje-de-vigilia,old-04,softened,low,low,story,medieval date not documented; said to
+habas-con-jamon,old-04,ok,low,low,,
+field-peas,old-04,ok,low,low,,
+maharagwe,old-04,ok,low,low,,
+frijoles-puercos,old-04,softened,low,low,when story,"region is western, not northern; date vaguer"
+dal-palak,old-04,fixed,low,low,year when story,not a modern restaurant pairing; date vaguer
+dalcha,old-04,ok,low,low,,
+etli-nohut,old-04,fixed,low,low,year when story,tomato form cannot be Ottoman 1500s
+zunka,old-04,ok,low,low,,
+okpa,old-04,ok,low,low,,
+escarole-and-beans,old-04,ok,low,low,,
+balila,old-04,ok,low,low,,
+adasi,old-04,ok,low,low,,
+baghala-ghatogh,old-04,ok,low,low,,
+garlic-naan,old-04,softened,low,low,story,dropped claim it is mainly outside India
+pao-de-queijo,old-04,softened,low,low,story,18th century origin is tradition; said to
+stuffing,old-04,ok,low,low,,
+blueberry-muffin,old-04,softened,low,low,year when story,by the 1850s too early; late 1800s
+roti-canai,old-04,ok,low,low,,
+papadum,old-04,uncertain,low,low,,no first date known; left as written
+challah,old-04,softened,low,low,story,eggs are a later addition; traced to
+biscuits-and-gravy,old-04,ok,low,low,,
+lavash,old-04,ok,low,low,,
+injera,old-04,ok,low,low,,
+simit,old-04,fixed,low,low,year when story,year 1600 did not match 1500s records
+crumpets,old-04,fixed,low,medium,year when confidence story,"holed spongy form is Victorian, not 1600s"
+pan-con-tomate,old-04,ok,low,low,,
+aloo-paratha,old-04,ok,low,low,,
+concha,old-04,softened,low,low,when story,by the 1850s too precise
+mantou,old-04,ok,low,low,,
+puri,old-04,uncertain,low,low,,first date unknown; left as written
+bagel-and-cream-cheese,old-04,softened,low,low,year when story,story repeated bagel and lox; date vaguer
+melonpan,old-04,softened,low,low,when,origin stories conflict; when vaguer
+shokupan,old-04,ok,low,low,,
+peshawari-naan,old-04,softened,low,low,story,sweet version is mainly a UK restaurant style
+matzo,old-05,ok,low,low,,
+butter-naan,old-05,ok,low,low,,
+montreal-style-bagel,old-05,ok,low,low,,
+garlic-knots,old-05,softened,low,low,year when story,"origin undated; said to, vaguer date"
+pan-de-muerto,old-05,ok,low,low,,
+hot-dog-bun,old-05,fixed,low,low,year when story,"buns used with hot dogs from late 1800s, not 1900s"
+pumpernickel,old-05,uncertain,low,low,,1400s date rests on a legend; could not confirm
+taralli,old-05,uncertain,low,low,,1400s date is a common claim; unconfirmed
+pain-de-campagne,old-05,ok,low,low,,
+pandesal,old-05,softened,low,low,story,"rolls are mildly sweet, not salted"
+parotta,old-05,softened,low,low,story,descent from paratha unclear; said to
+tandoori-roti,old-05,softened,low,low,when story,likely older than 20th century; by the
+keema-naan,old-05,ok,low,low,,
+kulcha,old-05,fixed,low,low,year parents story,"1300 is not Mughal era; naan is a cousin, dropped"
+pandebono,old-05,softened,low,low,when story,origin older and unclear; by the
+rosca-de-reyes,old-05,fixed,low,medium,year confidence parents story,added Spanish roscon parent; year moved to match
+chocolate-chip-muffin,old-05,ok,low,low,,
+cuban-bread,old-05,fixed,low,low,year when story,"began in Cuba, not Florida"
+knackebrod,old-05,ok,low,low,,
+lefse,old-05,ok,low,low,,
+malawach,old-05,ok,low,low,,
+msemen,old-05,ok,low,low,,
+oatcakes,old-05,ok,low,low,,
+brotchen,old-05,ok,low,low,,
+everything-bagel,old-05,ok,low,low,,
+bolillo,old-05,ok,low,low,,
+corn-muffin,old-05,ok,low,low,,
+pumpkin-bread,old-05,ok,low,low,,
+monkey-bread,old-05,ok,low,low,,
+rugbrod,old-05,ok,low,low,,
+bhatura,old-05,ok,low,low,,
+rumali-roti,old-05,ok,low,low,,
+tsoureki,old-05,fixed,low,low,story,"main spice is mahleb, not orange"
+jachnun,old-05,ok,low,low,,
+fougasse,old-05,ok,low,low,,
+frybread,old-05,softened,low,low,year when story,single-year when too precise
+zucchini-bread,old-05,uncertain,low,low,,may date from the 1970s; unconfirmed
+banana-muffin,old-05,ok,low,low,,
+shaobing,old-05,ok,low,low,,
+lachha-paratha,old-05,ok,low,low,,
+barbari-bread,old-05,fixed,low,low,year when story,"name usually tied to Hazara bakers in 1800s, not Safavid"
+jerusalem-bagel,old-05,ok,low,low,,
+focaccia-di-recco,old-05,ok,low,low,,
+barmbrack,old-05,fixed,low,low,story,"tea-soaked fruit is tea brack, not barmbrack"
+lemon-poppy-seed-muffin,old-05,ok,low,low,,
+gyeran-ppang,old-06,ok,low,low,,
+afghan-bread,old-06,ok,low,low,,
+feteer-meshaltet,old-06,ok,low,low,,
+bolo-do-caco,old-06,ok,low,low,,
+tattie-scone,old-06,ok,low,low,,
+potato-bread,old-06,ok,low,low,,
+pampushky,old-06,ok,low,low,,
+thepla,old-06,ok,low,low,,
+cornbread-dressing,old-06,ok,low,low,,
+drop-biscuits,old-06,softened,low,low,when,Start date unknown; when made less precise
+raisin-bread,old-06,ok,low,low,,
+coco-bread,old-06,ok,low,low,,
+festival,old-06,ok,low,low,,
+dhalpuri,old-06,ok,low,low,,
+pav,old-06,ok,low,low,,
+sangak,old-06,ok,low,low,,
+uzbek-non,old-06,ok,low,low,,
+pain-de-mie,old-06,ok,low,low,,
+jewish-rye-bread,old-06,ok,low,low,,
+keema-paratha,old-06,ok,low,low,,
+makki-di-roti,old-06,ok,low,low,,
+puran-poli,old-06,softened,low,low,story,"Tied year 1100 to the Manasollasa claim, hedged"
+amritsari-kulcha,old-06,ok,low,low,,
+koulouri,old-06,uncertain,low,low,year when story,1900 too late for an Ottoman-era ring bread; made vaguer
+bialy,old-06,ok,low,low,,
+zopf,old-06,ok,low,low,,
+kubaneh,old-06,fixed,low,low,year when story,"Bread is from Yemen, older than 20th century Israel"
+schiacciata,old-06,ok,low,low,,
+pane-carasau,old-06,ok,low,low,,
+broa-de-milho,old-06,ok,low,low,,
+bannock,old-06,fixed,low,low,story,Story was garbled; rewritten
+irish-brown-bread,old-06,ok,low,low,,
+pogacsa,old-06,fixed,low,low,story,"Name is from Latin/Italian focaccia, not Turkish"
+gua-bao,old-06,ok,low,low,,
+pirozhki,old-06,fixed,low,low,parents story,Added parent pirog (diminutive of it)
+shengjianbao,old-06,softened,low,low,year when,1920s too precise; early 20th century
+semla,old-06,fixed,low,low,story,Two sentences merged; hot milk detail
+curry-bread,old-06,fixed,low,low,story,Two sentences merged into one
+custard-buns,old-06,ok,low,low,,
+maritozzi,old-06,ok,low,low,,
+pepper-buns,old-06,softened,low,low,story,Dropped unsourced after-1949 date
+siopao,old-06,ok,low,low,,
+banh-bao,old-06,ok,low,low,,
+pogaca,old-06,ok,low,low,,
+manapua,old-06,fixed,low,low,story,Explained the name instead of a vague claim
+dampfnudeln,old-07,uncertain,low,low,story,Early date not confirmed; story reworded
+pork-floss-bun,old-07,ok,low,low,,
+cachitos,old-07,fixed,low,low,year when story,"Origin is Caracas bakeries, not both countries"
+goubuli-baozi,old-07,fixed,low,medium,when confidence story,Founding by Gao Guiyou widely documented; 1858 usual date; conf up
+sausage-bun,old-07,ok,low,low,,
+cocktail-bun,old-07,ok,low,low,,
+red-bean-buns,old-07,ok,low,low,,
+buchteln,old-07,ok,low,low,,
+lap-cheong-bao,old-07,ok,low,low,,
+hoppang,old-07,fixed,low,medium,year when confidence story,Hoppang is the 1971 Samlip product name; date and story fixed
+maalu-paan,old-07,ok,low,low,,
+lotus-seed-buns,old-07,ok,low,low,,
+longevity-peach-buns,old-07,ok,low,low,,
+wang-mandu,old-07,softened,low,low,when parents story,Leavened bun comes from Chinese baozi; mandu second
+klobasnek,old-07,ok,low,low,,
+shuijianbao,old-07,uncertain,low,low,,Date and descent unconfirmed
+dai-bao,old-07,ok,low,low,,
+anman,old-07,fixed,low,low,parents story,"Main parent is Chinese red bean bun, not nikuman"
+choco-cornet,old-07,ok,low,low,,
+pauk-see,old-07,ok,low,low,,
+black-sesame-buns,old-07,ok,low,low,,
+ham-and-egg-bun,old-07,ok,low,low,,
+bollo-prenado,old-07,ok,low,low,,
+brioche-col-tuppo,old-07,ok,low,low,,
+kluski-na-parze,old-07,ok,low,low,,
+taro-bun,old-07,ok,low,low,,
+kao-baozi,old-07,fixed,low,low,when parents story,It is Uyghur samsa; added samsa parent; date unknown
+bierock,old-07,ok,low,low,,
+cream-bun,old-07,ok,low,low,,
+rohrnudeln,old-07,ok,low,low,,
+pan-di-ramerino,old-07,ok,low,low,,
+pistolette,old-07,softened,low,low,when story,"Stuffed pistolettes are Cajun, not New Orleans; vaguer date"
+meicai-kourou-bao,old-07,ok,low,low,,
+yacai-bao,old-07,ok,low,low,,
+nian-dou-bao,old-07,ok,low,low,,
+tang-sanjiao,old-07,ok,low,low,,
+wuding-bao,old-07,ok,low,low,,
+pao-de-batata,old-07,ok,low,low,,
+beef-bun,old-07,ok,low,low,,
+chicken-bun,old-07,ok,low,low,,
+posu-bao,old-07,ok,low,low,,
+suziye-doubao,old-07,ok,low,low,,
+hakka-caibao,old-07,ok,low,low,,
+buche-de-noel,old-07,ok,low,low,,
+coffee-cake,old-07,ok,low,low,,
+lemon-drizzle-cake,old-08,ok,low,low,,
+canele,old-08,softened,low,low,when story,"origin date unknown; when made a lower bound, revival dated late 1900s"
+basbousa,old-08,ok,low,low,,
+rum-cake,old-08,ok,low,low,,
+baba-au-rhum,old-08,fixed,low,low,story,"Stanislas was ex-king of Poland and Duke of Lorraine, not king of Lorraine"
+financiers,old-08,ok,low,low,,
+cassata,old-08,ok,low,low,,
+kasekuchen,old-08,ok,low,low,,
+roscon-de-reyes,old-08,ok,low,low,,
+medovik,old-08,ok,low,low,,
+pandan-cake,old-08,ok,low,low,,
+welsh-cakes,old-08,ok,low,low,,
+bienenstich,old-08,ok,low,low,,
+whoopie-pie,old-08,ok,low,low,,
+sticky-date-pudding,old-08,ok,low,low,,
+kladdkaka,old-08,fixed,low,low,year when story,"documented origin is late 1960s to 1970s, not 1950s"
+taiwanese-castella-cake,old-08,ok,low,low,,
+flourless-chocolate-cake,old-08,ok,low,low,,
+battenberg-cake,old-08,softened,low,low,year when story,1884 origin is a legend; date set to late 1800s
+torta-caprese,old-08,ok,low,low,,
+revani,old-08,ok,low,low,,
+swiss-roll,old-08,ok,low,low,,
+texas-sheet-cake,old-08,ok,low,low,,
+chocoflan,old-08,ok,low,low,,
+apfelkuchen,old-08,ok,low,low,,
+sheet-cake,old-08,ok,low,low,,
+coconut-cake,old-08,ok,low,low,,
+black-cake,old-08,ok,low,low,,
+bara-brith,old-08,ok,low,low,,
+baumkuchen,old-08,ok,low,low,,
+sernik,old-08,ok,low,low,,
+malva-pudding,old-08,ok,low,low,,
+bibingka,old-08,softened,low,low,story,pre-Spanish origin is a claim; hedged
+mille-crepe,old-08,ok,low,low,,
+banana-cake,old-08,softened,low,low,when story,baking powder was not new in the 1930s; dropped the cause
+confetti-cake,old-08,ok,low,low,,
+hummingbird-cake,old-08,ok,low,low,,
+dundee-cake,old-08,ok,low,low,,
+fraisier,old-08,softened,low,low,when story,no documented creator; dropped the vague claim
+irish-apple-cake,old-08,ok,low,low,,
+streuselkuchen,old-08,ok,low,low,,
+magdalenas,old-08,ok,low,low,,
+brazo-de-gitano,old-08,ok,low,low,,
+napoleon-cake,old-08,softened,low,low,when,1912 is a legend; when made less precise
+mango-float,old-08,uncertain,low,low,year story,no firm date; year matched to when; crema de fruta link per sources
+trilece,old-09,fixed,low,low,story,added Balkan/Albanian route
+cassava-cake,old-09,ok,low,low,,
+puto,old-09,ok,low,low,,
+halva,old-09,ok,low,low,,
+chocolate-truffles,old-09,ok,low,low,,
+tanghulu,old-09,ok,low,low,,
+ras-malai,old-09,ok,low,low,,
+laddu,old-09,ok,low,low,,
+dango,old-09,softened,low,low,story,dropped unsourced offerings claim
+barfi,old-09,ok,low,low,,
+gajar-ka-halwa,old-09,ok,low,low,,
+chocolate-covered-strawberries,old-09,ok,low,low,,
+lollipop,old-09,softened,low,low,story,name is older than 1900s; dropped naming claim
+peanut-brittle,old-09,softened,low,low,when story,spill story has no source; dropped
+cajeta,old-09,softened,low,low,story,first-made claim unproven; Celaya is the known centre
+dulce-de-membrillo,old-09,ok,low,low,,
+torrone,old-09,ok,low,low,,
+mitarashi-dango,old-09,softened,low,low,story,sweet glaze likely much later; hedged
+songpyeon,old-09,uncertain,low,low,,Goryeo date not confirmed
+kaju-katli,old-09,softened,low,low,year when story,year/when mismatched and Mughal date unproven
+rocky-road,old-09,softened,low,low,year when story,1930 vs 1920s mismatch; date unknown
+salame-al-cioccolato,old-09,ok,low,low,,
+taro-balls,old-09,ok,low,low,,
+kettle-corn,old-09,ok,low,low,,
+manju,old-09,softened,low,low,year when story,single year too precise for a legend
+churchkhela,old-09,ok,low,low,,
+chak-chak,old-09,ok,low,low,,
+sachima,old-09,ok,low,low,,
+salame-de-chocolate,old-09,ok,low,low,,
+warabi-mochi,old-09,softened,low,low,story,Heian link is a legend; hedged
+injeolmi,old-09,ok,low,low,,
+peda,old-09,ok,low,low,,
+soan-papdi,old-09,ok,low,low,,
+suji-halwa,old-09,ok,low,low,,
+maple-taffy,old-09,ok,low,low,,
+pacoca,old-09,ok,low,low,,
+cocada,old-09,ok,low,low,,
+salty-liquorice,old-09,ok,low,low,,
+klepon,old-09,ok,low,low,,
+sugar-skulls,old-09,ok,low,low,,
+hanami-dango,old-09,ok,low,low,,
+tablet,old-09,ok,low,low,,
+chokladbollar,old-09,ok,low,low,,
+ovos-moles,old-09,ok,low,low,,
+pismaniye,old-09,softened,low,low,story,Persian origin claim unclear; named Kocaeli
+peppermint-bark,old-10,ok,low,low,,
+besan-laddu,old-10,ok,low,low,,
+moong-dal-halwa,old-10,ok,low,low,,
+chapssaltteok,old-10,ok,low,low,,
+motichoor-laddu,old-10,ok,low,low,,
+chocolate-crackles,old-10,fixed,low,low,year when story,"made with cocoa and Copha, not chocolate; 1930s not 1950s"
+beijinho,old-10,ok,low,low,,
+nougat-de-montelimar,old-10,ok,low,low,,
+marrons-glaces,old-10,softened,low,low,story,dropped 'perfected by hand'
+flodeboller,old-10,uncertain,low,low,,Danish 1800s start not confirmed
+dragon-s-beard-candy,old-10,softened,low,low,year when story,Qing date unsupported; court origin is legend
+taiwanese-nougat,old-10,ok,low,low,,
+biko,old-10,softened,low,low,year when story,pre-Spanish date unsupported
+khao-lam,old-10,softened,low,low,when,20th century start unsupported; likely older
+luk-chup,old-10,softened,low,low,when story,date unsupported; Portuguese link said to
+chocolate-covered-pretzels,old-10,ok,low,low,,
+chocolate-covered-almonds,old-10,ok,low,low,,
+gumdrops,old-10,ok,low,low,,
+chocolate-covered-raisins,old-10,ok,low,low,,
+fruit-leather,old-10,ok,low,low,,
+bocadillo,old-10,fixed,low,low,when parents story,"story described a Spanish sandwich, not guava paste"
+ohagi,old-10,ok,low,low,,
+fortune-cookie,old-10,fixed,low,medium,confidence story,"crackers were wheat tsujiura senbei, not rice"
+speculoos,old-10,ok,low,low,,
+alfajores,old-10,ok,low,low,,
+millionaire-s-shortbread,old-10,ok,low,low,,
+snickerdoodles,old-10,ok,low,low,,
+mexican-wedding-cookies,old-10,ok,low,low,,
+gingerbread-men,old-10,ok,low,low,,
+rugelach,old-10,fixed,low,low,story,"cream cheese dough is American, 1900s"
+flapjack,old-10,ok,low,low,,
+amaretti,old-10,ok,low,low,,
+lemon-bars,old-10,ok,low,low,,
+hamantaschen,old-10,uncertain,low,low,story,1500s date unconfirmed; story clarified
+blondies,old-10,ok,low,low,,
+ma-amoul,old-10,ok,low,low,,
+pizzelle,old-10,ok,low,low,,
+palmiers,old-10,ok,low,low,,
+vanillekipferl,old-10,ok,low,low,,
+polvorones,old-10,ok,low,low,,
+kourabiedes,old-10,ok,low,low,,
+black-and-white-cookie,old-10,softened,low,low,year when,1920s too precise; NY and Utica bakery claims run from 1900s
+linzer-cookies,old-10,fixed,low,low,parents,"added linzer torte as parent, as story says"
+melomakarona,old-10,ok,low,low,,
+white-chocolate-macadamia-nut-cookies,old-10,ok,low,low,,
+mantecados,old-11,ok,low,low,,
+kleicha,old-11,ok,low,low,,
+sekerpare,old-11,ok,low,low,,
+pfeffernusse,old-11,ok,low,low,,
+koulourakia,old-11,ok,low,low,,
+caramel-slice,old-11,ok,low,low,,
+chinese-almond-cookies,old-11,softened,low,low,story,"Macau kind uses mung bean flour, not lard; story made general"
+zimtsterne,old-11,fixed,low,low,year when story,"Earliest mention 1536, not 1600s"
+vaniljekranse,old-11,ok,low,low,,
+tortas-de-aceite,old-11,softened,low,low,when story,Dish is older than the 1910 firm; when made by 1910
+tuiles,old-11,ok,low,low,,
+krumkake,old-11,ok,low,low,,
+coconut-macaroons,old-11,fixed,low,low,year when story,Coconut macaroons in 1800s US cookbooks; date moved earlier
+chocolate-crinkle-cookies,old-11,ok,low,low,,
+nankhatai,old-11,ok,low,low,,
+date-squares,old-11,ok,low,low,,
+alfajores-de-maicena,old-11,ok,low,low,,
+obleas,old-11,ok,low,low,,
+baci-di-dama,old-11,ok,low,low,,
+ricciarelli,old-11,softened,low,low,year when story,1400s date not documented; moved to by the 1800s
+pepernoten,old-11,ok,low,low,,
+makroudh,old-11,ok,low,low,,
+molasses-cookies,old-11,ok,low,low,,
+rainbow-cookies,old-11,ok,low,low,,
+thumbprint-cookies,old-11,ok,low,low,,
+vanilla-wafers,old-11,ok,low,low,,
+rich-tea,old-11,ok,low,low,,
+ginger-nut,old-11,ok,low,low,,
+chinese-walnut-cookies,old-11,ok,low,low,,
+mandelbrot,old-11,softened,low,low,story,Separate origin from biscotti not known; hedged
+pryanik,old-11,ok,low,low,,
+ghriba,old-11,ok,low,low,,
+pecan-sandies,old-11,ok,low,low,,
+rusks,old-11,ok,low,low,,
+basler-lackerli,old-11,fixed,low,medium,year when confidence story,"Not 1400s: first Swiss recipe 1621, Basel 1711; Council legend dropped"
+hedgehog-slice,old-11,ok,low,low,,
+tea-cakes,old-11,ok,low,low,,
+marranitos,old-11,ok,low,low,,
+no-bake-cookies,old-11,ok,low,low,,
+cookie-cake,old-11,ok,low,low,,
+peanut-butter-bars,old-11,ok,low,low,,
+egg-roll-cookies,old-11,ok,low,low,,
+kaastengels,old-11,ok,low,low,,
+brandy-snaps,old-11,ok,low,low,,
+afghan-biscuits,old-11,ok,low,low,,
+melting-moments,old-12,softened,low,low,when,date is a guess; by the early 1900s
+hallongrottor,old-12,ok,low,low,,
+chicken-karahi,old-12,ok,low,low,,
+paneer-butter-masala,old-12,ok,low,low,,
+yellow-curry,old-12,uncertain,low,low,story,start date unknown; story tightened
+malai-kofta,old-12,ok,low,low,,
+matar-paneer,old-12,ok,low,low,,
+kadai-paneer,old-12,ok,low,low,,
+fish-amok,old-12,uncertain,low,low,year when,early history and age unclear; vaguer date
+balti,old-12,fixed,low,medium,confidence story,"doubted origin is Baltistan, not Kashmir; Birmingham 1970s broadly agreed"
+bhuna,old-12,fixed,low,low,story,"bhuna is a general South Asian method, not only Bengali"
+dopiaza,old-12,fixed,low,medium,year when confidence story,recorded in Ain-i-Akbari; Mulla Do-Piyaza story is legend
+kadhi-pakora,old-12,ok,low,low,,
+shahi-paneer,old-12,ok,low,low,,
+jungle-curry,old-12,softened,low,low,year when story,not only northern; real start date unknown
+paneer-tikka-masala,old-12,ok,low,low,,
+red-duck-curry,old-12,ok,low,low,,
+chicken-chettinad,old-12,ok,low,low,,
+dhansak,old-12,ok,low,low,,
+goan-fish-curry,old-12,ok,low,low,,
+machher-jhol,old-12,fixed,low,low,story,potatoes are anachronistic for the 1500s
+mutton-karahi,old-12,softened,low,low,year when story,early 1900s was a guess; 20th century; story reworded
+navratan-korma,old-12,ok,low,low,,
+kaeng-hang-le,old-12,ok,low,low,,
+kaeng-som,old-12,ok,low,low,,
+pasanda,old-12,ok,low,low,,
+saag-gosht,old-12,ok,low,low,,
+aloo-gosht,old-12,ok,low,low,,
+ca-ri-ga,old-12,ok,low,low,,
+chicken-handi,old-12,ok,low,low,,
+gulai,old-12,ok,low,low,,
+hor-mok,old-12,ok,low,low,,
+opor-ayam,old-12,softened,low,low,parents story,"gulai is a cousin, not a documented parent; dropped"
+samlor-kari,old-12,ok,low,low,,
+achar-gosht,old-12,ok,low,low,,
+chingri-malai-curry,old-12,ok,low,low,,
+jaffna-crab-curry,old-12,ok,low,low,,
+kala-bhuna,old-12,ok,low,low,,
+laal-maas,old-12,ok,low,low,,
+kheer,old-12,ok,low,low,,
+crema-catalana,old-12,ok,low,low,,
+eton-mess,old-12,fixed,low,medium,year when confidence story,tie to Eton v Harrow match; 1890s print mention
+mango-pudding,old-12,ok,low,low,,
+sutlac,old-12,ok,low,low,,
+chocolate-pudding,old-12,ok,low,low,,
+che,old-13,softened,low,low,year when,No basis for by the 1500s; made vaguer and later
+ile-flottante,old-13,fixed,low,low,year when story,Oeufs a la neige recorded in 18th century French cookbooks; date moved earlier
+ube-halaya,old-13,ok,low,low,,
+douhua,old-13,uncertain,low,low,,Tofu is recorded by the Song; douhua itself is hard to date
+sheer-khurma,old-13,ok,low,low,,
+om-ali,old-13,softened,low,low,when story,13th century date is only the legend; hedged when
+sholeh-zard,old-13,ok,low,low,,
+mishti-doi,old-13,ok,low,low,,
+arroz-doce,old-13,softened,low,low,story,Convent origin claim unsupported; dropped
+phirni,old-13,ok,low,low,,
+haupia,old-13,softened,low,low,when,Pre-contact dish; when made a lower bound
+pots-de-creme,old-13,ok,low,low,,
+risalamande,old-13,softened,low,low,when,When matched to year
+malabi,old-13,softened,low,low,year when,Early 1900s too precise; made 20th century
+tavuk-gogsu,old-13,ok,low,low,,
+kazandibi,old-13,fixed,low,low,story,Classic kazandibi can contain chicken; dropped the without chicken claim
+asure,old-13,ok,low,low,,
+black-sesame-soup,old-13,uncertain,low,low,,Could not confirm a date
+red-bean-soup,old-13,uncertain,low,low,,Could not confirm a date
+almond-tofu,old-13,ok,low,low,,
+grass-jelly,old-13,uncertain,low,low,,Ming date not confirmed
+creme-chantilly,old-13,softened,low,low,year story,Named for the château not the town; noted Vatel tale is legend
+cranachan,old-13,fixed,low,low,year when story,Old harvest dish (cream crowdie); 1960s date and story contradicted each other
+serradura,old-13,ok,low,low,,
+noodle-kugel,old-13,ok,low,low,,
+firni,old-13,ok,low,low,,
+tub-tim-grob,old-13,ok,low,low,,
+tapioca-pudding,old-13,ok,low,low,,
+coffee-jelly,old-13,fixed,low,low,year story,Not a Japanese invention; Japan popularized it
+shahi-tukda,old-13,ok,low,low,,
+rabri,old-13,ok,low,low,,
+shrikhand,old-13,ok,low,low,,
+quindim,old-13,ok,low,low,,
+capirotada,old-13,fixed,low,low,parents story,Parent was British bread pudding (cousin); descent is from Spanish capirotada
+double-skin-milk,old-13,ok,low,low,,
+zuppa-inglese,old-13,softened,low,low,year when story,Ferrara court story is legend; first firm records are 19th century
+salzburger-nockerl,old-13,uncertain,low,low,,Court story is legend; could not find early record
+rote-grutze,old-13,fixed,low,low,story,Grütze means groats; starch came later
+rizogalo,old-13,ok,low,low,,
+gullac,old-13,ok,low,low,,
+watalappam,old-13,ok,low,low,,
+suspiro-limeno,old-13,ok,low,low,,
+clootie-dumpling,old-13,ok,low,low,,
+budino,old-13,fixed,low,low,story,Name is from French boudin not borrowed from English
+leite-creme,old-13,ok,low,low,,
+tocino-de-cielo,old-14,fixed,low,low,story,"Legend places it in Jerez, not near it; yolk story hedged"
+taho,old-14,softened,low,low,when story,Date is a guess; by the early 1900s
+che-ba-mau,old-14,ok,low,low,,
+butterscotch-pudding,old-14,softened,low,low,when,Known from cookbooks; by the early 1900s
+dirt-cake,old-14,ok,low,low,,
+baked-apples,old-14,ok,low,low,,
+mousse-de-maracuja,old-14,ok,low,low,,
+quesillo-venezuela,old-14,ok,low,low,,
+natilla,old-14,ok,low,low,,
+mazamorra-morada,old-14,ok,low,low,,
+tembleque,old-14,ok,low,low,,
+far-breton,old-14,softened,low,low,year when story,Prune flan form is later than the old far; moved to 19th century
+roz-bel-laban,old-14,ok,low,low,,
+ginger-milk-curd,old-14,ok,low,low,,
+guilinggao,old-14,ok,low,low,,
+sai-mai-lo,old-14,ok,low,low,,
+aiyu-jelly,old-14,ok,low,low,,
+queso,old-14,ok,low,low,,
+spinach-artichoke-dip,old-14,ok,low,low,,
+labneh,old-14,ok,low,low,,
+ajvar,old-14,ok,low,low,,
+taramosalata,old-14,uncertain,low,low,when,Roe dip likely older than stated; made vaguer
+muhammara,old-14,ok,low,low,,
+seven-layer-dip,old-14,softened,low,low,year when story,"Earliest known recipe is early 1980s, as Tex-Mex dip"
+queso-fundido,old-14,ok,low,low,,
+pate-de-campagne,old-14,ok,low,low,,
+buffalo-chicken-dip,old-14,ok,low,low,,
+fondue-savoyarde,old-14,ok,low,low,,
+rillettes,old-14,ok,low,low,,
+cacik,old-14,ok,low,low,,
+dukkah,old-14,fixed,low,low,year when story,Lane's Modern Egyptians (1836) records it; by the 1830s
+kashk-e-bademjan,old-14,uncertain,low,low,when,No source for 1700s; made vaguer
+kaya,old-14,ok,low,low,,
+chopped-liver,old-14,ok,low,low,,
+mirza-ghasemi,old-14,uncertain,low,low,story,"Name said to honor a Qajar official, so may be 19th century"
+bean-dip,old-14,softened,low,low,story,Canned date unsupported; removed
+melitzanosalata,old-14,ok,low,low,,
+zaalouk,old-14,ok,low,low,,
+mast-o-khiar,old-14,ok,low,low,,
+bagna-cauda,old-14,ok,low,low,,
+skordalia,old-14,ok,low,low,,
+mutabbal,old-14,ok,low,low,,
+acili-ezme,old-14,ok,low,low,,
+obatzda,old-14,ok,low,low,,
+fava,old-14,fixed,low,low,story,"Santorini fava is its own pulse, not split pea"
+tirokafteri,old-15,ok,low,low,,
+matbucha,old-15,ok,low,low,,
+crab-dip,old-15,ok,low,low,,
+nam-prik-kapi,old-15,ok,low,low,,
+cheese-ball,old-15,fixed,low,low,year when story,earliest known recipe is from the 1940s; moved from 1950s
+spinach-dip,old-15,ok,low,low,,
+leverpostej,old-15,fixed,low,low,story,bakery staple claim dropped; it is a butcher and home food
+pkhali,old-15,ok,low,low,,
+nam-prik-ong,old-15,ok,low,low,,
+nam-prik-noom,old-15,ok,low,low,,
+baccala-mantecato,old-15,fixed,low,low,story,"Venetian baccalà is stockfish (dried, not salted)"
+liptauer,old-15,ok,low,low,,
+lyutenitsa,old-15,ok,low,low,,
+haydari,old-15,ok,low,low,,
+bal-kaymak,old-15,softened,low,low,when,by the 1500s was a guess; when made vague
+apple-butter,old-15,ok,low,low,,
+crema-di-pistacchio,old-15,softened,low,low,when,1990s too precise for an unsourced date
+beer-cheese,old-15,fixed,low,low,year when story,"Kentucky origin usually dated to the 1940s, not 1930s"
+salata-de-vinete,old-15,ok,low,low,,
+korozott,old-15,ok,low,low,,
+eggplant-caviar,old-15,ok,low,low,,
+zacusca,old-15,ok,low,low,,
+smalec,old-15,ok,low,low,,
+salat-hatzilim,old-15,softened,low,low,story,mayonnaise is also used in Romania; dropped claim immigrants added it
+borani-esfenaj,old-15,ok,low,low,,
+jeow-mak-len,old-15,ok,low,low,,
+fruit-dip,old-15,ok,low,low,,
+jalapeno-popper-dip,old-15,ok,low,low,,
+artichoke-dip,old-15,ok,low,low,,
+black-bean-and-corn-salsa,old-15,ok,low,low,,
+whitefish-salad,old-15,ok,low,low,,
+prahok-ktiss,old-15,ok,low,low,,
+cretons,old-15,ok,low,low,,
+urnebes,old-15,ok,low,low,,
+pasztet,old-15,ok,low,low,,
+amlou,old-15,softened,low,low,year when,"traditional Amazigh food, likely older than 1900; date made vague"
+mast-o-musir,old-15,ok,low,low,,
+kiwi-dip,old-15,ok,low,low,,
+ayib,old-15,ok,low,low,,
+smoked-fish-dip,old-15,ok,low,low,,
+choriqueso,old-15,ok,low,low,,
+nam-prik-kha,old-15,ok,low,low,,
+shrimp-dip,old-15,ok,low,low,,
+chopped-herring,old-15,ok,low,low,,
+hummus-bil-lahme,old-15,ok,low,low,,
+pon,old-16,uncertain,low,low,when,age unknown; when made vaguer
+pinzimonio,old-16,softened,low,low,when,no firm date; by the
+kho-quet,old-16,softened,low,low,when,no source for 19th century
+corn-dip,old-16,uncertain,low,low,,date is a guess
+smoked-mackerel-pate,old-16,ok,low,low,,
+caviar-d-aubergine,old-16,uncertain,low,low,,date and link to Russian ikra unclear
+cervelle-de-canut,old-16,ok,low,low,,
+fonduta,old-16,fixed,low,medium,year when confidence story,in Artusi 1891 (cacimperio); date earlier
+nam-prik-pla-ra,old-16,uncertain,low,low,,date is a guess
+khiyar-bi-laban,old-16,uncertain,low,low,,date is a guess
+patlican-salatasi,old-16,uncertain,low,low,,date is a guess
+clam-dip,old-16,fixed,low,medium,year confidence story,1951 Kraft TV spot widely documented; conf up
+squash-caviar,old-16,ok,low,low,,
+anchoiade,old-16,softened,low,low,year when,1700s unsupported; by the 1800s
+chili-oil-wontons,old-16,uncertain,low,low,,date is a guess
+manti,old-16,ok,low,low,,
+chicken-and-dumplings,old-16,ok,low,low,,
+mantu,old-16,ok,low,low,,
+varenyky,old-16,ok,low,low,,
+pierogi-ruskie,old-16,fixed,low,low,story,"ruskie means Ruthenian, not Rus/Russian"
+bryndzove-halusky,old-16,ok,low,low,,
+aushak,old-16,uncertain,low,low,,age unknown
+banh-cuon,old-16,ok,low,low,,
+knedliky,old-16,softened,low,low,year when story,sliced loaf form is later; date moved
+maultaschen,old-16,softened,low,low,year when,odd when label; monastery tale is legend
+buuz,old-16,fixed,low,low,parents story,name and dish from baozi; added parent
+halusky,old-16,ok,low,low,,
+ba-wan,old-16,ok,low,low,,
+fried-wontons,old-16,ok,low,low,,
+modak,old-16,uncertain,low,low,when,ancient date is a guess
+germknodel,old-16,ok,low,low,,
+kimchi-mandu,old-16,softened,low,low,year when,Joseon date unsupported
+canederli,old-16,ok,low,low,,
+jhol-momo,old-16,uncertain,low,low,,may be older than 2000s
+marillenknodel,old-16,ok,low,low,,
+huevos-rancheros,old-16,ok,low,low,,
+scotch-eggs,old-16,fixed,low,low,year when story,1738 is only a shop claim; first recipe 1809
+menemen,old-16,softened,low,low,when story,story contradicted date; name origin hedged
+tea-eggs,old-16,fixed,low,medium,year when confidence story,Suiyuan Shidan 1792 has tea eggs; conf up
+tomato-and-egg-stir-fry,old-16,ok,low,low,,
+oyster-omelette,old-16,ok,low,low,,
+huevos-rotos,old-16,ok,low,low,,
+ajitsuke-tamago,old-16,uncertain,low,low,,date is a guess
+egg-foo-young,old-16,ok,low,low,,
+denver-omelette,old-16,ok,low,low,,
+kuku-sabzi,old-17,uncertain,low,low,,"Medieval date is a guess; left as is, low"
+egg-curry,old-17,ok,low,low,,
+balut,old-17,ok,low,low,,
+khai-jiao,old-17,ok,low,low,,
+migas,old-17,ok,low,low,,
+gyeran-jjim,old-17,ok,low,low,,
+ham-and-eggs,old-17,softened,low,low,when,Pairing is older than the 1800s; by the 1800s
+chinese-steamed-eggs,old-17,ok,low,low,,
+hoy-tod,old-17,ok,low,low,,
+tamago-kake-gohan,old-17,ok,low,low,,
+eggs-florentine,old-17,softened,low,low,when story,Florentine spinach style is older French; date vaguer
+huevos-a-la-mexicana,old-17,ok,low,low,,
+gyeran-mari,old-17,ok,low,low,,
+soy-sauce-eggs,old-17,ok,low,low,,
+uova-in-purgatorio,old-17,ok,low,low,,
+huevos-motulenos,old-17,fixed,low,low,parents story,Huevos rancheros link is likeness only; parent dropped
+orh-luak,old-17,ok,low,low,,
+huevos-divorciados,old-17,ok,low,low,,
+onsen-tamago,old-17,ok,low,low,,
+masala-omelette,old-17,ok,low,low,,
+egg-bhurji,old-17,ok,low,low,,
+son-in-law-eggs,old-17,ok,low,low,,
+sucuklu-yumurta,old-17,ok,low,low,,
+tortang-talong,old-17,ok,low,low,,
+huevos-con-chorizo,old-17,ok,low,low,,
+oeufs-mayonnaise,old-17,ok,low,low,,
+matzo-brei,old-17,softened,low,low,when,Origin date unknown; by the 1800s
+huevos-pericos,old-17,ok,low,low,,
+dashimaki-tamago,old-17,ok,low,low,,
+oeufs-en-meurette,old-17,softened,low,low,when story,Not based on a fish sauce; meurette is used for both; date vaguer
+uitsmijter,old-17,ok,low,low,,
+egg-in-a-basket,old-17,softened,low,low,when,"Known by the 1940s, origin earlier and unclear"
+huevos-a-la-flamenca,old-17,ok,low,low,,
+ojja,old-17,ok,low,low,,
+dried-radish-omelette,old-17,ok,low,low,,
+strapatsada,old-17,ok,low,low,,
+khai-yat-sai,old-17,fixed,low,low,parents,"Thin wrapped omelette, not from puffy khai jiao; parent dropped"
+oeufs-cocotte,old-17,ok,low,low,,
+egg-and-soldiers,old-17,ok,low,low,,
+bauernfruhstuck,old-17,ok,low,low,,
+shrimp-and-scrambled-eggs,old-17,ok,low,low,,
+kerak-telor,old-17,ok,low,low,,
+tahu-telur,old-17,ok,low,low,,
+revuelto-gramajo,old-17,ok,low,low,,
+iron-eggs,old-17,ok,low,low,,
+chipsi-mayai,old-18,fixed,low,low,year when story,"Origin usually given as 1980s Dar es Salaam, not 1960s"
+frittata-di-pasta,old-18,uncertain,low,low,,No dated source for first pasta frittata; kept vague and low
+chive-and-egg-stir-fry,old-18,softened,low,low,when,Likely older; 20th century claimed a start date; now by the 1900s
+gyeran-jangjorim,old-18,ok,low,low,,
+kuku-sibzamini,old-18,softened,low,low,year when,Potatoes only spread in Iran in the 1800s; by the 1800s too early
+machacado-con-huevo,old-18,softened,low,low,when,Start date unknown; when made a by date
+haminados,old-18,fixed,low,low,parents story,Added hamin as parent; the name comes from it
+eiernockerl,old-18,uncertain,low,low,,Could not confirm when the dish was first named
+strata,old-18,ok,low,low,,
+eggs-sardou,old-18,ok,low,low,,
+datemaki,old-18,ok,low,low,,
+bitter-melon-and-egg-stir-fry,old-18,softened,low,low,when,Likely older; 20th century claimed a start date; now by the 1900s
+kani-tama,old-18,fixed,low,low,parents story,"Egg foo young is a US cousin, not the parent; both come from Cantonese fu yung egg"
+mish-mash,old-18,fixed,low,low,year,Year set to middle of 20th century to match when
+egg-roast,old-18,ok,low,low,,
+akuri,old-18,softened,low,low,when,Parsi dish likely older; made a by date
+cha-trung-hap,old-18,ok,low,low,,
+oeufs-a-la-coque,old-18,ok,low,low,,
+tortilla-de-bacalao,old-18,ok,low,low,,
+huevos-ahogados,old-18,softened,low,low,when,Start date unknown; when made a by date
+kuku-bademjan,old-18,softened,low,low,year when,18th century was a guess; now a by date
+ejjeh,old-18,uncertain,low,low,,Levantine date by the 1500s is a guess; left low
+makhlama,old-18,softened,low,low,when,Start date unknown; when made a by date
+pastirmali-yumurta,old-18,softened,low,low,when,Start date unknown; when made a by date
+sirene-po-shopski,old-18,fixed,low,low,year,Year set to middle of 20th century to match when
+telur-balado,old-18,softened,low,low,when,Start date unknown; when made a by date
+belgian-fries,old-18,softened,low,low,year when story,1840s too precise; Belgian 1680 legend not used
+chicken-kiev,old-18,ok,low,low,,
+sweet-and-sour-chicken,old-18,ok,low,low,,
+cotoletta-alla-milanese,old-18,softened,low,low,when,Early 1800s not documented; made a by date
+fried-calamari,old-18,ok,low,low,,
+shrimp-tempura,old-18,ok,low,low,,
+taiwanese-popcorn-chicken,old-18,softened,low,low,year when,Sources only say recent; 1990s too precise
+salt-and-pepper-squid,old-18,ok,low,low,,
+chicken-marsala,old-18,ok,low,low,,
+coconut-shrimp,old-18,ok,low,low,,
+chicken-fried-steak,old-18,ok,low,low,,
+calamares-a-la-romana,old-18,ok,low,low,,
+jagerschnitzel,old-18,fixed,low,low,year when parents story,"Often unbreaded, so not a Wiener schnitzel child; parent dropped, when vaguer"
+fried-shrimp,old-18,ok,low,low,,
+cordon-bleu,old-18,ok,low,low,,
+lemon-chicken,old-18,ok,low,low,,
+taiwanese-fried-chicken-cutlet,old-18,ok,low,low,,
+honey-walnut-shrimp,old-18,ok,low,low,,
+chicken-piccata,old-18,ok,low,low,,
+crispy-aromatic-duck,old-19,fixed,low,low,year when story,"British Chinese restaurant dish, not early 1900s China; date moved"
+gobi-manchurian,old-19,ok,low,low,,
+fried-catfish,old-19,ok,low,low,,
+fritto-misto,old-19,ok,low,low,,
+chongqing-chicken,old-19,ok,low,low,,
+ayam-goreng,old-19,ok,low,low,,
+tangsuyuk,old-19,ok,low,low,,
+scaloppine,old-19,ok,low,low,,
+salt-and-pepper-shrimp,old-19,ok,low,low,,
+popcorn-shrimp,old-19,ok,low,low,,
+pollo-al-ajillo,old-19,ok,low,low,,
+kotlet-schabowy,old-19,ok,low,low,,
+gai-tod,old-19,ok,low,low,,
+moo-krob,old-19,ok,low,low,,
+frog-legs,old-19,ok,low,low,,
+lechon-kawali,old-19,ok,low,low,,
+piccata,old-19,softened,low,low,when story,Italy vs Italian American origin unclear; date hedged
+griot,old-19,ok,low,low,,
+ebi-furai,old-19,fixed,low,low,when parents story,"Grew up beside tonkatsu, not from it; parent dropped"
+crispy-pata,old-19,ok,low,low,,
+ayam-penyet,old-19,ok,low,low,,
+dakgangjeong,old-19,ok,low,low,,
+donkkaseu,old-19,ok,low,low,,
+vaca-frita,old-19,ok,low,low,,
+lemon-pepper-wings,old-19,ok,low,low,,
+chicken-lollipop,old-19,ok,low,low,,
+milanesa-a-la-napolitana,old-19,ok,low,low,,
+pescaito-frito,old-19,ok,low,low,,
+smazeny-syr,old-19,ok,low,low,,
+ayam-geprek,old-19,fixed,low,low,year when story,Yogyakarta stalls date to the 2000s; 2010s was the spread
+fish-fry,old-19,ok,low,low,,
+fried-pork-chops,old-19,ok,low,low,,
+veal-parmesan,old-19,fixed,low,low,parents story,"Main parent is eggplant parmigiana, cutlet second"
+chicken-nanban,old-19,fixed,low,low,when parents story,"Not from karaage (egg batter, nanban vinegar); parent dropped"
+menchi-katsu,old-19,ok,low,low,,
+twigim,old-19,ok,low,low,,
+masitas-de-puerco,old-19,ok,low,low,,
+fegato-alla-veneziana,old-19,ok,low,low,,
+fiori-di-zucca-fritti,old-19,ok,low,low,,
+kibbeling,old-19,ok,low,low,,
+kalamarakia,old-19,ok,low,low,,
+canh-ga-chien-nuoc-mam,old-19,ok,low,low,,
+chicharron-de-pollo,old-19,ok,low,low,,
+kakiage,old-19,ok,low,low,,
+amritsari-fish,old-19,ok,low,low,,
+fried-alligator,old-20,softened,low,low,year when story,Commercial gator meat dates from 1970s reopening; mid 1900s was a guess
+salmon-croquettes,old-20,softened,low,low,year when,Canned salmon common from 1870s; when made less precise
+bistec-de-palomilla,old-20,softened,low,low,when story,Onions are often cooked not raw; when made vaguer
+peixinhos-da-horta,old-20,ok,low,low,,
+cachopo,old-20,softened,low,low,when story,Story and when disagreed; origin date unclear
+loukoumades,old-20,ok,low,low,,
+malasadas,old-20,softened,low,low,year when story,1600s date unsupported; only safe it existed by 1800s
+berliner,old-20,ok,low,low,,
+apple-fritter,old-20,fixed,low,low,parents story,Dropped beignets parent: New Orleans beignets are a cousin not the source
+bomboloni,old-20,ok,low,low,,
+sopapillas,old-20,softened,low,low,when story,1700s too precise; origin is local tradition
+boston-cream-doughnut,old-20,fixed,low,low,parents,Parent changed from glazed doughnut to Boston cream pie
+lokma,old-20,fixed,low,low,parents story,Added luqaimat parent: well known descent
+turon,old-20,ok,low,low,,
+pisang-goreng,old-20,uncertain,low,low,when,No firm date; when made vaguer
+doughnut-holes,old-20,ok,low,low,,
+sufganiyot,old-20,fixed,low,low,parents story,Added paczki as main parent: Polish Jewish ponchiks
+tulumba,old-20,ok,low,low,,
+bola-de-berlim,old-20,ok,low,low,,
+puff-puff,old-20,uncertain,low,low,when,Likely older; date unknown so when made vaguer
+leche-frita,old-20,uncertain,low,low,,Could not confirm early date
+cruller,old-20,fixed,low,low,parents story,Dropped oliebollen parent: a different Dutch fried cake
+old-fashioned-doughnut,old-20,uncertain,low,low,when,1920s not documented; when made vaguer
+bunuelos-colombia,old-20,ok,low,low,,
+struffoli,old-20,ok,low,low,,
+koeksisters,old-20,ok,low,low,,
+chiacchiere,old-20,ok,low,low,,
+papanasi,old-20,ok,low,low,,
+baursak,old-20,ok,low,low,,
+pa-thong-ko,old-20,softened,low,low,story,Not clearly sweeter; reworded
+sopaipillas,old-20,softened,low,low,when,1700s too precise
+chin-chin,old-20,ok,low,low,,
+chebakia,old-20,softened,low,low,year when story,Medieval date unsupported; hedged
+mahua,old-20,softened,low,low,when story,Mahua is older than the Tianjin shops; hedged
+sweet-potato-balls,old-20,ok,low,low,,
+banana-cue,old-20,ok,low,low,,
+sel-roti,old-20,ok,low,low,,
+rosquillas,old-20,ok,low,low,,
+rabanadas,old-20,ok,low,low,,
+faworki,old-20,ok,low,low,,
+mandazi,old-20,ok,low,low,,
+apple-cider-doughnut,old-20,softened,low,low,story,Boiled cider not standard; reworded
+elephant-ears,old-20,ok,low,low,,
+vetkoek,old-20,ok,low,low,,
+kkwabaegi,old-20,softened,low,low,year when,Likely sold before 1980; when made vaguer
