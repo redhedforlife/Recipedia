@@ -3304,7 +3304,7 @@ P.addEventListener('input', e => { if (e.target.id === 'twb') { const c = docume
 /* Weekly email: "one new dish a week", at the bottom of every dish. KIT_FORM is the subscribe address of the Kit form
    (from Kit's embed code). Empty = not connected yet: prod shows nothing, UAT shows the box and says nothing was sent.
    Once someone signs up on this device the box stays away. */
-const KIT_FORM = '';
+const KIT_FORM = 'https://app.kit.com/forms/10279491/subscriptions'; // Kit form 10279491 (uid f6000f9b41), set Dec 12
 let weeklyDone = false; try { weeklyDone = localStorage.getItem('recipedia.weekly') === '1'; } catch (e) {}
 function weeklyHtml() {
   if (weeklyDone || (!KIT_FORM && !UAT)) return '';
