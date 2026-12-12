@@ -563,6 +563,7 @@ document.addEventListener('click', e => { // links out: recipes, Wikipedia, cook
   let host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
   const kind = a.closest('.buy') ? 'book' : a.closest('.out') ? 'recipe search' : /wikipedia\.org$/.test(host) ? 'wikipedia' : 'recipe';
   track('Clicked out', { kind, ...(a.dataset.fv ? { via: 'first visit' } : a.dataset.via ? { via: a.dataset.via } : {}), site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
+  if (kind === 'recipe' && S.dish && window.mkNote) { const r = S.dish.recipes.find(x => x.url === a.getAttribute('href') || x.url === a.href); if (r) mkNote(r); } // v66
 }, true);
 const goWorld = () => setState({ mode: 'world' });
 const goCuisine = c => setState({ mode: 'cuisine', cuisine: c });
@@ -2343,6 +2344,7 @@ function act(h) {
       window.open(h.ref.url, '_blank', 'noopener');
       let site = ''; try { site = new URL(h.ref.url).hostname.replace(/^www\./, ''); } catch (e) {}
       track('Clicked out', { kind: 'recipe', via: 'tile', site, dish: h.ref.dish.name, cuisine: h.ref.dish.cuisine.name });
+      if (window.mkNote) mkNote(h.ref); // v66
       return null;
     }
     return goDish(h.ref.dish, h.ref);
@@ -3477,6 +3479,7 @@ CKEY.addEventListener('click', e => {
 const TLINE = document.getElementById('tline');
 function syncToday() {
   if (window.lnSync) lnSync(); /* v50 */
+  if (window.mkSync) mkSync(); /* v66 */
   if (window.svSync) svSync(); /* v57 */
   if (window.gmSync) gmSync(); /* v59 */
   const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
@@ -4564,6 +4567,42 @@ function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() |
   tbSync();
 }
 /* end v62 */
+/* v66: Did you make it? (mockup 9). The last recipe someone clicked out to is kept on this device (recipedia.out: dish id,
+   cook, time). On a later visit (two hours to fourteen days on), the whole plate shows a small card: the dish, the cook's
+   recipe and "Did you make it?". Yes adds it to Your kitchen; Not yet keeps it in Saved; the X just closes it. Each
+   click-out is asked about once. Not shown for a dish already in Your kitchen, nor during the opener, a tour or with a sheet open. */
+{
+  const card = document.createElement('div'); card.className = 'mkcard'; card.id = 'mkcard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'mkq'); card.hidden = true;
+  document.getElementById('stage').appendChild(card);
+  const read = () => { try { return JSON.parse(localStorage.getItem('recipedia.out') || 'null'); } catch (e) { return null; } };
+  const write = o => { try { localStorage.setItem('recipedia.out', JSON.stringify(o)); } catch (e) {} };
+  let shown = null;
+  window.mkNote = r => { if (r && r.dish) write({ d: r.dish.id, a: r.author, t: Date.now(), asked: 0 }); };
+  const when = t => { const a = new Date(t), b = new Date(), da = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+    return da <= 0 ? 'Earlier today you opened' : da === 1 ? 'Yesterday you opened' : da < 7 ? `On ${a.toLocaleDateString('en-US', { weekday: 'long' })} you opened` : 'Last week you opened'; };
+  window.mkSync = () => {
+    const o = read(), d = o && !o.asked && dishById.get(o.d), age = o ? Date.now() - o.t : 0;
+    const lnc = document.getElementById('lncard');
+    const on = !!d && KITCHEN_ON && !KITCHEN.has(d) && age > 2 * 36e5 && age < 14 * 864e5 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE && document.body.classList.contains('nopanel') && (!lnc || lnc.hidden) && document.getElementById('coach').hidden; // not over the zoom coach or the Last night card
+    if (on && shown !== d) {
+      shown = d; track('Asked if made', { dish: d.name, days: Math.round(age / 864e5) });
+      card.innerHTML = `<div class="mkh"><span class="mkk">${when(o.t)}</span><button type="button" class="mkx" data-mk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
+        + `<a class="mkd" href="${hD(d)}" data-d="${d.id}"><span class="g">${glyph(d, 26, rcVar(d))}</span><span><b>${esc(d.name)}</b><em>${esc(o.a || '')}${o.a ? "'s recipe" : ''}</em></span></a>`
+        + `<p class="mkq" id="mkq">Did you make it?</p><div class="mkact"><button type="button" class="btn ink" data-mk="yes">${COOK_ICON}Yes, made it</button><button type="button" class="btn" data-mk="no">Not yet</button></div><p class="mkn">Yes adds it to Your kitchen. It stays on this device.</p>`;
+    }
+    if (card.hidden !== !on) { card.hidden = !on; if (on) requestAnimationFrame(() => card.classList.add('on')); else card.classList.remove('on'); }
+  };
+  card.addEventListener('click', e => {
+    const b = e.target.closest('[data-mk]'), o = read(), d = o && dishById.get(o.d); if (!b || !d) return; e.preventDefault();
+    const ans = b.dataset.mk; write(Object.assign(o, { asked: 1 })); track('Answered made it', { dish: d.name, answer: ans });
+    if (ans === 'yes') { setCook(d, true); card.innerHTML = `<p class="mkdone">${COOK_ICON}${esc(d.name)} is in Your kitchen.</p>`; setTimeout(() => { card.hidden = true; card.classList.remove('on'); }, 2200); return; }
+    if (ans === 'no' && !SAVED.includes(d)) setSaved(d, true);
+    card.hidden = true; card.classList.remove('on');
+  });
+  new MutationObserver(() => mkSync()).observe(document.getElementById('coach'), { attributes: true, attributeFilter: ['hidden'] });
+  mkSync();
+}
+/* end v66 */
 document.getElementById('boot').remove();
 /* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
    comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */

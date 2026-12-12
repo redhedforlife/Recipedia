@@ -798,3 +798,20 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 .gl{margin:12px 0 0;font-size:14px;line-height:1.4}
 .gl .gk{margin-bottom:3px}
 .gl i{font-family:var(--serif);font-size:15px}
+/* v66: Did you make it? */
+.mkcard{box-sizing:border-box;position:absolute;left:50%;bottom:calc(76px + var(--inset) + env(safe-area-inset-bottom,0px));transform:translate(-50%,6px);z-index:5;width:min(380px,calc(100% - 24px));background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(var(--shadow),.14);padding:12px 14px 12px 16px;opacity:0;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.mkcard.on{opacity:1;transform:translate(-50%,0)}
+.mkh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mkk{font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.mkx{background:none;border:0;width:36px;height:36px;margin:-8px -8px -8px 0;display:grid;place-items:center;color:var(--graphite);cursor:pointer;border-radius:4px}
+.mkx:hover{background:var(--hover);color:var(--ink)}
+.mkd{display:flex;align-items:center;gap:10px;margin:6px 0 4px;text-decoration:none;color:inherit}
+.mkd b{display:block;font:500 16px/1.25 var(--sans)}
+.mkd em{display:block;font:italic 400 14px/1.3 var(--serif);color:var(--graphite)}
+.mkq{margin:8px 0 8px;font:400 20px/1.2 var(--serif)}
+.mkact{display:flex;gap:8px}
+.mkact .btn{min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.mkn{margin:8px 0 0;font-size:12px;color:var(--graphite)}
+.mkdone{margin:2px 0;display:flex;align-items:center;gap:8px;font:14px var(--sans)}
+body.treeon .mkcard{display:none!important}
+@media (prefers-reduced-motion:reduce){.mkcard{transition:none}}
