@@ -76,6 +76,16 @@ CSS = (
 )
 
 
+NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+
+
+def cmp_time(m):  # same rounding as cmpTime in app.js
+    if not m:
+        return ''
+    r = lambda v: int(v + 0.5)
+    return f'{r(m / 60)} hr' if m >= 360 else f'{r(m / 6) / 10:g} hr' if m >= 90 else f'{m} min'
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -175,6 +185,18 @@ class Site:
         p = self.profile.get(i)
         return NOUN.get(p[1], 'dish') if p else 'dish'
 
+    def recipe_cooks(self, i, recs):  # v61: [(cook, '30 min')] in recipe order, one per cook
+        x, seen, out = self.d['X'].get(self.ids[i]), set(), []
+        for _, t, cook, src, url, note in recs:
+            who = (cook or src).strip()
+            if not who or who in seen:
+                continue
+            seen.add(who)
+            v = x and x['r'].get(url)
+            m = v[len(x['a'])] if v and len(v) > len(x['a']) else 0
+            out.append((who, cmp_time(m) if isinstance(m, (int, float)) else ''))
+        return out
+
     def kind_phrase(self, i):
         c = self.cuisine[i][1]
         return f'{a_an(c)} {c} {self.noun(i)}'
@@ -253,15 +275,47 @@ class Site:
             meta.append(sentence(desc))
         if prof:
             meta.append(f'Heat: {HEAT[prof[6]].lower()}. Richness: {RICH[prof[7]].lower()}. Effort: {EFFORT[prof[8]][0].lower()}.')
+        cooks = self.recipe_cooks(i, recs)
         if recs:
-            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}.')
+            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}, from {join_words([c for c, _ in cooks[:3]])}'
+                        + (' and others.' if len(cooks) > 3 else '.'))
         meta_desc = clip(' '.join(meta), 300)
 
         out = [f'<h1>{esc(name)}</h1>']
         lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
-        out.append(f'<p class="lede">{esc(lede)}'
+        lead = ''  # v61: the first line names the recipes and how long each takes, which is what a searcher wants
+        if cooks:
+            shown = [f'{c} ({t})' if t else c for c, t in cooks[:4]]
+            more = len(cooks) - len(shown)
+            n = len(recs)
+            lead = (f'{NUM[n] if n < len(NUM) else n} recipe{"s" if n != 1 else ""}, from '
+                    + (', '.join(shown) + f' and {more} more' if more else join_words(shown)) + '. ')
+        out.append(f'<p class="lede">{esc(lead)}{esc(lede)}'
                    + (f' {esc(sentence(desc))}' if desc else '') + '</p>')
+        # recipes (v61: second, right under the lede)
+        out.append(f'<h2>Recipes</h2>')
+        if recs:
+            li = []
+            tmx = self.d['X'].get(did)
+            for _, t, cook, src, url, note in recs:
+                v = tmx and tmx['r'].get(url)
+                m = v[len(tmx['a'])] if v and len(v) > len(tmx['a']) else 0
+                tm = cmp_time(m) if isinstance(m, (int, float)) else ''
+                credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
+                if src.strip() and src.strip() != cook.strip():
+                    credit = f'{credit}, {esc(src)}' if credit else esc(src)
+                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
+                          + (f' <span class="mute">by {credit}</span>' if credit else '')
+                          + (f' <span class="mute">· {tm}</span>' if tm else '')
+                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
+            out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
+                       + ''.join(li) + '</ul>')
+        else:
+            out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
+                       f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
+
         out.append(f'<p><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+
 
         # about / where
         where = [('Cuisine', f'<a href="{self.href_cuisine(cid)}">{esc(cname)}</a> ({esc(region)})')]
@@ -291,23 +345,6 @@ class Site:
             if tech:
                 fl.append(('How it is cooked', join_words(words(tech))))
             out.append('<h2>Flavor</h2>\n<dl>' + ''.join(f'<dt>{k}</dt><dd>{esc(v)}</dd>' for k, v in fl) + '</dl>')
-
-        # recipes
-        out.append(f'<h2>Recipes</h2>')
-        if recs:
-            li = []
-            for _, t, cook, src, url, note in recs:
-                credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
-                if src.strip() and src.strip() != cook.strip():
-                    credit = f'{credit}, {esc(src)}' if credit else esc(src)
-                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
-                          + (f' <span class="mute">by {credit}</span>' if credit else '')
-                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
-            out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
-                       + ''.join(li) + '</ul>')
-        else:
-            out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
-                       f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
 
         # history
         h = self.hist.get(i)

@@ -562,7 +562,7 @@ document.addEventListener('click', e => { // links out: recipes, Wikipedia, cook
   const a = e.target.closest('a[target="_blank"]'); if (!a) return;
   let host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
   const kind = a.closest('.buy') ? 'book' : a.closest('.out') ? 'recipe search' : /wikipedia\.org$/.test(host) ? 'wikipedia' : 'recipe';
-  track('Clicked out', { kind, ...(a.dataset.fv ? { via: 'first visit' } : {}), site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
+  track('Clicked out', { kind, ...(a.dataset.fv ? { via: 'first visit' } : a.dataset.via ? { via: a.dataset.via } : {}), site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
 }, true);
 const goWorld = () => setState({ mode: 'world' });
 const goCuisine = c => setState({ mode: 'cuisine', cuisine: c });
@@ -2622,20 +2622,24 @@ function renderPanel(dir = 0) {
     if (others.length) h += sec('Other versions', others.length) + `<ul class="list">${others.map(x => `<li><a class="row" href="${hR(x)}" data-r="${x.i}"><span class="g">${glyph(x.dish, 16, rcVar(x.dish))}</span><span class="nm">${esc(x.author)}</span><span class="rk"></span><span class="sub">${esc(x.source)}${x.note ? ' · ' + esc(x.note) : ''}</span></a></li>`).join('')}</ul>`;
   } else if (S.mode === 'dish') {
     const d = S.dish, gd = geom(d) || d, tiles = d.recipes.length > 1 ? recipeTiles(d) : [];
-    let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2>${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}`;
-    if (introRan && d === TODAY) { // v58: a first visit says what Recipedia is for and puts one recipe in reach
-      const r0 = d.recipes[0];
-      inner += `<p class="fvnote">New here? Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`;
-      if (r0) inner += `<a class="cta fvcta" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-fv="1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</a>`;
-    }
-    inner += `<div class="chips">${chipC(d.cuisine)}<a class="chip" href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a><a class="chip" href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>${d.sub ? `<a class="chip" href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>` : ''}${d.tag ? `<a class="chip" href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>` : ''}</div>`;
+    // v61: the first screen of the sheet holds the dish, one grey line of where it sits, and the way to cook it
+    const crumbs = [`<a href="${hC(d.cuisine)}" data-c="${d.cuisine.id}">${esc(d.cuisine.name)}</a>`, `<a href="${hG(d.group)}" data-g="${d.group.i}">${esc(d.family.name)}</a>`];
+    const more = [`<a href="${hK(d.kc)}" data-k="${d.kc.i}">${esc(d.course.name)}</a>`];
+    if (d.sub) more.push(`<a href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>`);
+    if (d.tag) more.push(`<a href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>`);
+    let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2><p class="dline">${crumbs.join(' · ')}${d.gloss ? ` · ${esc(d.gloss)}` : ''}</p>`;
+    const fv = introRan && d === TODAY, r0 = d.recipes[0];
+    if (fv) inner += `<p class="fvnote">New here? Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`; // v58
+    if (r0) { const c = CMP[d.id], v = c && c.r[r0.url], tm = v ? cmpTime(v[c.a.length]) : '', sub = [tm, r0.note].filter(Boolean).join(' · ');
+      inner += `<a class="cta dcook${fv ? ' fvcta' : ''}" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-via="cook it"${fv ? ' data-fv="1"' : ''}><span class="l1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</span>${sub ? `<span class="l2">${esc(sub)}</span>` : ''}</a>`; }
+    { const sv = SAVED.includes(d), n = d.recipes.length - 1; inner += `<div class="drow"><button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save for later'}</button>${n > 0 ? `<button type="button" class="qlink" data-morerec>${n} more recipe${n > 1 ? 's' : ''}</button>` : ''}</div>`; } // v57 save, v61 moved up
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
-    { const sv = SAVED.includes(d); inner += `<button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save'}</button>`; } // v57
-    inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`; // Dec 10: shares the dish's own page, which has its own preview card
+    inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`;
+    inner += `<p class="dline dtags">${more.join(' · ')}</p>`; // v61: the rest of the old chips, below the fold // Dec 10: shares the dish's own page, which has its own preview card
     if (SAVED.includes(d)) inner += `<p class="svnote"><a href="#l-saved" data-svopen="panel">Your saved dishes <span class="n">${SAVED.length}</span></a></p>`; // v57
     inner += `<p class="ranks" title="Ranked by how widely a dish is known, cooked and ordered (an editorial estimate)."><span class="nw"><b>#${d.rankG}</b> in ${esc(d.family.name)}</span> <span class="nw">· <b>#${d.rankC}</b> in ${esc(d.cuisine.name)}</span>${d.rankW <= 500 ? ` <span class="nw">· <b>#${d.rankW}</b> worldwide</span>` : ''}</p>`;
     h += head(rcVar(d), inner, specimen(gd, tiles.length ? tiles.map(t => ({ poly: t.poly, w: 1 })) : [{ poly: gd.poly, w: 1 }], rcVar(d), { glyph: d.family }));
-    h += sec('Recipes', d.recipes.length || ''); // v58: recipes come before Through time
+    h += `<div id="recs"></div>` + sec('Recipes', d.recipes.length || ''); // v58: recipes come before Through time
     if (d.recipes.length) {
       const tbl = cmpTable(d);
       // one row per recipe: who, how long, and the one thing that sets it apart; the whole row opens the recipe
@@ -2774,9 +2778,10 @@ P.addEventListener('click', e => {
   else if (how === 'copy') { const txt = JSON.stringify(MINE, null, 1); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Could not copy'; }); }
 });
 P.addEventListener('click', e => {
-  const t = e.target.closest('[data-show],[data-acc],[data-unrec],[data-region],[data-cook],[data-save],[data-svopen]');
+  const t = e.target.closest('[data-show],[data-acc],[data-unrec],[data-region],[data-cook],[data-save],[data-svopen],[data-morerec]');
   if (!t) return;
   const ds = t.dataset;
+  if (ds.morerec !== undefined) { e.preventDefault(); if (mobile() && snap < 2) setSnap(2, false); const a = document.getElementById('recs'); if (a) setTimeout(() => a.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }), mobile() ? 320 : 0); track('Opened more recipes', { dish: S.dish && S.dish.name }); return; } // v61
   if (ds.save) { e.preventDefault(); const d = dishById.get(ds.save); if (d) setSaved(d); return; } // v57
   if (ds.svopen) { e.preventDefault(); svOpen(ds.svopen); return; }
   if (ds.cook) { setCook(dishById.get(ds.cook)); if (ds.refocus) { const f = document.getElementById('kadd'); if (f) f.focus(); } return; }
@@ -2922,12 +2927,14 @@ addEventListener('keydown', e => {
 
 /* ---------------- phone: the panel is a bottom sheet with three resting heights ---------------- */
 const PANEL = document.getElementById('panel'), GRAB = document.getElementById('grab');
-function peekH() { // the closed sheet shows only the handle and the title, so the map keeps the screen
+function peekH() { // the closed sheet shows the handle and the title; on a dish (v61) also the Cook it button and Save
+  const top = PANEL.getBoundingClientRect().top, row = S.mode === 'dish' && !S.recipe && PANEL.querySelector('.spec .drow');
+  if (row) return Math.round(Math.max(72, Math.min(innerHeight * 0.5, row.getBoundingClientRect().bottom - top + 14)));
   const t = PANEL.querySelector('.spec h2, h2'); if (!t) return 84;
-  const top = PANEL.getBoundingClientRect().top, b = t.getBoundingClientRect().bottom;
+  const b = t.getBoundingClientRect().bottom;
   return Math.round(Math.max(72, Math.min(132, b - top + 12)));
 }
-const snaps = () => [peekH(), Math.round(innerHeight * 0.5), Math.round(innerHeight * 0.88)];
+const snaps = () => { const pk = peekH(); return [pk, Math.round(Math.min(innerHeight * 0.88 - 40, Math.max(innerHeight * 0.5, pk + 120))), Math.round(innerHeight * 0.88)]; }; // v61: half open stays clearly taller than the small sheet
 let snap = 0;
 function setSnap(i, recenter = true) {
   snap = i;
@@ -2954,7 +2961,7 @@ function setSnap(i, recenter = true) {
     setSnap(i < 0 ? 2 : i);
   };
   GRAB.addEventListener('pointerup', up); GRAB.addEventListener('pointercancel', up);
-  PANEL.addEventListener('click', e => { if (!mobile() || snap !== 0 || e.target.closest('#grab,#pclose')) return; e.preventDefault(); e.stopPropagation(); setSnap(1); track('Opened sheet', { how: 'tap' }); }, true);
+  PANEL.addEventListener('click', e => { if (!mobile() || snap !== 0 || e.target.closest('#grab,#pclose,.dcook,.drow')) return; e.preventDefault(); e.stopPropagation(); setSnap(1); track('Opened sheet', { how: 'tap' }); }, true);
 })();
 
 
