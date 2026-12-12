@@ -3418,6 +3418,7 @@ const TLINE = document.getElementById('tline');
 function syncToday() {
   if (window.lnSync) lnSync(); /* v50 */
   if (window.svSync) svSync(); /* v57 */
+  if (window.gmSync) gmSync(); /* v59 */
   const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
   if (on && !TLINE.innerHTML) { TLINE.innerHTML = `<em>Today's dish</em><b>${esc(TODAY.name)}</b>`; TLINE.setAttribute('aria-label', `Today's dish: ${TODAY.name}, ${TODAY.cuisine.name}`); }
   if (TLINE.hidden === !on) return; TLINE.hidden = !on;
@@ -3605,7 +3606,7 @@ var LN = { on: false, step: '', dish: null, cousins: [], lit: new Set(), t0: 0, 
   let answeredDay = ''; try { answeredDay = localStorage.getItem('recipedia.lastnight') || ''; } catch (e) {}
   const lnState = () => booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
   window.lnSync = () => { // the prompt under the wordmark: second visit on, not while the card is open, and not again once you have answered today
-    const on = returning && lnState() && !LN.on && answeredDay !== today() && !window.HEAT_MODE;
+    const on = returning && lnState() && !LN.on && answeredDay !== today() && !window.HEAT_MODE && !(mobile() && window.GMON && SAVED.length); // v59: on a phone, at most three lines under the wordmark
     if (LNLINE.hidden === !on) return;
     if (on && !LNLINE.innerHTML) LNLINE.innerHTML = `<b>What did you cook last night?</b>`;
     LNLINE.hidden = !on;
@@ -4388,6 +4389,21 @@ if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT;
   svSync();
 }
 /* end v57 */
+/* v59: the daily game gets a line under the wordmark on the whole plate, right under today's dish, until today's game
+   is finished on this device (play/ keeps its state in recipedia.play: d is the local date, r the rounds played). */
+{
+  const GMLINE = document.getElementById('gmline'), pad = n => String(n).padStart(2, '0'), dt = new Date(), day = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+  let rounds = 0; try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d === day && Array.isArray(g.r)) rounds = g.r.length; } catch (e) {}
+  window.GMON = false;
+  window.gmSync = () => {
+    const on = rounds < 5 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !window.HEAT_MODE && !tourOn;
+    if (on && !GMLINE.innerHTML) GMLINE.innerHTML = rounds ? `<em>Daily game</em><b>Finish today's game</b>` : `<em>Daily game</em><b>Where are these 5 dishes from?</b>`;
+    window.GMON = on; if (GMLINE.hidden !== !on) GMLINE.hidden = !on;
+  };
+  GMLINE.onclick = () => { track('Opened daily game', { via: 'line' }); location.href = 'play/'; };
+  gmSync(); if (window.lnSync) lnSync();
+}
+/* end v59 */
 document.getElementById('boot').remove();
 /* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
    comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */
