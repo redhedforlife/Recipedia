@@ -4349,7 +4349,7 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
-  if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
+  if (mobile() && document.body.classList.contains('nopanel')) { const tb = tbHeight(); insetBottom = footRoom + tb; stage.style.setProperty('--inset', tb + 'px'); } // v62: the bottom bar lifts the key and zoom buttons
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
   if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
@@ -4420,6 +4420,45 @@ if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT;
   gmSync(); if (window.lnSync) lnSync();
 }
 /* end v59 */
+/* v62: four doors along the bottom on a phone: Plate, Play, Tours, Your kitchen. Everything here already existed; it was
+   behind the View menu. The bar shows on the whole plate and in Your kitchen while no sheet, tour or family tree is open;
+   it takes its height from the bottom of the map through --inset, so the key and the zoom buttons sit above it. Surprise me
+   and Filter stay in the row above it; the Your kitchen button and the daily game line under the wordmark hide while the
+   bar shows, since the bar has both. Desktop is unchanged. */
+function tbOn() { const b = document.body.classList; return mobile() && b.contains('nopanel') && !b.contains('treeon') && !b.contains('touron') && !b.contains('bootfail') && !!document.getElementById('tabbar'); }
+function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() || !t) return 0; document.body.classList.add('tabon'); return t.offsetHeight; }
+{
+  const TB = document.getElementById('tabbar'), TBM = document.getElementById('tbmenu'), pad = n => String(n).padStart(2, '0'), dt = new Date(), day = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+  let rounds = 0; try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d === day && Array.isArray(g.r)) rounds = g.r.length; } catch (e) {}
+  const badge = TB.querySelector('[data-tab="play"] .tbn'); if (rounds < 5) { badge.textContent = `${rounds}/5`; badge.hidden = false; }
+  if (!TOURS.length) TB.querySelector('[data-tab="tours"]').hidden = true;
+  TBM.innerHTML = `<p class="tbmh">Guided tours</p>` + TOURS.map(t => `<button type="button" role="menuitem" data-tbtour="${t.id}"><b>${esc(t.title)}</b><span>${tourSub(t)}</span></button>`).join('');
+  const menu = on => { TBM.hidden = !on; TB.querySelector('[data-tab="tours"]').setAttribute('aria-expanded', String(on)); };
+  let was = null;
+  window.tbSync = () => {
+    const on = tbOn(); document.body.classList.toggle('tabon', on);
+    if (!on) menu(false);
+    TB.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', String((b.dataset.tab === 'kitchen' && HOME) || (b.dataset.tab === 'plate' && !HOME && VIEW === 'plate' && TBM.hidden))));
+    if (was !== on) { was = on; if (booted) { applyInsets(); if (insetBottom !== lastInset && !arriving) { camTo(HOME ? homeTarget() : GALAXY ? galTarget() : targetFor()); lastInset = insetBottom; } draw(); } }
+  };
+  new MutationObserver(() => tbSync()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => tbSync());
+  TB.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]'); if (!b) return; e.preventDefault();
+    const tab = b.dataset.tab; track('Tapped tab', { tab });
+    if (tab !== 'tours') menu(false);
+    if (tab === 'plate') { closeSurprise(); if (HOME || VIEW !== 'plate') setView('plate'); if (S.mode !== 'world') goWorld(); else document.getElementById('zhome').click(); }
+    else if (tab === 'play') { track('Opened daily game', { via: 'tab' }); location.href = 'play/'; }
+    else if (tab === 'tours') menu(TBM.hidden);
+    else if (tab === 'kitchen') document.getElementById('favbtn').click();
+    tbSync();
+  });
+  TBM.addEventListener('click', e => { const b = e.target.closest('[data-tbtour]'); if (!b) return; menu(false); const t = tourById.get(b.dataset.tbtour); if (t) tourGo(t, -1, 'tab'); });
+  document.addEventListener('pointerdown', e => { if (!TBM.hidden && !e.target.closest('#tbmenu,#tabbar')) menu(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !TBM.hidden) { menu(false); TB.querySelector('[data-tab="tours"]').focus(); } });
+  tbSync();
+}
+/* end v62 */
 document.getElementById('boot').remove();
 /* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
    comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */
