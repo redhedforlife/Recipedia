@@ -2710,7 +2710,7 @@ function renderPanel(dir = 0) {
       h += weeklyHtml();
     } else if (L.type === 'author') {
       const a = L.ref, cs = new Set(a.recipes.map(r => r.dish.cuisine));
-      h += head('var(--graphite)', `<h2>${esc(a.name)}</h2><p class="meta">Cook · <span class="nw"><b>${a.recipes.length}</b> recipes</span> across <span class="nw"><b>${cs.size}</b> cuisines</span></p>`);
+      h += head('var(--graphite)', `<h2>${esc(a.name)}</h2><p class="meta">Cook · <span class="nw"><b>${a.recipes.length}</b> ${a.recipes.length === 1 ? 'recipe' : 'recipes'}</span> across <span class="nw"><b>${cs.size}</b> ${cs.size === 1 ? 'cuisine' : 'cuisines'}</span></p><button class="toggle dshare" data-ashare="${esc(a.id)}">Share</button>`); // v60: shares the cook's own page
       h += sec('Recipes, most popular dish first', a.recipes.length) + `<ul class="list">${foldList('lens', a.recipes, 10).map((r, k) => recipeRow(r, k + 1, `${r.dish.cuisine.name} · ${r.title}`)).join('')}</ul>` + moreRow('lens', a.recipes, 10);
     } else {
       const b = L.ref;
@@ -3841,6 +3841,15 @@ async function shareDish(d, btn) {
   try { if (navigator.share) { track('Shared dish', { dish: d.name, as: 'sheet' }); await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); track('Shared dish', { dish: d.name, as: 'copy' }); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { say('Could not copy the link'); }
 }
+/* v60: share a cook. The link is the cook's own page (cook/<slug>/, built by pipeline/build_pages.py), which lists their
+   recipes for crawlers and link previews; ?s=1 sends a person on to the cook's recipes lit on the plate (#a-<slug>). */
+async function shareCook(a, btn) {
+  const say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  const url = new URL('cook/' + a.id + '/?s=1', location.href.split('#')[0]).href, text = `${a.name}'s recipes, on Recipedia`;
+  try { if (navigator.share) { track('Shared cook', { cook: a.name, as: 'sheet' }); await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); track('Shared cook', { cook: a.name, as: 'copy' }); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { say('Could not copy the link'); }
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ashare]'); if (!b) return; e.preventDefault(); const a = authors.get(b.dataset.ashare); if (a) shareCook(a, b); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dshare]'); if (!b) return; e.preventDefault(); const d = dishById.get(b.dataset.dshare); if (d) shareDish(d, b); });
 async function shareTaste(ty, btn) {
   const url = tasteLink(ty), text = tasteText(ty), say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
