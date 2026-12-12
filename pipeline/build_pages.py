@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -110,6 +111,12 @@ def clip(s, n):
     return cut + '...'
 
 
+def cook_slug(name):
+    """The app's slug(): accents dropped, lower case, runs of anything else become one hyphen. Matches #a-<slug> on the plate."""
+    s = ''.join(ch for ch in unicodedata.normalize('NFD', name) if not 0x300 <= ord(ch) <= 0x36f).lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
 def jsonld(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
@@ -139,6 +146,11 @@ class Site:
         for i in range(self.n):
             self.cuisine_dishes.setdefault(self.cuisine[i][0], []).append(i)
         self.cuisine_by_id = {c[0]: c for c in C}
+        self.cooks = {}  # v60: slug -> {'name', 'recipes': [(dish idx, title, source, url, note)]}
+        for di, t, cook, src, url, note in d['Rc']:
+            k = cook_slug(cook)
+            if k:
+                self.cooks.setdefault(k, {'name': cook, 'recipes': []})['recipes'].append((di, t, src, url, note))
 
     # urls
     def canon_dish(self, i):
@@ -149,6 +161,9 @@ class Site:
 
     def href_cuisine(self, cid, frag=''):
         return f'{self.base}/cuisine/{cid}/{frag}'
+
+    def href_cook(self, name):
+        return f'{self.base}/cook/{cook_slug(name)}/'
 
     def plate(self, frag):
         return f'{self.base}/#{frag}'
@@ -197,9 +212,10 @@ class Site:
         """Dec 10: a shared dish link (?s=1) sends a person on to the dish on the plate; crawlers read the page itself.
         Prod builds also load PostHog (same project as the app) so visits to these pages show up."""
         out = ''
-        if path.startswith('/dish/'):
-            did = path.strip('/').split('/')[-1]
-            out += ("<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace(" + json.dumps(self.plate('d-' + did)) + ")</script>\n")
+        if path.startswith('/dish/') or path.startswith('/cook/'):
+            key = path.strip('/').split('/')[-1]
+            frag = ('d-' if path.startswith('/dish/') else 'a-') + key  # v60: a shared cook link opens that cook's recipes on the plate
+            out += ("<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace(" + json.dumps(self.plate(frag)) + ")</script>\n")
         if self.prod:
             out += ("<script>if(/(^|\\.)tryrecipedia\\.com$/.test(location.hostname)){var s=document.createElement('script');s.async=true;"
                     "s.crossOrigin='anonymous';s.src='https://us-assets.i.posthog.com/static/array.full.js';s.onload=function(){try{"
@@ -281,9 +297,11 @@ class Site:
         if recs:
             li = []
             for _, t, cook, src, url, note in recs:
-                credit = ', '.join(x for x in (cook, src) if x.strip())
+                credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
+                if src.strip() and src.strip() != cook.strip():
+                    credit = f'{credit}, {esc(src)}' if credit else esc(src)
                 li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
-                          + (f' <span class="mute">by {esc(credit)}</span>' if credit else '')
+                          + (f' <span class="mute">by {credit}</span>' if credit else '')
                           + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
             out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
                        + ''.join(li) + '</ul>')
@@ -327,6 +345,47 @@ class Site:
               'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
               'breadcrumb': bc}
         return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
+
+    # v60: cook page, one per cook or site credited on a recipe
+    def cook_page(self, k):
+        d = self.d
+        ck = self.cooks[k]
+        name, recs = ck['name'], sorted(ck['recipes'], key=lambda r: self.sort_key(r[0]) + (r[1].lower(),))
+        cs = []
+        for r in recs:
+            c = self.cuisine[r[0]][1]
+            if c not in cs:
+                cs.append(c)
+        n, nc = len(recs), len(cs)
+        rw = 'recipe' if n == 1 else 'recipes'
+        title = f'{name}: {n} {rw} on Recipedia'
+        top = [d['D'][r[0]][1] for r in recs[:4]]
+        desc = clip(f'{n} {rw} by {name} on Recipedia, a map of {self.n:,} dishes from {len(d["C"])} cuisines. '
+                    f'Includes {join_words(top)}. Each links to the recipe on {name}\'s own page.', 300)
+        out = [f'<h1>{esc(name)}</h1>',
+               f'<p class="lede">{n} {rw} on Recipedia, across {nc} {"cuisine" if nc == 1 else "cuisines"}. '
+               f'Recipedia maps {self.n:,} dishes from {len(d["C"])} cuisines and links to recipes on the cooks\' own sites.</p>',
+               f'<p><a class="go" href="{self.plate("a-" + k)}">See {"it" if n == 1 else "them"} on the plate</a></p>']
+        by_c = {}
+        for r in recs:
+            by_c.setdefault(self.cuisine[r[0]][1], []).append(r)
+        multi = len(by_c) > 1
+        for c in cs:
+            li = []
+            for di, t, src, url, note in by_c[c]:
+                li.append(f'<li><a href="{self.href_dish(di)}">{esc(d["D"][di][1])}</a>: '
+                          f'<a href="{esc(url)}" rel="noopener">{esc(t) if t.strip() else esc(src)}</a>'
+                          + (f' <span class="mute">{esc(src)}</span>' if src.strip() and src.strip() != name.strip() else '')
+                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
+            out.append((f'<h2>{esc(c)} <span class="mute small">({len(by_c[c])})</span></h2>\n' if multi else '<h2>Recipes</h2>\n')
+                       + '<ul class="plain">' + ''.join(li) + '</ul>')
+        out.append('<p class="mute small">These recipes are on the cook\'s own site. Recipedia does not host or copy them.</p>')
+        path = f'/cook/{k}/'
+        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Cooks', None), (name, None)])
+        ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': title, 'url': SITE + path, 'description': desc,
+              'mainEntity': {'@type': 'Person' if ' ' in name and not any(w in name for w in ('Kitchen', 'Magazine', 'Eats', 'Food', 'Cooking')) else 'Organization', 'name': name},
+              'breadcrumb': bc}
+        return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld, og_type='profile')
 
     # cuisine page
     def cuisine_page(self, cid):
@@ -386,6 +445,7 @@ class Site:
         urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
         urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
+        urls += [f'{SITE}{self.base}/cook/{k}/' for k in sorted(self.cooks) if len(self.cooks[k]['recipes']) >= 2]  # v60: one-recipe cooks are built but left out
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + ''.join(f'<url><loc>{esc(u)}</loc></url>\n' for u in urls) + '</urlset>\n')
 
@@ -403,6 +463,7 @@ class Site:
             f'- Dish pages: {b}/dish/<dish-id>/ ({self.n:,} pages). Each has cuisine, region, family, description, flavor profile, '
             f'recipe links ({n_rec:,} dishes have at least one), a "Through time" history where we have one, and related dishes.\n'
             f'- Cuisine pages: {b}/cuisine/<cuisine-id>/ ({len(d["C"])} pages). Each lists the cuisine\'s dishes by family.\n'
+            f'- Cook pages: {b}/cook/<cook-id>/ ({len(self.cooks):,} pages). Each lists one cook\'s or site\'s recipes on Recipedia, by cuisine.\n'
             f'- Index: {b}/dishes/ lists every cuisine by world region.\n'
             f'- The interactive map: {b}/ . Every dish page links to its spot on the map.\n\n'
             '## Key links\n\n'
@@ -473,11 +534,13 @@ def main():
         changed += write(os.path.join(root, 'dish', s.ids[i], 'index.html'), s.dish_page(i), keep)
     for c in d['C']:
         changed += write(os.path.join(root, 'cuisine', c[0], 'index.html'), s.cuisine_page(c[0]), keep)
+    for k in s.cooks:
+        changed += write(os.path.join(root, 'cook', k, 'index.html'), s.cook_page(k), keep)
     changed += write(os.path.join(root, 'dishes', 'index.html'), s.index_page(), keep)
     changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
     changed += write(os.path.join(root, 'sitemap.xml'), s.sitemap(), keep)
     changed += write(os.path.join(root, 'llms.txt'), s.llms(), keep)
-    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes'))
+    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook'))
 
     if prod:
         rp = os.path.join(root, 'robots.txt')
@@ -490,7 +553,7 @@ def main():
             print('added the Sitemap line to', rp)
 
     total = sum(os.path.getsize(p) for p in keep)
-    print(f'{s.n:,} dish pages, {len(d["C"])} cuisine pages, index, pages.css, sitemap.xml, llms.txt under {root} '
+    print(f'{s.n:,} dish pages, {len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
           f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
           f'{"" if prod else " | noindex (UAT)"}')
 
