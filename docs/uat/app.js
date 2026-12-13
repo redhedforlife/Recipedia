@@ -4348,7 +4348,7 @@ function tourRender() {
     h = `<h3>${esc(t.title)}</h3><p class="trtx">${esc(t.blurb)}</p><p class="trmore">${n} stops: ${t.stops.map(x => esc(x.dish.name)).join(', ')}.</p>`;
     back.hidden = true; next.textContent = 'Start the tour';
   } else if (i >= n) {
-    const others = TOURS.filter(x => x !== t);
+    const k = TOURS.indexOf(t), others = [1, 2, 3].map(j => TOURS[(k + j) % TOURS.length]).filter((x, j, a) => x !== t && a.indexOf(x) === j); // the next three, so a long list doesn't fill the phone screen
     h = `<h3>The end of the walk</h3><p class="trtx">${n} stops, from ${esc(t.stops[0].dish.name)} to ${esc(t.stops[n - 1].dish.name)}. The ink line shows the way you came across the plate.</p>`
       + (others.length ? `<p class="trmore">Another tour:</p><ul class="trlist">${others.map(x => `<li><button type="button" data-tourgo="${x.id}">${esc(x.title)}<span>${tourSub(x)}</span></button></li>`).join('')}</ul>` : '');
     back.hidden = false; next.textContent = 'Close';

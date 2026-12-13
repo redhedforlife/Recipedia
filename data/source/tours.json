@@ -176,5 +176,892 @@
     "text": "Chicago turned pizza into a pie: a tall crust, cheese first and tomato sauce on top. It is said to have started at Pizzeria Uno in 1943; whether Ric Riccardo, Ike Sewell or a cook created it is still argued over."
    }
   ]
+ },
+ {
+  "tour_id": "december",
+  "title": "December tables",
+  "blurb": "Eight holiday foods, from Lucia Day to Three Kings, many of them made weeks ahead and saved for the day.",
+  "stops": [
+   {
+    "dish_id": "lussekatter",
+    "dish": "Lussekatter",
+    "text": "Start in Sweden on December 13, St. Lucia's Day. Lussekatter are saffron buns twisted into S shapes with raisins in the curls, served at dawn by a girl in white with candles in her hair."
+   },
+   {
+    "dish_id": "stollen",
+    "dish": "Stollen",
+    "text": "In Germany, Dresden is famous for stollen: a dense yeast bread with dried fruit, candied peel and often marzipan, brushed with butter and buried in powdered sugar. It is baked weeks ahead and keeps well."
+   },
+   {
+    "dish_id": "panettone",
+    "dish": "Panettone",
+    "text": "Milan's panettone is a tall, airy sweet bread with candied fruit and raisins, slow-risen over days. Stories of who invented it are legends. Factories made it a national Christmas staple in the 1900s."
+   },
+   {
+    "dish_id": "buche-de-noel",
+    "dish": "Bûche de Noël",
+    "text": "In France, the bûche de Noël is a rolled sponge cake frosted to look like a log, a nod to the old custom of burning a Yule log through the holiday."
+   },
+   {
+    "dish_id": "mince-pies",
+    "dish": "Mince pies",
+    "text": "British mince pies were once filled with minced meat, fruit and spice. Today the mincemeat is dried fruit, suet, spices and often brandy, and the meat is gone. They are baked small and eaten all December."
+   },
+   {
+    "dish_id": "latkes",
+    "dish": "Latkes",
+    "text": "For Hanukkah, Jewish families fry latkes, grated potato pancakes, in oil, recalling the oil that burned eight days in the Temple. They come with applesauce or sour cream."
+   },
+   {
+    "dish_id": "bibingka",
+    "dish": "Bibingka",
+    "text": "In the Philippines, bibingka, a rice cake baked in a banana leaf with coals above and below, is sold outside churches after Simbang Gabi, the nine dawn masses before Christmas."
+   },
+   {
+    "dish_id": "rosca-de-reyes",
+    "dish": "Rosca de reyes",
+    "text": "End the season in Mexico on January 6 with rosca de reyes, a ring of sweet bread for Three Kings Day. A tiny baby Jesus figure is baked inside, and whoever finds it hosts a tamales party on February 2."
+   }
+  ]
+ },
+ {
+  "tour_id": "fried-chicken",
+  "title": "Fried chicken, seven ways",
+  "blurb": "Almost every kitchen with a pot of hot oil has its own fried chicken. Seven of them, from the American South to Java.",
+  "stops": [
+   {
+    "dish_id": "fried-chicken",
+    "dish": "Fried chicken",
+    "text": "Start in the American South. Chicken soaked in buttermilk, dredged in seasoned flour and fried deep or in a skillet. Historians point to both Scottish frying and West African seasoning, and enslaved Black cooks made it a Southern staple."
+   },
+   {
+    "dish_id": "nashville-hot-chicken",
+    "dish": "Nashville hot chicken",
+    "text": "Nashville paints its fried chicken with a paste of cayenne and hot frying fat and serves it on white bread with pickles. Prince's Hot Chicken Shack is credited with it; the family story says it began as revenge on a cheating Thornton Prince in the 1930s."
+   },
+   {
+    "dish_id": "korean-fried-chicken",
+    "dish": "Korean fried chicken",
+    "text": "Fried chicken caught on in Korea after the Korean War, when American troops were stationed there. Korean cooks fry it twice, which keeps the skin thin and crackling, and often glaze it. Eaten with beer it is chimaek."
+   },
+   {
+    "dish_id": "karaage",
+    "dish": "Karaage",
+    "text": "In Japan, karaage is bite-size chicken marinated in soy, ginger and garlic, coated in potato starch and fried. Starch gives a lighter, crackly crust than flour. It turns up in bento boxes, at izakaya and in convenience stores."
+   },
+   {
+    "dish_id": "chicken-katsu",
+    "dish": "Chicken katsu",
+    "text": "Japan also breads chicken in panko and fries it as katsu, a cousin of pork tonkatsu. It is sliced and served with shredded cabbage and a thick, fruity sauce, part of yoshoku, Japan's Western-style cooking."
+   },
+   {
+    "dish_id": "taiwanese-popcorn-chicken",
+    "dish": "Taiwanese popcorn chicken",
+    "text": "Taiwan's night markets sell salty crispy chicken: small pieces in sweet potato starch, fried with a handful of basil leaves and dusted with white pepper salt. It comes in a paper bag with a skewer to eat it with."
+   },
+   {
+    "dish_id": "ayam-goreng",
+    "dish": "Ayam goreng",
+    "text": "End in Indonesia. Ayam goreng is often simmered first in a paste of shallot, garlic, turmeric, coriander and lemongrass, then fried. The spice goes all the way through, so it needs no batter at all."
+   }
+  ]
+ },
+ {
+  "tour_id": "weeknight",
+  "title": "Weeknight dinners, one pan each",
+  "blurb": "Seven dinners from seven kitchens that need a pan, a few things from the cupboard and not much time.",
+  "stops": [
+   {
+    "dish_id": "egg-fried-rice",
+    "dish": "Egg fried rice",
+    "text": "Start with fried rice. Cooked rice from the day before works best: the grains are drier, so they fry apart instead of turning to mush. Egg, scallion, soy and a very hot pan do the rest."
+   },
+   {
+    "dish_id": "pad-kra-pao",
+    "dish": "Pad kra pao",
+    "text": "In Thailand, pad kra pao is minced pork or chicken stir-fried with garlic, chiles and holy basil, over rice with a crisp fried egg. It is what many Thais order when they can't decide."
+   },
+   {
+    "dish_id": "spaghetti-aglio-e-olio",
+    "dish": "Spaghetti aglio e olio",
+    "text": "Aglio e olio is spaghetti tossed with garlic gently fried in olive oil, chile flakes and a splash of the pasta water to bring it together. It is the classic Italian pasta for a bare cupboard."
+   },
+   {
+    "dish_id": "oyakodon",
+    "dish": "Oyakodon",
+    "text": "Japan's oyakodon, 'parent and child bowl', simmers chicken and onion in dashi, soy and mirin, sets beaten egg over the top and slides it onto rice. It takes one small pan."
+   },
+   {
+    "dish_id": "quesadillas",
+    "dish": "Quesadillas",
+    "text": "In Mexico, a quesadilla is a tortilla folded over cheese, often stringy Oaxaca cheese, and warmed on a comal until it melts. In Mexico City you have to ask for cheese, which the rest of the country finds very funny."
+   },
+   {
+    "dish_id": "frittata",
+    "dish": "Frittata",
+    "text": "Italy's frittata cooks beaten eggs with whatever vegetables, cheese or leftover pasta you have, first on the stove, then finished in the oven or flipped. It is as good cold the next day."
+   },
+   {
+    "dish_id": "teriyaki-salmon",
+    "dish": "Teriyaki salmon",
+    "text": "End with teriyaki, which means 'shine grilling': soy, mirin and sugar cook down to a gloss on the fish. Teriyaki salmon takes about as long as the rice does."
+   }
+  ]
+ },
+ {
+  "tour_id": "breakfast",
+  "title": "Breakfast in seven countries",
+  "blurb": "Some mornings are sweet, some salty and some spicy. A walk past seven breakfast tables.",
+  "stops": [
+   {
+    "dish_id": "congee",
+    "dish": "Congee",
+    "text": "Start in China with congee: rice simmered in plenty of water until it breaks down into a soft porridge. Plain, it waits for toppings: pickles, pork floss, scallion, a fried dough stick."
+   },
+   {
+    "dish_id": "nasi-lemak",
+    "dish": "Nasi lemak",
+    "text": "In Malaysia, nasi lemak is rice cooked in coconut milk with pandan leaf, served with sambal, fried anchovies, peanuts, cucumber and egg. It used to come wrapped in a banana leaf, and many stalls still wrap it that way."
+   },
+   {
+    "dish_id": "idli",
+    "dish": "Idli",
+    "text": "In South India, idli are steamed cakes of rice and black lentil batter left to ferment overnight, which makes them light and a little sour. They come with sambar and coconut chutney."
+   },
+   {
+    "dish_id": "menemen",
+    "dish": "Menemen",
+    "text": "In Turkey, menemen is eggs cooked softly into peppers and tomatoes in a small pan and eaten with bread straight from it. Whether onion belongs in it is a running national argument."
+   },
+   {
+    "dish_id": "shakshuka",
+    "dish": "Shakshuka",
+    "text": "In North Africa and Israel, shakshuka poaches whole eggs in a spiced sauce of tomato and pepper. Tunisian and Libyan Jews brought it to Israel, where it became a breakfast standard."
+   },
+   {
+    "dish_id": "full-english-breakfast",
+    "dish": "Full English breakfast",
+    "text": "England's full breakfast fries eggs, bacon and sausages, with baked beans, tomato, mushrooms and toast. Once a country-house spread, it became the plate every café serves."
+   },
+   {
+    "dish_id": "chilaquiles",
+    "dish": "Chilaquiles",
+    "text": "End in Mexico with chilaquiles: day-old tortillas cut and fried, then simmered in red or green salsa until soft at the edges. Crema, cheese, onion and a fried egg go on top. Many swear by it after a long night."
+   }
+  ]
+ },
+ {
+  "tour_id": "curry-travels",
+  "title": "Curry leaves home",
+  "blurb": "Curry left South Asia with soldiers, traders and indentured workers. Follow it from India to a Berlin sausage stand.",
+  "stops": [
+   {
+    "dish_id": "chicken-curry",
+    "dish": "Chicken curry",
+    "text": "Start in India, where 'curry' is not one dish. Europeans used the word, likely from the Tamil kari, for many spiced, sauced dishes. A home chicken curry is onion, ginger, garlic, tomato and spices cooked down until the oil separates."
+   },
+   {
+    "dish_id": "chicken-tikka-masala",
+    "dish": "Chicken tikka masala",
+    "text": "In Britain, chicken tikka masala puts tandoori chicken pieces in a creamy tomato sauce. The Shish Mahal in Glasgow claims it from the 1970s, but other cooks claim it too. It is one of the most ordered dishes in Britain."
+   },
+   {
+    "dish_id": "japanese-curry",
+    "dish": "Japanese curry",
+    "text": "Curry reached Japan in the late 1800s by way of the British, as a stew thickened with flour and curry powder. The navy served it, and it became a family staple, mild and thick, often made from blocks of instant roux."
+   },
+   {
+    "dish_id": "roti-canai",
+    "dish": "Roti canai",
+    "text": "In Malaysia, Indian Muslim cooks run mamak stalls, where roti canai is flipped thin, folded and griddled until flaky, then torn and dipped in dal or chicken curry. The name may come from Chennai."
+   },
+   {
+    "dish_id": "curry-goat",
+    "dish": "Curry goat",
+    "text": "After slavery ended in the British Caribbean, indentured workers came from India to Jamaica and Trinidad and brought their spices. Curry goat, browned and slow-cooked with Scotch bonnet and allspice, is now a party dish."
+   },
+   {
+    "dish_id": "doubles",
+    "dish": "Doubles",
+    "text": "In Trinidad, doubles are two soft fried flatbreads, bara, around curried chickpeas, channa, with chutneys and pepper sauce. They are sold from street carts, often at breakfast."
+   },
+   {
+    "dish_id": "bunny-chow",
+    "dish": "Bunny chow",
+    "text": "In Durban, home to South Africa's largest Indian community, bunny chow is curry served in a hollowed-out loaf of white bread, the bread plug on top as a lid. How it got its name is disputed."
+   },
+   {
+    "dish_id": "currywurst",
+    "dish": "Currywurst",
+    "text": "End in Germany. In 1949 Herta Heuwer in Berlin is said to have mixed curry powder from British soldiers with ketchup and poured it over sausage. Currywurst is now sold at stands across the country."
+   }
+  ]
+ },
+ {
+  "tour_id": "meatballs",
+  "title": "Meatballs around the world",
+  "blurb": "Mince it, season it, roll it. Almost every cuisine does, and each one argues about the sauce.",
+  "stops": [
+   {
+    "dish_id": "kofte",
+    "dish": "Köfte",
+    "text": "Start in Turkey, where köfte comes in hundreds of regional forms. The word goes back to a Persian word for 'pounded', and the idea spread across the Middle East, the Balkans and India, where it became kofta."
+   },
+   {
+    "dish_id": "cevapi",
+    "dish": "Ćevapi",
+    "text": "In the Balkans, ćevapi are small fingers of minced beef or lamb, grilled and stuffed into flatbread with chopped raw onion and ajvar. The name comes from the Turkish kebap, a trace of Ottoman rule."
+   },
+   {
+    "dish_id": "albondigas",
+    "dish": "Albóndigas",
+    "text": "Spain's albóndigas take their name from the Arabic al-bunduq, 'hazelnut', a word left from the centuries of Moorish rule. Tapas bars serve them in tomato sauce, or in a sauce of almonds and saffron."
+   },
+   {
+    "dish_id": "polpette",
+    "dish": "Polpette",
+    "text": "Italian polpette are often bound with bread soaked in milk, which keeps them tender, and simmered in tomato sauce. In Italy they are eaten on their own as a second course, not on top of pasta."
+   },
+   {
+    "dish_id": "spaghetti-and-meatballs",
+    "dish": "Spaghetti and meatballs",
+    "text": "Spaghetti and meatballs is Italian American. The usual account is that immigrants in the early 1900s could afford more meat than at home, so the meatballs grew bigger and joined the pasta on one plate."
+   },
+   {
+    "dish_id": "swedish-meatballs",
+    "dish": "Swedish meatballs",
+    "text": "Swedish meatballs, köttbullar, are small, pan-fried and served with cream gravy, lingonberry jam and potatoes. A popular story says King Charles XII brought the idea home from the Ottoman Empire in the 1710s; historians doubt it."
+   },
+   {
+    "dish_id": "lion-s-head-meatballs",
+    "dish": "Lion's head meatballs",
+    "text": "In eastern China, lion's head meatballs are big, soft pork meatballs braised with napa cabbage. The meatball is the lion's head and the cabbage leaves are its mane. They come from the Yangzhou area."
+   },
+   {
+    "dish_id": "bakso",
+    "dish": "Bakso",
+    "text": "End in Indonesia with bakso: beef meatballs pounded with tapioca starch until springy, served in broth with noodles. Carts sell them up and down the streets. The name is thought to come from Hokkien Chinese."
+   }
+  ]
+ },
+ {
+  "tour_id": "potato",
+  "title": "The potato leaves the Andes",
+  "blurb": "Potatoes were first farmed in the Andes thousands of years ago. Once Spanish ships carried them off, they changed what the world eats.",
+  "stops": [
+   {
+    "dish_id": "papa-a-la-huancaina",
+    "dish": "Papa a la huancaína",
+    "text": "Start in Peru, where farmers grow thousands of kinds of potato. Papa a la huancaína is boiled yellow potatoes under a cold sauce of ají amarillo, fresh cheese and milk, with olives and egg."
+   },
+   {
+    "dish_id": "causa-limena",
+    "dish": "Causa limeña",
+    "text": "Causa limeña layers mashed yellow potato, seasoned with lime and ají amarillo, around chicken or tuna salad. It is served cold and cut in slices like a cake."
+   },
+   {
+    "dish_id": "patatas-bravas",
+    "dish": "Patatas bravas",
+    "text": "The Spanish brought the potato to Europe in the second half of the 1500s, though for a long time it was treated as animal feed or a curiosity. Madrid's patatas bravas, fried cubes with a spicy sauce, are a tapas bar standard."
+   },
+   {
+    "dish_id": "rosti",
+    "dish": "Rösti",
+    "text": "In Switzerland, rösti is grated potato fried in butter into a crisp cake. It began as a farmer's breakfast around Bern. The cultural line between French and German Switzerland is jokingly called the Röstigraben, the rösti ditch."
+   },
+   {
+    "dish_id": "colcannon",
+    "dish": "Colcannon",
+    "text": "Ireland came to depend on the potato more than anywhere in Europe. When blight struck in 1845, about a million people died in the famine that followed. Colcannon, mash with cabbage or kale and butter, is still eaten at Halloween."
+   },
+   {
+    "dish_id": "poutine",
+    "dish": "Poutine",
+    "text": "In rural Quebec in the 1950s, fries met fresh cheese curds and gravy. Several towns claim poutine, and the name is likely Quebec slang for 'a mess'. The curds should squeak."
+   },
+   {
+    "dish_id": "aloo-gobi",
+    "dish": "Aloo gobi",
+    "text": "End in India, where the Portuguese brought potatoes in the 1600s and the British spread them later. Aloo, potato, is now one of the country's most cooked vegetables: here with cauliflower, turmeric and cumin, cooked dry."
+   }
+  ]
+ },
+ {
+  "tour_id": "one-pot-rice",
+  "title": "Rice cooked with everything",
+  "blurb": "Rice, fat, aromatics and whatever is on hand, all in one pot. Seven kitchens, the same good idea.",
+  "stops": [
+   {
+    "dish_id": "paella-valenciana",
+    "dish": "Paella valenciana",
+    "text": "Start in Valencia, where rice has been grown since Moorish times. The original paella is cooked in a wide, shallow pan over a fire, with chicken, rabbit, green beans and saffron. The crust that forms on the bottom is the socarrat."
+   },
+   {
+    "dish_id": "arroz-con-pollo",
+    "dish": "Arroz con pollo",
+    "text": "Spain and Latin America share arroz con pollo: chicken browned, then simmered with rice in a sofrito of onion, garlic and pepper. Saffron or annatto turns it yellow. Every country, and every family, has its own."
+   },
+   {
+    "dish_id": "jambalaya",
+    "dish": "Jambalaya",
+    "text": "Louisiana's jambalaya is often called a cousin of paella. Creole versions from New Orleans add tomato and are called red; Cajun versions from the countryside skip it and brown the meat hard instead. Andouille goes in both."
+   },
+   {
+    "dish_id": "jollof-rice",
+    "dish": "Jollof rice",
+    "text": "In West Africa, jollof rice cooks in a stew of tomato, pepper and onion until the grains soak it all up. The name comes from the Wolof people of Senegal. Ghana and Nigeria argue, loudly and happily, over whose is best."
+   },
+   {
+    "dish_id": "plov",
+    "dish": "Plov",
+    "text": "Central Asia's plov starts with meat browned in oil in a deep kazan, then onions and carrots, then rice laid on top to steam. In Uzbekistan it is cooked for weddings in pots big enough to feed hundreds."
+   },
+   {
+    "dish_id": "hyderabadi-biryani",
+    "dish": "Hyderabadi biryani",
+    "text": "Biryani layers rice and meat and seals the pot so it cooks in its own steam, a method called dum. Hyderabad's kacchi biryani puts raw marinated meat under part-cooked rice, so both finish together."
+   },
+   {
+    "dish_id": "maqluba",
+    "dish": "Maqluba",
+    "text": "End in the Levant with maqluba, 'upside down'. Fried eggplant or cauliflower, meat and rice are layered in a pot and cooked, then the pot is flipped onto a platter at the table. A clean flip is the cook's moment."
+   }
+  ]
+ },
+ {
+  "tour_id": "raw-fish",
+  "title": "Fish without fire",
+  "blurb": "Acid, salt or a quick dressing can stand in for heat. Eight raw fish dishes, from Lima to Stockholm.",
+  "stops": [
+   {
+    "dish_id": "ceviche",
+    "dish": "Ceviche",
+    "text": "Start in Peru. Ceviche is raw fish in lime juice with onion and ají chile. The acid firms the flesh and turns it opaque, much as heat would. Lima cooks today leave it in the lime only a few minutes."
+   },
+   {
+    "dish_id": "tiradito",
+    "dish": "Tiradito",
+    "text": "Tiradito cuts the fish in thin slices, like sashimi, and pours an ají amarillo sauce over it, with no onion. It shows the hand of Peru's Japanese community, whose cooking is called Nikkei."
+   },
+   {
+    "dish_id": "aguachile",
+    "dish": "Aguachile",
+    "text": "On Mexico's Pacific coast, in Sinaloa, aguachile ('chile water') douses raw shrimp in lime with blended green chile, cucumber and red onion. It is served right away, while the shrimp is still nearly raw."
+   },
+   {
+    "dish_id": "kinilaw",
+    "dish": "Kinilaw",
+    "text": "In the Philippines, kinilaw cures fish in vinegar rather than lime, often coconut or cane vinegar, with ginger, onion and chile. Some cooks add calamansi juice, or the sour tabon-tabon fruit to take away any fishy smell."
+   },
+   {
+    "dish_id": "hinava",
+    "dish": "Hinava",
+    "text": "In Sabah, on Borneo, Kadazan-Dusun cooks make hinava: raw mackerel cured in lime juice with ginger, shallot and chile, plus grated seed of the bambangan, a wild mango."
+   },
+   {
+    "dish_id": "poke",
+    "dish": "Poke",
+    "text": "In Hawaii, poke means 'to cut into pieces'. Fishermen seasoned cut raw fish with sea salt, seaweed and roasted kukui nut; soy sauce and sesame came later with Japanese immigrants. Now it is sold by the pound at the grocery store."
+   },
+   {
+    "dish_id": "crudo",
+    "dish": "Crudo",
+    "text": "Italy's crudo needs no cure at all: very fresh fish sliced thin, then olive oil, salt, citrus and maybe chile. It depends on the fish more than any other stop on this walk."
+   },
+   {
+    "dish_id": "gravlax",
+    "dish": "Gravlax",
+    "text": "End in Scandinavia. Gravlax means 'grave salmon': fishermen in the Middle Ages salted salmon and buried it in the sand to ferment. Today it is cured for a few days under salt, sugar and dill and sliced thin with mustard sauce."
+   }
+  ]
+ },
+ {
+  "tour_id": "skewers",
+  "title": "Meat on a stick",
+  "blurb": "Cut it small, thread it on a stick, cook it over coals. Seven grills from Tokyo to Lima.",
+  "stops": [
+   {
+    "dish_id": "yakitori",
+    "dish": "Yakitori",
+    "text": "Start in Japan. Yakitori uses nearly every part of the chicken, from thigh to skin to heart, grilled over charcoal. Each skewer is seasoned with salt or brushed with tare, a sweet soy glaze."
+   },
+   {
+    "dish_id": "satay",
+    "dish": "Satay",
+    "text": "In Indonesia and Malaysia, satay is small pieces of marinated meat grilled on bamboo sticks and served with peanut sauce. One common account ties it to the kebabs that Indian and Arab traders brought to Java."
+   },
+   {
+    "dish_id": "chuanr",
+    "dish": "Chuanr",
+    "text": "Northern China's chuanr are lamb skewers dusted with cumin and chile flakes. Uyghur vendors from Xinjiang brought them to cities across China, where they are late-night food with beer."
+   },
+   {
+    "dish_id": "shish-kebab",
+    "dish": "Shish kebab",
+    "text": "In Turkish, şiş means skewer and kebap means roasted meat. Cubes of lamb marinated in onion juice, oil and spices go over charcoal, with grilled peppers and tomatoes on the side."
+   },
+   {
+    "dish_id": "souvlaki",
+    "dish": "Souvlaki",
+    "text": "Greece's souvlaki, 'little skewer', is most often pork. It is eaten straight off the stick or pulled off into pita with tzatziki, tomato and onion, and it is the country's favorite fast food."
+   },
+   {
+    "dish_id": "suya",
+    "dish": "Suya",
+    "text": "In Nigeria, suya is thin beef on skewers rubbed with yaji, a dry mix of ground peanut, chile, ginger and other spices. It began with Hausa cooks in the north and is sold at night by roadside grillers across the country."
+   },
+   {
+    "dish_id": "anticuchos",
+    "dish": "Anticuchos",
+    "text": "End in Peru with anticuchos: beef heart marinated in vinegar, ají panca and cumin, then grilled hard. The common story is that enslaved Africans in colonial Lima made a meal of the hearts the Spanish threw away."
+   }
+  ]
+ },
+ {
+  "tour_id": "chicken-soup",
+  "title": "Chicken soup, everywhere",
+  "blurb": "Nearly every culture has a chicken soup it serves the sick and the cold. Seven bowls.",
+  "stops": [
+   {
+    "dish_id": "avgolemono",
+    "dish": "Avgolemono",
+    "text": "Start in Greece. Avgolemono is chicken broth with rice or orzo, thickened at the end with eggs beaten with lemon juice. The hot broth goes into the eggs slowly, so they don't scramble."
+   },
+   {
+    "dish_id": "matzo-ball-soup",
+    "dish": "Matzo ball soup",
+    "text": "Jewish chicken soup, nicknamed Jewish penicillin, comes with matzo balls made of matzo meal, eggs and schmaltz. Cooks argue over whether they should be fluffy floaters or dense sinkers."
+   },
+   {
+    "dish_id": "rosol",
+    "dish": "Rosół",
+    "text": "In Poland, rosół is a clear golden broth simmered slowly from chicken and root vegetables and served with thin noodles. It is the Sunday lunch soup."
+   },
+   {
+    "dish_id": "samgyetang",
+    "dish": "Samgyetang",
+    "text": "Korea's samgyetang is a whole young chicken stuffed with sticky rice, ginseng, jujubes and garlic and simmered in its own bowl. Koreans eat it on the hottest days of summer, fighting heat with heat."
+   },
+   {
+    "dish_id": "tinola",
+    "dish": "Tinola",
+    "text": "In the Philippines, tinola is chicken simmered with ginger and green papaya or chayote, finished with chile leaves. José Rizal put a bowl of it on the table in his 1887 novel Noli Me Tángere."
+   },
+   {
+    "dish_id": "soto-ayam",
+    "dish": "Soto ayam",
+    "text": "Indonesia's soto ayam is a turmeric-yellow chicken broth with shredded chicken, glass noodles, egg and fried shallots. Lime and sambal go in at the table."
+   },
+   {
+    "dish_id": "ajiaco",
+    "dish": "Ajiaco",
+    "text": "End in Bogotá. Ajiaco simmers chicken with three kinds of potato, one of which melts and thickens the soup, plus guascas, a local herb. Capers, cream and avocado are added at the table."
+   }
+  ]
+ },
+ {
+  "tour_id": "braises",
+  "title": "Low and slow",
+  "blurb": "Tough cuts, a little liquid, a lid and a few hours. Seven braises for a cold night.",
+  "stops": [
+   {
+    "dish_id": "boeuf-bourguignon",
+    "dish": "Boeuf bourguignon",
+    "text": "Start in Burgundy. Boeuf bourguignon braises beef in the region's red wine with bacon, mushrooms and small onions. Julia Child taught it to Americans on the first episode of The French Chef in 1963."
+   },
+   {
+    "dish_id": "osso-buco",
+    "dish": "Osso buco",
+    "text": "Milan's osso buco braises cross-cut veal shanks in white wine and broth until the meat falls from the bone. The marrow inside is the prize, and gremolata, lemon zest, garlic and parsley, goes on at the end."
+   },
+   {
+    "dish_id": "adobo",
+    "dish": "Adobo",
+    "text": "In the Philippines, adobo braises chicken or pork in vinegar, soy sauce, garlic, bay leaf and black pepper. The Spanish gave it their word for marinade, but cooking in vinegar was already a local way to keep meat."
+   },
+   {
+    "dish_id": "red-braised-pork-belly",
+    "dish": "Red-braised pork belly",
+    "text": "China's hong shao rou braises pork belly in soy, rice wine and caramelized sugar until it is glossy and red-brown. Many regions have a version; the Hunan one is tied to Mao Zedong, who is said to have loved it."
+   },
+   {
+    "dish_id": "rendang",
+    "dish": "Rendang",
+    "text": "Rendang comes from the Minangkabau of West Sumatra. Beef cooks in coconut milk and spices for hours until the liquid is gone and the meat fries in the oil left behind. Made the old dry way, it keeps for weeks."
+   },
+   {
+    "dish_id": "birria",
+    "dish": "Birria",
+    "text": "Jalisco's birria braises goat or beef in a paste of dried chiles and spices, and the meat comes with its broth. In Tijuana it went into tacos dipped in the fat and fried, and those spread across the US."
+   },
+   {
+    "dish_id": "pot-roast",
+    "dish": "Pot roast",
+    "text": "End with the American pot roast: a chuck roast browned, then braised with onions, carrots and potatoes through a Sunday afternoon. The cooking liquid becomes the gravy."
+   }
+  ]
+ },
+ {
+  "tour_id": "hand-pies",
+  "title": "Pocket pies",
+  "blurb": "Pastry folded around a filling makes a lunch you can carry. Seven hand pies from Cornwall to Istanbul.",
+  "stops": [
+   {
+    "dish_id": "cornish-pasty",
+    "dish": "Cornish pasty",
+    "text": "Start in Cornwall. The pasty, beef, potato, swede and onion sealed in a crimped crust, was lunch for tin miners. Since 2011, only pasties made in Cornwall may be sold as Cornish pasties."
+   },
+   {
+    "dish_id": "jamaican-patty",
+    "dish": "Jamaican patty",
+    "text": "The Jamaican patty is a cousin of the pasty: a flaky crust colored with turmeric or curry, filled with spiced beef and Scotch bonnet. British, Indian and African cooking all meet in it."
+   },
+   {
+    "dish_id": "empanadas",
+    "dish": "Empanadas",
+    "text": "Empanadas went with the Spanish to the Americas, and Argentina made them a national food. Each province has its own filling and fold, and the crimp along the edge, the repulgue, tells you what is inside."
+   },
+   {
+    "dish_id": "samosa",
+    "dish": "Samosa",
+    "text": "The samosa is thought to come from Central Asia and the Middle East, where it was sanbusak, and it had reached India by the 1300s. There it gained a filling of spiced potato and peas."
+   },
+   {
+    "dish_id": "curry-puff",
+    "dish": "Curry puff",
+    "text": "In Malaysia and Singapore, curry puffs are flaky half-moons filled with curried potato and chicken, often with a slice of egg. They are a teatime snack, fried or baked."
+   },
+   {
+    "dish_id": "pirozhki",
+    "dish": "Pirozhki",
+    "text": "In Russia, pirozhki are small pies of yeast dough, baked or fried, filled with meat, cabbage, potato or egg and rice. They are made by the trayful at home and sold at train stations."
+   },
+   {
+    "dish_id": "borek",
+    "dish": "Börek",
+    "text": "End in Turkey with börek: thin yufka dough layered or rolled around cheese, spinach or minced meat. It has cousins across the old Ottoman lands, like burek in the Balkans and bourekas in Israel."
+   }
+  ]
+ },
+ {
+  "tour_id": "migrant-sandwiches",
+  "title": "Sandwiches made by migration",
+  "blurb": "When people move, their bread meets new fillings. Six sandwiches from cities where cooks met.",
+  "stops": [
+   {
+    "dish_id": "banh-mi",
+    "dish": "Bánh mì",
+    "text": "Start in Vietnam. The French brought the baguette in colonial times, and Vietnamese bakers made it lighter and crisper. Bánh mì fills it with pâté, cold cuts, pickled carrot and daikon, cilantro and chile."
+   },
+   {
+    "dish_id": "cuban-sandwich",
+    "dish": "Cuban sandwich",
+    "text": "The Cuban sandwich was lunch for cigar workers in Florida: roast pork, ham, Swiss cheese, pickles and mustard pressed in Cuban bread. In Tampa they add salami, from the city's Italian workers. Miami says no."
+   },
+   {
+    "dish_id": "doner-kebab",
+    "dish": "Döner kebab",
+    "text": "Turkish döner is meat stacked on a vertical spit. In 1970s Berlin, Turkish immigrants put it in a bread pocket with salad and sauce, and it became one of Germany's favorite fast foods. Who did it first is disputed."
+   },
+   {
+    "dish_id": "francesinha",
+    "dish": "Francesinha",
+    "text": "Porto's francesinha, 'little Frenchie', is a croque monsieur gone big: bread with ham, sausage and steak under melted cheese and a hot beer and tomato sauce. It is said to be the idea of a cook who had lived in France."
+   },
+   {
+    "dish_id": "katsu-sando",
+    "dish": "Katsu sando",
+    "text": "Japan puts a pork cutlet in soft white milk bread, crusts cut off, with tonkatsu sauce and sometimes cabbage. A Western-style fried cutlet and Japanese bread-making meet in one neat sandwich."
+   },
+   {
+    "dish_id": "kathi-roll",
+    "dish": "Kathi roll",
+    "text": "End in Kolkata. Kathi rolls wrap kebabs in a paratha fried with egg. The usual story credits Nizam's restaurant there with rolling kebabs in paratha for customers in a hurry."
+   }
+  ]
+ },
+ {
+  "tour_id": "fried-dough",
+  "title": "Fried dough around the world",
+  "blurb": "Dough, hot oil, then sugar or syrup. Six sweet ways to fry dough, and one that skips the sugar.",
+  "stops": [
+   {
+    "dish_id": "loukoumades",
+    "dish": "Loukoumades",
+    "text": "Start in Greece. Loukoumades are puffs of yeast dough fried and drenched in honey, with cinnamon and walnuts on top. Turkey's lokma is the same sweet under another name."
+   },
+   {
+    "dish_id": "jalebi",
+    "dish": "Jalebi",
+    "text": "In South Asia, jalebi batter is piped into hot oil in spirals, then soaked in syrup. It is thought to come from zulbiya, a fritter Persian and Arab cooks made centuries earlier."
+   },
+   {
+    "dish_id": "churros",
+    "dish": "Churros",
+    "text": "Spain and Mexico share churros: dough pushed through a star-shaped nozzle, fried and rolled in sugar. In Spain they are dipped in thick hot chocolate, often for breakfast."
+   },
+   {
+    "dish_id": "malasadas",
+    "dish": "Malasadas",
+    "text": "Portuguese malasadas are yeast doughnuts with no hole, rolled in sugar. Workers from Madeira and the Azores brought them to Hawaii in the late 1800s, and Leonard's Bakery in Honolulu made them famous."
+   },
+   {
+    "dish_id": "paczki",
+    "dish": "Pączki",
+    "text": "In Poland, pączki are rich doughnuts filled with rose jam or plum butter. They are eaten on Fat Thursday, the last Thursday before Lent, to use up eggs, sugar and fat."
+   },
+   {
+    "dish_id": "sufganiyah",
+    "dish": "Sufganiyah",
+    "text": "In Israel, sufganiyot are jelly doughnuts fried for Hanukkah. Frying in oil recalls the oil that, in the holiday story, burned for eight days in the Temple."
+   },
+   {
+    "dish_id": "youtiao",
+    "dish": "Youtiao",
+    "text": "End with the one that isn't sweet. Youtiao are long twin sticks of fried dough eaten at breakfast in China with soy milk or congee. Legend says the pair stands for Qin Hui, a hated Song dynasty official, and his wife."
+   }
+  ]
+ },
+ {
+  "tour_id": "leaf-wrapped",
+  "title": "Wrapped in leaves",
+  "blurb": "A leaf can be pot, plate and lid at once. Seven dishes cooked in their own wrapper.",
+  "stops": [
+   {
+    "dish_id": "tamales",
+    "dish": "Tamales",
+    "text": "Start in Mexico. Tamales are masa dough around a filling, wrapped in a dried corn husk and steamed. They were made in Mesoamerica long before the Spanish arrived, and they still travel well."
+   },
+   {
+    "dish_id": "hallaca",
+    "dish": "Hallaca",
+    "text": "In Venezuela the Christmas tamal is the hallaca: corn dough around a stew of meats, olives, raisins and capers, wrapped in plantain leaves and boiled. Families make dozens together in December."
+   },
+   {
+    "dish_id": "dolmades",
+    "dish": "Dolmades",
+    "text": "In Greece, dolmades are grape leaves rolled around rice, herbs and sometimes meat, then simmered with lemon. The word comes from the Turkish dolmak, 'to fill'."
+   },
+   {
+    "dish_id": "sarma",
+    "dish": "Sarma",
+    "text": "Across the Balkans and Turkey, sarma means 'wrapped'. In winter the leaves are sour pickled cabbage, rolled around minced meat and rice and stewed slowly, often with smoked meat."
+   },
+   {
+    "dish_id": "zongzi",
+    "dish": "Zongzi",
+    "text": "In China, zongzi are sticky rice parcels wrapped in bamboo leaves, tied with string and boiled. They are eaten at the Dragon Boat Festival, which legend links to the poet Qu Yuan, who drowned himself in a river."
+   },
+   {
+    "dish_id": "lo-mai-gai",
+    "dish": "Lo mai gai",
+    "text": "At Cantonese dim sum, lo mai gai is sticky rice with chicken, mushroom and Chinese sausage, wrapped in a lotus leaf and steamed. The leaf is not eaten, but it gives the rice a tea-like smell."
+   },
+   {
+    "dish_id": "fish-amok",
+    "dish": "Fish amok",
+    "text": "End in Cambodia with fish amok: fish in a paste of lemongrass, galangal and turmeric, set with coconut milk and egg and steamed in a banana leaf cup until just firm, like a custard."
+   }
+  ]
+ },
+ {
+  "tour_id": "sichuan",
+  "title": "Sichuan in seven dishes",
+  "blurb": "Sichuan cooking is known for ma la: the numbing tingle of Sichuan pepper with the heat of chiles. Seven dishes, seven sides of it.",
+  "stops": [
+   {
+    "dish_id": "mapo-tofu",
+    "dish": "Mapo tofu",
+    "text": "Start with mapo tofu: soft tofu in a sauce of doubanjiang, the fermented chile bean paste of Pixian, with minced beef or pork and ground Sichuan pepper on top. It shows off ma la in one bowl."
+   },
+   {
+    "dish_id": "kung-pao-chicken",
+    "dish": "Kung pao chicken",
+    "text": "Kung pao chicken is named for Ding Baozhen, a Qing dynasty governor of Sichuan whose title was gongbao. Diced chicken is stir-fried with dried chiles, Sichuan pepper and peanuts in a sweet and sour sauce."
+   },
+   {
+    "dish_id": "dan-dan-noodles",
+    "dish": "Dan dan noodles",
+    "text": "Dan dan noodles are named for the shoulder pole, dan, that street sellers carried, with noodles at one end and sauce at the other. Chili oil, sesame paste, preserved greens and crisp minced pork go on top."
+   },
+   {
+    "dish_id": "twice-cooked-pork",
+    "dish": "Twice-cooked pork",
+    "text": "Twice-cooked pork is just that: pork belly boiled first, then sliced thin and stir-fried with leeks and chili bean paste until the edges curl. It is a home-cooking classic."
+   },
+   {
+    "dish_id": "fish-fragrant-eggplant",
+    "dish": "Fish-fragrant eggplant",
+    "text": "Fish-fragrant eggplant has no fish in it. The sauce of pickled chiles, garlic, ginger, scallion, sugar and vinegar is said to come from the way Sichuan cooks seasoned fish, and the name stayed."
+   },
+   {
+    "dish_id": "dry-fried-green-beans",
+    "dish": "Dry-fried green beans",
+    "text": "Dry-frying means cooking green beans in oil until their skins blister and wrinkle, then tossing them with chiles, minced pork and preserved mustard greens. There is no sauce, only a light coating."
+   },
+   {
+    "dish_id": "sichuan-hot-pot",
+    "dish": "Sichuan hot pot",
+    "text": "End at the hot pot: a pot of beef tallow broth full of chiles and Sichuan pepper bubbles on the table, and everyone cooks their own meat, tripe and vegetables in it. Chongqing, once part of Sichuan, claims the fiercest."
+   }
+  ]
+ },
+ {
+  "tour_id": "peru",
+  "title": "Peru in six plates",
+  "blurb": "Peruvian food mixes Andean, Spanish, African, Chinese and Japanese cooking. Six plates that show the threads.",
+  "stops": [
+   {
+    "dish_id": "ceviche",
+    "dish": "Ceviche",
+    "text": "Start with Peru's national dish: raw fish 'cooked' in lime with ají and red onion, with sweet potato and corn on the side. The leftover juice, leche de tigre, is drunk on its own as a pick-me-up."
+   },
+   {
+    "dish_id": "papa-a-la-huancaina",
+    "dish": "Papa a la huancaína",
+    "text": "The name means 'in the style of Huancayo', a city in the central Andes. Boiled potatoes, from the land where potatoes were first farmed, go under a sauce of ají amarillo and fresh cheese."
+   },
+   {
+    "dish_id": "aji-de-gallina",
+    "dish": "Ají de gallina",
+    "text": "Ají de gallina is shredded chicken in a creamy sauce of ají amarillo, bread soaked in milk, walnuts and cheese. It comes over rice with potato, olives and egg, and it is a home-cooking favorite."
+   },
+   {
+    "dish_id": "lomo-saltado",
+    "dish": "Lomo saltado",
+    "text": "Lomo saltado is chifa, Chinese Peruvian cooking, at its most loved: beef stir-fried in a wok with soy, onion, tomato and ají, then tossed with french fries and served with rice. Two starches on one plate is normal here."
+   },
+   {
+    "dish_id": "arroz-chaufa",
+    "dish": "Arroz chaufa",
+    "text": "Cantonese workers came to Peru in large numbers from 1849, and their fried rice became chaufa, from the Cantonese for fried rice. It is everywhere, from chifa restaurants to home kitchens."
+   },
+   {
+    "dish_id": "pollo-a-la-brasa",
+    "dish": "Pollo a la brasa",
+    "text": "End with pollo a la brasa: chicken marinated in soy, garlic, cumin and ají panca and roasted on a spit over wood. It took shape around 1950 at a restaurant on the eastern edge of Lima, and Peru now gives it a national day each July."
+   }
+  ]
+ },
+ {
+  "tour_id": "new-orleans",
+  "title": "New Orleans in six stops",
+  "blurb": "French, Spanish, African and Caribbean cooking all landed in one port city. Six dishes to eat your way through it.",
+  "stops": [
+   {
+    "dish_id": "gumbo",
+    "dish": "Gumbo",
+    "text": "Gumbo starts with a dark roux, flour cooked in fat until brown, and the 'holy trinity' of onion, celery and bell pepper. The name likely comes from a West African word for okra, which thickens many versions."
+   },
+   {
+    "dish_id": "etouffee",
+    "dish": "Étouffée",
+    "text": "Étouffée means 'smothered'. Crawfish or shrimp are cooked in a thick, buttery roux sauce and spooned over rice. It is best in crawfish season, late winter into early summer."
+   },
+   {
+    "dish_id": "red-beans-and-rice",
+    "dish": "Red beans and rice",
+    "text": "Red beans and rice is the Monday dish. Monday was washday, and a pot of beans with Sunday's ham bone could cook all day without watching. Many restaurants still serve it on Mondays."
+   },
+   {
+    "dish_id": "po-boy",
+    "dish": "Po' boy",
+    "text": "The po' boy is credited to Bennie and Clovis Martin, former streetcar workers, who fed striking drivers for free in 1929 and called them poor boys. Fried shrimp or roast beef go in light, crackly French bread."
+   },
+   {
+    "dish_id": "muffuletta",
+    "dish": "Muffuletta",
+    "text": "Sicilian immigrants brought the muffuletta. Central Grocery in the French Quarter is credited with the sandwich, from 1906: a round sesame loaf with salami, ham, provolone and chopped olive salad."
+   },
+   {
+    "dish_id": "beignets",
+    "dish": "Beignets",
+    "text": "End with beignets: squares of fried dough under a heap of powdered sugar, with café au lait. French settlers brought fried dough to Louisiana, and Café du Monde has served beignets since 1862."
+   }
+  ]
+ },
+ {
+  "tour_id": "rice-pudding",
+  "title": "Rice pudding cousins",
+  "blurb": "Rice cooked slowly in milk and sugar is dessert from India to Denmark. Seven bowls, seven spice cupboards.",
+  "stops": [
+   {
+    "dish_id": "kheer",
+    "dish": "Kheer",
+    "text": "Start in India. Kheer simmers rice in milk until it thickens, with sugar, cardamom and nuts. It is made for festivals and as a temple offering across South Asia."
+   },
+   {
+    "dish_id": "sholeh-zard",
+    "dish": "Sholeh zard",
+    "text": "In Iran, sholeh zard is gold with saffron and smells of rosewater. It is often cooked in big pots to give away, with cinnamon drawn on top in patterns or words."
+   },
+   {
+    "dish_id": "sutlac",
+    "dish": "Sütlaç",
+    "text": "Turkey's sütlaç is rice pudding thickened with a little rice flour. The baked kind, fırın sütlaç, goes under a hot grill in clay dishes until the top browns in spots."
+   },
+   {
+    "dish_id": "arroz-con-leche",
+    "dish": "Arroz con leche",
+    "text": "Spain's arroz con leche is flavored with cinnamon sticks and lemon peel. It went with the Spanish to Latin America and is a home dessert everywhere from Mexico to Peru."
+   },
+   {
+    "dish_id": "champorado",
+    "dish": "Champorado",
+    "text": "In the Philippines, champorado cooks sticky rice with tablea, tablets of pure ground cacao. It is eaten for breakfast, sometimes with salty dried fish on the side."
+   },
+   {
+    "dish_id": "rice-pudding",
+    "dish": "Rice pudding",
+    "text": "In Britain, rice pudding is short-grain rice baked slowly in milk until a brown skin forms on top. People argue about the skin. A spoon of jam often goes in the middle."
+   },
+   {
+    "dish_id": "risalamande",
+    "dish": "Risalamande",
+    "text": "End in Denmark at Christmas. Risalamande is cold rice pudding folded with whipped cream and chopped almonds, under hot cherry sauce. One whole almond is hidden in the bowl, and whoever finds it wins a prize."
+   }
+  ]
+ },
+ {
+  "tour_id": "ferments",
+  "title": "Slow and sour",
+  "blurb": "In these dishes, microbes do part of the cooking. Seven ferments that take a night, a week or months.",
+  "stops": [
+   {
+    "dish_id": "injera",
+    "dish": "Injera",
+    "text": "Start in Ethiopia. Injera batter of teff flour ferments for days before it is poured on a big griddle. It comes out spongy and sour, and it is plate, spoon and bread at once."
+   },
+   {
+    "dish_id": "dosa",
+    "dish": "Dosa",
+    "text": "In South India, rice and black lentils are soaked, ground and left overnight to ferment. The batter rises a little and turns sour; spread thin on a hot griddle, it becomes a crisp dosa."
+   },
+   {
+    "dish_id": "sauerkraut",
+    "dish": "Sauerkraut",
+    "text": "Sauerkraut is only cabbage and salt. The salt draws out water, and bacteria on the cabbage turn its sugars into lactic acid over a few weeks. Before refrigerators, it kept vegetables through the winter."
+   },
+   {
+    "dish_id": "doenjang-jjigae",
+    "dish": "Doenjang jjigae",
+    "text": "Korea's doenjang is soybean paste fermented for months in clay jars. A spoonful makes doenjang jjigae, an everyday stew with tofu, zucchini and chile."
+   },
+   {
+    "dish_id": "miso-soup",
+    "dish": "Miso soup",
+    "text": "In Japan, miso is soybeans fermented with salt and koji, a mold grown on rice or barley. Stirred into dashi just off the boil, so the flavor stays bright, it makes miso soup."
+   },
+   {
+    "dish_id": "tempeh",
+    "dish": "Tempeh",
+    "text": "Tempeh comes from Java. Cooked soybeans are bound into a firm white cake by a mold, Rhizopus, in a day or two. It is sliced and fried, or simmered in sweet soy."
+   },
+   {
+    "dish_id": "natto",
+    "dish": "Natto",
+    "text": "End with natto, soybeans fermented with Bacillus subtilis until they turn sticky and stringy. Many Japanese eat it at breakfast over rice with mustard and scallion. Its fans and its haters are both loud."
+   }
+  ]
  }
 ]
