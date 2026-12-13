@@ -19,13 +19,14 @@ Never edit data.json by hand or patch it with a one-off script: the next build w
 | worth-recipes.csv | Worth it: per compared recipe, the non-shortcut options it takes, joined by "; " (left out = the shortcut) |
 | regions.csv, courses.csv, families.csv, cuisines.csv | Small lookup tables |
 | profile-vocab.json | Allowed profile words |
-| geometry.json | Map shapes, keyed by id. Do not edit: the tiler that made them is lost and cannot rebuild them |
+| geometry.json | Map shapes, keyed by id. Don't edit by hand: `pipeline/tiler.py` draws them |
 
 Multi-value cells are joined with "; ". The `dish`, `dish_a`, `dish_b` and `cuisine` columns in recipes, links and profiles are only for reading; the build goes by the ids.
 
 ## Common jobs
 
-- **Edit a dish**: change its row in dishes.csv (name, description, popularity, sub_group and so on). A dish can only move to a cuisine/family pair that already has an area on the map. New dishes need a shape in geometry.json, which we can't make right now.
+- **Edit a dish**: change its row in dishes.csv (name, description, popularity, sub_group and so on). If you move it to another cuisine or family, run the tiler (below) to move its tile.
+- **Add a dish** (Dec 10): add its row to dishes.csv, then `python3 pipeline/tiler.py` to see what it will re-tile and `python3 pipeline/tiler.py --write` to draw it. Then build UAT and the pages as usual and look at the area on the plate. The tiler only touches the dish's own sub-group (or family) and leaves the rest of the plate exactly as it was; a new cuisine/family pair, course or cuisine re-tiles one level up. Removing a dish, or moving it to another family, works the same way. Rules and options are at the top of `tiler.py`; `--test 100` checks it against the stored tiles. Popularity edits alone don't redraw anything (the tile keeps its size); `--rebalance` resizes the tiles it re-tiles to today's popularity.
 - **Add recipes**: append rows to recipes.csv. From the old worker CSV (dish_id, cook, source, recipe_title, note, url), `recipe_title` goes in `title`. Keep the checks add_recipes.py did by hand: http(s) links only, no social or aggregator sites, and its cook-name fixes.
 - **Add profiles**: `python3 pipeline/add_profiles.py new.jsonl`. It skips dishes that already have one unless you add `--replace`. Try `--dry-run` first. Unknown words are rejected; `--add-vocab` accepts them.
 - **Rebuild UAT**: `python3 pipeline/build_data.py --uat`. It also writes `data-core.json` and `data-more.json` beside data.json (v55, see `split_data.py`): the app loads those two, while data.json stays the full record for the dish pages, the MCP index and the daily game. Commit all three. It checks everything first and writes nothing if there is an error. It ends with the counts (dishes, recipes, dishes with a recipe, profiles, links, comparisons, cookbooks). `--check` validates without writing; `--out PATH` writes elsewhere.
