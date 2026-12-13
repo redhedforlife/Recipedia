@@ -91,7 +91,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Editable sources in `data/source/`: dishes, recipes, cookbooks, flavor-profiles, dish-links, comparisons (`comparisons.jsonl`), dish-history, lookups, `geometry.json`, `profile-vocab.json`.
 - `python3 pipeline/build_data.py --uat` (or `--prod`, `--out`, `--check`) rebuilds data.json. Round trip is byte-identical. `pipeline/add_profiles.py` folds in new profiles.
 - `pipeline/add_recipes.py` and `pipeline/wave3/apply_to_uat.py` are superseded.
-- **Hard limit: new dishes cannot be added.** The tiler that draws tile shapes was lost in a Nov 2 workspace reset. Rebuilding it is a real project.
+- New dishes can be added again (Dec 10): `pipeline/tiler.py` rebuilds the tiler lost in the Nov 2 workspace reset. It re-tiles only the dish's own sub-group or family and leaves the rest of the plate as it was. See pipeline/README.md.
 - Briefs for model-written data live in the repo (e.g. `pipeline/history/BRIEF.md`).
 
 ### Data facts
@@ -134,6 +134,12 @@ No secret keys are recorded in any of Recipedia's docs, and none should go in th
 - **Free plan pauses after a week with no visits.** The site still works but submissions stop until it is restored.
 - Testing warning: block Supabase and PostHog in Playwright with a predicate route (`page.route(lambda u: "supabase" in u or "posthog" in u, ...)`). A glob did not block them once and test items landed in the real queue.
 - Possible today: an Edge Function `mcp` (public, read-only). Don't change other functions, tables or settings without asking.
+
+### Google Search Console and Bing Webmaster Tools
+- As of Dec 12 2026, the site was not verified in either. Andrew does this with his own accounts.
+- Plan: Google as a Domain property for `tryrecipedia.com`, verified by a TXT record at Namecheap (Advanced DNS, host `@`). Nothing goes in the repo. Bing: "Import from Google Search Console" once Google is verified.
+- Submit `sitemap.xml` only after the v62 trimmed sitemap is on prod (2,954 URLs, not 12,984). Grow it only while Search Console shows the last batch being indexed.
+- If a meta tag or HTML file is ever used instead, it goes in `docs/` (prod) and `docs/uat/`, and it is fine for it to be public.
 
 ### Kit (weekly "One new dish a week" email)
 - Andrew signed up (free plan). Form embed uid `f6000f9b41`, hosted at `recipedia.kit.com/f6000f9b41`.
@@ -188,7 +194,7 @@ These live in claude.ai, not GitHub. Claude Code probably can't edit them; tell 
 | Flavor lenses | Live | |
 | Flavor profiles for every dish | Live | Spot-check before trusting |
 | A glyph per dish family | Live | Weakest drawings: taco, sausage, cone, skewer. Need a clean redraw. |
-| Data pipeline | Live | Can't add dishes (tiler lost) |
+| Data pipeline | Live | Tiler rebuilt Dec 10: dishes can be added |
 | Fly in to today's dish, Plate sets itself, Night sky, Did-you-know | Live | |
 | Family tree through time | In UAT | v47 work today |
 | Your kitchen / plate fills in / taste quiz | Backlog on sheet, back on in UAT v46 | Sheet rows are stale; update them |
@@ -201,7 +207,7 @@ These live in claude.ai, not GitHub. Claude Code probably can't edit them; tell 
 | Start from last night's dinner | Backlog | |
 | Spin the plate | Backlog | Bends "only the camera moves" |
 
-Not on the sheet yet but discussed: accounts and cross-device sync; a server-side recipe reader (fetch a pasted link's structured data), possibly via a move to Lovable (not decided); measured popularity (Wikipedia pageviews); rebuilding the tiler; preview card images for the top ~1,000 dishes.
+Not on the sheet yet but discussed: accounts and cross-device sync; a server-side recipe reader (fetch a pasted link's structured data), possibly via a move to Lovable (not decided); measured popularity (Wikipedia pageviews); preview card images for the top ~1,000 dishes.
 
 ---
 
@@ -223,7 +229,7 @@ This repo is public, so the outreach detail (contact lists, send schedule, email
 8. Family tree: which families next; spot-check the low-confidence histories before prod.
 9. Accounts and sync, needed for Your kitchen to follow people across devices. Static Pages plus Supabase auth, or a move (e.g. Lovable)?
 10. Taste quiz: type names and blurbs are first drafts; share is a link, not an image card.
-11. Rebuild the lost tiler so new dishes can be added?
+11. Tiler rebuilt (Dec 10). Which dishes to add first?
 12. Daily game: should it become the front page later?
 
 ---

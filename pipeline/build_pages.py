@@ -10,8 +10,14 @@ It reads data/source/ through build_data.load_sources, so it checks the data the
 Styles live in one shared pages.css (written next to the pages) so each page stays small.
 Output is deterministic and files are only rewritten when their text changes. Pages for dishes or
 cuisines that no longer exist are deleted. No JavaScript, no PostHog.
+
+v62: sitemap.xml lists only dishes with SITEMAP_MIN_RECIPES or more recipes, prod dish pages with no recipe get
+noindex, and dishes with CARD_MIN_RECIPES or more get their own preview image at og/dish/<id>.png, drawn by
+pipeline/og/cards.py (needs Pillow: pip install -r pipeline/requirements.txt). All three are counted from the data
+on each build, so they grow as recipes are added.
 """
 import argparse
+import csv
 import html
 import json
 import os
@@ -26,6 +32,11 @@ import build_data  # noqa: E402
 
 ROOT = build_data.ROOT
 SITE = 'https://tryrecipedia.com'
+
+# v62: which dish pages we ask search engines for. Counted from the data on every build, so the lists grow as recipes land.
+SITEMAP_MIN_RECIPES = 2   # sitemap.xml lists dishes with at least this many recipes (plus cuisines, the index and cooks with 2+)
+INDEX_MIN_RECIPES = 1     # dish pages with fewer recipes than this get noindex (they are still built and linked)
+CARD_MIN_RECIPES = 2      # dishes with at least this many recipes get their own preview image; the rest use preview.png
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
 RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
@@ -76,6 +87,35 @@ CSS = (
 )
 
 
+NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+
+
+def cmp_time(m):  # same rounding as cmpTime in app.js
+    if not m:
+        return ''
+    r = lambda v: int(v + 0.5)
+    return f'{r(m / 60)} hr' if m >= 360 else f'{r(m / 6) / 10:g} hr' if m >= 90 else f'{m} min'
+
+
+def load_intros(src, ids, pr):
+    """data/source/dish-intros.csv: dish_id -> intro text (pipeline/intros/). Missing file means no intros."""
+    path = os.path.join(src, 'dish-intros.csv')
+    out = {}
+    if not os.path.exists(path):
+        return out
+    known = set(ids)
+    with open(path, encoding='utf-8', newline='') as fh:
+        for n, r in enumerate(csv.DictReader(fh), 2):
+            did, t = r.get('dish_id', ''), (r.get('intro') or '').strip()
+            if did not in known:
+                pr.err(f'dish-intros.csv line {n}: unknown dish_id {did!r}')
+            elif did in out:
+                pr.err(f'dish-intros.csv line {n}: duplicate dish_id {did!r}')
+            elif t:
+                out[did] = t
+    return out
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -122,8 +162,9 @@ def jsonld(obj):
 
 
 class Site:
-    def __init__(self, d, base, prod):
-        self.d, self.base, self.prod = d, base, prod  # base: '' for prod, '/uat' for uat
+    def __init__(self, d, base, prod, cards=False, intros=None):
+        self.d, self.base, self.prod, self.cards = d, base, prod, cards  # base: '' for prod, '/uat' for uat; cards: preview images on
+        self.intros = intros or {}  # dish id -> our own short intro (data/source/dish-intros.csv)
         D, F, C, R, G, KC = d['D'], d['F'], d['C'], d['R'], d['G'], d['KC']
         self.n = len(D)
         self.ids = [x[0] for x in D]
@@ -152,6 +193,22 @@ class Site:
             if k:
                 self.cooks.setdefault(k, {'name': cook, 'recipes': []})['recipes'].append((di, t, src, url, note))
 
+    # v62: what is asked of search engines, by recipe count
+    def n_recipes(self, i):
+        return len(self.recipes.get(i, []))
+
+    def in_sitemap(self, i):
+        return self.n_recipes(i) >= SITEMAP_MIN_RECIPES
+
+    def indexable(self, i):
+        return self.n_recipes(i) >= INDEX_MIN_RECIPES
+
+    def has_card(self, i):
+        return self.cards and self.n_recipes(i) >= CARD_MIN_RECIPES
+
+    def card_path(self, i):  # under the build root
+        return f'og/dish/{self.ids[i]}.png'
+
     # urls
     def canon_dish(self, i):
         return f'{SITE}/dish/{self.ids[i]}/'
@@ -175,14 +232,31 @@ class Site:
         p = self.profile.get(i)
         return NOUN.get(p[1], 'dish') if p else 'dish'
 
+    def recipe_cooks(self, i, recs):  # v61: [(cook, '30 min')] in recipe order, one per cook
+        x, seen, out = self.d['X'].get(self.ids[i]), set(), []
+        for _, t, cook, src, url, note in recs:
+            who = (cook or src).strip()
+            if not who or who in seen:
+                continue
+            seen.add(who)
+            v = x and x['r'].get(url)
+            m = v[len(x['a'])] if v and len(v) > len(x['a']) else 0
+            out.append((who, cmp_time(m) if isinstance(m, (int, float)) else ''))
+        return out
+
     def kind_phrase(self, i):
         c = self.cuisine[i][1]
         return f'{a_an(c)} {c} {self.noun(i)}'
 
     # shared page shell
-    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website'):
+    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True):
         canon = f'{SITE}{path}'
-        robots = '' if self.prod else '<meta name="robots" content="noindex">\n'
+        if not self.prod:
+            robots = '<meta name="robots" content="noindex">\n'  # all of UAT
+        else:
+            robots = '' if index else '<meta name="robots" content="noindex, follow">\n'  # v62: kept out of search, links still followed
+        img = image or f'{SITE}/preview.png'
+        alt = f'<meta property="og:image:alt" content="{esc(image_alt)}">\n' if image_alt else ''
         e = esc
         return (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -191,8 +265,8 @@ class Site:
             f'<link rel="canonical" href="{e(canon)}">\n'
             f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
             f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Recipedia">\n'
-            f'<meta property="og:url" content="{e(canon)}">\n<meta property="og:image" content="{SITE}/preview.png">\n'
-            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta property="og:url" content="{e(canon)}">\n<meta property="og:image" content="{e(img)}">\n'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n{alt}'
             '<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="icon" href="data:,">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -253,15 +327,51 @@ class Site:
             meta.append(sentence(desc))
         if prof:
             meta.append(f'Heat: {HEAT[prof[6]].lower()}. Richness: {RICH[prof[7]].lower()}. Effort: {EFFORT[prof[8]][0].lower()}.')
+        cooks = self.recipe_cooks(i, recs)
         if recs:
-            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}.')
+            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}, from {join_words([c for c, _ in cooks[:3]])}'
+                        + (' and others.' if len(cooks) > 3 else '.'))
         meta_desc = clip(' '.join(meta), 300)
 
         out = [f'<h1>{esc(name)}</h1>']
         lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
-        out.append(f'<p class="lede">{esc(lede)}'
+        lead = ''  # v61: the first line names the recipes and how long each takes, which is what a searcher wants
+        if cooks:
+            shown = [f'{c} ({t})' if t else c for c, t in cooks[:4]]
+            more = len(cooks) - len(shown)
+            n = len(recs)
+            lead = (f'{NUM[n] if n < len(NUM) else n} recipe{"s" if n != 1 else ""}, from '
+                    + (', '.join(shown) + f' and {more} more' if more else join_words(shown)) + '. ')
+        out.append(f'<p class="lede">{esc(lead)}{esc(lede)}'
                    + (f' {esc(sentence(desc))}' if desc else '') + '</p>')
+        # recipes (v61: second, right under the lede)
+        out.append(f'<h2>Recipes</h2>')
+        if recs:
+            li = []
+            tmx = self.d['X'].get(did)
+            for _, t, cook, src, url, note in recs:
+                v = tmx and tmx['r'].get(url)
+                m = v[len(tmx['a'])] if v and len(v) > len(tmx['a']) else 0
+                tm = cmp_time(m) if isinstance(m, (int, float)) else ''
+                credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
+                if src.strip() and src.strip() != cook.strip():
+                    credit = f'{credit}, {esc(src)}' if credit else esc(src)
+                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
+                          + (f' <span class="mute">by {credit}</span>' if credit else '')
+                          + (f' <span class="mute">· {tm}</span>' if tm else '')
+                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
+            out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
+                       + ''.join(li) + '</ul>')
+        else:
+            out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
+                       f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
+
         out.append(f'<p><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+
+        # intro: what it is, what it tastes like, when you'd eat it, in our own words (pipeline/intros/BRIEF.md)
+        if did in self.intros:
+            out.append(f'<h2>About {esc(name)}</h2>\n'
+                       f'<p>{esc(self.intros[did])}</p>')
 
         # about / where
         where = [('Cuisine', f'<a href="{self.href_cuisine(cid)}">{esc(cname)}</a> ({esc(region)})')]
@@ -291,23 +401,6 @@ class Site:
             if tech:
                 fl.append(('How it is cooked', join_words(words(tech))))
             out.append('<h2>Flavor</h2>\n<dl>' + ''.join(f'<dt>{k}</dt><dd>{esc(v)}</dd>' for k, v in fl) + '</dl>')
-
-        # recipes
-        out.append(f'<h2>Recipes</h2>')
-        if recs:
-            li = []
-            for _, t, cook, src, url, note in recs:
-                credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
-                if src.strip() and src.strip() != cook.strip():
-                    credit = f'{credit}, {esc(src)}' if credit else esc(src)
-                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
-                          + (f' <span class="mute">by {credit}</span>' if credit else '')
-                          + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
-            out.append('<p class="mute small">These recipes are on the cooks\' own sites. Recipedia does not host them.</p>\n<ul class="plain">'
-                       + ''.join(li) + '</ul>')
-        else:
-            out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
-                       f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
 
         # history
         h = self.hist.get(i)
@@ -344,7 +437,15 @@ class Site:
               'description': meta_desc,
               'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
               'breadcrumb': bc}
-        return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
+        img = f'{SITE}{self.base}/{self.card_path(i)}' if self.has_card(i) else None
+        alt = f'{name}, {kind}, lit on the Recipedia plate' if img else ''
+        return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
+                          image=img, image_alt=alt, index=self.indexable(i))
+
+    def card(self, cards, i):  # v62: the dish's preview image (PNG bytes)
+        recs = self.recipes.get(i, [])
+        kind = self.kind_phrase(i)
+        return cards.card(i, self.d['D'][i][1], kind[0].upper() + kind[1:], len(recs), [c for c, _ in self.recipe_cooks(i, recs)])
 
     # v60: cook page, one per cook or site credited on a recipe
     def cook_page(self, k):
@@ -444,7 +545,7 @@ class Site:
     def sitemap(self):
         urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
-        urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids)]
+        urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids[i] for i in range(self.n) if self.in_sitemap(i))]  # v62
         urls += [f'{SITE}{self.base}/cook/{k}/' for k in sorted(self.cooks) if len(self.cooks[k]['recipes']) >= 2]  # v60: one-recipe cooks are built but left out
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + ''.join(f'<url><loc>{esc(u)}</loc></url>\n' for u in urls) + '</urlset>\n')
@@ -489,6 +590,18 @@ def write(path, text, keep):
     return 1
 
 
+def write_bytes(path, data, keep):
+    keep.add(os.path.abspath(path))
+    if os.path.exists(path):
+        with open(path, 'rb') as f:
+            if f.read() == data:
+                return 0
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:
+        f.write(data)
+    return 1
+
+
 def prune(top, keep):
     """Delete files and now-empty folders under top that this run did not write."""
     gone = 0
@@ -512,10 +625,12 @@ def main():
     g.add_argument('--uat', action='store_true', help='write docs/uat/ (noindex); the default')
     g.add_argument('--prod', action='store_true', help='write docs/ (indexable)')
     g.add_argument('--out', help='write under this folder (noindex)')
+    ap.add_argument('--no-cards', action='store_true', help='skip the dish preview images (pages then point at preview.png)')
     a = ap.parse_args()
 
     pr = build_data.Problems()
     d = build_data.load_sources(a.src, pr)
+    intros = load_intros(a.src, [x[0] for x in d['D']], pr)
     if pr.errors:
         for m in pr.errors[:50]:
             print('ERROR', m, file=sys.stderr)
@@ -527,9 +642,23 @@ def main():
         root, base, prod = os.path.abspath(a.out), '/uat', False
     else:
         root, base, prod = os.path.join(ROOT, 'docs', 'uat'), '/uat', False
-    s = Site(d, base, prod)
+    cards = None
+    if not a.no_cards:
+        try:
+            sys.path.insert(0, os.path.join(HERE, 'og'))
+            from cards import Cards  # noqa: E402
+            cards = Cards(d)
+        except ImportError as e:
+            sys.exit(f'Preview images need Pillow ({e}). Run: pip install -r pipeline/requirements.txt  (or pass --no-cards)')
+    s = Site(d, base, prod, cards=bool(cards), intros=intros)
 
     keep, changed = set(), 0
+    n_cards = 0
+    if cards:
+        for i in range(s.n):
+            if s.has_card(i):
+                changed += write_bytes(os.path.join(root, s.card_path(i)), s.card(cards, i), keep)
+                n_cards += 1
     for i in range(s.n):
         changed += write(os.path.join(root, 'dish', s.ids[i], 'index.html'), s.dish_page(i), keep)
     for c in d['C']:
@@ -540,7 +669,7 @@ def main():
     changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
     changed += write(os.path.join(root, 'sitemap.xml'), s.sitemap(), keep)
     changed += write(os.path.join(root, 'llms.txt'), s.llms(), keep)
-    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook'))
+    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook') + (('og',) if cards else ()))
 
     if prod:
         rp = os.path.join(root, 'robots.txt')
@@ -553,7 +682,10 @@ def main():
             print('added the Sitemap line to', rp)
 
     total = sum(os.path.getsize(p) for p in keep)
-    print(f'{s.n:,} dish pages, {len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
+    in_map = sum(1 for i in range(s.n) if s.in_sitemap(i))
+    no_index = sum(1 for i in range(s.n) if not s.indexable(i))
+    print(f'{s.n:,} dish pages ({in_map:,} in the sitemap, {no_index:,} noindex), {n_cards:,} preview images, '
+          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
           f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
           f'{"" if prod else " | noindex (UAT)"}')
 
