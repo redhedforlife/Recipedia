@@ -17,6 +17,7 @@ pipeline/og/cards.py (needs Pillow: pip install -r pipeline/requirements.txt). A
 on each build, so they grow as recipes are added.
 """
 import argparse
+import csv
 import html
 import json
 import os
@@ -96,6 +97,25 @@ def cmp_time(m):  # same rounding as cmpTime in app.js
     return f'{r(m / 60)} hr' if m >= 360 else f'{r(m / 6) / 10:g} hr' if m >= 90 else f'{m} min'
 
 
+def load_intros(src, ids, pr):
+    """data/source/dish-intros.csv: dish_id -> intro text (pipeline/intros/). Missing file means no intros."""
+    path = os.path.join(src, 'dish-intros.csv')
+    out = {}
+    if not os.path.exists(path):
+        return out
+    known = set(ids)
+    with open(path, encoding='utf-8', newline='') as fh:
+        for n, r in enumerate(csv.DictReader(fh), 2):
+            did, t = r.get('dish_id', ''), (r.get('intro') or '').strip()
+            if did not in known:
+                pr.err(f'dish-intros.csv line {n}: unknown dish_id {did!r}')
+            elif did in out:
+                pr.err(f'dish-intros.csv line {n}: duplicate dish_id {did!r}')
+            elif t:
+                out[did] = t
+    return out
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -142,8 +162,9 @@ def jsonld(obj):
 
 
 class Site:
-    def __init__(self, d, base, prod, cards=False):
+    def __init__(self, d, base, prod, cards=False, intros=None):
         self.d, self.base, self.prod, self.cards = d, base, prod, cards  # base: '' for prod, '/uat' for uat; cards: preview images on
+        self.intros = intros or {}  # dish id -> our own short intro (data/source/dish-intros.csv)
         D, F, C, R, G, KC = d['D'], d['F'], d['C'], d['R'], d['G'], d['KC']
         self.n = len(D)
         self.ids = [x[0] for x in D]
@@ -347,6 +368,10 @@ class Site:
 
         out.append(f'<p><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
 
+        # intro: what it is, what it tastes like, when you'd eat it, in our own words (pipeline/intros/BRIEF.md)
+        if did in self.intros:
+            out.append(f'<h2>About {esc(name)}</h2>\n'
+                       f'<p>{esc(self.intros[did])}</p>')
 
         # about / where
         where = [('Cuisine', f'<a href="{self.href_cuisine(cid)}">{esc(cname)}</a> ({esc(region)})')]
@@ -605,6 +630,7 @@ def main():
 
     pr = build_data.Problems()
     d = build_data.load_sources(a.src, pr)
+    intros = load_intros(a.src, [x[0] for x in d['D']], pr)
     if pr.errors:
         for m in pr.errors[:50]:
             print('ERROR', m, file=sys.stderr)
@@ -624,7 +650,7 @@ def main():
             cards = Cards(d)
         except ImportError as e:
             sys.exit(f'Preview images need Pillow ({e}). Run: pip install -r pipeline/requirements.txt  (or pass --no-cards)')
-    s = Site(d, base, prod, cards=bool(cards))
+    s = Site(d, base, prod, cards=bool(cards), intros=intros)
 
     keep, changed = set(), 0
     n_cards = 0
