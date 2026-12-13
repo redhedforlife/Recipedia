@@ -552,6 +552,7 @@ function setState(next, { camera = true, history = 'push', auto = false } = {}) 
 function trackNav(auto, history) { // one event per place someone lands, marked by whether they picked it or zoomed onto it
   if (history === 'none' && !auto) return; // first load from a link is covered by the pageview
   const p = { how: auto ? 'zoom' : 'pick', view: wantView || 'plate' }, nm = x => x && (x.name || x.title || (x.family && x.family.name) || x.id || '');
+  if (S.mode === 'dish' && !S.recipe && window.wkNote) wkNote('o', S.dish); // v67
   if (S.mode === 'dish') track(S.recipe ? 'Opened recipe' : 'Opened dish', Object.assign(p, { dish: S.dish.name, cuisine: S.cuisine && S.cuisine.name, recipes: S.dish.recipes.length }, S.recipe ? { cook: S.recipe.author } : {}));
   else if (S.mode === 'lens') track('Opened list', Object.assign(p, { type: S.lens.type, name: nm(S.lens.ref) }));
   else if (S.mode === 'cuisine') track('Opened cuisine', Object.assign(p, { cuisine: S.cuisine.name }));
@@ -563,6 +564,7 @@ document.addEventListener('click', e => { // links out: recipes, Wikipedia, cook
   let host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
   const kind = a.closest('.buy') ? 'book' : a.closest('.out') ? 'recipe search' : /wikipedia\.org$/.test(host) ? 'wikipedia' : 'recipe';
   track('Clicked out', { kind, ...(a.dataset.fv ? { via: 'first visit' } : a.dataset.via ? { via: a.dataset.via } : {}), site: host, dish: S.dish && S.dish.name, cuisine: S.cuisine && S.cuisine.name });
+  if (kind === 'recipe' && S.dish && window.mkNote) { const r = S.dish.recipes.find(x => x.url === a.getAttribute('href') || x.url === a.href); if (r) mkNote(r); } // v66
 }, true);
 const goWorld = () => setState({ mode: 'world' });
 const goCuisine = c => setState({ mode: 'cuisine', cuisine: c });
@@ -1835,6 +1837,7 @@ function setSaved(d, on = !SAVED.includes(d)) {
 }
 const STARTERS = (() => { const seen = new Set(), out = []; for (const d of dishRank) { if (seen.has(d.cuisine) || !d.recipes.length) continue; seen.add(d.cuisine); out.push(d); if (out.length === 14) break; } return out; })(); // one well-known dish from each of the best-known cuisines
 function setCook(d, on = !KITCHEN.has(d)) {
+  if (on && !KITCHEN.has(d) && window.wkNote) wkNote('c', d); // v67
   if (on) KITCHEN.add(d); else KITCHEN.delete(d);
   kitV++; try { localStorage.setItem('recipedia.kitchen', JSON.stringify(kitchen().map(x => x.id))); } catch (e) {}
   const top = P.scrollTop; renderPanel(0); P.scrollTop = top;
@@ -2032,6 +2035,7 @@ function kitchenPanel() {
   h += `<div class="kadd"><input class="filter" id="kadd" type="search" placeholder="Add a dish you love" aria-label="Add a dish you love" autocomplete="off" spellcheck="false"><ul class="list" id="kres"></ul></div>`;
   if (!mine.length) return h + TASTE_CARD + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
   h += `<div class="chips">${mine.map(d => `<button class="chip on" data-cook="${d.id}" data-d="${d.id}" aria-label="Remove ${esc(d.name)}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}<span class="x" aria-hidden="true">×</span></button>`).join('')}</div>`;
+  h += `<div class="tacts kacts"><button type="button" class="btn ink" data-kshare>Share my plate</button><button type="button" class="btn" data-ksave>Save image</button></div>`; // v65
   h += recNote();
   for (const k of TIERS) if (M.t[k].length) h += sec(TIER[k][0], M.t[k].length) + `<ul class="list">${M.t[k].map(x => sugRow(x, mine.length > 1 ? `${x.d.cuisine.name} · like your ${x.from.name}` : `${x.d.cuisine.name} · ${x.why}`)).join('')}</ul>`;
   if (!nSug) h += `<p class="empty" style="margin-top:20px">Nothing close yet${onlyRec ? ' with a recipe' : ''}. Add another dish.</p>`;
@@ -2342,6 +2346,7 @@ function act(h) {
       window.open(h.ref.url, '_blank', 'noopener');
       let site = ''; try { site = new URL(h.ref.url).hostname.replace(/^www\./, ''); } catch (e) {}
       track('Clicked out', { kind: 'recipe', via: 'tile', site, dish: h.ref.dish.name, cuisine: h.ref.dish.cuisine.name });
+      if (window.mkNote) mkNote(h.ref); // v66
       return null;
     }
     return goDish(h.ref.dish, h.ref);
@@ -2562,6 +2567,55 @@ function aboutHTML() {
     h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
+/* v64: the dish at a glance (mockup 7). Four small readings in one row (heat, richness, effort from the flavor profile,
+   and how many recipes), then the key ingredients and the tastes in a line each. Every dish has a profile; a dish
+   without one shows nothing here. It sits under Cook it and Save (v61), not above them, so the recipe button stays in
+   the sheet's first screen. */
+function glanceHtml(d) {
+  const p = d.prof; if (!p) return '';
+  const meter = (n, of) => `<span class="gm" aria-hidden="true">${[0, 1, 2].map(i => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
+  const cell = (k, n, word) => `<div class="gc"><span class="gk">${k}</span>${meter(n)}<span class="gw">${word}</span></div>`;
+  const H = LENSES.heat.steps, Rr = LENSES.rich.steps, E = LENSES.effort.steps, nr = d.recipes.length;
+  const ing = [...(p.base || []), ...(p.protein || []).filter(x => x !== 'veg')].map(x => x.replace(/-/g, ' ')).filter((x, i, a) => a.indexOf(x) === i);
+  let h = `<div class="glance"><div class="grow">${cell('Heat', p.heat, H[p.heat] || '')}${cell('Rich', p.rich, Rr[p.rich] || '')}${cell('Effort', p.effort, E[p.effort - 1] || '')}<div class="gc"><span class="gk">Recipes</span><span class="gn">${nr}</span><span class="gw">${nr === 1 ? 'cook' : 'cooks'}</span></div></div>`;
+  if (ing.length) h += `<p class="gl"><span class="gk">Key ingredients</span>${esc(ing.join(' · ').replace(/^./, c => c.toUpperCase()))}</p>`;
+  if (p.flavor && p.flavor.length) h += `<p class="gl"><span class="gk">Tastes</span><i>${esc(p.flavor.join(', '))}</i></p>`;
+  return h + `</div>`;
+}
+/* end v64 */
+/* v63: labels on a dish's recipes (mockup 6), so the list says why you might pick each one. Built only from facts we
+   already hold, in our own words: the time from the recipe comparisons (Quickest and Longest when two or more recipes
+   have a time and they differ), and a few plain tags found in our own note and comparison line for the recipe (pressure
+   cooker, weeknight, traditional, vegetarian and so on). At most three per recipe. "Quickest first" sorts by that time;
+   recipes with no time keep their order after the timed ones. The choice is kept on this device (recipedia.rsort). */
+var RSORT = 'list'; try { RSORT = localStorage.getItem('recipedia.rsort') || 'list'; } catch (e) {}
+const REC_TAGS = [[/pressure cooker|instant pot/, 'Pressure cooker'], [/slow cooker|crock ?pot/, 'Slow cooker'], [/air[- ]fr/, 'Air fryer'], [/no[- ]oven|without an oven|no[- ]bake/, 'No oven'],
+  [/weeknight|quick|fast|shortcut|30[- ]minute|in minutes/, 'Weeknight'], [/\beasy\b|simple|beginner|foolproof/, 'Easy'], [/traditional|classic|authentic|old[- ]style|old[- ]school|heritage|grandmother|nonna/, 'Traditional'],
+  [/\bvegan\b|plant[- ]based/, 'Vegan'], [/vegetarian|meatless|meat[- ]free/, 'Vegetarian'], [/gluten[- ]free/, 'Gluten free'], [/make[- ]ahead|overnight/, 'Make ahead'], [/crowd|big batch|large batch|party/, 'For a crowd']];
+function recLabels(d) {
+  const c = CMP[d.id], n = c ? c.a.length : 0, mins = new Map(), out = new Map();
+  for (const r of d.recipes) { const v = c && c.r[r.url]; if (v && v[n] > 0) mins.set(r, v[n]); }
+  const ts = [...mins.values()], lo = Math.min(...ts), hi = Math.max(...ts), spread = ts.length > 1 && hi > lo;
+  for (const r of d.recipes) {
+    const v = c && c.r[r.url], txt = [r.note, r.title, v && v[n + 2]].filter(Boolean).join(' ').toLowerCase(), l = [];
+    if (spread && mins.get(r) === lo) l.push('Quickest'); else if (spread && ts.length > 2 && mins.get(r) === hi) l.push('Longest');
+    for (const [re, tag] of REC_TAGS) { if (l.length >= 3) break; if (re.test(txt) && !(tag === 'Weeknight' && l.includes('Quickest')) && !(tag === 'Vegetarian' && l.includes('Vegan'))) l.push(tag); }
+    if (l.length) out.set(r, l);
+  }
+  out.timed = ts.length; out.mins = mins;
+  return out;
+}
+function recOrder(d, RL) { if (RSORT !== 'time' || RL.timed < 2) return d.recipes; const m = RL.mins; return d.recipes.slice().sort((a, b) => (m.has(a) ? m.get(a) : 1e9) - (m.has(b) ? m.get(b) : 1e9)); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-rsort]'); if (!b) return; e.preventDefault();
+  const want = b.dataset.rsort; if (want === RSORT) return; RSORT = want; try { localStorage.setItem('recipedia.rsort', want); } catch (x) {}
+  const d = S.mode === 'dish' && S.dish, ul = b.closest('.rpick') && b.closest('.rpick').nextElementSibling; if (!d || !ul) return;
+  const lis = new Map([...ul.children].map(li => [li.dataset.r, li]));
+  for (const r of recOrder(d, recLabels(d))) { const li = lis.get(String(r.i)); if (li) ul.appendChild(li); }
+  b.parentElement.querySelectorAll('[data-rsort]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.rsort === want)));
+  track('Sorted recipes', { by: want, dish: d.name });
+});
+/* end v63 */
 function renderPanel(dir = 0) {
   let h = '';
   if (QUIZ) h += quizPanel();
@@ -2633,6 +2687,7 @@ function renderPanel(dir = 0) {
     if (r0) { const c = CMP[d.id], v = c && c.r[r0.url], tm = v ? cmpTime(v[c.a.length]) : '', sub = [tm, r0.note].filter(Boolean).join(' · ');
       inner += `<a class="cta dcook${fv ? ' fvcta' : ''}" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-via="cook it"${fv ? ' data-fv="1"' : ''}><span class="l1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</span>${sub ? `<span class="l2">${esc(sub)}</span>` : ''}</a>`; }
     { const sv = SAVED.includes(d), n = d.recipes.length - 1; inner += `<div class="drow"><button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save for later'}</button>${n > 0 ? `<button type="button" class="qlink" data-morerec>${n} more recipe${n > 1 ? 's' : ''}</button>` : ''}</div>`; } // v57 save, v61 moved up
+    inner += glanceHtml(d); // v64: the dish at a glance, just under Cook it and Save
     if (KITCHEN_ON) inner += `<button class="toggle" data-cook="${d.id}" aria-pressed="${KITCHEN.has(d)}">${COOK_ICON}I cook this</button>`;
     inner += `<button class="toggle dshare" data-dshare="${d.id}">Share</button>`;
     inner += `<p class="dline dtags">${more.join(' · ')}</p>`; // v61: the rest of the old chips, below the fold // Dec 10: shares the dish's own page, which has its own preview card
@@ -2643,8 +2698,10 @@ function renderPanel(dir = 0) {
     if (d.recipes.length) {
       const tbl = cmpTable(d);
       // one row per recipe: who, how long, and the one thing that sets it apart; the whole row opens the recipe
-      h += `<ul class="recipes">${d.recipes.map(r => { const c = CMP[d.id], v = c && c.r[r.url], tm = v ? cmpTime(v[c.a.length]) : ''; const diff = r.note || (r.author.includes(r.source) || r.source.includes(r.author) ? '' : r.source);
-        return `<li class="rc" data-r="${r.i}"><a class="rrow" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="who">${esc(r.author)}</span>${tm ? `<span class="tm">${tm}</span>` : '<span></span>'}<span class="ext">${ICON.ext}</span>${diff ? `<span class="diff${r.note ? '' : ' q'}">${esc(diff)}</span>` : ''}</a>${mineHtml(r)}</li>`; }).join('')}</ul>`;
+      const RL = recLabels(d); // v63: a short label on each recipe that helps you pick one, and a switch to put the quickest first
+      if (d.recipes.length > 1) h += `<div class="rpick"><p>${d.recipes.length} recipes. Which one fits tonight?</p>${RL.timed > 1 ? `<div class="rsort" role="group" aria-label="Order"><button type="button" data-rsort="list" aria-pressed="${RSORT !== 'time'}">As listed</button><button type="button" data-rsort="time" aria-pressed="${RSORT === 'time'}">Quickest first</button></div>` : ''}</div>`;
+      h += `<ul class="recipes">${recOrder(d, RL).map(r => { const c = CMP[d.id], v = c && c.r[r.url], tm = v ? cmpTime(v[c.a.length]) : ''; const diff = r.note || (r.author.includes(r.source) || r.source.includes(r.author) ? '' : r.source), lb = RL.get(r) || [];
+        return `<li class="rc" data-r="${r.i}"><a class="rrow" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${lb.length ? `<span class="rlab">${lb.map(esc).join(' · ')}</span>` : ''}<span class="who">${esc(r.author)}</span>${tm ? `<span class="tm">${tm}</span>` : '<span></span>'}<span class="ext">${ICON.ext}</span>${diff ? `<span class="diff${r.note ? '' : ' q'}">${esc(diff)}</span>` : ''}</a>${mineHtml(r)}</li>`; }).join('')}</ul>`;
       h += `<div class="rfoot">${tbl ? `<button type="button" class="qlink" data-cmp="${d.id}" aria-expanded="false" aria-controls="cmpbox">Compare side by side</button>` : ''}${addHtml()}</div>`;
       if (tbl) h += `<div class="cmpbox" id="cmpbox" hidden>${tbl}</div>`;
       h += searchLine(d.name);
@@ -3424,6 +3481,8 @@ CKEY.addEventListener('click', e => {
 const TLINE = document.getElementById('tline');
 function syncToday() {
   if (window.lnSync) lnSync(); /* v50 */
+  if (window.mkSync) mkSync(); /* v66 */
+  if (window.wkSync) wkSync(); /* v67 */
   if (window.svSync) svSync(); /* v57 */
   if (window.gmSync) gmSync(); /* v59 */
   const on = !!TODAY && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO;
@@ -3869,6 +3928,58 @@ async function shareTaste(ty, btn) {
   try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; }
   catch (e) { LIVE.textContent = 'Copy this link: ' + url; if (btn) btn.textContent = url; }
 }
+/* v65: Your plate, as a picture to share (mockup 19). A story-sized 1080 x 1920 picture of Your kitchen, drawn on a canvas
+   in the light theme like the taste card (v53): the wordmark and month, the whole plate with the cuisines you cook washed in
+   and your dishes lit, "I cook N dishes from M cuisines.", the biggest region you have not touched yet, and the address.
+   Share puts the picture in the phone's share sheet where it takes files, else shares or copies the link; Save image
+   downloads it. Made fresh each time, since Your kitchen changes. */
+async function kitchenCard() {
+  try { await Promise.all([document.fonts.load('400 96px Newsreader'), document.fonts.load('italic 400 40px Newsreader'), document.fonts.load('500 28px "Schibsted Grotesk"'), document.fonts.load('400 26px "IBM Plex Mono"')]); } catch (e) {}
+  const mine = kitchen(), cs = new Set(mine.map(d => d.cuisine)), rs = new Set(mine.map(d => d.cuisine.region));
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), col = tasteLightTokens();
+  const serif = 'Newsreader, Georgia, serif', sans = '"Schibsted Grotesk", system-ui, sans-serif', mono = '"IBM Plex Mono", ui-monospace, monospace', M = 90;
+  x.fillStyle = TC.paper; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = TC.ink; x.font = `400 84px ${serif}`; x.fillText('Recipedia', W / 2, 250);
+  const mo = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  x.fillStyle = TC.graphite; x.font = `400 28px ${mono}`; x.fillText(`MY PLATE · ${mo}`, W / 2, 320);
+  const r = 430, cx = W / 2, cy = 860, sc = r / R, lit = new Set(mine);
+  x.beginPath(); x.arc(cx, cy, r + 12, 0, 7); x.fillStyle = TC.plate; x.fill(); x.strokeStyle = TC.rule; x.lineWidth = 2; x.stroke();
+  const tile = o => { x.beginPath(); const p = o.poly; for (let i = 0; i < p.length; i++) x[i ? 'lineTo' : 'moveTo'](cx + p[i][0] * sc, cy + p[i][1] * sc); x.closePath(); };
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+  for (const d of dishes) { if (lit.has(d) || !d.poly || !d.poly.length) continue; tile(d); x.fillStyle = rgba(col[d.cuisine.region.id], cs.has(d.cuisine) ? 0.5 : 0.16); x.fill(); }
+  for (const c of cuisines) { if (!c.poly) continue; tile(c); x.strokeStyle = rgba(TC.ink, cs.has(c) ? 0.5 : 0.18); x.lineWidth = cs.has(c) ? 1.6 : 1; x.stroke(); }
+  for (const d of mine) { if (!d.poly || !d.poly.length) continue; tile(d); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.ink; x.lineWidth = 1; x.stroke(); }
+  for (const d of mine) { x.beginPath(); x.arc(cx + d.lx * sc, cy + d.ly * sc, 6, 0, 7); x.fillStyle = TC.ink; x.fill(); x.strokeStyle = TC.paper; x.lineWidth = 2.5; x.stroke(); }
+  x.restore();
+  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = rgba(TC.ink, 0.35); x.lineWidth = 2; x.stroke();
+  const line1 = `I cook ${mine.length} ${mine.length === 1 ? 'dish' : 'dishes'} from ${cs.size} ${cs.size === 1 ? 'cuisine' : 'cuisines'}.`;
+  const gap = regions.filter(rg => !rs.has(rg)).sort((a, b) => dishes.filter(d => d.cuisine.region === b).length - dishes.filter(d => d.cuisine.region === a).length)[0];
+  x.fillStyle = TC.ink; x.font = `400 58px ${serif}`; let y = 1450;
+  for (const l of tasteWrap(x, line1, W - 2 * M)) { x.fillText(l, W / 2, y); y += 70; }
+  x.fillStyle = TC.graphite; x.font = `italic 400 46px ${serif}`; x.fillText(gap ? `Nothing from ${gap.name} yet.` : 'Something from every region.', W / 2, y + 14, W - 2 * M);
+  x.strokeStyle = TC.rule; x.lineWidth = 2; x.beginPath(); x.moveTo(M, 1760); x.lineTo(W - M, 1760); x.stroke();
+  x.fillStyle = TC.faint; x.font = `400 30px ${mono}`; x.fillText('TRYRECIPEDIA.COM', W / 2, 1830);
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+async function shareKitchen(btn) {
+  const mine = kitchen(), cs = new Set(mine.map(d => d.cuisine)), url = location.origin + location.pathname, text = `I cook ${mine.length} ${mine.length === 1 ? 'dish' : 'dishes'} from ${cs.size} ${cs.size === 1 ? 'cuisine' : 'cuisines'}. What's on your plate?`;
+  const say = t => { if (btn) { const o = btn.dataset.lbl || (btn.dataset.lbl = btn.textContent); btn.textContent = t; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = o; }, 2200); } };
+  try {
+    if (navigator.canShare && navigator.share) { const b = await kitchenCard(); const file = b && new File([b], 'recipedia-my-plate.png', { type: 'image/png' });
+      if (file && navigator.canShare({ files: [file] })) { track('Shared my plate', { as: 'image', dishes: mine.length, cuisines: cs.size }); await navigator.share({ files: [file], title: 'Recipedia', text: text + ' ' + url }); return; } }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  track('Shared my plate', { as: 'link', dishes: mine.length, cuisines: cs.size });
+  try { if (navigator.share) { await navigator.share({ title: 'Recipedia', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); say('Link copied'); LIVE.textContent = 'Link copied.'; } catch (e) { LIVE.textContent = 'Copy this link: ' + url; }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-kshare],[data-ksave]'); if (!b) return; e.preventDefault();
+  if ('kshare' in b.dataset) return shareKitchen(b);
+  const bl = await kitchenCard().catch(() => null); if (!bl) { LIVE.textContent = 'Could not make the picture.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'recipedia-my-plate.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  track('Saved my plate image', { dishes: kitchen().length }); LIVE.textContent = 'Picture saved.';
+}, true); // capture: the panel's own click handler stops some clicks
+/* end v65 */
 async function saveTasteImage(ty, btn) {
   const b = await tasteBlob(ty); if (!b) { LIVE.textContent = 'Could not make the picture.'; return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'recipedia-' + ty.id + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -4349,7 +4460,7 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
-  if (mobile() && document.body.classList.contains('nopanel')) { insetBottom = footRoom; stage.style.setProperty('--inset', '0px'); }
+  if (mobile() && document.body.classList.contains('nopanel')) { const tb = tbHeight(); insetBottom = footRoom + tb; stage.style.setProperty('--inset', tb + 'px'); } // v62: the bottom bar lifts the key and zoom buttons
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
   if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
@@ -4420,6 +4531,129 @@ if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT;
   gmSync(); if (window.lnSync) lnSync();
 }
 /* end v59 */
+/* v62: four doors along the bottom on a phone: Plate, Play, Tours, Your kitchen. Everything here already existed; it was
+   behind the View menu. The bar shows on the whole plate and in Your kitchen while no sheet, tour or family tree is open;
+   it takes its height from the bottom of the map through --inset, so the key and the zoom buttons sit above it. Surprise me
+   and Filter stay in the row above it; the Your kitchen button and the daily game line under the wordmark hide while the
+   bar shows, since the bar has both. Desktop is unchanged. */
+function tbOn() { const b = document.body.classList; return mobile() && b.contains('nopanel') && !b.contains('treeon') && !b.contains('touron') && !b.contains('bootfail') && !!document.getElementById('tabbar'); }
+function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() || !t) return 0; document.body.classList.add('tabon'); return t.offsetHeight; }
+{
+  const TB = document.getElementById('tabbar'), TBM = document.getElementById('tbmenu'), pad = n => String(n).padStart(2, '0'), dt = new Date(), day = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+  let rounds = 0; try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d === day && Array.isArray(g.r)) rounds = g.r.length; } catch (e) {}
+  const badge = TB.querySelector('[data-tab="play"] .tbn'); if (rounds < 5) { badge.textContent = `${rounds}/5`; badge.hidden = false; }
+  if (!TOURS.length) TB.querySelector('[data-tab="tours"]').hidden = true;
+  TBM.innerHTML = `<p class="tbmh">Guided tours</p>` + TOURS.map(t => `<button type="button" role="menuitem" data-tbtour="${t.id}"><b>${esc(t.title)}</b><span>${tourSub(t)}</span></button>`).join('');
+  const menu = on => { TBM.hidden = !on; TB.querySelector('[data-tab="tours"]').setAttribute('aria-expanded', String(on)); };
+  let was = null;
+  window.tbSync = () => {
+    const on = tbOn(); document.body.classList.toggle('tabon', on);
+    if (!on) menu(false);
+    TB.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', String((b.dataset.tab === 'kitchen' && HOME) || (b.dataset.tab === 'plate' && !HOME && VIEW === 'plate' && TBM.hidden))));
+    if (was !== on) { was = on; if (booted) { applyInsets(); if (insetBottom !== lastInset && !arriving) { camTo(HOME ? homeTarget() : GALAXY ? galTarget() : targetFor()); lastInset = insetBottom; } draw(); } }
+  };
+  new MutationObserver(() => tbSync()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => tbSync());
+  TB.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]'); if (!b) return; e.preventDefault();
+    const tab = b.dataset.tab; track('Tapped tab', { tab });
+    if (tab !== 'tours') menu(false);
+    if (tab === 'plate') { closeSurprise(); if (HOME || VIEW !== 'plate') setView('plate'); if (S.mode !== 'world') goWorld(); else document.getElementById('zhome').click(); }
+    else if (tab === 'play') { track('Opened daily game', { via: 'tab' }); location.href = 'play/'; }
+    else if (tab === 'tours') menu(TBM.hidden);
+    else if (tab === 'kitchen') document.getElementById('favbtn').click();
+    tbSync();
+  });
+  TBM.addEventListener('click', e => { const b = e.target.closest('[data-tbtour]'); if (!b) return; menu(false); const t = tourById.get(b.dataset.tbtour); if (t) tourGo(t, -1, 'tab'); });
+  document.addEventListener('pointerdown', e => { if (!TBM.hidden && !e.target.closest('#tbmenu,#tabbar')) menu(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !TBM.hidden) { menu(false); TB.querySelector('[data-tab="tours"]').focus(); } });
+  tbSync();
+}
+/* end v62 */
+/* v66: Did you make it? (mockup 9). The last recipe someone clicked out to is kept on this device (recipedia.out: dish id,
+   cook, time). On a later visit (two hours to fourteen days on), the whole plate shows a small card: the dish, the cook's
+   recipe and "Did you make it?". Yes adds it to Your kitchen; Not yet keeps it in Saved; the X just closes it. Each
+   click-out is asked about once. Not shown for a dish already in Your kitchen, nor during the opener, a tour or with a sheet open. */
+{
+  const card = document.createElement('div'); card.className = 'mkcard'; card.id = 'mkcard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'mkq'); card.hidden = true;
+  document.getElementById('stage').appendChild(card);
+  const read = () => { try { return JSON.parse(localStorage.getItem('recipedia.out') || 'null'); } catch (e) { return null; } };
+  const write = o => { try { localStorage.setItem('recipedia.out', JSON.stringify(o)); } catch (e) {} };
+  let shown = null;
+  window.mkNote = r => { if (r && r.dish) write({ d: r.dish.id, a: r.author, t: Date.now(), asked: 0 }); };
+  const when = t => { const a = new Date(t), b = new Date(), da = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+    return da <= 0 ? 'Earlier today you opened' : da === 1 ? 'Yesterday you opened' : da < 7 ? `On ${a.toLocaleDateString('en-US', { weekday: 'long' })} you opened` : 'Last week you opened'; };
+  window.mkSync = () => {
+    const o = read(), d = o && !o.asked && dishById.get(o.d), age = o ? Date.now() - o.t : 0;
+    const lnc = document.getElementById('lncard');
+    const on = !!d && KITCHEN_ON && !KITCHEN.has(d) && age > 2 * 36e5 && age < 14 * 864e5 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE && document.body.classList.contains('nopanel') && (!lnc || lnc.hidden) && document.getElementById('coach').hidden; // not over the zoom coach or the Last night card
+    if (on && shown !== d) {
+      shown = d; track('Asked if made', { dish: d.name, days: Math.round(age / 864e5) });
+      card.innerHTML = `<div class="mkh"><span class="mkk">${when(o.t)}</span><button type="button" class="mkx" data-mk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
+        + `<a class="mkd" href="${hD(d)}" data-d="${d.id}"><span class="g">${glyph(d, 26, rcVar(d))}</span><span><b>${esc(d.name)}</b><em>${esc(o.a || '')}${o.a ? "'s recipe" : ''}</em></span></a>`
+        + `<p class="mkq" id="mkq">Did you make it?</p><div class="mkact"><button type="button" class="btn ink" data-mk="yes">${COOK_ICON}Yes, made it</button><button type="button" class="btn" data-mk="no">Not yet</button></div><p class="mkn">Yes adds it to Your kitchen. It stays on this device.</p>`;
+    }
+    if (card.hidden !== !on) { card.hidden = !on; if (on) requestAnimationFrame(() => card.classList.add('on')); else card.classList.remove('on'); }
+  };
+  card.addEventListener('click', e => {
+    const b = e.target.closest('[data-mk]'), o = read(), d = o && dishById.get(o.d); if (!b || !d) return; e.preventDefault();
+    const ans = b.dataset.mk; write(Object.assign(o, { asked: 1 })); track('Answered made it', { dish: d.name, answer: ans });
+    if (ans === 'yes') { setCook(d, true); card.innerHTML = `<p class="mkdone">${COOK_ICON}${esc(d.name)} is in Your kitchen.</p>`; setTimeout(() => { card.hidden = true; card.classList.remove('on'); }, 2200); return; }
+    if (ans === 'no' && !SAVED.includes(d)) setSaved(d, true);
+    card.hidden = true; card.classList.remove('on');
+  });
+  new MutationObserver(() => mkSync()).observe(document.getElementById('coach'), { attributes: true, attributeFilter: ['hidden'] });
+  mkSync();
+}
+/* end v66 */
+/* v67: Your week (mockup 14). A log of the last fourteen days on this device (recipedia.week, keyed by local date): the
+   daily game played (and its score once all five are done, read from play/'s recipedia.play), dishes opened, and dishes
+   added to Your kitchen. Once two or more of the last seven days have something in them, a line under the wordmark on the
+   whole plate shows seven small squares, one a day; tapping it opens a card with the week as three rows (Played, Opened,
+   Cooked), a streak count, today's game if it is still open, and one line of totals. No account; it stays on this device. */
+{
+  const pad = n => String(n).padStart(2, '0'), dkey = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`, today = dkey(new Date());
+  const read = () => { try { return JSON.parse(localStorage.getItem('recipedia.week') || '{}') || {}; } catch (e) { return {}; } };
+  const write = w => { const keep = dkey(new Date(Date.now() - 13 * 864e5)); for (const k of Object.keys(w)) if (k < keep) delete w[k]; try { localStorage.setItem('recipedia.week', JSON.stringify(w)); } catch (e) {} };
+  const W = read();
+  try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d && Array.isArray(g.r) && g.r.length) { const e = W[g.d] = W[g.d] || {}; e.p = 1; if (g.r.length >= 5) e.s = g.r.reduce((a, r) => a + (r.p || 0), 0); } } catch (e) {}
+  write(W);
+  let seen = new Set();
+  window.wkNote = (k, d) => { if (k === 'o') { if (seen.has(d)) return; seen.add(d); } const e = W[today] = W[today] || {}; e[k] = (e[k] || 0) + 1; if (k === 'c' && d) e.cn = d.name; write(W); };
+  const LINE = document.createElement('button'); LINE.type = 'button'; LINE.className = 'tline wkline'; LINE.id = 'wkline'; LINE.hidden = true;
+  document.getElementById('under').appendChild(LINE);
+  const CARD = document.createElement('div'); CARD.className = 'wkcard'; CARD.id = 'wkcard'; CARD.setAttribute('role', 'dialog'); CARD.setAttribute('aria-labelledby', 'wkt'); CARD.hidden = true;
+  document.getElementById('stage').appendChild(CARD);
+  const days = () => { const out = []; for (let i = 6; i >= 0; i--) { const dt = new Date(Date.now() - i * 864e5), k = dkey(dt); out.push({ k, dt, e: W[k] || {} }); } return out; };
+  const any = e => !!(e.p || e.o || e.c);
+  const streak = () => { let n = 0; for (let i = 0; i < 14; i++) { const e = W[dkey(new Date(Date.now() - i * 864e5))]; if (e && any(e)) n++; else if (i > 0) break; } return n; };
+  const open = on => { CARD.hidden = !on; LINE.setAttribute('aria-expanded', String(on)); if (on) { draw7(); track('Opened your week', { streak: streak() }); } };
+  function draw7() {
+    const ds = days(), st = streak(), L = 'MTWTFSS', played = ds.filter(x => x.e.p), best = Math.max(0, ...ds.map(x => x.e.s || 0));
+    const nO = ds.reduce((a, x) => a + (x.e.o || 0), 0), cooked = ds.filter(x => x.e.c), nC = ds.reduce((a, x) => a + (x.e.c || 0), 0);
+    const row = (lab, f) => `<div class="wkr"><span class="wkl">${lab}</span>${ds.map(x => `<i class="${f(x.e) ? 'on' : ''}${x.k === today ? ' now' : ''}" title="${x.dt.toLocaleDateString('en-US', { weekday: 'long' })}"></i>`).join('')}</div>`;
+    const gameOpen = !(W[today] && W[today].s);
+    CARD.innerHTML = `<div class="wkh"><p id="wkt">Your week</p>${st > 1 ? `<span class="wks">${st} day streak</span>` : ''}<button type="button" class="mkx" data-wk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
+      + `<div class="wkg"><div class="wkr wkdl"><span class="wkl"></span>${ds.map(x => `<b>${L[(x.dt.getDay() + 6) % 7]}</b>`).join('')}</div>${row('Played', e => e.p)}${row('Opened', e => e.o)}${row('Cooked', e => e.c)}</div>`
+      + (gameOpen ? `<div class="wkplay"><span>${W[today] && W[today].p ? 'Finish today\'s game' : 'Today\'s game is still open'}</span><button type="button" class="btn ink" data-wk="play">Play</button></div>` : '')
+      + `<p class="wksum">This week: ${played.length} ${played.length === 1 ? 'game' : 'games'}${best ? `, best <b>${best.toLocaleString()}</b>` : ''} · ${nO} ${nO === 1 ? 'dish' : 'dishes'} opened · ${nC} cooked${cooked.length && cooked[cooked.length - 1].e.cn ? ` (${esc(cooked[cooked.length - 1].e.cn)})` : ''}</p>`;
+  }
+  window.wkSync = () => {
+    const ds = days(), active = ds.filter(x => any(x.e)).length;
+    const others = mobile() ? [...LINE.parentElement.children].filter(el => el !== LINE && !el.hidden && getComputedStyle(el).display !== 'none').length : 0; // a phone keeps to three lines under the wordmark
+    const on = active >= 2 && others < 3 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE;
+    if (on) LINE.innerHTML = `<em>Your week</em><span class="wkd" aria-hidden="true">${ds.map(x => `<i class="${any(x.e) ? 'on' : ''}${x.k === today ? ' now' : ''}"></i>`).join('')}</span><span class="vh">${active} of the last 7 days</span>`;
+    if (LINE.hidden !== !on) LINE.hidden = !on;
+    document.body.classList.toggle('wkon', on);
+    if (!on && !CARD.hidden) open(false);
+  };
+  LINE.onclick = () => open(CARD.hidden);
+  CARD.addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; if (b.dataset.wk === 'play') { track('Opened daily game', { via: 'week' }); location.href = 'play/'; } else open(false); });
+  document.addEventListener('pointerdown', e => { if (!CARD.hidden && !e.target.closest('#wkcard,#wkline')) open(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !CARD.hidden) { open(false); LINE.focus(); } });
+  wkSync();
+}
+/* end v67 */
 document.getElementById('boot').remove();
 /* v55: data-more.json lands: titles and notes go onto the recipes (same order as Rc; your own pasted ones keep theirs),
    comparisons and Worth it fill in, and an open dish or recipe panel is drawn again where it was scrolled to */
