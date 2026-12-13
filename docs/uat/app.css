@@ -755,6 +755,7 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 .drow .qlink{font-size:13px}
 .panel.peek .spec .txt>:is(.dline,.gloss,.fvnote,.dcook,.drow){opacity:1}
 .drow .toggle{font-size:13.5px;padding:7px 12px 7px 10px;color:var(--ink)}
+.drow .toggle[aria-pressed="true"]{color:var(--card)} /* Dec 13: Saved was ink on ink in the v61 row */
 /* v62: the bottom bar on a phone (Plate, Play, Tours, Your kitchen) and its tours list */
 .tabbar,.tbmenu{display:none}
 @media (max-width:760px){
