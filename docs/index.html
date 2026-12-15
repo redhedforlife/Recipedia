@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="app.css?v=60">
+<link rel="stylesheet" href="app.css?v=68">
 
 <script>
 /* Usage tracking (PostHog, US region). Runs only on tryrecipedia.com, never in previews or on localhost.
@@ -117,6 +117,14 @@ if (PH_ON) {
     <div class="pbody" id="pbody"></div>
   </aside>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Main"><!-- v62: phone only -->
+  <a href="#" data-tab="plate"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2v8l6.4 4.8M10 10l-7 3.6"/></svg><span>Plate</span></a>
+  <a href="play/" data-tab="play"><b class="tbn" hidden></b><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="4.5"/><path d="M10 12.5V17M7.5 17h5"/><circle cx="10" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg><span>Play</span></a>
+  <a href="#" data-tab="tours" aria-haspopup="true" aria-expanded="false" aria-controls="tbmenu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 15.5c2.2-.4 2.6-4.6 5-5.2 2.3-.6 3.2 2.3 5.4 1.4 1.7-.7 1.6-4.2 2.6-6.2"/><circle cx="3.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="5.5" r="1.4" fill="currentColor" stroke="none"/></svg><span>Tours</span></a>
+  <a href="#" data-tab="kitchen"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="1.9" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="4.8"/><circle cx="10" cy="10" r="8" stroke-dasharray="1.4 2.7"/></svg><span>Your kitchen</span></a>
+</nav>
+<div class="tbmenu" id="tbmenu" role="menu" aria-label="Guided tours" hidden></div>
+
 
 <script>
 /* if anything stops the map from starting, say so on the page instead of leaving it blank */
@@ -129,7 +137,7 @@ addEventListener('pagehide', () => { try { const b = document.getElementById('bo
 <script src="d3.min.js"></script>
 <script id="data" type="application/json"></script>
 <script id="globe" type="application/json"></script>
-<script src="app.js?v=60"></script>
+<script src="app.js?v=67"></script>
 
 </body>
 </html>
