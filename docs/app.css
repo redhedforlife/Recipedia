@@ -739,3 +739,100 @@ body.touron .foot,body.touron .under,body.touron .dyk,body.touron .dykl,body.tou
 /* v58: first visit note in today's dish */
 .fvnote{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--graphite)}
 .fvcta{margin:10px 0 4px}
+
+/* v61: dish sheet. One grey line of where the dish sits, then Cook it and Save in the first screen on a phone */
+.dline{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--graphite)}
+.dline a{color:inherit;text-decoration:none}
+.dline a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cta.dcook{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:14px 0 0;padding:11px 15px 10px}
+.cta.dcook .l1{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.cta.dcook .l1 svg{display:inline-block;vertical-align:-1px;margin-left:4px}
+.cta.dcook .l2{font-size:12.5px;font-weight:400;opacity:.78;line-height:1.35;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta.dcook{max-width:100%;box-sizing:border-box}
+.dtags{margin-top:12px}
+.drow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0}
+.spec .drow .toggle{margin:0}
+.drow .qlink{font-size:13px}
+.panel.peek .spec .txt>:is(.dline,.gloss,.fvnote,.dcook,.drow){opacity:1}
+.drow .toggle{font-size:13.5px;padding:7px 12px 7px 10px;color:var(--ink)}
+.drow .toggle[aria-pressed="true"]{color:var(--card)} /* Dec 13: Saved was ink on ink in the v61 row */
+/* v62: the bottom bar on a phone (Plate, Play, Tours, Your kitchen) and its tours list */
+.tabbar,.tbmenu{display:none}
+@media (max-width:760px){
+  body.tabon .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body.tabon.nokitchen .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.nokitchen .tabbar [data-tab="kitchen"]{display:none}
+  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 0 5px;text-decoration:none;color:var(--graphite);font:400 12px var(--sans);-webkit-tap-highlight-color:transparent}
+  .tabbar a[hidden]{display:none}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a[aria-current="true"],.tabbar a[aria-expanded="true"]{color:var(--ink)}
+  .tabbar a[aria-current="true"]::before,.tabbar a[aria-expanded="true"]::before{content:"";position:absolute;top:-1px;left:24%;right:24%;height:2px;background:var(--ink)}
+  .tabbar .tbn{position:absolute;top:5px;left:calc(50% + 10px);font:400 10px/1 var(--mono);color:var(--graphite);background:var(--card);padding:1px 2px}
+  body.tabon .tbmenu:not([hidden]){display:flex;flex-direction:column;gap:1px;position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:6px 4px 4px;box-shadow:0 12px 32px rgba(var(--shadow),.18)}
+  .tbmenu .tbmh{margin:2px 10px 4px;font:italic 400 15px var(--serif);color:var(--graphite)}
+  .tbmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none;border:0;border-radius:5px;padding:9px 10px;min-height:44px;cursor:pointer;color:var(--ink);font:inherit}
+  .tbmenu button:hover,.tbmenu button:focus-visible{background:var(--hover)}
+  .tbmenu b{font:500 14.5px var(--sans)}
+  .tbmenu span{font-size:12.5px;color:var(--graphite)}
+  body.tabon #favbtn,body.tabon #gmline{display:none!important}
+}
+@media (max-width:760px){body.tabon .foot>.hint{display:none}}
+/* v63: labels on recipes, and the order switch */
+.rrow .rlab{grid-column:1/-1;font:400 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.rpick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 0 4px}
+.rpick p{margin:0;font:italic 400 15px/1.3 var(--serif);color:var(--graphite)}
+.rsort{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.rsort button{font:12.5px var(--sans);color:var(--ink);background:var(--card);border:0;padding:6px 10px;min-height:34px;cursor:pointer}
+.rsort button+button{border-left:1px solid var(--rule)}
+.rsort button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+@media (max-width:760px){.rsort button{min-height:40px}}
+/* v64: the dish at a glance */
+.glance{margin:14px 0 4px;padding:12px 0 4px;border-top:1px solid var(--rule)}
+.grow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gc{display:flex;flex-direction:column;gap:5px}
+.gk{display:block;font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.gm{display:flex;gap:3px}
+.gm i{width:14px;height:6px;border-radius:2px;background:var(--rule)}
+.gm i.on{background:var(--ink)}
+.gw{font-size:13px;color:var(--ink)}
+.gn{font:400 15px/6px var(--mono);height:6px;display:flex;align-items:center;color:var(--ink)}
+.gl{margin:12px 0 0;font-size:14px;line-height:1.4}
+.gl .gk{margin-bottom:3px}
+.gl i{font-family:var(--serif);font-size:15px}
+/* v66: Did you make it? */
+.mkcard{box-sizing:border-box;position:absolute;left:50%;bottom:calc(76px + var(--inset) + env(safe-area-inset-bottom,0px));transform:translate(-50%,6px);z-index:5;width:min(380px,calc(100% - 24px));background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(var(--shadow),.14);padding:12px 14px 12px 16px;opacity:0;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.mkcard.on{opacity:1;transform:translate(-50%,0)}
+.mkh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mkk{font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.mkx{background:none;border:0;width:36px;height:36px;margin:-8px -8px -8px 0;display:grid;place-items:center;color:var(--graphite);cursor:pointer;border-radius:4px}
+.mkx:hover{background:var(--hover);color:var(--ink)}
+.mkd{display:flex;align-items:center;gap:10px;margin:6px 0 4px;text-decoration:none;color:inherit}
+.mkd b{display:block;font:500 16px/1.25 var(--sans)}
+.mkd em{display:block;font:italic 400 14px/1.3 var(--serif);color:var(--graphite)}
+.mkq{margin:8px 0 8px;font:400 20px/1.2 var(--serif)}
+.mkact{display:flex;gap:8px}
+.mkact .btn{min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.mkn{margin:8px 0 0;font-size:12px;color:var(--graphite)}
+.mkdone{margin:2px 0;display:flex;align-items:center;gap:8px;font:14px var(--sans)}
+body.treeon .mkcard{display:none!important}
+@media (prefers-reduced-motion:reduce){.mkcard{transition:none}}
+/* v67: Your week */
+.wkline .wkd{display:inline-flex;gap:3px;align-self:center}
+.wkd i,.wkg i{display:block;width:9px;height:9px;border-radius:2px;background:var(--rule)}
+.wkd i.on,.wkg i.on{background:var(--ink)}
+.wkd i.now,.wkg i.now{box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.5px var(--edge)}
+.wkcard{box-sizing:border-box;position:absolute;left:20px;top:calc(150px + env(safe-area-inset-top,0px));z-index:8;width:min(340px,calc(100% - 24px));background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 32px rgba(var(--shadow),.18);padding:12px 14px 12px 16px}
+.wkh{display:flex;align-items:center;gap:10px}
+.wkh p{margin:0;flex:1;font:400 20px/1.2 var(--serif)}
+.wks{font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.wkg{margin:10px 0 4px;display:flex;flex-direction:column;gap:7px}
+.wkr{display:grid;grid-template-columns:64px repeat(7,1fr);align-items:center;justify-items:center}
+.wkr .wkl{justify-self:start;font-size:12.5px;color:var(--graphite)}
+.wkg i{width:22px;height:14px;border-radius:3px}
+.wkdl b{font:400 11px var(--mono);color:var(--graphite)}
+.wkplay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13.5px}
+.wkplay .btn{min-height:38px}
+.wksum{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--graphite)}
+.wksum b{font:400 12px var(--mono);color:var(--ink)}
+@media (max-width:760px){.wkcard{left:12px;top:calc(140px + env(safe-area-inset-top,0px))} body.tabon.wkon #kline{display:none!important}}
+body.treeon .wkcard{display:none!important}
