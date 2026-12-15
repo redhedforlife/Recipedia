@@ -5,7 +5,7 @@ import json, glob, os, re, csv, sys
 from urllib.parse import urlparse
 
 BAD = ['pinterest.', 'youtube.', 'youtu.be', 'tiktok.', 'instagram.', 'facebook.', 'reddit.',
-       'quora.', 'yummly.', 'wikipedia.', 'food52.com/recipes/community', 'amazon.', 'tasteatlas.', 'food52.com/recipes/', 'slurrp.com', 'corriecooks.com', 'flavor365', 'eathealthy365', '.edsqa', 'staging.']
+       'quora.', 'yummly.', 'wikipedia.', 'food52.com/recipes/community', 'amazon.', 'tasteatlas.', 'food52.com/recipes/', 'slurrp.com', 'corriecooks.com', 'flavor365', 'eathealthy365', '.edsqa', 'staging.', 'whatscookingamerica.']
 FIELDS = ['dish_id', 'cook', 'source', 'recipe_title', 'note', 'url', 'opened']
 known = set(u.strip().rstrip('/').lower() for u in open('data/known_urls.txt') if u.strip())
 merged_path = 'merged.csv'

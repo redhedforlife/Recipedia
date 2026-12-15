@@ -19,6 +19,7 @@ on each build, so they grow as recipes are added.
 import argparse
 import csv
 import html
+import io
 import json
 import os
 import re
@@ -590,12 +591,19 @@ def write(path, text, keep):
     return 1
 
 
+def same_picture(a, b):
+    """Same pixels. PNG compression differs between machines, so equal pictures can have different bytes."""
+    from PIL import Image
+    return Image.open(io.BytesIO(a)).convert('RGB').tobytes() == Image.open(io.BytesIO(b)).convert('RGB').tobytes()
+
+
 def write_bytes(path, data, keep):
     keep.add(os.path.abspath(path))
     if os.path.exists(path):
         with open(path, 'rb') as f:
-            if f.read() == data:
-                return 0
+            old = f.read()
+        if old == data or same_picture(old, data):
+            return 0
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'wb') as f:
         f.write(data)
