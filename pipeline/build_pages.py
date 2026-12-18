@@ -15,6 +15,10 @@ v62: sitemap.xml lists only dishes with SITEMAP_MIN_RECIPES or more recipes, pro
 noindex, and dishes with CARD_MIN_RECIPES or more get their own preview image at og/dish/<id>.png, drawn by
 pipeline/og/cards.py (needs Pillow: pip install -r pipeline/requirements.txt). All three are counted from the data
 on each build, so they grow as recipes are added.
+
+v68: titles and descriptions sized to what Google shows and aimed at real searches, links to more of the same family
+(here and in other cuisines) on dish pages, popular dishes and neighboring cuisines on cuisine pages. tests/seo_check.py
+checks the result.
 """
 import argparse
 import csv
@@ -38,6 +42,14 @@ SITE = 'https://tryrecipedia.com'
 SITEMAP_MIN_RECIPES = 2   # sitemap.xml lists dishes with at least this many recipes (plus cuisines, the index and cooks with 2+)
 INDEX_MIN_RECIPES = 1     # dish pages with fewer recipes than this get noindex (they are still built and linked)
 CARD_MIN_RECIPES = 2      # dishes with at least this many recipes get their own preview image; the rest use preview.png
+
+# v68: Google shows about 60 characters of a title and about 155 of a description; past that it cuts them.
+TITLE_MAX = 60            # the searchable part of a dish title, before " | Recipedia"
+TITLE_LIMIT = 70          # " | Recipedia" is only added while the whole title stays within this
+DESC_MAX = 158            # meta descriptions are built from whole sentences up to this length
+NEAR_MAX = 8              # v68: "More <family> in <cuisine>" links on a dish page
+FAR_MAX = 8               # v68: "<family> in other cuisines" links on a dish page, at most FAR_PER_CUISINE from one cuisine
+FAR_PER_CUISINE = 2
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
 RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
@@ -82,6 +94,7 @@ CSS = (
     'dl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.2em;margin:0}dt{color:var(--mute)}dd{margin:0}'
     'ul{padding-left:1.1em;margin:0}li{margin:.5em 0}ul.plain{list-style:none;padding:0}'
     'ul.cols{columns:2 240px;column-gap:2em}ul.cols li{break-inside:avoid}'
+    'ul.two{columns:2 150px;column-gap:1.5em}ul.two{margin-top:.3em}ul.two li{break-inside:avoid;margin:0;padding:.3em 0}ul.two .mute{display:block;font-size:14px}'  # v68: link lists, two across on a phone
     '.note{display:block;color:var(--mute);font-size:15px}'
     'footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}'
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
@@ -158,6 +171,23 @@ def cook_slug(name):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 
+def fit_title(t, short):
+    """v68: add the site name only while the title stays short enough to show whole; fall back to the short form."""
+    for c in (t, short):
+        if len(c) + len(' | Recipedia') <= TITLE_LIMIT:
+            return c + ' | Recipedia'
+    return t if len(t) <= TITLE_LIMIT else short if len(short) <= TITLE_LIMIT else clip(short, TITLE_LIMIT - 3)
+
+
+def pack(parts, n):
+    """v68: as many whole sentences as fit in n characters, in order; the first is clipped if it alone is too long."""
+    out = clip(parts[0], n - 3) if len(parts[0]) > n else parts[0]
+    for p in parts[1:]:
+        if len(out) + 1 + len(p) <= n:
+            out += ' ' + p
+    return out
+
+
 def jsonld(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
@@ -188,6 +218,13 @@ class Site:
         for i in range(self.n):
             self.cuisine_dishes.setdefault(self.cuisine[i][0], []).append(i)
         self.cuisine_by_id = {c[0]: c for c in C}
+        self.family_dishes = {}  # v68: family id -> dishes with a recipe, most popular first
+        for i in range(self.n):
+            if self.n_recipes(i):
+                self.family_dishes.setdefault(self.family[i][0], []).append(i)
+        for v in self.family_dishes.values():
+            v.sort(key=self.sort_key)
+        self._near, self._far = {}, {}
         self.cooks = {}  # v60: slug -> {'name', 'recipes': [(dish idx, title, source, url, note)]}
         for di, t, cook, src, url, note in d['Rc']:
             k = cook_slug(cook)
@@ -310,6 +347,75 @@ class Site:
         return (f'<nav class="crumbs" aria-label="Breadcrumb">{" &rsaquo; ".join(parts)}</nav>',
                 {'@type': 'BreadcrumbList', 'itemListElement': items})
 
+    # v68: titles and descriptions aimed at what people search: "<dish> recipe", a cook's name with the dish, "what is <dish>"
+    def dish_title(self, i, cooks):
+        name, n = self.d['D'][i][1], self.n_recipes(i)
+        if not n:
+            kind = self.kind_phrase(i)
+            return fit_title(f'What is {name}? {kind[0].upper()}{kind[1:]}', f'{name}: {kind}')
+        head = f'{name} recipe' + ('s' if n > 1 else '')
+        who = [c for c, _ in cooks]
+        t = head
+        for k in range(1, len(who) + 1):  # as many cooks as fit
+            more = ' and more' if k < len(who) else ''
+            cand = f'{head} from {join_words(who[:k]) if not more else ", ".join(who[:k])}{more}'
+            if len(cand) > TITLE_MAX:
+                break
+            t = cand
+        if t == head and n > 1:
+            t = f'{head}: {n} to compare'
+        return fit_title(t, head)
+
+    def dish_desc(self, i, cooks):
+        row, prof, n = self.d['D'][i], self.profile.get(i), self.n_recipes(i)
+        name, desc = row[1], row[4].strip()
+        noun = self.noun(i)
+        if noun.split()[0].lower() in name.lower():  # "Sushi is a Japanese dish", not "a Japanese sushi dish"
+            noun = 'dish'
+        c = self.cuisine[i][1]
+        parts = [f'{name} is {a_an(c)} {c} {noun}.']
+        if n:
+            who = [w for w, _ in cooks]
+            parts.append((f'{NUM[n] if n < len(NUM) else n} recipes' if n > 1 else 'A recipe')
+                         + (f' from {", ".join(who[:3])} and others.' if len(who) > 3 else f' from {join_words(who)}.'))
+        if desc:
+            parts.append(sentence(desc))
+        if prof:
+            parts.append(f'Heat: {HEAT[prof[6]].lower()}. Effort: {EFFORT[prof[8]][0].lower()}.')
+        if self.far(i):
+            parts.append(f'Plus similar dishes from other cuisines.')
+        return pack(parts, DESC_MAX)
+
+    # v68: links to more dishes, so every page leads somewhere useful and the pages with recipes get linked to
+    def _linkable(self, j):  # dishes with a recipe first, then by popularity
+        return (0 if self.n_recipes(j) else 1,) + self.sort_key(j)
+
+    def near(self, i):
+        """More dishes of the same family in the same cuisine, not already listed as related."""
+        if i not in self._near:
+            skip = {j for j, _, _ in self.related.get(i, [])} | {i}
+            fam = self.family[i][0]
+            pool = [j for j in self.cuisine_dishes[self.cuisine[i][0]] if self.family[j][0] == fam and j not in skip]
+            self._near[i] = sorted(pool, key=self._linkable)[:NEAR_MAX]
+        return self._near[i]
+
+    def far(self, i):
+        """The same family in other cuisines: dishes with a recipe, most popular first, a few per cuisine."""
+        if i not in self._far:
+            skip = {j for j, _, _ in self.related.get(i, [])} | {i}
+            out, per = [], {}
+            for j in self.family_dishes.get(self.family[i][0], []):  # already sorted
+                cj = self.cuisine[j][0]
+                if j in skip or cj == self.cuisine[i][0] or per.get(cj, 0) >= FAR_PER_CUISINE:
+                    continue
+                per[cj] = per.get(cj, 0) + 1
+                out.append(j)
+                if len(out) >= FAR_MAX:
+                    break
+            self._far[i] = out
+        return self._far[i]
+
+
     # dish page
     def dish_page(self, i):
         d = self.d
@@ -321,18 +427,9 @@ class Site:
         prof = self.profile.get(i)
         recs = self.recipes.get(i, [])
         kind = self.kind_phrase(i)
-        title = f'{name}: {kind} | Recipedia'
-
-        meta = [f'{name} is {kind}.']
-        if desc:
-            meta.append(sentence(desc))
-        if prof:
-            meta.append(f'Heat: {HEAT[prof[6]].lower()}. Richness: {RICH[prof[7]].lower()}. Effort: {EFFORT[prof[8]][0].lower()}.')
         cooks = self.recipe_cooks(i, recs)
-        if recs:
-            meta.append(f'{len(recs)} recipe link{"s" if len(recs) != 1 else ""}, from {join_words([c for c, _ in cooks[:3]])}'
-                        + (' and others.' if len(cooks) > 3 else '.'))
-        meta_desc = clip(' '.join(meta), 300)
+        title = self.dish_title(i, cooks)
+        meta_desc = self.dish_desc(i, cooks)
 
         out = [f'<h1>{esc(name)}</h1>']
         lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
@@ -430,15 +527,33 @@ class Site:
                           + (f': {esc(why)}' if why.strip() else '') + '</span></li>')
             out.append('<h2>Related dishes</h2>\n<ul class="plain">' + ''.join(li) + '</ul>')
 
+        # v68: more of the same family, here and in other cuisines
+        fam_name = self.family[i][1]
+        near = self.near(i)
+        if near:
+            out.append(f'<h2>More {esc(fam_name.lower() if not fam_name[:2].isupper() else fam_name)} in {esc(cname)} cooking</h2>\n<ul class="plain two">'
+                       + ''.join(f'<li><a href="{self.href_dish(j)}">{esc(d["D"][j][1])}</a></li>' for j in near) + '</ul>'
+                       + f'<p class="small"><a href="{self.href_cuisine(cid, "#" + self.family[i][0])}">All {esc(cname)} {esc(fam_name.lower())}</a></p>')
+        far = self.far(i)
+        if far:
+            out.append(f'<h2>{esc(fam_name)} in other cuisines</h2>\n<ul class="plain two">'
+                       + ''.join(f'<li><a href="{self.href_dish(j)}">{esc(d["D"][j][1])}</a> '
+                                 f'<span class="mute">{esc(self.cuisine[j][1])}</span></li>' for j in far) + '</ul>')
+
         out.append(f'<p style="margin-top:2em"><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
 
         path = f'/dish/{did}/'
         crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (cname, f'/cuisine/{cid}/'), (name, None)])
+        img = f'{SITE}{self.base}/{self.card_path(i)}' if self.has_card(i) else None
+        # v68: WebPage about the dish, not Recipe. The recipes live on the cooks' sites and we show no ingredients or steps,
+        # so Recipe markup here would not match the page (Google's structured data policy) and could cost a manual action.
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': SITE + path,
-              'description': meta_desc,
+              'description': meta_desc, 'inLanguage': 'en',
+              'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
               'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
               'breadcrumb': bc}
-        img = f'{SITE}{self.base}/{self.card_path(i)}' if self.has_card(i) else None
+        if img:
+            ld['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': img, 'width': 1200, 'height': 630}
         alt = f'{name}, {kind}, lit on the Recipedia plate' if img else ''
         return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
                           image=img, image_alt=alt, index=self.indexable(i))
@@ -460,10 +575,10 @@ class Site:
                 cs.append(c)
         n, nc = len(recs), len(cs)
         rw = 'recipe' if n == 1 else 'recipes'
-        title = f'{name}: {n} {rw} on Recipedia'
+        title = fit_title(f'{name}: {n} {rw}', clip(name, TITLE_LIMIT - 3))  # v68: within the length Google shows
         top = [d['D'][r[0]][1] for r in recs[:4]]
-        desc = clip(f'{n} {rw} by {name} on Recipedia, a map of {self.n:,} dishes from {len(d["C"])} cuisines. '
-                    f'Includes {join_words(top)}. Each links to the recipe on {name}\'s own page.', 300)
+        desc = pack([f'{n} {rw} by {name}: {join_words(top[:3])}' + (' and more.' if n > 3 else '.'),  # v68: short enough to show whole
+                      f'Each links to the recipe on {name}\'s own page.', f'From Recipedia, a map of {self.n:,} dishes.'], DESC_MAX)
         out = [f'<h1>{esc(name)}</h1>',
                f'<p class="lede">{n} {rw} on Recipedia, across {nc} {"cuisine" if nc == 1 else "cuisines"}. '
                f'Recipedia maps {self.n:,} dishes from {len(d["C"])} cuisines and links to recipes on the cooks\' own sites.</p>',
@@ -483,7 +598,7 @@ class Site:
                        + '<ul class="plain">' + ''.join(li) + '</ul>')
         out.append('<p class="mute small">These recipes are on the cook\'s own site. Recipedia does not host or copy them.</p>')
         path = f'/cook/{k}/'
-        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Cooks', None), (name, None)])
+        crumbs, bc = self.breadcrumbs([('Recipedia', '/'), (name, None)])  # v68: a middle crumb with no page broke Google's breadcrumb rules
         ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': title, 'url': SITE + path, 'description': desc,
               'mainEntity': {'@type': 'Person' if ' ' in name and not any(w in name for w in ('Kitchen', 'Magazine', 'Eats', 'Food', 'Cooking')) else 'Organization', 'name': name},
               'breadcrumb': bc}
@@ -500,15 +615,21 @@ class Site:
             by_fam.setdefault(self.family[i][0], []).append(i)
         fams = [f for f in d['F'] if f[0] in by_fam]
         top = [d['D'][i][1] for i in sorted(dishes, key=self.sort_key)[:4]]
-        title = f'{c[1]} dishes: {len(dishes):,} dishes by family | Recipedia'
-        desc = clip(f'{len(dishes):,} {c[1]} dishes from {region}, grouped by family, with flavor profiles and recipe links. '
-                    f'Includes {join_words(top)}.', 300)
+        withr = sorted((i for i in dishes if self.n_recipes(i)), key=self.sort_key)
+        title = fit_title(f'{c[1]} food: {len(dishes):,} dishes, {len(withr):,} with recipes', f'{c[1]} food: {len(dishes):,} dishes')  # v68
+        desc = pack([f'{len(dishes):,} {c[1]} dishes, including {join_words(top[:3])}.',
+                     'Flavor and effort for each, and recipes from the cooks who know them.', 'Grouped by family.'], DESC_MAX)
         out = [f'<h1>{esc(c[1])} dishes</h1>',
                f'<p class="lede">{len(dishes):,} dishes from {esc(region)}, in {len(fams)} families.</p>',
                f'<p><a class="go" href="{self.plate("c-" + cid)}">See {esc(c[1])} on the plate</a></p>']
         if c[3]:
             out.append(f'<p class="mute">Regional styles: {esc(join_words(c[3]))}.</p>')
-        out.append('<p class="small mute">' + ' &middot; '.join(
+        if withr:  # v68: the best known dishes with a recipe, before the long lists
+            out.append(f'<h2>Popular {esc(c[1])} dishes</h2>\n<ul class="plain two">'
+                       + ''.join(f'<li><a href="{self.href_dish(i)}">{esc(d["D"][i][1])}</a> '
+                                 f'<span class="mute">{self.n_recipes(i)} recipe{"s" if self.n_recipes(i) != 1 else ""}</span></li>'
+                                 for i in withr[:12]) + '</ul>')
+        out.append('<h2>By family</h2>\n<p class="small mute">' + ' &middot; '.join(
             f'<a href="#{f[0]}">{esc(f[1])}</a>' for f in fams) + '</p>')
         for f in fams:
             items = sorted(by_fam[f[0]], key=self.sort_key)
@@ -516,6 +637,11 @@ class Site:
                        + ''.join(f'<li><a href="{self.href_dish(i)}">{esc(d["D"][i][1])}</a>'
                                  + (f'<span class="note">{esc(d["D"][i][4])}</span>' if d['D'][i][4].strip() else '') + '</li>'
                                  for i in items) + '</ul>')
+        others = [o for o in d['C'] if o[2] == c[2] and o[0] != cid]  # v68: the rest of the region
+        if others:
+            out.append(f'<h2>More from {esc(region)}</h2>\n<ul class="plain cols">'
+                       + ''.join(f'<li><a href="{self.href_cuisine(o[0])}">{esc(o[1])}</a> '
+                                 f'<span class="mute">{len(self.cuisine_dishes.get(o[0], [])):,}</span></li>' for o in others) + '</ul>')
         path = f'/cuisine/{cid}/'
         crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (c[1], None)])
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + path,
