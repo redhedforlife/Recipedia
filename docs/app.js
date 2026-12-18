@@ -165,8 +165,9 @@ const KITCHEN_ON = true, QUIZ_ON = false; // Dec 18 2026: the taste quiz is suns
    where its code is and how to bring it back. Set a flag to true to switch that feature on again.
    Night sky (galaxy view), the daily game (menu item, line under the wordmark; play/ itself is archived), the phone's bottom
    bar (v62), guided tours (v49) and Your week (v67). Then Spin the plate (v51) and the opener's flight to today's dish (v43,
-   with the v58 "New here?" line that rode on it). INTRO_EVERY: the plate sets itself on every visit, not only the first. */
-const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true;
+   with the v58 "New here?" line that rode on it). INTRO_EVERY: the plate sets itself on every visit, not only the first.
+   Share my plate (v65) waits for real users. */
+const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true, SHAREPLATE_ON = false;
 if (!NIGHTSKY_ON) document.querySelector('#vmenu [data-v="galaxy"]').hidden = true;
 if (!GAME_ON) document.querySelector('#vmenu [data-play]').hidden = true;
 if (!TABBAR_ON) { const t = document.getElementById('tabbar'); if (t) t.hidden = true; }
@@ -2044,7 +2045,7 @@ function kitchenPanel() {
   h += `<div class="kadd"><input class="filter" id="kadd" type="search" placeholder="Add a dish you love" aria-label="Add a dish you love" autocomplete="off" spellcheck="false"><ul class="list" id="kres"></ul></div>`;
   if (!mine.length) return h + TASTE_CARD + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
   h += `<div class="chips">${mine.map(d => `<button class="chip on" data-cook="${d.id}" data-d="${d.id}" aria-label="Remove ${esc(d.name)}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}<span class="x" aria-hidden="true">×</span></button>`).join('')}</div>`;
-  h += `<div class="tacts kacts"><button type="button" class="btn ink" data-kshare>Share my plate</button><button type="button" class="btn" data-ksave>Save image</button></div>`; // v65
+  if (SHAREPLATE_ON) h += `<div class="tacts kacts"><button type="button" class="btn ink" data-kshare>Share my plate</button><button type="button" class="btn" data-ksave>Save image</button></div>`; // v65
   h += recNote();
   for (const k of TIERS) if (M.t[k].length) h += sec(TIER[k][0], M.t[k].length) + `<ul class="list">${M.t[k].map(x => sugRow(x, mine.length > 1 ? `${x.d.cuisine.name} · like your ${x.from.name}` : `${x.d.cuisine.name} · ${x.why}`)).join('')}</ul>`;
   if (!nSug) h += `<p class="empty" style="margin-top:20px">Nothing close yet${onlyRec ? ' with a recipe' : ''}. Add another dish.</p>`;

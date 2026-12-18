@@ -7,7 +7,7 @@ Why (Dec 18 2026, Andrew): the first users should spend their time on the core o
 How they are kept: the code stays in `docs/uat/app.js` and `docs/uat/app.css` (and the prod copies), switched off by one flag each near the top of app.js, next to `KITCHEN_ON`:
 
 ```
-const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true;
+const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true, SHAREPLATE_ON = false;
 const KITCHEN_ON = true, QUIZ_ON = false;
 ```
 
@@ -25,6 +25,7 @@ To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra ste
 | Spin the plate | v51 | Dec 18 2026 | `SPIN_ON` |
 | Taste type quiz | v43, v53 card | Dec 18 2026 (also off Dec 5 to 6) | `QUIZ_ON` |
 | Opener flight to today's dish | v43, v58 line | Dec 18 2026 | `INTRO_FLY_ON` |
+| Share my plate | v65 | Dec 18 2026 | `SHAREPLATE_ON` |
 
 ### Night sky
 - What it was: a View menu item that redrew every dish as a star in a spiral galaxy, one arm per region. Scroll or pinch to fly in, tap a star to open the dish. Shared the plate's state, panel and search.
@@ -73,7 +74,7 @@ To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra ste
 
 ### Taste type quiz
 - What it was: in Your kitchen, three this-or-that picks between well-known dishes (spicy or mild, rich or light, a project or quick) gave a taste type with a name, a blurb, dishes to try and a shareable picture card (v53). Links: `#y-quiz`, `#y-<type>`.
-- Code: the `v43: taste type` block and `v53: taste type card` in app.js (`TASTE_TYPES`, `openQuiz`, `tasteBlob`). Share my plate (v65) is separate and stays on.
+- Code: the `v43: taste type` block and `v53: taste type card` in app.js (`TASTE_TYPES`, `openQuiz`, `tasteBlob`). Share my plate (v65) is separate (see below).
 - What the flag does: the quiz entry in Your kitchen is gone, `#y-` links open the plate, About drops its sentence.
 - To bring back: set `QUIZ_ON = true`. Type names and blurbs were first drafts.
 
@@ -83,6 +84,13 @@ To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra ste
 - Code: `startIntro()` and the boot block (`v43: a first visit opens with...`) in app.js. The `v58` line in the dish panel checks `INTRO_FLY_ON`.
 - Events: Saw opener (now with `fly: false` and no dish), Skipped opener.
 - To bring back: set `INTRO_FLY_ON = true`. Set `INTRO_EVERY = false` to go back to first visit only.
+
+### Share my plate
+- What it was: in Your kitchen, once it held a dish, "Share my plate" and "Save image". A story-sized picture (1080 x 1920) of the whole plate with the cuisines you cook washed in, "I cook N dishes from M cuisines." and the biggest region not cooked from yet. Shared through the phone's share sheet where it takes files, else the site link.
+- Why off: Andrew, Dec 18: wait until there are real users to share it.
+- Code: the `v65` block in app.js (drawing and share), and the buttons line in `kitchenPanel`, which checks the flag.
+- Events: Shared my plate, Saved my plate image.
+- To bring back: set the flag.
 
 ## Brought back
 
