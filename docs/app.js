@@ -161,6 +161,14 @@ var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: rea
    count line) and the taste type quiz; v46 (Dec 6 2026) switched them back on. Set either to false to hide it again; with the
    kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
 const KITCHEN_ON = true, QUIZ_ON = true;
+/* Dec 18 2026: sunset so the first users stay on the map. The code stays; SUNSET.md in the repo root says what each one did,
+   where its code is and how to bring it back. Set a flag to true to switch that feature on again.
+   Night sky (galaxy view), the daily game (menu item, line under the wordmark; play/ itself is archived), the phone's bottom
+   bar (v62), guided tours (v49) and Your week (v67). */
+const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false;
+if (!NIGHTSKY_ON) document.querySelector('#vmenu [data-v="galaxy"]').hidden = true;
+if (!GAME_ON) document.querySelector('#vmenu [data-play]').hidden = true;
+if (!TABBAR_ON) { const t = document.getElementById('tabbar'); if (t) t.hidden = true; }
 /* v45: dish histories (RAW.H): roughly when a dish appeared, how sure that is (0 high, 1 medium, 2 low), the dishes it came
    from (the first is the main one) and one line on how. Written by cheaper models for six families as a pilot, then read. */
 for (const d of dishes) d.kids = [];
@@ -631,7 +639,7 @@ function parseHash(h) {
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
   if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish && hasTree(s.dish)) treeAsk = s.dish; return s; } // v45: a family tree
   if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
-  if (p === 't' && tourParse(id)) return tourParse(id); // v49: Guided tours (#t-<tour>, #t-<tour>.<stop>, #t-<tour>.end; a regional style is #t-<cuisine>.<style>)
+  if (p === 't' && TOURS_ON && tourParse(id)) return tourParse(id); // v49: Guided tours (#t-<tour>, #t-<tour>.<stop>, #t-<tour>.end; a regional style is #t-<cuisine>.<style>)
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
   return null;
 }
@@ -2072,7 +2080,7 @@ const VIEWS = {
   galaxy: { name: 'Night sky', short: 'Night sky', live: 'Night sky. Every dish is a star. Scroll to fly in, click a star to open it.' },
   globe: { name: 'Tiled globe', short: 'Globe', live: 'Globe view. Drag to spin, scroll to zoom.' },
 };
-const ON_VIEWS = new Set([...(KITCHEN_ON ? ['start'] : []), 'plate', 'galaxy']); // infinite zoom and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back. v43: the galaxy is back, as the Night sky
+const ON_VIEWS = new Set([...(KITCHEN_ON ? ['start'] : []), 'plate', ...(NIGHTSKY_ON ? ['galaxy'] : [])]); // Dec 18: Night sky sunset (NIGHTSKY_ON). Infinite zoom and globe are switched off for now (Nov 2026): add them here and unhide their menu items to bring them back. v43: the galaxy is back, as the Night sky
 let wantView = null;
 const VBTN = document.getElementById('vbtn'), VMENU = document.getElementById('vmenu');
 function markView(v) {
@@ -2564,7 +2572,7 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''} The View menu also has the <b>Night sky</b>, every dish a star.</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''}${NIGHTSKY_ON ? ' The View menu also has the <b>Night sky</b>, every dish a star.' : ''}</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 /* v64: the dish at a glance (mockup 7). Four small readings in one row (heat, richness, effort from the flavor profile,
@@ -4388,7 +4396,7 @@ document.addEventListener('keydown', e => {
 }, true);
 { // the View menu lists the tours, above Browse
   const br = VMENU.querySelector('[data-browse]'), at = br && br.previousElementSibling && br.previousElementSibling.classList.contains('vsep') ? br.previousElementSibling : br;
-  if (TOURS.length && at) {
+  if (TOURS_ON && TOURS.length && at) { // Dec 18: tours sunset (TOURS_ON)
     const icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 15.5c2.2-.4 2.6-4.6 5-5.2 2.3-.6 3.2 2.3 5.4 1.4 1.7-.7 1.6-4.2 2.6-6.2" stroke-dasharray="0"/><circle cx="3.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="5.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
     at.insertAdjacentHTML('beforebegin', '<div class="vsep" role="separator"></div><div class="vch" id="vtours">Guided tours</div>' + TOURS.map(t => `<button role="menuitem" data-tour="${t.id}">${icon}<b>${esc(t.title)}</b><span>${tourSub(t)}</span></button>`).join(''));
     VMENU.addEventListener('click', e => { const b = e.target.closest('[data-tour]'); if (!b) return; openViews(false); const t = tourById.get(b.dataset.tour); if (t) tourGo(t, -1, 'menu'); });
@@ -4523,7 +4531,7 @@ if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT;
   let rounds = 0; try { const g = JSON.parse(localStorage.getItem('recipedia.play') || 'null'); if (g && g.d === day && Array.isArray(g.r)) rounds = g.r.length; } catch (e) {}
   window.GMON = false;
   window.gmSync = () => {
-    const on = rounds < 5 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !window.HEAT_MODE && !tourOn;
+    const on = GAME_ON && rounds < 5 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !window.HEAT_MODE && !tourOn;
     if (on && !GMLINE.innerHTML) GMLINE.innerHTML = rounds ? `<em>Daily game</em><b>Finish today's game</b>` : `<em>Daily game</em><b>Where are these 5 dishes from?</b>`;
     window.GMON = on; if (GMLINE.hidden !== !on) GMLINE.hidden = !on;
   };
@@ -4536,7 +4544,7 @@ if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT;
    it takes its height from the bottom of the map through --inset, so the key and the zoom buttons sit above it. Surprise me
    and Filter stay in the row above it; the Your kitchen button and the daily game line under the wordmark hide while the
    bar shows, since the bar has both. Desktop is unchanged. */
-function tbOn() { const b = document.body.classList; return mobile() && b.contains('nopanel') && !b.contains('treeon') && !b.contains('touron') && !b.contains('bootfail') && !!document.getElementById('tabbar'); }
+function tbOn() { const b = document.body.classList; return TABBAR_ON && mobile() && b.contains('nopanel') && !b.contains('treeon') && !b.contains('touron') && !b.contains('bootfail') && !!document.getElementById('tabbar'); }
 function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() || !t) return 0; document.body.classList.add('tabon'); return t.offsetHeight; }
 {
   const TB = document.getElementById('tabbar'), TBM = document.getElementById('tbmenu'), pad = n => String(n).padStart(2, '0'), dt = new Date(), day = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
@@ -4641,7 +4649,7 @@ function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() |
   window.wkSync = () => {
     const ds = days(), active = ds.filter(x => any(x.e)).length;
     const others = mobile() ? [...LINE.parentElement.children].filter(el => el !== LINE && !el.hidden && getComputedStyle(el).display !== 'none').length : 0; // a phone keeps to three lines under the wordmark
-    const on = active >= 2 && others < 3 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE;
+    const on = WEEK_ON && active >= 2 && others < 3 && booted && VIEW === 'plate' && S.mode === 'world' && !INTRO && !tourOn && !window.HEAT_MODE;
     if (on) LINE.innerHTML = `<em>Your week</em><span class="wkd" aria-hidden="true">${ds.map(x => `<i class="${any(x.e) ? 'on' : ''}${x.k === today ? ' now' : ''}"></i>`).join('')}</span><span class="vh">${active} of the last 7 days</span>`;
     if (LINE.hidden !== !on) LINE.hidden = !on;
     document.body.classList.toggle('wkon', on);
