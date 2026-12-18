@@ -33,6 +33,10 @@ ul.two{margin-top:.3em}
 ul.two li{break-inside:avoid;margin:0;padding:.3em 0}
 ul.two .mute{display:block;font-size:14px}
 .note{display:block;color:var(--mute);font-size:15px}
+.social{display:flex;gap:14px;margin-top:.8em}
+.social a{display:inline-flex;color:var(--mute)}
+.social a:hover{color:var(--ink)}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}
 @media(max-width:520px){h1{font-size:2rem}
 body{font-size:16px}
