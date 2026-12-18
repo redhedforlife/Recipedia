@@ -74,7 +74,7 @@ NOUN = {
 PROTEIN = {'cured-pork': 'cured pork', 'legume': 'legumes', 'veg': 'vegetables (no meat or fish)',
            'egg': 'egg', 'cheese': 'cheese', 'game': 'game'}
 
-# v69: Recipedia's own social accounts, linked from every page footer and listed as sameAs in the structured data
+# v70: Recipedia's own social accounts, linked from every page footer and listed as sameAs in the structured data
 SOCIAL = [
     ('Instagram', 'https://www.instagram.com/tryrecipedia/',
      '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>'),
@@ -686,7 +686,7 @@ class Site:
         return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
 
     def sitemap(self):
-        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
+        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]  # Dec 18 2026: /play/ left out while the daily game is sunset (SUNSET.md)
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
         urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids[i] for i in range(self.n) if self.in_sitemap(i))]  # v62
         urls += [f'{SITE}{self.base}/cook/{k}/' for k in sorted(self.cooks) if len(self.cooks[k]['recipes']) >= 2]  # v60: one-recipe cooks are built but left out

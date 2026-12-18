@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where is this dish from? Recipedia daily game</title>
+<meta name="description" content="Five dishes a day, the same for everyone. Drop a pin on the plate of the world's cuisines where you think each one comes from.">
+<meta property="og:title" content="Where is this dish from? Recipedia daily game">
+<meta property="og:description" content="Five dishes a day, the same for everyone. Drop a pin on the plate of the world's cuisines where you think each one comes from.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryrecipedia.com/preview.png">
+<meta property="og:url" content="https://tryrecipedia.com/play/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3efe6' stroke='%23c9c1b0'/%3E%3Cpath d='M16 16V2A14 14 0 0 1 29.3 11.7Z' fill='%23d9a9a0'/%3E%3Cpath d='M16 16L29.3 11.7A14 14 0 0 1 22 28.6Z' fill='%23e8d48f'/%3E%3Cpath d='M16 16L22 28.6A14 14 0 0 1 3.4 22Z' fill='%23a9c4b4'/%3E%3Cpath d='M16 16L3.4 22A14 14 0 0 1 16 2Z' fill='%23b9b4d6'/%3E%3C/svg%3E">
+<style>[hidden]{display:none!important}</style>
+<link rel="preload" href="../data.json" as="fetch" crossorigin>
+<link rel="preload" href="../d3.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* The daily game: one page beside the plate. Tokens, fonts and region colors are copied from ../index.html so it reads as the same app. */
+:root{
+  --paper:#F4EFE6; --plate:#FAF7F1; --card:#FCFAF6; --ink:#1E1B16; --graphite:#665F54; --faint:#8F8677; --rule:#E2DACB; --hover:#EFE9DE; --sel:#E4D9C3;
+  --na:#B04E27; --latam:#A0406C; --eu:#8C9A45; --mena:#93393F; --ssa:#2F4A7E; --sa:#C99A2B; --ea:#9C74B4; --sea:#1F6F74; --oce:#3E86A8;
+  --wash:.2; --shadow:30,27,22;
+  --t0:#4E8F4B; --t1:#D2A82E; --t2:#D9792B; --t3:#B5463B;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529;
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --t0:#6DB368; --t1:#E2BC48; --t2:#E68C45; --t3:#D9675B;}}
+:root[data-theme="dark"]{
+  --paper:#15130F; --plate:#1B1814; --card:#1D1A15; --ink:#EEE7DA; --graphite:#ADA597; --faint:#7A7266; --rule:#342E26; --hover:#27231D; --sel:#3D3529;
+  --na:#D9774A; --latam:#CF6E97; --eu:#A9B862; --mena:#C9636B; --ssa:#7F98CC; --sa:#DDB24E; --ea:#B99AD3; --sea:#4FA6A9; --oce:#6FB0CF; --wash:.3; --shadow:0,0,0; color-scheme:dark;
+  --t0:#6DB368; --t1:#E2BC48; --t2:#E68C45; --t3:#D9675B;}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#map.grab:active{cursor:grabbing}
+.uatbadge{position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:40;font:600 10.5px/1 var(--sans);letter-spacing:.02em;background:#B04E27;color:#fff;border-radius:0 0 8px 8px;padding:4px 10px 5px;pointer-events:none}
+
+/* header */
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:20px;right:20px;display:flex;align-items:baseline;gap:14px;z-index:4;pointer-events:none}
+.top>*{pointer-events:auto}
+.mark{font-family:var(--serif);font-size:23px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.ttl{font:500 13px var(--sans);color:var(--graphite);white-space:nowrap}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font:500 13px var(--sans);color:var(--graphite);align-self:center}
+.prog b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:4px}
+.dots i{width:11px;height:11px;border-radius:3px;background:var(--rule);box-sizing:border-box}
+.dots i.cur{border:1.5px solid var(--ink);background:transparent}
+.dots i.t0{background:var(--t0)}.dots i.t1{background:var(--t1)}.dots i.t2{background:var(--t2)}.dots i.t3{background:var(--t3)}
+
+/* zoom buttons */
+.zoom{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:8px;background:var(--card);overflow:hidden;z-index:3}
+.zoom button{width:40px;height:38px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--graphite);transition:background .15s,color .15s}
+.zoom button:hover{background:var(--hover);color:var(--ink)}
+.zoom button+button{border-top:1px solid var(--rule)}
+
+/* the round card: a column on wide screens, a bottom sheet on phones */
+.card{position:fixed;z-index:5;background:var(--card);border:1px solid var(--rule);box-shadow:0 12px 32px rgba(var(--shadow),.14);color:var(--ink);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+@media (min-width:900px){.card{left:20px;top:74px;width:372px;border-radius:12px;padding:20px 22px 20px;max-height:calc(100dvh - 96px)}}
+@media (max-width:899.98px){
+  .card{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));max-height:min(64dvh,560px);box-shadow:0 -8px 24px rgba(var(--shadow),.12)}
+  .card::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--rule);margin:-4px auto 10px}
+  .zoom{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;right:12px}
+  .zoom button{width:44px;height:44px}
+  .top{left:16px;right:16px;gap:10px}
+  .ttl{display:none}
+}
+.kick{display:flex;align-items:baseline;gap:8px;font:500 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--graphite);margin:0 0 6px}
+.kick .pts{margin-left:auto;font:600 20px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.kick .hard{color:var(--na)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.08}
+h2{font-size:34px;line-height:1.08}
+@media (max-width:899.98px){h1,h2{font-size:29px}}
+.lede{font:400 17px/1.4 var(--serif);margin:10px 0 0;text-wrap:pretty}
+.rules{list-style:none;margin:14px 0 0;padding:0;font-size:13px;color:var(--graphite);line-height:1.4}
+.rules li{display:flex;gap:9px;align-items:baseline;padding:3px 0}
+.rules li b{color:var(--ink);font-weight:600}
+.sq{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none;vertical-align:0}
+.sq.t0{background:var(--t0)}.sq.t1{background:var(--t1)}.sq.t2{background:var(--t2)}.sq.t3{background:var(--t3)}
+.status{font-size:14px;color:var(--graphite);margin:10px 0 0;line-height:1.4;min-height:1.4em}
+.status b{color:var(--ink);font-weight:600}
+.clue{margin:10px 0 0;padding:9px 11px;border-radius:8px;background:var(--paper);border:1px solid var(--rule);font-size:14px;line-height:1.4}
+.clue i{font-style:normal;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--graphite);margin-right:6px}
+.acts{display:flex;gap:10px;margin-top:14px}
+.pbtn,.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:9px;font:600 15px var(--sans);cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
+.pbtn{flex:1;background:var(--ink);color:var(--card);border:1px solid var(--ink)}
+.pbtn:disabled{opacity:.35;cursor:default}
+.sbtn{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+.sbtn:hover{border-color:var(--graphite)}
+.sbtn .c{font-weight:500;color:var(--graphite)}
+.where{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--graphite);margin:8px 0 0}
+.where .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.where b{color:var(--ink);font-weight:600}
+.verdict{font-size:14.5px;margin:10px 0 0;line-height:1.4}
+.verdict b{font-weight:600}
+.gloss{font:400 17px/1.4 var(--serif);margin:10px 0 0;text-wrap:pretty}
+.links{display:flex;flex-direction:column;gap:2px;margin:12px 0 0}
+.links a{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;text-decoration:none;border-bottom:1px solid var(--rule)}
+.links a:last-child{border-bottom:0}
+.links a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a em{font-style:normal;color:var(--graphite)}
+.links a:hover span{text-decoration:underline;text-underline-offset:3px}
+.big{font:600 15px var(--sans);letter-spacing:.02em}
+.squares{font-size:26px;letter-spacing:4px;margin:10px 0 2px;line-height:1}
+.rows{list-style:none;margin:12px 0 0;padding:0}
+.rows li a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.rows li:last-child a{border-bottom:0}
+.rows .nm{font:400 17px/1.25 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .nm small{display:block;font:13px var(--sans);color:var(--graphite);margin-top:1px}
+.rows .p{font:600 14px var(--sans);font-variant-numeric:tabular-nums}
+.rows .sq{align-self:center}
+.next{font-size:13.5px;color:var(--graphite);margin:14px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.next b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.next a{color:var(--ink);text-underline-offset:3px}
+.msg{font-size:13px;color:var(--graphite);margin:8px 0 0;min-height:1em}
+.msg:empty{display:none}
+.tip{position:fixed;z-index:6;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;font:500 12.5px var(--sans);color:var(--ink);box-shadow:0 4px 12px rgba(var(--shadow),.12);white-space:nowrap;transform:translate(12px,12px)}
+.toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:7;background:var(--ink);color:var(--card);font:500 13px var(--sans);padding:8px 14px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:400 16px/1.45 var(--serif);color:var(--graphite);z-index:8;pointer-events:none}
+.boot.err{color:var(--ink);pointer-events:auto}
+.boot .sbtn{margin-left:8px;min-height:40px;font-size:14px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<script>
+/* Same rules as the app: PostHog only on tryrecipedia.com, never on /uat/, localhost or previews. /uat/ adds noindex and a badge. */
+const UAT = /\/uat(\/|$)/.test(location.pathname);
+if (UAT) { document.title = 'Recipedia UAT: daily game'; document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,nofollow">');
+  addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('beforeend', '<div class="uatbadge" aria-hidden="true">UAT build, not live</div>')); }
+const PH_ON = !UAT && /(^|\.)tryrecipedia\.com$/.test(location.hostname), phq = [];
+function track(ev, props) { try { if (!PH_ON) return; if (window.posthog && posthog.__loaded) posthog.capture(ev, props); else phq.push([ev, props]); } catch (e) {} }
+if (PH_ON) {
+  const PH_PROXY = '', phHost = PH_PROXY || 'https://us.i.posthog.com';
+  const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = (PH_PROXY || 'https://us-assets.i.posthog.com') + '/static/array.full.js';
+  s.onload = () => { try {
+    posthog.init('phc_kuto2K4KFKg399SkqTB2GHyFBpuVDs7CChg8fChLqwpk', { api_host: phHost, ui_host: 'https://us.posthog.com', person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true, enable_heatmaps: true });
+    phq.splice(0).forEach(([e, p]) => posthog.capture(e, p));
+  } catch (e) {} };
+  document.head.appendChild(s);
+}
+</script>
+</head>
+<body>
+<canvas id="map" aria-label="The plate: every cuisine in the world, grouped by region. Tap where you think the dish comes from."></canvas>
+<header class="top">
+  <a class="mark" href="../" title="Back to the plate">Recipedia</a>
+  <span class="ttl">Daily game</span>
+  <div class="prog" id="prog" hidden><span class="dots" id="dots" aria-hidden="true"></span><span><b id="score">0</b> pts</span></div>
+</header>
+<div class="zoom" id="zoom">
+  <button type="button" id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+  <button type="button" id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button>
+  <button type="button" id="zfit" aria-label="Whole plate"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/></svg></button>
+</div>
+<section class="card" id="card" aria-live="polite" hidden></section>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="boot" id="boot">Setting the plate…</div>
+
+<script>
+window.bootFail = m => { const b = document.getElementById('boot'); if (b) { b.innerHTML = 'The game could not load. Check your connection, then <button type="button" class="sbtn" onclick="location.reload()">Reload</button>'; b.title = String(m || ''); b.classList.add('err'); b.hidden = false; } };
+window.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT') bootFail('a script did not load'); else if (e.message) bootFail(e.message); }, true);
+window.addEventListener('unhandledrejection', e => bootFail((e.reason && e.reason.message) || 'data did not load'));
+</script>
+<script src="../d3.min.js"></script>
+<script>
+(async () => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => n.toLocaleString('en-US');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAW = await fetch('../data.json').then(r => { if (!r.ok) throw new Error('data.json ' + r.status); return r.json(); });
+
+/* ---------------- model: only what the game needs (cuisines, regions, dish positions) ---------------- */
+const R = 1000;
+const unflat = a => { const p = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; p.push([x / 10, y / 10]); } return p; };
+const bboxOf = p => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of p) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
+const toPath = p => { const P = new Path2D(); p.forEach(([x, y], i) => i ? P.lineTo(x, y) : P.moveTo(x, y)); P.closePath(); return P; };
+const cell = (o, [poly, lx, ly, lr]) => { o.poly = unflat(poly); o.bb = bboxOf(o.poly); o.path = toPath(o.poly); o.lx = lx / 10; o.ly = ly / 10; o.lr = lr / 10; return o; };
+const regions = RAW.R.map(([id, name], i) => cell({ i, id, name, cuisines: [] }, RAW.Rg[i]));
+const families = RAW.F.map(([id, name], i) => ({ i, id, name }));
+const cuisines = RAW.C.map(([id, name, ri, , c], i) => cell({ i, id, name, region: regions[ri], kcs: [] }, c));
+cuisines.forEach(c => c.region.cuisines.push(c));
+const kcs = RAW.KC.map(([ci, , c], i) => cell({ i, cuisine: cuisines[ci], groups: [] }, c));
+kcs.forEach(k => k.cuisine.kcs.push(k));
+const groups = RAW.G.map(([kci, fi, c], i) => { const g = cell({ i, kc: kcs[kci], cuisine: kcs[kci].cuisine, family: families[fi] }, c); g.kc.groups.push(g); return g; });
+const dishes = RAW.D.map(([id, name, gi, score, gloss, also, , c], i) => {
+  const g = groups[gi];
+  return { i, id, name, score, gloss, also, group: g, family: g.family, cuisine: g.cuisine, lx: c[1] / 10, ly: c[2] / 10, recipes: 0, recipe: null };
+});
+for (const r of RAW.Rc) { const d = dishes[r[0]]; if (!d) continue; d.recipes++; if (!d.recipe) d.recipe = { title: r[1], author: r[2], source: r[3], url: r[4] }; }
+const prof = new Map((RAW.P || []).map(p => [p[0], p])); // [dish, form, base, protein, flavor words, technique, heat, richness, effort]
+
+/* ---------------- today's five dishes ----------------
+   Same idea as the app's Today's dish: the calendar day picks from a fixed shuffled order, so everyone gets the same five.
+   Four come from well-known dishes (popularity 60+, with a recipe), cut into blocks of four with no cuisine twice and no
+   region more than twice. The fifth is a harder one (popularity 40 to 59). Left out: dishes claimed by several cuisines,
+   sauces, names that say where they are from ("Thai", "Peking", "Philly"), and a few that belong everywhere (omelette). */
+const GIVE = /\b(japan|korea|french|irish|belgi|greek|taiwan|thai|english|british|britain|new york|ny\b|philly|chicago|detroit|buffalo|nashville|jamaica|peking|sichuan|szechuan|lanzhou|yangzhou|neapolitan|genovese|milan|fiorentin|valencia|españ|espan|catalan|basque|lorraine|bourgogne|bourguignon|niçoise|nicoise|dubai|swed|hyderab|cornish|scotch|scot|yorkshire|eton|liège|liege|black forest|adana|iskender|dijon|poblano|padrón|padron|hawai|mexic|brazil|peru|cuba|india|ital|spani|german|turkish|persia|vietnam|chin|cantones|hong kong|singapor|malay|filipin|argentin|russia|polish|hungar|vienn|wiener|israel|leban|morocc|egypt|ethiop|cajun|creole|tex-mex|kansas|texas|carolina|memphis|philadelph|boston|manhattan|california|hainan|shanghai|beijing|canton|tokyo|osaka|okinawa|kyoto|hiroshima|hakata|sapporo|saigon|hanoi|bangkok|manila|bali|java|naples|napoli|roman|sicil|tuscan|venet|paris|proven|bordeaux|normand|breton|alsat|bavar|berlin|swiss|dutch|amsterdam|danish|norw|icelan|welsh|wales|australi|canad|montreal|quebec|bombay|mumbai|delhi|madras|goa\b|kerala|punjab|bengal|kashmir|madrid|andalu|galic|lisbon|porto|athen|istanbul|tbilis|baghdad|tehran|cairo|tunis|alger|lagos|nairobi|seoul|busan|jeju|bavarian|irish|cuban|key lime|maryland|chesapeake|new england|southern|nordic|scandi|tyrol|vienna|budapest|warsaw|prague|bohemia|moscow|kiev|kyiv|ukrain|armenia|georgia|azerbai|uzbek|kazakh|afghan|pakistan|nepal|tibet|bhutan|sri lank|ceylon|burm|myanmar|laotian|cambod|khmer|indones|sumatra|padang|penang|ipoh|kuala|sarawak|sabah|fiji|samoa|tonga|maori|peruvian|chilean|bolivi|ecuador|colombia|venezuel|panama|costa ric|nicaragu|hondur|salvador|guatemal|yucat|oaxac|veracruz|sonora|baja|jalisco|puebla|tijuana|carib|trinidad|barbad|haiti|domini|puerto ric|bermuda|bahama|portug|andorr|monaco|maltese|malta|cypr|crete|cretan|sardinia|corsic|balear|majorc|canar|azor|madeir|lyonn|lyon|marseill|toulous|savoy|savoie|burgund|champagne|cognac|calvados|brittany|alsace|lorrain|flemish|flanders|brussel|luxemb|frankfurt|hamburg|munich|nuremb|thuring|swabi|westphal|dresden|cologne|kölsch|bremen|lübeck|aachen|salzburg|linz|graz|zurich|zürich|geneva|bern|basel|lucern|ticin|valais|copenh|oslo|stockholm|helsinki|finnish|lapland|reykjav|faroe|greenland)/i;
+const GENERIC = new Set(['omelette', 'roast-chicken', 'fried-rice', 'egg-fried-rice', 'spring-rolls', 'fried-eggs', 'scrambled-eggs', 'poached-eggs', 'popcorn', 'beef-stew', 'tomato-soup', 'chocolate-cake', 'vanilla-ice-cream', 'chocolate-ice-cream', 'potato-chips', 'rotisserie-chicken', 'ice-cream-cone', 'soft-serve', 'frozen-yogurt', 'ribeye-steak', 't-bone-steak', 'dill-pickles', 'cashew-chicken', 'chili-oil', 'salami', 'pancetta', 'miso', 'adobo', 'roast-beef', 'fried-chicken', 'beef-stroganoff']);
+const fair = d => !d.also.length && d.recipes > 0 && d.family.id !== 'sauce' && !GIVE.test(d.name) && !GENERIC.has(d.id);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr, seed) { const a = arr.slice(), r = rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const easyPool = shuffled(dishes.filter(d => d.score >= 60 && fair(d)).sort(byId), 20261210);
+const hardPool = shuffled(dishes.filter(d => d.score >= 40 && d.score < 60 && fair(d)).sort(byId), 19790322);
+const BLOCKS = (() => { // the easy pool cut into blocks of four: no cuisine twice, no region more than twice
+  const left = easyPool.slice(), out = [];
+  while (left.length >= 4) {
+    const b = [];
+    for (let i = 0; i < left.length && b.length < 4; i++) {
+      const d = left[i];
+      if (b.some(x => x.cuisine === d.cuisine) || b.filter(x => x.cuisine.region === d.cuisine.region).length >= 2) continue;
+      b.push(d); left.splice(i, 1); i--;
+    }
+    if (b.length < 4) break; // what is left is too lopsided to make a fair block
+    out.push(b);
+  }
+  return out;
+})();
+const EPOCH = Date.UTC(2026, 11, 10) / 864e5; // game #1 is Dec 10 2026
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const Q = new URLSearchParams(location.search);
+const TESTING = UAT || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const qd = TESTING && /^\d{4}-\d{2}-\d{2}$/.test(Q.get('date') || '') ? Q.get('date') : null; // ?date=2026-12-11 lets a tester see another day; ignored on the live site
+const DATE = qd ? new Date(+qd.slice(0, 4), +qd.slice(5, 7) - 1, +qd.slice(8, 10)) : new Date();
+const DAYKEY = ymd(DATE);
+const DAY = Math.round(Date.UTC(DATE.getFullYear(), DATE.getMonth(), DATE.getDate()) / 864e5);
+const GAME_NO = DAY - EPOCH + 1;
+function picksFor(day) {
+  const n = ((day % BLOCKS.length) + BLOCKS.length) % BLOCKS.length, easy = BLOCKS[n];
+  let h = ((day * 7919) % hardPool.length + hardPool.length) % hardPool.length, hard = hardPool[h];
+  for (let s = 0; s < hardPool.length && easy.some(x => x.cuisine === hard.cuisine); s++) hard = hardPool[(h + s + 1) % hardPool.length];
+  return [...easy, hard];
+}
+let PICKS = picksFor(DAY);
+
+/* ---------------- scoring ---------------- */
+const CLUE_COST = 200;
+const inPoly = (o, x, y) => x >= o.bb[0] && x <= o.bb[2] && y >= o.bb[1] && y <= o.bb[3] && d3.polygonContains(o.poly, [x, y]);
+const cuisineAt = (x, y) => (Math.hypot(x, y) > R * 1.005 ? null : cuisines.find(c => inPoly(c, x, y)) || null);
+function distTo(o, x, y) { // plate units from a point to a cuisine's area (0 inside)
+  if (inPoly(o, x, y)) return 0;
+  let m = Infinity; const p = o.poly;
+  for (let i = 0; i < p.length; i++) {
+    const [ax, ay] = p[i], [bx, by] = p[(i + 1) % p.length], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0;
+    m = Math.min(m, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+  }
+  return m;
+}
+// right cuisine 1,000; same region 500 to 800 by how near; elsewhere up to 400, gone at 900 units (most of the plate's width)
+function scoreGuess(d, x, y, clue) {
+  const g = cuisineAt(x, y), dist = distTo(d.cuisine, x, y);
+  let pts, tier;
+  if (g === d.cuisine) { pts = 1000; tier = 0; }
+  else if (g && g.region === d.cuisine.region) { pts = 500 + 300 * Math.max(0, 1 - dist / 500); tier = 1; }
+  else { pts = 400 * Math.max(0, 1 - dist / 900); tier = pts >= 100 ? 2 : 3; }
+  pts = Math.round(pts / 10) * 10;
+  if (clue) pts = Math.max(0, pts - CLUE_COST);
+  return { pts, tier, g: g ? g.id : '', dist: Math.round(dist) };
+}
+const SQ = ['🟩', '🟨', '🟧', '🟥'];
+
+/* ---------------- saved progress (one game a day, kept on this device) ---------------- */
+const KEY = qd ? 'recipedia.play.test' : 'recipedia.play';
+let G0 = null; try { G0 = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+const GAME = G0 && G0.d === DAYKEY && Array.isArray(G0.r) ? G0 : { d: DAYKEY, r: [], cl: false, started: false };
+{ // a game already under way keeps its own five, even if the data changes during the day
+  const at = new Map(dishes.map(d => [d.id, d])), kept = Array.isArray(GAME.ids) ? GAME.ids.map(id => at.get(id)) : null;
+  if (kept && kept.length === PICKS.length && kept.every(Boolean)) PICKS = kept; else GAME.ids = PICKS.map(d => d.id);
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(GAME)); } catch (e) {} };
+const total = () => GAME.r.reduce((s, r) => s + r.p, 0);
+const done = () => GAME.r.length >= PICKS.length;
+
+/* ---------------- canvas, camera ---------------- */
+const cv = $('map'), ctx = cv.getContext('2d'), CARD = $('card'), TIP = $('tip');
+const C = {};
+const regionColor = o => C[o.region ? o.region.id : o.cuisine ? o.cuisine.region.id : o.id];
+function readTokens() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'plate', 'card', 'ink', 'graphite', 'faint', 'rule', 'wash', ...regions.map(r => r.id)]) C[k] = cs.getPropertyValue('--' + k).trim(); C.wash = parseFloat(C.wash) || 0.2; }
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; }
+readTokens();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTokens(); draw(); });
+new MutationObserver(() => { readTokens(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, K0 = 0.3, VIS = { x0: 0, y0: 0, x1: 0, y1: 0 }, blocked = [];
+const wide = () => innerWidth >= 900;
+function measure() { // the part of the screen the plate can use, clear of the header and the card
+  const top = document.querySelector('.top').getBoundingClientRect().bottom + 10;
+  const cr = CARD.hidden ? null : CARD.getBoundingClientRect();
+  VIS = { x0: 12, y0: top, x1: W - 12, y1: H - 12 };
+  if (cr && wide()) VIS.x0 = cr.right + 16;
+  else if (cr) VIS.y1 = cr.top - 8;
+  if (!wide()) VIS.x1 = W - 8;
+  const rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - 4, y: r.top - 4, w: r.width + 8, h: r.height + 8 }; };
+  blocked = [rel(document.querySelector('.mark'))]; if (!$('zoom').hidden) blocked.push(rel($('zoom')));
+  if (!$('prog').hidden) blocked.push(rel($('prog')));
+  if (cr) blocked.push({ x: cr.left, y: cr.top, w: cr.width, h: cr.height });
+}
+const fitK = () => Math.max(0.05, Math.min((VIS.x1 - VIS.x0 - 30) / (2 * R * 1.03), (VIS.y1 - VIS.y0 - 30) / (2 * R * 1.03)));
+const zoom = d3.zoom().scaleExtent([0.05, 40]).filter(e => (!e.ctrlKey || e.type === 'wheel') && !e.button)
+  .constrain(t => { // the plate can't be flung away: its center stays within one plate radius of the middle of the free area
+    const mx = (VIS.x0 + VIS.x1) / 2, my = (VIS.y0 + VIS.y1) / 2, r = R * t.k;
+    const x = Math.max(mx - r, Math.min(mx + r, t.x)), y = Math.max(my - r, Math.min(my + r, t.y));
+    return x === t.x && y === t.y ? t : d3.zoomIdentity.translate(x, y).scale(t.k);
+  })
+  .on('zoom', e => { T = e.transform; hideTip(); draw(); });
+const sel = d3.select(cv).call(zoom).on('dblclick.zoom', null);
+function setScale() { K0 = fitK(); zoom.scaleExtent([K0 * 0.85, K0 * 18]); }
+function camera(t, dur) { if (reduceMotion || !dur) sel.interrupt().call(zoom.transform, t); else sel.interrupt().transition().duration(dur).ease(d3.easeCubicInOut).call(zoom.transform, t); }
+function fitPlate(dur) { const k = K0; camera(d3.zoomIdentity.translate((VIS.x0 + VIS.x1) / 2, (VIS.y0 + VIS.y1) / 2).scale(k), dur); }
+function fitBox(x0, y0, x1, y1, dur) { // frame a box of plate units in the free area, never closer than 3x the whole plate, with some of the neighbors in view
+  const w = Math.max(x1 - x0, 420), h = Math.max(y1 - y0, 420), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const k = Math.max(K0, Math.min(K0 * 3, (VIS.x1 - VIS.x0 - 80) / w, (VIS.y1 - VIS.y0 - 100) / h));
+  camera(d3.zoomIdentity.translate((VIS.x0 + VIS.x1) / 2 - cx * k, (VIS.y0 + VIS.y1) / 2 - cy * k).scale(k), dur);
+}
+function resize() {
+  W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  measure(); setScale(); frame(0);
+}
+let queued = false;
+function draw() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
+
+/* region names ride the rim, as in the app */
+const RIM = { na: 'North America', latam: 'Latin America & Caribbean', eu: 'Europe', mena: 'Middle East & North Africa', ssa: 'Sub-Saharan Africa', sa: 'South & Central Asia', ea: 'East Asia', sea: 'Southeast Asia', oce: 'Oceania' };
+const RIM_SHORT = { latam: 'Latin America', mena: 'Middle East', sa: 'South Asia', sea: 'SE Asia' };
+for (const r of regions) {
+  const angs = r.poly.filter(p => Math.hypot(p[0], p[1]) > R * 0.985).map(p => Math.atan2(p[1], p[0])).sort((a, b) => a - b);
+  if (angs.length < 2) { r.rim = null; continue; }
+  let gap = 0, gi = 0;
+  for (let i = 0; i < angs.length; i++) { const g = (i === angs.length - 1 ? angs[0] + 2 * Math.PI : angs[i + 1]) - angs[i]; if (g > gap) { gap = g; gi = i; } }
+  const start = angs[(gi + 1) % angs.length], span = 2 * Math.PI - gap;
+  r.rim = { start, span, mid: start + span / 2 };
+}
+const inBlocked = (x, y) => blocked.some(o => x > o.x && x < o.x + o.w && y > o.y && y < o.y + o.h);
+function drawRim() {
+  const rr = R * 1.03 * T.k + 13, cx = T.x, cy = T.y, plan = new Map();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const clash = (a0, a1, skip) => [...plan].some(([q, p]) => q !== skip && [-2 * Math.PI, 0, 2 * Math.PI].some(k => a0 < p.a1 + k && a1 > p.a0 + k));
+  const fit = (r, name, sp, px = 10.5) => {
+    ctx.font = `600 ${px}px 'Schibsted Grotesk', system-ui, sans-serif`;
+    let mid = r.rim.mid; mid = Math.atan2(Math.sin(mid), Math.cos(mid));
+    const bottom = mid > 0.15 && mid < Math.PI - 0.15, text = name.toUpperCase(), ws = [...text].map(ch => ctx.measureText(ch).width + sp), tot = ws.reduce((a, b) => a + b, 0) - sp, ang = tot / rr;
+    if (ang > r.rim.span * 1.3) return null;
+    for (const shift of [0, -0.22, 0.22, -0.4, 0.4]) {
+      const m2 = mid + shift * r.rim.span, a0 = m2 - ang / 2 - 0.07, a1 = m2 + ang / 2 + 0.07;
+      if (clash(a0, a1, r)) continue;
+      let a = m2 + (bottom ? 1 : -1) * ang / 2; const pos = [];
+      for (let i = 0; i < text.length; i++) { const half = (ws[i] - sp) / 2 / rr; a += bottom ? -half : half; pos.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, a]); a += (bottom ? -1 : 1) * (half + sp / rr); }
+      if (pos.some(([x, y]) => inBlocked(x, y))) continue;
+      return { text, pos, a0, a1, bottom, full: name === RIM[r.id], font: ctx.font };
+    }
+    return null;
+  };
+  const order = regions.filter(r => r.rim).sort((a, b) => a.rim.span - b.rim.span);
+  for (const r of order) { const short = RIM_SHORT[r.id] || RIM[r.id]; const p = fit(r, short, 1.6) || fit(r, short, 0.5) || (short === RIM[r.id] ? fit(r, short, 0.5, 9) : null); if (p) plan.set(r, p); }
+  for (const r of order) { const cur = plan.get(r); if (cur && cur.full) continue; const p = fit(r, RIM[r.id], 1.6) || fit(r, RIM[r.id], 0.5) || fit(r, RIM[r.id], 0.5, 9); if (p) plan.set(r, p); }
+  for (const [, p] of plan) {
+    ctx.font = p.font; ctx.fillStyle = C.graphite;
+    p.pos.forEach(([x, y, aa], i) => { if (x > -20 && x < W + 20 && y > -20 && y < H + 20) { ctx.save(); ctx.translate(x, y); ctx.rotate(p.bottom ? aa - Math.PI / 2 : aa + Math.PI / 2); ctx.fillText(p.text[i], 0, 0); ctx.restore(); } });
+  }
+}
+const SANS = "'Schibsted Grotesk', system-ui, sans-serif";
+function spacedWidth(text, sp) { let w = 0; for (const ch of text) w += ctx.measureText(ch).width + sp; return w - sp; }
+function spacedDraw(text, x, y, sp, fill) {
+  let cx = x - spacedWidth(text, sp) / 2; ctx.textAlign = 'left';
+  for (const ch of text) { const cw = ctx.measureText(ch).width; ctx.lineJoin = 'round'; ctx.strokeStyle = rgba(C.plate, 0.8); ctx.lineWidth = 2.8; ctx.strokeText(ch, cx, y); ctx.fillStyle = fill; ctx.fillText(ch, cx, y); cx += cw + sp; }
+  ctx.textAlign = 'center';
+}
+const byLr = [...cuisines].sort((a, b) => b.lr - a.lr);
+function cuisineLabels(placed) { // cuisine names where they fit, biggest first; zoom in for the rest
+  const size = Math.min(12.5, 10 + Math.max(0, Math.log2(T.k / K0)) * 0.9), sp = size * 0.12, lh = size + 3;
+  ctx.font = `600 ${size}px ${SANS}`; ctx.textBaseline = 'middle';
+  const ink = rgba(C.ink, 0.78);
+  for (const c of byLr) {
+    const x = T.applyX(c.lx), y = T.applyY(c.ly), r = c.lr * T.k;
+    if (x < -50 || x > W + 50 || y < -50 || y > H + 50 || r < 14) continue;
+    const up = c.name.toUpperCase(), forms = [[up]], i = up.indexOf(' & '), j = up.indexOf(' ');
+    if (i > 0) forms.push([up.slice(0, i) + ' &', up.slice(i + 3)]); else if (j > 0) forms.push([up.slice(0, j), up.slice(j + 1)]);
+    for (const f of forms) {
+      const w = Math.max(...f.map(t => spacedWidth(t, sp))), h = (f.length - 1) * lh + size;
+      if (w > r * 2.1) continue;
+      const box = { x: x - w / 2 - 2, y: y - h / 2 - 2, w: w + 4, h: h + 4 };
+      if (placed.some(o => box.x < o.x + o.w && box.x + box.w > o.x && box.y < o.y + o.h && box.y + box.h > o.y)) continue;
+      f.forEach((t, k) => spacedDraw(t, x, y - (f.length - 1) * lh / 2 + k * lh, sp, ink));
+      placed.push(box); break;
+    }
+  }
+}
+function drawPin(x, y, n, faint) { // a map pin whose tip sits on the spot
+  const s = 1; ctx.save(); ctx.translate(x, y); ctx.globalAlpha = faint ? 0.55 : 1;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-3 * s, -8 * s, -10 * s, -12 * s, -10 * s, -20 * s); ctx.arc(0, -20 * s, 10 * s, Math.PI, 0); ctx.bezierCurveTo(10 * s, -12 * s, 3 * s, -8 * s, 0, 0); ctx.closePath();
+  ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; ctx.fillStyle = C.ink; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = C.plate; ctx.lineWidth = 1.5; ctx.stroke();
+  if (n) { ctx.fillStyle = C.plate; ctx.font = `600 11px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, 0, -19.5); }
+  else { ctx.beginPath(); ctx.arc(0, -20, 3.6, 0, 7); ctx.fillStyle = C.plate; ctx.fill(); }
+  ctx.restore();
+}
+function drawAnswer(d, n, faint) { // where the dish really is: a dot in its region's color
+  const x = T.applyX(d.lx), y = T.applyY(d.ly), col = regionColor(d.cuisine);
+  ctx.save(); ctx.globalAlpha = faint ? 0.6 : 1;
+  ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fillStyle = rgba(col, 0.22); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.plate; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, 8.5, 0, 7); ctx.lineWidth = 1.2; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (n) { ctx.font = `600 10px ${SANS}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeStyle = rgba(C.plate, 0.85); ctx.lineWidth = 3; ctx.strokeText(n, x + 13, y - 11); ctx.fillText(n, x + 13, y - 11); }
+  ctx.restore();
+}
+function drawLink(px_, py_, d) { const x = T.applyX(d.lx), y = T.applyY(d.ly); ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = rgba(C.ink, 0.55); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px_, py_); ctx.lineTo(x, y); ctx.stroke(); ctx.restore(); }
+
+/* ---------------- state ---------------- */
+let STATE = 'intro', pin = null, hoverC = null;
+const cur = () => PICKS[GAME.r.length];
+function paint() {
+  queued = false;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  const k = T.k;
+  ctx.beginPath(); ctx.arc(T.x, T.y, R * 1.03 * k, 0, Math.PI * 2); ctx.fillStyle = C.plate; ctx.fill(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(T.x, T.y, R * 1.005 * k, 0, Math.PI * 2); ctx.stroke();
+  const showing = STATE === 'reveal' ? PICKS[GAME.r.length - 1] : null;
+  const pinC = STATE === 'round' && pin ? cuisineAt(pin[0], pin[1]) : null;
+  ctx.save(); ctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
+  for (const c of cuisines) {
+    let a = C.wash + (c === hoverC ? 0.08 : 0) + (c === pinC ? 0.14 : 0);
+    if (showing && c === showing.cuisine) a = 0.62;
+    ctx.fillStyle = rgba(regionColor(c), a); ctx.fill(c.path);
+  }
+  ctx.strokeStyle = C.plate; ctx.lineJoin = 'round';
+  if (k > K0 * 2.6) { ctx.lineWidth = 1 / k; for (const g of groups) { const r = g.lr * k; if (r > 10) ctx.stroke(g.path); } } // family seams once zoomed in, for texture only
+  ctx.lineWidth = 2 / k; for (const kc of kcs) ctx.stroke(kc.path);
+  ctx.lineWidth = 3.4 / k; for (const c of cuisines) ctx.stroke(c.path);
+  ctx.lineWidth = 5.5 / k; for (const r of regions) ctx.stroke(r.path);
+  if (hoverC && hoverC !== pinC) { ctx.strokeStyle = rgba(C.ink, 0.35); ctx.lineWidth = 1.2 / k; ctx.stroke(hoverC.path); }
+  if (pinC) { ctx.strokeStyle = rgba(C.ink, 0.7); ctx.lineWidth = 1.8 / k; ctx.stroke(pinC.path); }
+  if (showing) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2 / k; ctx.stroke(showing.cuisine.path); }
+  ctx.restore();
+  const placed = blocked.slice();
+  // keep names off the pins and the answer
+  const mark = (x, y, w, h) => placed.push({ x: x - w / 2, y: y - h, w, h: h + 4 });
+  if (pin && STATE === 'round') mark(T.applyX(pin[0]), T.applyY(pin[1]), 24, 34);
+  cuisineLabels(placed);
+  drawRim();
+  if (STATE === 'round' && pin) drawPin(T.applyX(pin[0]), T.applyY(pin[1]));
+  if (STATE === 'reveal') { const r = GAME.r[GAME.r.length - 1], px_ = T.applyX(r.x), py_ = T.applyY(r.y); if (r.t !== 0) drawLink(px_, py_, showing); drawPin(px_, py_); drawAnswer(showing); }
+  if (STATE === 'done') { GAME.r.forEach((r, i) => { const d = PICKS[i], px_ = T.applyX(r.x), py_ = T.applyY(r.y); if (r.t !== 0) drawLink(px_, py_, d); });
+    GAME.r.forEach((r, i) => drawPin(T.applyX(r.x), T.applyY(r.y), String(i + 1))); GAME.r.forEach((r, i) => drawAnswer(PICKS[i])); }
+}
+
+/* ---------------- the card ---------------- */
+const touch = matchMedia('(pointer: coarse)').matches;
+const dayLabel = DATE.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+function flavorClue(d) {
+  const p = prof.get(d.i), words = p && p[4] && p[4].length ? p[4].slice(0, 3) : [];
+  return `${esc(d.family.name)}${words.length ? ' · ' + esc(words.join(', ')) : ''}`;
+}
+function setProg() {
+  const on = STATE !== 'intro'; $('prog').hidden = !on;
+  $('dots').innerHTML = PICKS.map((_, i) => { const r = GAME.r[i]; return `<i class="${r ? 't' + r.t : i === GAME.r.length && STATE === 'round' ? 'cur' : ''}"></i>`; }).join('');
+  $('score').textContent = fmt(total());
+}
+function render() {
+  setProg();
+  let h = '';
+  if (STATE === 'intro') {
+    const resume = GAME.r.length > 0;
+    h = `<p class="kick">Game #${GAME_NO} · ${esc(dayLabel)}</p>
+      <h1>Where is this dish from?</h1>
+      <p class="lede">Five dishes, the same for everyone today. ${touch ? 'Tap' : 'Click'} the plate where you think each one comes from, then guess.</p>
+      <ul class="rules">
+        <li><span class="sq t0"></span><span>Right cuisine: <b>1,000</b></span></li>
+        <li><span class="sq t1"></span><span>Right region: up to <b>800</b></span></li>
+        <li><span class="sq t2"></span><span>Somewhere else: up to <b>400</b>, less the farther off</span></li>
+        <li><span class="sq" style="background:var(--rule)"></span><span>A clue costs <b>${CLUE_COST}</b></span></li>
+      </ul>
+      <div class="acts"><button type="button" class="pbtn" data-act="start">${resume ? `Carry on with dish ${GAME.r.length + 1} of 5` : "Play today's game"}</button></div>`;
+  } else if (STATE === 'round') {
+    const d = cur(), n = GAME.r.length + 1, pc = pin && cuisineAt(pin[0], pin[1]);
+    h = `<p class="kick">Dish ${n} of ${PICKS.length}${n === PICKS.length ? ' · <span class="hard">a harder one</span>' : ''}</p>
+      <h2>${esc(d.name)}</h2>
+      ${GAME.cl ? `<p class="clue"><i>Clue</i>${flavorClue(d)}</p>` : ''}
+      <p class="status" id="status">${pc ? `Your pin: <b>${esc(pc.name)}</b>, ${esc(pc.region.name)}` : `${touch ? 'Tap' : 'Click'} the plate where it comes from. ${touch ? 'Pinch' : 'Scroll'} to zoom.`}</p>
+      <div class="acts">${GAME.cl ? '' : `<button type="button" class="sbtn" data-act="clue">Clue <span class="c">−${CLUE_COST}</span></button>`}<button type="button" class="pbtn" data-act="guess" ${pc ? '' : 'disabled'}>Guess</button></div>`;
+  } else if (STATE === 'reveal') {
+    const i = GAME.r.length - 1, d = PICKS[i], r = GAME.r[i], g = cuisines.find(c => c.id === r.g), last = i === PICKS.length - 1;
+    const said = g ? `You picked <b>${esc(g.name)}</b>` : 'Your pin was off the plate';
+    const v = r.t === 0 ? '<b>Right cuisine.</b>' : r.t === 1 ? `<b>Right region.</b> ${said}.` : r.t === 2 ? `<b>Not far.</b> ${said}${g ? ', in ' + esc(g.region.name) : ''}.` : `${said}${g ? ', in ' + esc(g.region.name) : ''}.`;
+    h = `<p class="kick">Dish ${i + 1} of ${PICKS.length}<span class="pts">+${fmt(r.p)}</span></p>
+      <h2>${esc(d.name)}</h2>
+      <p class="where"><span class="dot" style="background:${regionColor(d.cuisine)}"></span><span><b>${esc(d.cuisine.name)}</b> · ${esc(d.cuisine.region.name)}</span></p>
+      <p class="verdict">${v}${r.c ? ` Clue used, −${CLUE_COST}.` : ''}</p>
+      ${d.gloss ? `<p class="gloss">${esc(d.gloss)}</p>` : ''}
+      <div class="links">
+        <a href="../#d-${encodeURIComponent(d.id)}" target="_blank" rel="noopener" data-out="plate"><span>Open on the plate</span><svg class="i" viewBox="0 0 16 16"><path d="M3 8h9.5M9 4.5L12.5 8 9 11.5"/></svg></a>
+        ${d.recipe ? `<a href="${esc(d.recipe.url)}" target="_blank" rel="noopener noreferrer" data-out="recipe"><span>Cook it: ${esc(d.recipe.title)} <em>· ${esc(d.recipe.source)}</em></span><svg class="i" viewBox="0 0 16 16"><path d="M5.5 10.5l5-5M6.5 5.5h4v4"/></svg></a>` : ''}
+      </div>
+      <div class="acts"><button type="button" class="pbtn" data-act="next">${last ? 'See your score' : 'Next dish'}</button></div>`;
+  } else if (STATE === 'done') {
+    h = `<p class="kick">Game #${GAME_NO} · ${esc(dayLabel)}</p>
+      <h2>${fmt(total())} <span style="color:var(--graphite)">of ${fmt(PICKS.length * 1000)}</span></h2>
+      <div class="squares" aria-label="${GAME.r.map(r => ['right cuisine', 'right region', 'near', 'far'][r.t]).join(', ')}">${GAME.r.map(r => SQ[r.t]).join('')}</div>
+      <ul class="rows">${GAME.r.map((r, i) => { const d = PICKS[i]; return `<li><a href="../#d-${encodeURIComponent(d.id)}" data-out="plate"><span class="sq t${r.t}"></span><span class="nm">${esc(d.name)}<small>${esc(d.cuisine.name)}${r.c ? ' · clue' : ''}</small></span><span class="p">${fmt(r.p)}</span></a></li>`; }).join('')}</ul>
+      <div class="acts"><button type="button" class="pbtn" data-act="share">Share your score</button></div>
+      <p class="msg" id="msg"></p>
+      <p class="next"><span>Next game in <b id="cd">--:--:--</b></span><a href="../">Explore the plate</a></p>`;
+  }
+  CARD.innerHTML = h; CARD.hidden = false; CARD.scrollTop = 0; syncZoomUI();
+}
+function frame(dur, keep) { // after the card changes size, give the plate the free area again; keep: leave the camera where it is
+  measure(); setScale();
+  if (keep) return draw();
+  if (STATE === 'reveal') { const r = GAME.r[GAME.r.length - 1], d = PICKS[GAME.r.length - 1], bb = d.cuisine.bb; fitBox(Math.min(r.x, d.lx, bb[0]), Math.min(r.y, d.ly, bb[1]), Math.max(r.x, d.lx, bb[2]), Math.max(r.y, d.ly, bb[3]), dur); }
+  else fitPlate(dur);
+  draw();
+}
+function go(state) { STATE = state; render(); frame(700); if (state === 'done') tick(); }
+function syncZoomUI() { $('zoom').hidden = !wide() && (STATE === 'intro' || STATE === 'done'); } // phones: the zoom buttons only while playing, where they don't sit on the whole plate
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+function hideTip() { if (!TIP.hidden) TIP.hidden = true; }
+
+cv.addEventListener('click', e => {
+  if (STATE !== 'round') return;
+  const [x, y] = T.invert([e.clientX, e.clientY]);
+  if (Math.hypot(x, y) > R * 1.005) { toast('Drop the pin on the plate'); return; }
+  pin = [x, y];
+  const pc = cuisineAt(x, y), st = $('status'), gb = CARD.querySelector('[data-act="guess"]');
+  if (st) st.innerHTML = pc ? `Your pin: <b>${esc(pc.name)}</b>, ${esc(pc.region.name)}` : 'Move the pin onto a cuisine.';
+  if (gb) gb.disabled = !pc;
+  draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons) return;
+  const [x, y] = T.invert([e.clientX, e.clientY]), c = cuisineAt(x, y);
+  if (c !== hoverC) { hoverC = c; draw(); }
+  if (c) { TIP.textContent = c.name; TIP.style.left = e.clientX + 'px'; TIP.style.top = e.clientY + 'px'; TIP.hidden = false; } else hideTip();
+});
+cv.addEventListener('pointerleave', () => { hoverC = null; hideTip(); draw(); });
+
+CARD.addEventListener('click', async e => {
+  const out = e.target.closest('[data-out]');
+  if (out) { track('Opened from daily game', { to: out.dataset.out, state: STATE }); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'start') {
+    if (!GAME.started) { GAME.started = true; save(); track('Started daily game', { game: GAME_NO }); }
+    pin = null; go(done() ? 'done' : 'round');
+  } else if (act === 'clue') {
+    GAME.cl = true; save(); const keepPin = pin; render(); pin = keepPin; if (pin) { const pc = cuisineAt(pin[0], pin[1]), st = $('status'), gb = CARD.querySelector('[data-act="guess"]'); if (st && pc) st.innerHTML = `Your pin: <b>${esc(pc.name)}</b>, ${esc(pc.region.name)}`; if (gb) gb.disabled = !pc; } frame(0, true);
+  } else if (act === 'guess') {
+    const d = cur(); if (!pin || !d) return;
+    const s = scoreGuess(d, pin[0], pin[1], GAME.cl);
+    GAME.r.push({ x: Math.round(pin[0] * 10) / 10, y: Math.round(pin[1] * 10) / 10, c: GAME.cl, p: s.pts, t: s.tier, g: s.g }); GAME.cl = false; save();
+    track('Guessed', { game: GAME_NO, round: GAME.r.length, dish: d.name, cuisine: d.cuisine.name, picked: (cuisines.find(c => c.id === s.g) || {}).name || '', tier: ['cuisine', 'region', 'near', 'far'][s.tier], points: s.pts, clue: !!GAME.r[GAME.r.length - 1].c });
+    if (done()) track('Finished daily game', { game: GAME_NO, score: total(), squares: GAME.r.map(r => SQ[r.t]).join(''), clues: GAME.r.filter(r => r.c).length });
+    pin = null; go('reveal');
+  } else if (act === 'next') {
+    go(done() ? 'done' : 'round');
+  } else if (act === 'share') {
+    const text = `Recipedia daily #${GAME_NO} · ${fmt(total())}/${fmt(PICKS.length * 1000)}\n${GAME.r.map(r => SQ[r.t]).join('')}\nhttps://tryrecipedia.com/play/`;
+    const msg = $('msg');
+    try { if (navigator.share && touch) { await navigator.share({ text }); track('Shared daily game', { game: GAME_NO, score: total(), how: 'share' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Share your score'; }, 2200); if (msg) msg.textContent = 'Your result is copied. Paste it anywhere.'; track('Shared daily game', { game: GAME_NO, score: total(), how: 'copy' }); }
+    catch (err) { if (msg) msg.innerHTML = `<span style="white-space:pre-line;user-select:all">${esc(text)}</span>`; }
+  }
+});
+$('zin').onclick = () => sel.transition().duration(reduceMotion ? 0 : 300).call(zoom.scaleBy, 1.8, [(VIS.x0 + VIS.x1) / 2, (VIS.y0 + VIS.y1) / 2]);
+$('zout').onclick = () => sel.transition().duration(reduceMotion ? 0 : 300).call(zoom.scaleBy, 1 / 1.8, [(VIS.x0 + VIS.x1) / 2, (VIS.y0 + VIS.y1) / 2]);
+$('zfit').onclick = () => fitPlate(500);
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; if (e.key === '+' || e.key === '=') $('zin').click(); else if (e.key === '-') $('zout').click(); else if (e.key === '0') $('zfit').click(); });
+
+function tick() { // countdown to the next local midnight
+  const el = $('cd'); if (!el || STATE !== 'done') return;
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.max(0, Math.floor((next - now) / 1000));
+  if (!qd && ymd(now) !== DAYKEY) { el.parentElement.innerHTML = `A new game is ready. <a href="./">Play it</a>`; return; }
+  el.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+}
+let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2.5); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); frame(0, STATE === 'round' && T.k > K0 * 1.05); }, 80); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+
+document.addEventListener('gesturestart', e => e.preventDefault()); // iOS: pinch zooms the plate, not the page
+$('boot').hidden = true;
+STATE = done() ? 'done' : 'intro';
+render(); resize();
+if (STATE === 'done') tick();
+if (document.documentElement.hasAttribute('data-test') || TESTING) window.GAME_TEST = { PICKS: PICKS.map(d => ({ id: d.id, name: d.name, cuisine: d.cuisine.id, lx: d.lx, ly: d.ly, score: d.score })), picksFor: day => picksFor(day).map(d => d.name + ' [' + d.cuisine.name + ']'), DAY, BLOCKS: BLOCKS.length, hard: hardPool.length, easy: easyPool.length, T: () => T, cuisines: cuisines.map(c => ({ id: c.id, lx: c.lx, ly: c.ly, region: c.region.id })) };
+})();
+</script>
+</body>
+</html>
