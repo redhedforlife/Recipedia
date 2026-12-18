@@ -670,7 +670,7 @@ class Site:
         return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
 
     def sitemap(self):
-        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/', '/play/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]
+        urls = [SITE + p for p in ['/', '/dishes/', '/mcp/', '/privacy/', '/support/']] if self.prod else [SITE + self.base + p for p in ['/', '/dishes/']]  # Dec 18 2026: /play/ left out while the daily game is sunset (SUNSET.md)
         urls += [f'{SITE}{self.base}/cuisine/{c[0]}/' for c in self.d['C']]
         urls += [f'{SITE}{self.base}/dish/{x}/' for x in sorted(self.ids[i] for i in range(self.n) if self.in_sitemap(i))]  # v62
         urls += [f'{SITE}{self.base}/cook/{k}/' for k in sorted(self.cooks) if len(self.cooks[k]['recipes']) >= 2]  # v60: one-recipe cooks are built but left out
