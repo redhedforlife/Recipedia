@@ -2,6 +2,7 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 18 2026: PROMOTED TO PROD, as Andrew asked. Prod now matches UAT: v68 (search titles and descriptions, more-in-family and other-cuisine links, cuisine page popular dishes and region links, cook breadcrumb fix, WebSite markup on the plate). It was the only thing on UAT not on prod; app.js, app.css and the data were already the same. Done: copy index.html, `build_data.py --prod` (no change), `build_pages.py --prod` (16,218 pages rewritten, `tests/seo_check.py docs` 0 errors).
 - v68 (Dec 18 2026, UAT only): dish, cuisine and cook pages tuned for search. All in `pipeline/build_pages.py` plus two lines in `docs/uat/index.html`; no app or data change, no new events.
   - Titles say what people search for. Dishes with recipes: "Tacos al pastor recipes from Rick Bayless and more | Recipedia" (as many cooks as fit in 60 characters). Dishes with no recipe (noindex on prod): "What is 10 won bread? A Korean bread". Cuisine pages: "Mexican food: 451 dishes, 390 with recipes". Cook pages lose "on Recipedia" when it would push past 70 characters. " | Recipedia" is only added while the title stays within 70 (`TITLE_MAX`, `TITLE_LIMIT`).
   - Meta descriptions are whole sentences up to 158 characters (`DESC_MAX`, `pack()`), recipes and cooks first, so Google shows them whole. Before, they ran to 300 and were cut mid-sentence.

@@ -28,6 +28,10 @@ li{margin:.5em 0}
 ul.plain{list-style:none;padding:0}
 ul.cols{columns:2 240px;column-gap:2em}
 ul.cols li{break-inside:avoid}
+ul.two{columns:2 150px;column-gap:1.5em}
+ul.two{margin-top:.3em}
+ul.two li{break-inside:avoid;margin:0;padding:.3em 0}
+ul.two .mute{display:block;font-size:14px}
 .note{display:block;color:var(--mute);font-size:15px}
 footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}
 @media(max-width:520px){h1{font-size:2rem}
