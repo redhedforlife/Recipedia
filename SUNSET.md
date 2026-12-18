@@ -7,7 +7,8 @@ Why (Dec 18 2026, Andrew): the first users should spend their time on the core o
 How they are kept: the code stays in `docs/uat/app.js` and `docs/uat/app.css` (and the prod copies), switched off by one flag each near the top of app.js, next to `KITCHEN_ON`:
 
 ```
-const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false;
+const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true;
+const KITCHEN_ON = true, QUIZ_ON = false;
 ```
 
 To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra steps listed for it below, bump `app.js?v=` in `docs/uat/index.html`, test, ship to UAT, and promote as usual. Move its row here to "Brought back" with the date.
@@ -21,6 +22,9 @@ To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra ste
 | Phone bottom bar | v62 (Dec 12) | Dec 18 2026 | `TABBAR_ON` |
 | Guided tours | v49, 25 tours by Dec 12 | Dec 18 2026 | `TOURS_ON` |
 | Your week | v67 (Dec 12) | Dec 18 2026 | `WEEK_ON` |
+| Spin the plate | v51 | Dec 18 2026 | `SPIN_ON` |
+| Taste type quiz | v43, v53 card | Dec 18 2026 (also off Dec 5 to 6) | `QUIZ_ON` |
+| Opener flight to today's dish | v43, v58 line | Dec 18 2026 | `INTRO_FLY_ON` |
 
 ### Night sky
 - What it was: a View menu item that redrew every dish as a star in a spiral galaxy, one arm per region. Scroll or pinch to fly in, tap a star to open the dish. Shared the plate's state, panel and search.
@@ -60,6 +64,25 @@ To bring one back: set its flag to `true` in `docs/uat/app.js`, do the extra ste
 - What the flag does: the line never shows. `wkNote` still logs to `recipedia.week` (14 days, a few bytes), so if it comes back it has data at once.
 - Events: Opened your week (streak), Opened daily game (via: week).
 - To bring back: set the flag, and drop the Played row and Play button if the game stays off.
+
+### Spin the plate
+- What it was: the last item in the Surprise me menu, and a circular flick on the whole plate. The plate turned like a lazy Susan, slowed, and a pointer at the top landed on a dish. The one deliberate exception to "only the camera moves".
+- Code: the `v51` block in app.js (`spinStart`, `spinMenuItem`, the flick handler, `SPIN` state). Both ways in go through `spinStart`, which returns at once while the flag is off; `spinMenuItem` adds nothing.
+- Events: Spun the plate.
+- To bring back: set the flag.
+
+### Taste type quiz
+- What it was: in Your kitchen, three this-or-that picks between well-known dishes (spicy or mild, rich or light, a project or quick) gave a taste type with a name, a blurb, dishes to try and a shareable picture card (v53). Links: `#y-quiz`, `#y-<type>`.
+- Code: the `v43: taste type` block and `v53: taste type card` in app.js (`TASTE_TYPES`, `openQuiz`, `tasteBlob`). Share my plate (v65) is separate and stays on.
+- What the flag does: the quiz entry in Your kitchen is gone, `#y-` links open the plate, About drops its sentence.
+- To bring back: set `QUIZ_ON = true`. Type names and blurbs were first drafts.
+
+### Opener flight to today's dish
+- What it was: on a first visit, after the plate set itself, the camera flew down to today's dish and opened its panel (half open on a phone) with a "New here? Recipedia maps..." line and a Cook it button (v58).
+- What stays: the plate setting itself (tiles drop in cuisine by cuisine, names fade in), about 1.5 seconds. With `INTRO_EVERY = true` it now plays on every visit to the whole plate, not only the first. Never from a dish or cuisine link, never under reduced motion; any touch, scroll or key skips it. The zoom hint ("Pinch to zoom in, or tap a cuisine") follows it for the first two visits.
+- Code: `startIntro()` and the boot block (`v43: a first visit opens with...`) in app.js. The `v58` line in the dish panel checks `INTRO_FLY_ON`.
+- Events: Saw opener (now with `fly: false` and no dish), Skipped opener.
+- To bring back: set `INTRO_FLY_ON = true`. Set `INTRO_EVERY = false` to go back to first visit only.
 
 ## Brought back
 

@@ -160,12 +160,13 @@ var INTRO = null, introRan = false, QUIZ = null, TASTE_PICKS = null; // var: rea
 /* v44 (Dec 5 2026) switched off Your kitchen (the Start view, its toolbar button, "I cook this", the kitchen coloring and its
    count line) and the taste type quiz; v46 (Dec 6 2026) switched them back on. Set either to false to hide it again; with the
    kitchen off, dishes someone saved before stay in their browser untouched, they just are not read. */
-const KITCHEN_ON = true, QUIZ_ON = true;
+const KITCHEN_ON = true, QUIZ_ON = false; // Dec 18 2026: the taste quiz is sunset again (SUNSET.md)
 /* Dec 18 2026: sunset so the first users stay on the map. The code stays; SUNSET.md in the repo root says what each one did,
    where its code is and how to bring it back. Set a flag to true to switch that feature on again.
    Night sky (galaxy view), the daily game (menu item, line under the wordmark; play/ itself is archived), the phone's bottom
-   bar (v62), guided tours (v49) and Your week (v67). */
-const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false;
+   bar (v62), guided tours (v49) and Your week (v67). Then Spin the plate (v51) and the opener's flight to today's dish (v43,
+   with the v58 "New here?" line that rode on it). INTRO_EVERY: the plate sets itself on every visit, not only the first. */
+const NIGHTSKY_ON = false, GAME_ON = false, TABBAR_ON = false, TOURS_ON = false, WEEK_ON = false, SPIN_ON = false, INTRO_FLY_ON = false, INTRO_EVERY = true;
 if (!NIGHTSKY_ON) document.querySelector('#vmenu [data-v="galaxy"]').hidden = true;
 if (!GAME_ON) document.querySelector('#vmenu [data-play]').hidden = true;
 if (!TABBAR_ON) { const t = document.getElementById('tabbar'); if (t) t.hidden = true; }
@@ -2690,7 +2691,7 @@ function renderPanel(dir = 0) {
     if (d.sub) more.push(`<a href="${hS(d.sub)}" data-s="${d.sub.i}">${esc(d.sub.name)}</a>`);
     if (d.tag) more.push(`<a href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>`);
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2><p class="dline">${crumbs.join(' · ')}${d.gloss ? ` · ${esc(d.gloss)}` : ''}</p>`;
-    const fv = introRan && d === TODAY, r0 = d.recipes[0];
+    const fv = INTRO_FLY_ON && introRan && d === TODAY, r0 = d.recipes[0];
     if (fv) inner += `<p class="fvnote">New here? Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`; // v58
     if (r0) { const c = CMP[d.id], v = c && c.r[r0.url], tm = v ? cmpTime(v[c.a.length]) : '', sub = [tm, r0.note].filter(Boolean).join(' · ');
       inner += `<a class="cta dcook${fv ? ' fvcta' : ''}" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-via="cook it"${fv ? ' data-fv="1"' : ''}><span class="l1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</span>${sub ? `<span class="l2">${esc(sub)}</span>` : ''}</a>`; }
@@ -3256,6 +3257,7 @@ function spinCancel() { spinEnd(); } // anything else the person does (back, Esc
 const spinEase = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
 const spinInOut = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 function spinStart(via, dir = 1, turns = 2) {
+  if (!SPIN_ON) return; // Dec 18: sunset (the menu item and the circular flick both land here)
   if (!spinReady()) return false;
   const d = spinPick(); if (!d) return false;
   const g = geom(d) || d, a = Math.atan2(g.ly, g.lx);
@@ -3283,6 +3285,7 @@ function spinStart(via, dir = 1, turns = 2) {
   return true;
 }
 function spinMenuItem() { // last item in the Surprise me menu; greyed out away from the whole plate
+  if (!SPIN_ON) return; // Dec 18: sunset
   const ok = spinReady(), b = document.createElement('button'); b.className = 'sp'; b.setAttribute('role', 'menuitem'); b.dataset.spin = '';
   b.textContent = ok ? 'Spin the plate' : 'Spin the plate (zoom out first)';
   if (!ok) { b.setAttribute('aria-disabled', 'true'); b.title = 'Spinning works on the whole plate'; }
@@ -3436,7 +3439,7 @@ function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || introRan) return; // v43: a first visit has the opener instead
+  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
   let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
@@ -3578,6 +3581,11 @@ function startIntro() {
   INTRO = { t0: now() + 120, tilesEnd: end }; introRan = true; syncToday(); hideCoach(); draw();
   const skip = () => { if (!INTRO) return; clearTimeout(INTRO.timer); INTRO = null; syncColorUI(); draw(); dykArm(); track('Skipped opener', { dish: TODAY.name }); };
   for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, skip, { passive: true, capture: true, once: true });
+  if (!INTRO_FLY_ON) { // Dec 18: the plate sets itself and stays on the whole plate; no flight to today's dish
+    INTRO.timer = setTimeout(() => { if (!INTRO) return; INTRO = null; removeEventListener('wheel', skip, true); removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true);
+      syncColorUI(); syncToday(); draw(); dykArm(); track('Saw opener', { fly: false }); setTimeout(showCoach, 400); }, 120 + end + 280);
+    return;
+  }
   INTRO.timer = setTimeout(() => {
     if (!INTRO) return; INTRO = null; removeEventListener('wheel', skip, true); removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true);
     arriving = true; // hold the whole plate while the panel opens, then fly
@@ -4506,7 +4514,7 @@ if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 
   const force = /[?&]intro\b/.test(location.search), quizLink = QUIZ_ON && stripColor(lastHash) === 'y-quiz';
   if (!QUIZ_ON && /^y-/.test(stripColor(lastHash))) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } // v44: quiz links land on the plate while the quiz is off
   if (quizLink) { lastHash = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => openQuiz('link'), 250); }
-  else if ((force || !seen) && TODAY && !arrive && !tourOn && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
+  else if ((force || !seen || INTRO_EVERY) && TODAY && !arrive && !tourOn && S.mode === 'world' && !reduceMotion && !window.HEAT_MODE && !TEST) { if (force && VIEW !== 'plate') setView('plate', { save: false }); if (VIEW === 'plate') startIntro(); }
 }
 if (TEST) window.__rp = { KITCHEN, setCook, homeModel, SG, get HT() { return HT; }, get TRAIL() { return TRAIL; }, S, cuisines, dishes, groups, dishById, cuisineById, setView, goDish, goCuisine, goWorld, setState, dives, portalFor, cuisineAt3, buildGeo, get T() { return T; }, get ZF() { return ZF; }, get G3() { return G3; }, get PJ() { return PJ; }, get PORTAL() { return PORTAL; }, get GT() { return GT; }, get VIEW() { return VIEW; }, get k0() { return k0; }, get gk0() { return gk0; } };
 /* v57: Save for later, the line under the wordmark and the View menu item. The line shows on the whole plate once
