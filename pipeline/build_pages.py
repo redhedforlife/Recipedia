@@ -74,6 +74,17 @@ NOUN = {
 PROTEIN = {'cured-pork': 'cured pork', 'legume': 'legumes', 'veg': 'vegetables (no meat or fish)',
            'egg': 'egg', 'cheese': 'cheese', 'game': 'game'}
 
+# v69: Recipedia's own social accounts, linked from every page footer and listed as sameAs in the structured data
+SOCIAL = [
+    ('Instagram', 'https://www.instagram.com/tryrecipedia/',
+     '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>'),
+    ('TikTok', 'https://www.tiktok.com/@try.recipedia',
+     '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/>'),
+    ('X', 'https://x.com/TryRecipedia', '<path d="M4 4h4.5L20 20h-4.5z"/><path d="M20 4l-6.6 7.4M4 20l6.6-7.4"/>'),
+]
+ORG = {'@type': 'Organization', '@id': 'https://tryrecipedia.com/#org', 'name': 'Recipedia', 'url': 'https://tryrecipedia.com/',
+       'logo': 'https://tryrecipedia.com/brand/recipedia-icon-512.png', 'sameAs': [u for _, u, _ in SOCIAL]}
+
 CSS = (
     ':root{--paper:#F4EFE6;--card:#FCFAF6;--ink:#1E1B16;--mute:#665F54;--rule:#E2DACB;--sel:#E4D9C3}'
     '@media(prefers-color-scheme:dark){:root{--paper:#15130F;--card:#1D1A15;--ink:#EEE7DA;--mute:#ADA597;--rule:#342E26;--sel:#3D3529;color-scheme:dark}}'
@@ -96,6 +107,8 @@ CSS = (
     'ul.cols{columns:2 240px;column-gap:2em}ul.cols li{break-inside:avoid}'
     'ul.two{columns:2 150px;column-gap:1.5em}ul.two{margin-top:.3em}ul.two li{break-inside:avoid;margin:0;padding:.3em 0}ul.two .mute{display:block;font-size:14px}'  # v68: link lists, two across on a phone
     '.note{display:block;color:var(--mute);font-size:15px}'
+    '.social{display:flex;gap:14px;margin-top:.8em}.social a{display:inline-flex;color:var(--mute)}.social a:hover{color:var(--ink)}'
+    '.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}'
     'footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}'
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
 )
@@ -317,7 +330,10 @@ class Site:
             f'<main>\n{crumbs}\n{body}\n</main>\n'
             f'<footer>Recipedia is a map of {self.n:,} dishes from {len(self.d["C"])} cuisines. '
             'We link to recipes on the cooks\' own sites and credit each one. '
-            f'<a href="{self.plate("")[:-1]}">Open the plate</a>.</footer>\n</body>\n</html>\n'
+            f'<a href="{self.plate("")[:-1]}">Open the plate</a>.'
+            '<div class="social">' + ''.join(f'<a href="{u}" rel="me noopener" aria-label="Recipedia on {n}" title="Recipedia on {n}">'
+                                            f'<svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></a>' for n, u, svg in SOCIAL)
+            + '</div></footer>\n</body>\n</html>\n'
         )
 
     def head_scripts(self, path):
@@ -549,7 +565,7 @@ class Site:
         # so Recipe markup here would not match the page (Google's structured data policy) and could cost a manual action.
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': SITE + path,
               'description': meta_desc, 'inLanguage': 'en',
-              'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
+              'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/', 'publisher': ORG},
               'about': {'@type': 'Thing', 'name': name, 'description': sentence(desc) if desc else f'{name} is {kind}.'},
               'breadcrumb': bc}
         if img:
@@ -645,7 +661,7 @@ class Site:
         path = f'/cuisine/{cid}/'
         crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (c[1], None)])
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + path,
-              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
+              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/', 'publisher': ORG},
               'breadcrumb': bc}
         return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld)
 
@@ -665,7 +681,7 @@ class Site:
                                  f'<span class="mute">{len(self.cuisine_dishes.get(c[0], [])):,}</span></li>' for c in cs) + '</ul>')
         crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', None)])
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + '/dishes/',
-              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/'},
+              'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'Recipedia', 'url': SITE + '/', 'publisher': ORG},
               'breadcrumb': bc}
         return self.shell(title=title, desc=desc, path='/dishes/', body='\n'.join(out), crumbs=crumbs, ld=ld)
 
