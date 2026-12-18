@@ -263,7 +263,7 @@ const LENSES = {
   heat: { name: 'Heat', key: 'heat', lo: 0, steps: ['Mild', 'Warm', 'Hot', 'Fiery'], tok: i => 'heat' + i },
   rich: { name: 'Richness', key: 'rich', lo: 0, steps: ['Light', 'Some', 'Rich', 'Heavy'], tok: i => 'rich' + i },
   effort: { name: 'Effort', key: 'effort', lo: 1, steps: ['Weeknight', 'Some time', 'A project'], tok: i => 'eff' + (i + 1) },
-  kitchen: { name: 'Your kitchen' },
+  kitchen: { name: 'What you cook' }, // Dec 18 2026: Your kitchen is renamed What to cook next; the lens names what it shows
 };
 const LENS_ORDER = ['region', 'heat', 'rich', 'effort', ...(KITCHEN_ON ? ['kitchen'] : [])];
 let COLOR = 'region'; // which lens colors the plate; kept in the hash (#...~by-heat) and on this device
@@ -658,7 +658,7 @@ addEventListener('hashchange', () => {
 /* one line for screen readers whenever the focus changes */
 const LIVE = document.getElementById('live');
 function describe(s = S) {
-  if (s.mode === 'world') return HOME ? `Your kitchen. ${KITCHEN.size} dishes you cook.` : `Whole plate. ${cuisines.length} cuisines.`;
+  if (s.mode === 'world') return HOME ? `What to cook next. ${KITCHEN.size} dishes you cook.` : `Whole plate. ${cuisines.length} cuisines.`;
   if (s.mode === 'cuisine') return `${s.cuisine.name}, cuisine. ${s.cuisine.kcs.length} courses, ${s.cuisine.dishes.length} dishes.`;
   if (s.mode === 'course') return `${s.kc.course.name}, ${s.cuisine.name}. ${s.kc.groups.length} families.`;
   if (s.mode === 'group') return `${s.group.family.name}, ${s.cuisine.name}. ${s.group.dishes.length} dishes${s.group.subs.length ? ` in ${s.group.subs.length} groups` : ''}.`;
@@ -2040,16 +2040,16 @@ const sugRow = (x, sub) => `<li><a class="row" href="${hD(x.d)}" data-d="${x.d.i
 const COOK_ICON = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4l2.5 2.5 5.1-5.6"/></svg>';
 function kitchenPanel() {
   const mine = kitchen(), M = homeModel(), nSug = M.t ? TIERS.reduce((s, k) => s + M.t[k].length, 0) : 0;
-  let h = head('var(--graphite)', `<h2>Your kitchen</h2><p class="meta">${mine.length ? `<span class="nw"><b>${mine.length}</b> ${mine.length === 1 ? 'dish' : 'dishes'} you cook</span> · <span class="nw"><b>${nSug}</b> one step away</span>` : 'Pick 3 dishes you love or cook, and see what to try next.'}</p>`);
+  let h = head('var(--graphite)', `<h2>What to cook next</h2><p class="meta">${mine.length ? `<span class="nw"><b>${mine.length}</b> ${mine.length === 1 ? 'dish' : 'dishes'} you cook</span> · <span class="nw"><b>${nSug}</b> one step away</span>` : 'Pick 3 dishes you love or cook, and see what to try next.'}</p>`);
   if (mine.length && mine.length < 3) h += `<p class="note" style="margin-top:14px">Pick ${3 - mine.length} more ${3 - mine.length === 1 ? 'dish' : 'dishes'} you love for better suggestions.</p>`;
   h += `<div class="kadd"><input class="filter" id="kadd" type="search" placeholder="Add a dish you love" aria-label="Add a dish you love" autocomplete="off" spellcheck="false"><ul class="list" id="kres"></ul></div>`;
-  if (!mine.length) return h + TASTE_CARD + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
+  if (!mine.length) return h + (QUIZ_ON ? TASTE_CARD : '') + sec('Or start with one of these') + `<div class="chips">${STARTERS.map(d => `<button class="chip" data-cook="${d.id}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</button>`).join('')}</div>`;
   h += `<div class="chips">${mine.map(d => `<button class="chip on" data-cook="${d.id}" data-d="${d.id}" aria-label="Remove ${esc(d.name)}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}<span class="x" aria-hidden="true">×</span></button>`).join('')}</div>`;
   if (SHAREPLATE_ON) h += `<div class="tacts kacts"><button type="button" class="btn ink" data-kshare>Share my plate</button><button type="button" class="btn" data-ksave>Save image</button></div>`; // v65
   h += recNote();
   for (const k of TIERS) if (M.t[k].length) h += sec(TIER[k][0], M.t[k].length) + `<ul class="list">${M.t[k].map(x => sugRow(x, mine.length > 1 ? `${x.d.cuisine.name} · like your ${x.from.name}` : `${x.d.cuisine.name} · ${x.why}`)).join('')}</ul>`;
   if (!nSug) h += `<p class="empty" style="margin-top:20px">Nothing close yet${onlyRec ? ' with a recipe' : ''}. Add another dish.</p>`;
-  return h + `<div class="actions" style="margin-top:18px"><button type="button" class="linkbtn" data-tquiz="kitchen">Find your taste type ${ICON.fwd}</button></div>`;
+  return h + (QUIZ_ON ? `<div class="actions" style="margin-top:18px"><button type="button" class="linkbtn" data-tquiz="kitchen">Find your taste type ${ICON.fwd}</button></div>` : '');
 }
 const TASTE_CARD = `<div class="tqcard"><h4>Not sure where to start?</h4><p>Choose between two dishes, three times. You get a taste type, and the dishes made for it light up on the plate.</p><button type="button" class="btn ink" data-tquiz="kitchen">Find your taste type</button></div>`;
 function stepsSection(d) { // on every dish, in every view: where to go from here
@@ -2076,7 +2076,7 @@ document.addEventListener('keydown', e => { if (e.target.id === 'kadd' && e.key 
    Start where you are, infinite zoom, the flat plate (the default), the spiral galaxy and the tiled globe all share one state, one panel, one search and
    the same links. Switching keeps what you had open and moves the camera to it. The choice is remembered on this device. */
 const VIEWS = {
-  start: { name: 'Your kitchen', short: 'Your kitchen', live: 'Your kitchen. The dishes you cook are in the middle, with what is one step away around them.' },
+  start: { name: 'What to cook next', short: 'Cook next', live: 'What to cook next. The dishes you cook are in the middle, with what is one step away around them.' },
   zoom: { name: 'Infinite zoom', short: 'Zoom', live: 'Infinite zoom. Keep zooming into a dish to go through to its cousin.' },
   plate: { name: 'The whole plate', short: 'Plate', live: 'The whole plate.' },
   galaxy: { name: 'Night sky', short: 'Night sky', live: 'Night sky. Every dish is a star. Scroll to fly in, click a star to open it.' },
@@ -2574,7 +2574,7 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>Your kitchen</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in Your kitchen: three quick picks.' : ''}${NIGHTSKY_ON ? ' The View menu also has the <b>Night sky</b>, every dish a star.' : ''}</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>What to cook next</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in What to cook next: three quick picks.' : ''}${NIGHTSKY_ON ? ' The View menu also has the <b>Night sky</b>, every dish a star.' : ''}</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 /* v64: the dish at a glance (mockup 7). Four small readings in one row (heat, richness, effort from the flavor profile,
@@ -2742,7 +2742,7 @@ function renderPanel(dir = 0) {
     if (L.type === 'taste') { // v43: a taste type, from the three picks or from a shared link
       const ty = L.ref, picks = TASTE_PICKS && TASTE_PICKS.code === ty.code ? TASTE_PICKS.dishes : null;
       h += head('var(--graphite)', `<p class="todayk">${picks ? 'Your taste type' : 'A taste type'}</p><h2>${esc(ty.name)}</h2><p class="gloss">${esc(ty.desc)}</p><p class="meta">Most at home in ${ty.corner.map(c => `<a href="${hC(c)}" data-c="${c.id}">${esc(c.name)}</a>`).join(', ')} cooking · <span class="nw"><b>${ty.dishes.length}</b> dishes lit on the plate</span></p><div class="tacts">${picks ? `<button type="button" class="btn ink" data-tshare>Share your type</button><button type="button" class="btn" data-tsave>Save image</button><button type="button" class="btn" data-tquiz="again">Take it again</button>` : `<button type="button" class="btn ink" data-tquiz="link">Find your own taste type</button>`}</div>`);
-      if (picks) { const inK = picks.every(d => KITCHEN.has(d)); h += sec('Your picks') + `<div class="chips">${picks.map(d => `<a class="chip" href="${hD(d)}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</a>`).join('')}</div><div class="actions" style="margin-top:6px">${inK ? `<span class="note">In Your kitchen</span>` : `<button type="button" class="linkbtn" data-tadd>Add them to Your kitchen ${ICON.fwd}</button>`}</div>`; }
+      if (picks) { const inK = picks.every(d => KITCHEN.has(d)); h += sec('Your picks') + `<div class="chips">${picks.map(d => `<a class="chip" href="${hD(d)}" data-d="${d.id}"><i style="background:${rcVar(d)}"></i>${esc(d.name)}</a>`).join('')}</div><div class="actions" style="margin-top:6px">${inK ? `<span class="note">You cook these</span>` : `<button type="button" class="linkbtn" data-tadd>I cook these ${ICON.fwd}</button>`}</div>`; }
       h += ranked(ty.dishes, d => d.cuisine.name + ' · ' + d.family.name, picks ? 'Made for your type' : 'Made for this type');
     } else if (L.type === 'filter') {
       const m = L.ref.dishes, cs = new Set(m.map(d => d.cuisine));
@@ -2876,7 +2876,7 @@ function subLensName(l) { // "Corn vegetable dishes", but "Long pasta" and "Frie
 }
 function renderCrumbs() {
   const parts = [];
-  if (S.mode !== 'world') parts.push([HOME ? 'Your kitchen' : 'All cuisines', '#']);
+  if (S.mode !== 'world') parts.push([HOME ? 'What to cook next' : 'All cuisines', '#']);
   if (S.mode === 'lens' && S.lens.type === 'tag') parts.push([S.lens.ref.cuisine.name, hC(S.lens.ref.cuisine)]);
   if (S.mode === 'lens' && S.lens.type === 'sub') parts.push([S.lens.ref.family.name, hF(S.lens.ref.family)]);
   if (S.mode === 'lens') parts.push([S.lens.type === 'book' ? mainTitle(S.lens.ref.title) : S.lens.ref.name, '']);
@@ -3470,8 +3470,8 @@ function setColor(c, { history = 'push', user = false } = {}) {
 function keyHTML() {
   const L = LENSES[COLOR], x = `<button type="button" class="x" data-cx aria-label="Color by region again" title="Color by region again">${XICON}</button>`;
   if (COLOR === 'kitchen') {
-    if (!KITCHEN.size) return `<em>Your kitchen</em><span class="msg">Mark dishes you cook and their cuisines fill in.</span><button type="button" class="go" data-cstart>Start from dishes you cook</button>${x}`;
-    return `<em>Your kitchen</em>${[[6, 'None'], [26, '1 dish'], [76, '8 or more']].map(([a, t]) => `<span><i style="background:color-mix(in srgb,var(--ink) ${a}%,transparent)"></i>${t}</span>`).join('')}${x}`;
+    if (!KITCHEN.size) return `<em>What you cook</em><span class="msg">Mark dishes you cook and their cuisines fill in.</span><button type="button" class="go" data-cstart>Start from dishes you cook</button>${x}`;
+    return `<em>What you cook</em>${[[6, 'None'], [26, '1 dish'], [76, '8 or more']].map(([a, t]) => `<span><i style="background:color-mix(in srgb,var(--ink) ${a}%,transparent)"></i>${t}</span>`).join('')}${x}`;
   }
   return `<em>${L.name}</em>${L.steps.map((t, i) => `<span><i style="background:var(--${L.tok(i)})"></i>${t}</span>`).join('')}${hasUnrated() ? '<span><i style="background:var(--unrated)"></i>Not rated yet</span>' : ''}${x}`;
 }
@@ -3519,7 +3519,7 @@ function syncKitchenLine() {
   syncToday();
   const on = booted && VIEW === 'plate' && S.mode === 'world' && KITCHEN.size > 0;
   const html = on ? kitchenSentence() : '';
-  if (html !== klineFor) { klineFor = html; KLINE.innerHTML = html; KLINE.setAttribute('aria-label', html.replace(/<[^>]+>/g, '') + (html ? ' Color the plate by your kitchen.' : '')); }
+  if (html !== klineFor) { klineFor = html; KLINE.innerHTML = html; KLINE.setAttribute('aria-label', html.replace(/<[^>]+>/g, '') + (html ? ' Color the plate by what you cook.' : '')); }
   if (KLINE.hidden === !on) return; KLINE.hidden = !on;
 }
 KLINE.onclick = () => { track('Tapped kitchen count'); setColor('kitchen', { user: true }); };
@@ -3729,7 +3729,7 @@ var LN = { on: false, step: '', dish: null, cousins: [], lit: new Set(), t0: 0, 
       const cs = LN.cousins.map(c => `<li><button type="button" class="lncz" data-lncz="${c.d.id}"><i style="background:${rcVar(c.d)}"></i><span><b>${esc(c.d.name)}</b><em>${esc(c.d.cuisine.name)}${c.why ? '<span class="lnwhy"> &middot; ' + esc(c.why) + '</span>' : ''}</em></span></button></li>`).join('');
       CARD.innerHTML = `${x}<p class="lnq" id="lnq"><b>${esc(d.name)}</b> <span>${esc(d.cuisine.name)}</span></p>` +
         (LN.cousins.length ? `<p class="lnsub">${LN.cousins.length === 3 ? 'Three cousins' : plural(LN.cousins.length, 'cousin')} from other cuisines</p><ul class="lncs">${cs}</ul>` : `<p class="lnsub">No cousins from other cuisines yet.</p>`) +
-        `<div class="lnact">${KITCHEN_ON ? (mine ? `<span class="lndone"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4l2.5 2.5 5.1-5.6"/></svg>In Your kitchen</span>` : `<button type="button" class="toggle" data-lnadd>Add it to Your kitchen</button>`) : ''}<button type="button" class="lnlink" data-lnagain>Pick another</button><button type="button" class="lnlink" data-lnopen>Open ${esc(d.name)}</button></div>`;
+        `<div class="lnact">${KITCHEN_ON ? (mine ? `<span class="lndone"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4l2.5 2.5 5.1-5.6"/></svg>You cook this</span>` : `<button type="button" class="toggle" data-lnadd>I cook this too</button>`) : ''}<button type="button" class="lnlink" data-lnagain>Pick another</button><button type="button" class="lnlink" data-lnopen>Open ${esc(d.name)}</button></div>`;
     }
   }
   function lnList() {
@@ -4608,14 +4608,14 @@ function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() |
       shown = d; track('Asked if made', { dish: d.name, days: Math.round(age / 864e5) });
       card.innerHTML = `<div class="mkh"><span class="mkk">${when(o.t)}</span><button type="button" class="mkx" data-mk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
         + `<a class="mkd" href="${hD(d)}" data-d="${d.id}"><span class="g">${glyph(d, 26, rcVar(d))}</span><span><b>${esc(d.name)}</b><em>${esc(o.a || '')}${o.a ? "'s recipe" : ''}</em></span></a>`
-        + `<p class="mkq" id="mkq">Did you make it?</p><div class="mkact"><button type="button" class="btn ink" data-mk="yes">${COOK_ICON}Yes, made it</button><button type="button" class="btn" data-mk="no">Not yet</button></div><p class="mkn">Yes adds it to Your kitchen. It stays on this device.</p>`;
+        + `<p class="mkq" id="mkq">Did you make it?</p><div class="mkact"><button type="button" class="btn ink" data-mk="yes">${COOK_ICON}Yes, made it</button><button type="button" class="btn" data-mk="no">Not yet</button></div><p class="mkn">Yes adds it to the dishes you cook. It stays on this device.</p>`;
     }
     if (card.hidden !== !on) { card.hidden = !on; if (on) requestAnimationFrame(() => card.classList.add('on')); else card.classList.remove('on'); }
   };
   card.addEventListener('click', e => {
     const b = e.target.closest('[data-mk]'), o = read(), d = o && dishById.get(o.d); if (!b || !d) return; e.preventDefault();
     const ans = b.dataset.mk; write(Object.assign(o, { asked: 1 })); track('Answered made it', { dish: d.name, answer: ans });
-    if (ans === 'yes') { setCook(d, true); card.innerHTML = `<p class="mkdone">${COOK_ICON}${esc(d.name)} is in Your kitchen.</p>`; setTimeout(() => { card.hidden = true; card.classList.remove('on'); }, 2200); return; }
+    if (ans === 'yes') { setCook(d, true); card.innerHTML = `<p class="mkdone">${COOK_ICON}${esc(d.name)} is in the dishes you cook.</p>`; setTimeout(() => { card.hidden = true; card.classList.remove('on'); }, 2200); return; }
     if (ans === 'no' && !SAVED.includes(d)) setSaved(d, true);
     card.hidden = true; card.classList.remove('on');
   });
