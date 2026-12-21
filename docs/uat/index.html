@@ -17,7 +17,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3efe6' stroke='%23c9c1b0'/%3E%3Cpath d='M16 16V2A14 14 0 0 1 29.3 11.7Z' fill='%23d9a9a0'/%3E%3Cpath d='M16 16L29.3 11.7A14 14 0 0 1 22 28.6Z' fill='%23e8d48f'/%3E%3Cpath d='M16 16L22 28.6A14 14 0 0 1 3.4 22Z' fill='%23a9c4b4'/%3E%3Cpath d='M16 16L3.4 22A14 14 0 0 1 16 2Z' fill='%23b9b4d6'/%3E%3C/svg%3E">
 <style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preload" href="data-core.json" as="fetch" crossorigin>
-<link rel="preload" href="data-more.json" as="fetch" crossorigin>
 <link rel="preload" href="d3.min.js" as="script">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +130,7 @@ if (PH_ON) {
 <script>
 /* if anything stops the map from starting, say so on the page instead of leaving it blank */
 window.bootFail = m => { const b = document.getElementById('boot'); if (b && !b.classList.contains('err')) track('Map failed', { why: String(m).slice(0, 120), ms: Math.round(performance.now()) }); /* load health */ if (b) { b.innerHTML = 'The map could not load. Check your connection, then <button type="button" class="btn" onclick="location.reload()">Reload</button>'; b.title = String(m); b.classList.add('err'); document.body.classList.add('bootfail'); } };
-window.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT') bootFail('a script did not load'); else if (e.message) bootFail(e.message); }, true);
+window.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT') bootFail('a script did not load'); else if (e.message && !/ResizeObserver loop/.test(e.message)) bootFail(e.message); }, true); // v71: the ResizeObserver note is a browser warning, not a failure
 window.addEventListener('unhandledrejection', e => bootFail((e.reason && e.reason.message) || 'data did not load'));
 // load health: someone who leaves before the map shows (only counted once PostHog itself has loaded)
 addEventListener('pagehide', () => { try { const b = document.getElementById('boot'); if (PH_ON && b && !b.classList.contains('err') && window.posthog && posthog.__loaded) posthog.capture('Left while loading', { ms: Math.round(performance.now()) }, { transport: 'sendBeacon' }); } catch (e) {} }, { once: true });
@@ -139,7 +138,7 @@ addEventListener('pagehide', () => { try { const b = document.getElementById('bo
 <script src="d3.min.js"></script>
 <script id="data" type="application/json"></script>
 <script id="globe" type="application/json"></script>
-<script src="app.js?v=69"></script>
+<script src="app.js?v=71"></script>
 
 </body>
 </html>

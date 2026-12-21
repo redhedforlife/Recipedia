@@ -10,10 +10,12 @@ async function loadJSON(id, url) {
 // v55: the plate needs data-core.json; recipe titles and notes, comparisons and Worth it come in data-more.json,
 // fetched at the same time and filled in when it lands (see moreLanded). The offline file still carries everything inline.
 const inlined = (document.getElementById('data') || {}).textContent || '';
-const MORE_P = inlined.trim()[0] === '{' ? Promise.resolve(null) : fetch('data-more.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const RAW = await loadJSON('data', 'data-core.json');
+// v71: data-more.json is asked for once the plate's own data is in, so on a slow phone connection the two no longer share the line
+const MORE_P = inlined.trim()[0] === '{' ? Promise.resolve(null) : fetch('data-more.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const HEAT = window.HEAT_MODE ? await fetch('heat.json').then(r => r.ok ? r.json() : null).catch(() => null) : null; // the private heatmap copy only
 const R = 1000, TOP = 5;
+const NUM = new Intl.NumberFormat(); // v71: one formatter; toLocaleString() builds a new one every call, which cost ~0.2s at boot
 const TEST = document.documentElement.hasAttribute('data-test'); // the test build exposes a little state for scripted checks
 const SHORT = { mains: 'Mains', street: 'Street food', starch: 'Noodles & rice', soups: 'Soups', sides: 'Sides', bakery: 'Breads', sweets: 'Desserts' };
 const ICON = {
@@ -84,19 +86,21 @@ for (const d of dishes) d.related.sort((x, y) => KIND_ORDER.indexOf(x.kind) - KI
 // --- recipes you add yourself by pasting a link: read by code from the link alone, kept on this device
 let MINE = []; try { MINE = JSON.parse(localStorage.getItem('recipedia.mine') || '[]'); } catch (e) {}
 const MINE0 = RAW.Rc.length;
-const hostOf = u => { try { return new URL(u).hostname.replace(/^(www|m|amp|app)\./, '').toLowerCase(); } catch (e) { return ''; } };
-const SITES = (() => { // what Recipedia already knows about each recipe site: its name, and its cook when one person writes it
+const HOST_RE = /^https?:\/\/([A-Za-z0-9.-]+)(?=[:\/?#]|$)/; // v71: plain hosts are read straight off the link; new URL() for 13,000 links cost ~0.1s at boot
+const hostOf = u => { const m = HOST_RE.exec(u); if (m) return m[1].toLowerCase().replace(/^(www|m|amp|app)\./, ''); try { return new URL(u).hostname.replace(/^(www|m|amp|app)\./, '').toLowerCase(); } catch (e) { return ''; } };
+let SITES_ = null; // v71: worked out the first time someone pastes a link, not at boot
+const knownSites = () => SITES_ || (SITES_ = (() => { // what Recipedia already knows about each recipe site: its name, and its cook when one person writes it
   const m = new Map();
   for (const r of RAW.Rc) { const h = hostOf(r[4]); if (!h) continue; let o = m.get(h); if (!o) m.set(h, o = { n: 0, src: new Map(), who: new Map() }); o.n++; o.src.set(r[3], (o.src.get(r[3]) || 0) + 1); o.who.set(r[2], (o.who.get(r[2]) || 0) + 1); }
   const top = mp => [...mp].sort((a, b) => b[1] - a[1])[0];
   for (const [h, o] of m) { const w = top(o.who); m.set(h, { source: top(o.src)[0], author: o.n >= 2 && w[1] / o.n >= 0.7 ? w[0] : '' }); }
   return m;
-})();
+})());
 const SITE_NAMES = { 'nytimes.com': 'NYT Cooking', 'bbcgoodfood.com': 'BBC Good Food', 'bbc.co.uk': 'BBC Food', 'seriouseats.com': 'Serious Eats', 'bonappetit.com': 'Bon Appétit', 'epicurious.com': 'Epicurious', 'allrecipes.com': 'Allrecipes', 'delish.com': 'Delish', 'thekitchn.com': 'The Kitchn', 'simplyrecipes.com': 'Simply Recipes', 'tasteofhome.com': 'Taste of Home', 'marthastewart.com': 'Martha Stewart', 'foodandwine.com': 'Food & Wine', 'washingtonpost.com': 'The Washington Post', 'theguardian.com': 'The Guardian', 'budgetbytes.com': 'Budget Bytes', 'cookieandkate.com': 'Cookie and Kate', 'minimalistbaker.com': 'Minimalist Baker', 'halfbakedharvest.com': 'Half Baked Harvest', 'pinchofyum.com': 'Pinch of Yum', 'damndelicious.net': 'Damn Delicious', 'natashaskitchen.com': "Natasha's Kitchen", 'tasty.co': 'Tasty', 'eatingwell.com': 'EatingWell', 'southernliving.com': 'Southern Living', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok' };
 function guessRecipe(u) { // title, cook and site worked out from the link itself; nothing is fetched
   let url; try { url = new URL(String(u).trim()); } catch (e) { return null; }
   if (!/^https?:$/.test(url.protocol)) return null;
-  const host = hostOf(url.href), known = SITES.get(host);
+  const host = hostOf(url.href), known = knownSites().get(host);
   const skip = /^(recipes?|recipe-view|view|food|cooking|wprm_print|amp|print|blog|en|us|uk|article|articles|a|r|index)$/i;
   const segs = url.pathname.split('/').filter(Boolean).map(x => { try { x = decodeURIComponent(x); } catch (e) {} return x.replace(/\.(html?|php|aspx?)$/i, ''); });
   let seg = segs.filter(x => /[a-z]{3}/i.test(x) && !skip.test(x)).pop() || '';
@@ -2316,7 +2320,7 @@ function hideTip() { tip.hidden = true; }
 function showTip(h, mx, my) {
   if (!h || matchMedia('(hover: none)').matches) return hideTip();
   const o = h.ref; let t = '', s = '', e = '';
-  if (h.type === 'cuisine') { t = o.name; s = `${o.dishes.length.toLocaleString()} dishes · #${o.rank} of ${cuisines.length}`; }
+  if (h.type === 'cuisine') { t = o.name; s = `${NUM.format(o.dishes.length)} dishes · #${o.rank} of ${cuisines.length}`; }
   else if (h.type === 'course') { t = o.course.name; s = `${o.dishes.length} ${o.cuisine.name} dishes · ${o.groups.slice(0, 3).map(g => g.family.name).join(', ')}`; }
   else if (h.type === 'group') { t = o.family.name; s = `${o.dishes.length} ${o.cuisine.name} dishes · ${o.dishes.slice(0, 3).map(d => d.name).join(', ')}`; }
   else if (h.type === 'more') { t = `${o.dishes.length - TOP} more ${o.family.name.toLowerCase()}`; s = `Zoom in or click to see all ${o.dishes.length}.`; }
@@ -2515,7 +2519,7 @@ const markAt = (mx, my) => edgeMarks.find(b => mx >= b.x && mx <= b.x + b.w && m
 const P = document.getElementById('pbody');
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const PL = { dish: 'dishes', family: 'families' };
-const plural = (n, w) => `${n.toLocaleString()} ${n === 1 ? w : (PL[w] || w + 's')}`;
+const plural = (n, w) => `${NUM.format(n)} ${n === 1 ? w : (PL[w] || w + 's')}`;
 const mainTitle = t => t.split(':')[0].trim();
 const hC = c => '#c-' + c.id, hK = k => '#k-' + k.cuisine.id + '.' + k.course.id, hG = g => '#g-' + g.cuisine.id + '.' + g.family.id, hS = sg => '#s-' + sg.cuisine.id + '.' + sg.family.id + '.' + sg.slug, hV = l => '#v-' + l.id, hD = d => '#d-' + d.id, hR = r => '#r-' + r.i, hF = f => '#f-' + f.id, hA = a => '#a-' + a.id, hW = w => '#w-' + w.id, hB = b => '#b-' + b.i, hT = t => '#t-' + t.cuisine.id + '.' + slug(t.name);
 const KSHORT = { cousin: 'Cousin', origin: 'Origin', variant: 'Version', version: 'Version', sibling: 'Sister dish', pairs: 'Eaten with', shares: 'Shares', cook: 'Same cook' };
@@ -2574,7 +2578,7 @@ function groupList(g) { // every dish, ranked; a split family lists them under i
 }
 function aboutHTML() {
   let h = '';
-    h += sec('About') + `<div class="about"><p>Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>What to cook next</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in What to cook next: three quick picks.' : ''}${NIGHTSKY_ON ? ' The View menu also has the <b>Night sky</b>, every dish a star.' : ''}</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
+    h += sec('About') + `<div class="about"><p>Recipedia maps ${NUM.format(dishes.length)} dishes from ${cuisines.length} cuisines. Click or tap your way in: a cuisine, then a course, then a kind of dish, then the dish. Inside a dish, each cell is one cook's recipe.</p><p>Bigger tiles are better-known dishes. A dot after a name means it has a recipe. Striped tiles hold more dishes; zoom in to open them.</p><p>${KITCHEN_ON ? '<b>What to cook next</b>: pick 3 dishes you already make, and Recipedia suggests what to try next, from close cousins to a leap. ' : ''}<b>Surprise me</b> jumps to a random dish with a recipe; the arrow next to it picks a course.</p><p><b>Today's dish</b> is one well-known dish a day, the same for everyone; it sits under the wordmark.${KITCHEN_ON && QUIZ_ON ? ' Not sure what you cook? <b>Find your taste type</b> in What to cook next: three quick picks.' : ''}${NIGHTSKY_ON ? ' The View menu also has the <b>Night sky</b>, every dish a star.' : ''}</p><p>Recipedia hosts no recipes. Each recipe is a link to the original page, credited to its cook or site, so the traffic goes to the people who wrote it.</p><p>The dishes, popularity estimates and recipe links were gathered with the help of AI. Every link was opened and checked when it was added, but expect some mistakes and gaps. Dishes with no recipe yet are ones where no trustworthy recipe turned up.</p><p>Visits are recorded anonymously, including where people tap and zoom, to see how the map gets used and make it better.</p></div>`;
   return h;
 }
 /* v64: the dish at a glance (mockup 7). Four small readings in one row (heat, richness, effort from the flavor profile,
@@ -2632,7 +2636,7 @@ function renderPanel(dir = 0) {
   else if (S.mode === 'world' && HOME && !aboutFirst) h += kitchenPanel();
   else if (S.mode === 'world') {
     const nRec = recipes.length;
-    h += head('var(--graphite)', `<h2>The world's dishes</h2><p class="meta"><span class="nw"><b>${cuisines.length}</b> cuisines</span> · <span class="nw"><b>${dishes.length.toLocaleString()}</b> dishes</span> · <span class="nw"><b>${nRec.toLocaleString()}</b> recipes</span></p>`,
+    h += head('var(--graphite)', `<h2>The world's dishes</h2><p class="meta"><span class="nw"><b>${cuisines.length}</b> cuisines</span> · <span class="nw"><b>${NUM.format(dishes.length)}</b> dishes</span> · <span class="nw"><b>${NUM.format(nRec)}</b> recipes</span></p>`,
       specimen({ bb: [-R, -R, R, R], poly: [] }, cuisines.map(c => ({ poly: c.poly, w: 1, color: `var(--${c.region.id})` })), 'var(--graphite)', { plate: true, box: [-R * 1.02, -R * 1.02, R * 1.02, R * 1.02] }));
     h += `<div class="legend" aria-label="Regions">${regions.map(r => `<button data-region="${r.i}"><i style="background:var(--${r.id})"></i>${esc(r.name)}</button>`).join('')}</div>`;
     if (aboutFirst) h += aboutHTML();
@@ -2642,7 +2646,7 @@ function renderPanel(dir = 0) {
     h += sec('Cuisines', cuisines.length) + `<ul class="list">` + cuisineRank.slice(0, all ? 999 : 20).map(c => `<li><a class="row" href="${hC(c)}" data-c="${c.id}"><span class="g">${glyph(c, gsize(c.weight, maxW), `var(--${c.region.id})`)}</span><span class="nm">${esc(c.name)}</span><span class="rk">${c.rank}</span><span class="sub">${esc(c.dishes.slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('') + `</ul>`;
     if (!all) h += `<div class="actions"><button class="linkbtn" data-show="cuisines">Show all ${cuisines.length} cuisines ${ICON.fwd}</button></div>`;
     const famRank = families.filter(f => F(f.dishes).length).map(f => ({ f, w: f.groups.reduce((a, g) => a + g.weight, 0), top: f.groups.slice().sort((a, b) => b.weight - a.weight)[0] })).sort((a, b) => b.w - a.w), allF = shown.has('fams'), maxF = famRank.length ? famRank[0].w : 1;
-    h += sec('Dish types', famRank.length) + `<ul class="list">${famRank.slice(0, allF ? 999 : 12).map(({ f, w, top }, k) => `<li><a class="row" href="${hF(f)}"><span class="g">${glyph(top, gsize(w, maxF), 'var(--graphite)')}</span><span class="nm">${esc(f.name)}</span><span class="rk">${k + 1}</span><span class="sub">${F(f.dishes).length.toLocaleString()} dishes · ${esc(F(f.dishes).slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('')}</ul>`;
+    h += sec('Dish types', famRank.length) + `<ul class="list">${famRank.slice(0, allF ? 999 : 12).map(({ f, w, top }, k) => `<li><a class="row" href="${hF(f)}"><span class="g">${glyph(top, gsize(w, maxF), 'var(--graphite)')}</span><span class="nm">${esc(f.name)}</span><span class="rk">${k + 1}</span><span class="sub">${NUM.format(F(f.dishes).length)} dishes · ${esc(F(f.dishes).slice(0, 3).map(d => d.name).join(', '))}</span></a></li>`).join('')}</ul>`;
     if (famRank.length > 12 && !allF) h += `<div class="actions"><button class="linkbtn" data-show="fams">Show all ${famRank.length} dish types ${ICON.fwd}</button></div>`;
     const allW = shown.has('sites');
     h += sec('Recipe websites', siteRank.length) + `<ul class="list">${siteRank.slice(0, allW ? 60 : 10).map((w, k) => `<li><a class="row" href="${hW(w)}"><span class="g">${glyph(w.recipes[0].dish, gsize(w.recipes.length, siteRank[0].recipes.length), 'var(--graphite)')}</span><span class="nm">${esc(w.name)}</span><span class="rk">${w.recipes.length}</span><span class="sub">${w.cuisines.size === 1 ? '1 cuisine' : w.cuisines.size + ' cuisines'} · ${esc([...w.cuisines].slice(0, 3).map(c => c.name).join(', '))}</span></a></li>`).join('')}</ul>`;
@@ -2650,7 +2654,7 @@ function renderPanel(dir = 0) {
     if (!aboutFirst) h += aboutHTML();
   } else if (S.mode === 'cuisine') {
     const c = S.cuisine, nRec = c.dishes.reduce((s, d) => s + d.recipes.length, 0);
-    let inner = `<h2>${esc(c.name)}</h2><p class="meta">${esc(c.region.name)} · <b>#${c.rank}</b> of ${cuisines.length} · <span class="nw"><b>${c.dishes.length.toLocaleString()}</b> dishes</span> · <span class="nw"><b>${nRec}</b> recipes</span></p>`;
+    let inner = `<h2>${esc(c.name)}</h2><p class="meta">${esc(c.region.name)} · <b>#${c.rank}</b> of ${cuisines.length} · <span class="nw"><b>${NUM.format(c.dishes.length)}</b> dishes</span> · <span class="nw"><b>${nRec}</b> recipes</span></p>`;
     if (c.tags.length) inner += `<div class="chips">${c.tags.map(t => `<a class="chip" href="${hT(t)}">${esc(t.name)} <span class="n">${t.dishes.length}</span></a>`).join('')}</div>`;
     h += head(rcVar(c), inner, specimen(c, c.kcs.map(k => ({ poly: k.poly, w: k.weight })), rcVar(c)));
     h += recNote();
@@ -2693,7 +2697,7 @@ function renderPanel(dir = 0) {
     if (d.tag) more.push(`<a href="${hT(d.cuisine.tags.find(t => t.name === d.tag) || { cuisine: d.cuisine, name: d.tag })}">${esc(d.tag)}</a>`);
     let inner = `${d === TODAY ? `<p class="todayk">Today's dish</p>` : ''}<h2>${esc(d.name)}</h2><p class="dline">${crumbs.join(' · ')}${d.gloss ? ` · ${esc(d.gloss)}` : ''}</p>`;
     const fv = INTRO_FLY_ON && introRan && d === TODAY, r0 = d.recipes[0];
-    if (fv) inner += `<p class="fvnote">New here? Recipedia maps ${dishes.length.toLocaleString()} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`; // v58
+    if (fv) inner += `<p class="fvnote">New here? Recipedia maps ${NUM.format(dishes.length)} dishes from ${cuisines.length} cuisines to help you find something new to cook.</p>`; // v58
     if (r0) { const c = CMP[d.id], v = c && c.r[r0.url], tm = v ? cmpTime(v[c.a.length]) : '', sub = [tm, r0.note].filter(Boolean).join(' · ');
       inner += `<a class="cta dcook${fv ? ' fvcta' : ''}" href="${esc(r0.url)}" target="_blank" rel="noopener noreferrer" data-via="cook it"${fv ? ' data-fv="1"' : ''}><span class="l1">Cook it: ${esc(r0.author)}'s recipe ${ICON.ext}</span>${sub ? `<span class="l2">${esc(sub)}</span>` : ''}</a>`; }
     { const sv = SAVED.includes(d), n = d.recipes.length - 1; inner += `<div class="drow"><button class="toggle dsave" data-save="${d.id}" aria-pressed="${sv}">${SAVE_ICON}${sv ? 'Saved' : 'Save for later'}</button>${n > 0 ? `<button type="button" class="qlink" data-morerec>${n} more recipe${n > 1 ? 's' : ''}</button>` : ''}</div>`; } // v57 save, v61 moved up
@@ -2746,7 +2750,7 @@ function renderPanel(dir = 0) {
       h += ranked(ty.dishes, d => d.cuisine.name + ' · ' + d.family.name, picks ? 'Made for your type' : 'Made for this type');
     } else if (L.type === 'filter') {
       const m = L.ref.dishes, cs = new Set(m.map(d => d.cuisine));
-      h += head('var(--graphite)', `<h2>${esc(L.ref.name)}</h2><p class="meta"><span class="nw"><b>${m.length.toLocaleString()}</b> ${m.length === 1 ? 'dish' : 'dishes'}</span> across <span class="nw"><b>${cs.size}</b> cuisines</span>, lit on the plate · <button class="linkbtn" data-fedit>Edit filter</button> · <button class="linkbtn" data-fclear2>Clear</button></p>`);
+      h += head('var(--graphite)', `<h2>${esc(L.ref.name)}</h2><p class="meta"><span class="nw"><b>${NUM.format(m.length)}</b> ${m.length === 1 ? 'dish' : 'dishes'}</span> across <span class="nw"><b>${cs.size}</b> cuisines</span>, lit on the plate · <button class="linkbtn" data-fedit>Edit filter</button> · <button class="linkbtn" data-fclear2>Clear</button></p>`);
       h += ranked(m, d => d.cuisine.name + (FTAGS.get(d) && FTAGS.get(d).has('effort:1') ? ' · easy' : FTAGS.get(d) && FTAGS.get(d).has('effort:3') ? ' · a project' : ''), 'Most popular first');
     } else if (L.type === 'sub') {
       const l = L.ref, cs = new Set(l.dishes.map(d => d.cuisine));
@@ -2902,7 +2906,8 @@ document.getElementById('home').onclick = () => goWorld();
 /* ---------------- search, forgiving of typos ---------------- */
 const Q = document.getElementById('q'), RES = document.getElementById('results');
 function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-const index = [
+let index_ = null; // v71: the search index is built when the page goes idle after boot, or on the first search, not during boot
+const searchIndex = () => index_ || (index_ = [
   ...cuisines.map(c => ({ n: c.name, t: `Cuisine · ${plural(c.dishes.length, 'dish')}`, w: 2000 + c.weight / 50, go: () => goCuisine(c), f: 1, cat: c.dishes })),
   ...kcs.map(k => ({ n: `${k.cuisine.name} ${k.course.name.toLowerCase()}`, t: 'Course', w: 1200 + k.weight / 100, go: () => goCourse(k) })),
   ...groups.map(g => ({ n: `${g.cuisine.name} ${g.family.name.toLowerCase()}`, t: plural(g.dishes.length, 'dish'), w: 1000 + g.weight / 100, go: () => goGroup(g), cat: g.dishes, t: `In ${g.cuisine.name} · ${plural(g.dishes.length, 'dish')}` })),
@@ -2912,7 +2917,7 @@ const index = [
   ...cuisines.flatMap(c => c.tags.map(t => ({ n: t.name, t: `${c.name} style · ${t.dishes.length}`, w: 1400, go: () => goLens('tag', t), f: 1, cat: t.dishes }))),
   ...dishes.map(d => ({ n: d.name, t: d.cuisine.name + (d.recipes.length ? ` · ${plural(d.recipes.length, 'recipe')}` : ''), w: d.score, go: () => goDish(d), f: 1, dish: d })),
   ...[...authors.values()].map(a => ({ n: a.name, t: `Cook · ${plural(a.recipes.length, 'recipe')}`, w: 300 + a.recipes.length, go: () => goLens('author', a), f: 1 })),
-].map(x => ({ ...x, k: norm(x.n), cat: x.cat ? new Set(x.cat) : null }));
+].map(x => ({ ...x, k: norm(x.n), cat: x.cat ? new Set(x.cat) : null })));
 function lev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -2924,7 +2929,7 @@ let hits = [], hi = 0, fuzzy = false;
 function searchRank(q) {
   const terms = q.split(/\s+/);
   let list = [];
-  for (const x of index) {
+  for (const x of searchIndex()) {
     if (!terms.every(t => x.k.includes(t)) && !(x.k2 && terms.length > 1 && terms.every(t => x.k2.includes(t)))) continue;
     const i = Math.max(0, x.k.indexOf(terms[0]));
     list.push([x.k === q ? -1 : i === 0 ? 0 : x.k[i - 1] === ' ' ? 1 : 2, -x.w, x.k.length, x]);
@@ -2932,7 +2937,7 @@ function searchRank(q) {
   let fz = false;
   if (list.length < 3 && q.length >= 4) { // nothing close: try one or two typos
     const max = q.length >= 8 ? 2 : 1, seen = new Set(list.map(a => a[3]));
-    for (const x of index) {
+    for (const x of searchIndex()) {
       if (!x.f || seen.has(x)) continue;
       const d = Math.min(lev(q, x.k, max), lev(q, x.k.slice(0, q.length), max));
       if (d <= max) list.push([3 + d, -x.w, x.k.length, x]);
@@ -3134,16 +3139,16 @@ document.body.appendChild(FSHEET);
 function fRender() {
   const m = fmatch(), cnt = new Map();
   for (const d of m) for (const k of FTAGS.get(d)) cnt.set(k, (cnt.get(k) || 0) + 1);
-  let h = `<div class="fh"><h3>Filter</h3><span class="ct" aria-live="polite">${fsel.length ? `${m.length.toLocaleString()} ${m.length === 1 ? 'dish' : 'dishes'}` : 'Pick what you want to cook with'}</span>${fsel.length ? '<button data-fclear>Clear</button>' : ''}${fsel.length && m.length ? `<button data-flist>List ${m.length > 999 ? '' : m.length}</button>` : ''}<button class="done" data-fdone>Done</button></div><div class="fb">`;
+  let h = `<div class="fh"><h3>Filter</h3><span class="ct" aria-live="polite">${fsel.length ? `${NUM.format(m.length)} ${m.length === 1 ? 'dish' : 'dishes'}` : 'Pick what you want to cook with'}</span>${fsel.length ? '<button data-fclear>Clear</button>' : ''}${fsel.length && m.length ? `<button data-flist>List ${m.length > 999 ? '' : m.length}</button>` : ''}<button class="done" data-fdone>Done</button></div><div class="fb">`;
   if (fsel.length) h += `<div class="fsel">${fsel.map(k => `<button class="fo" aria-pressed="true" data-fk="${k}" aria-label="Remove ${esc(FLABEL.get(k))}">${esc(FLABEL.get(k))} ×</button>`).join('')}</div>`;
   for (const [g, opts] of FGROUPS) {
     const live = opts.filter(([k]) => !fsel.includes(k)).map(([k, l]) => [k, l, cnt.get(k) || 0]);
     if (g !== 'Difficulty') live.sort((a, b) => b[2] - a[2]);
     const any = live.some(x => x[2]); if (!any) continue;
     const cap = g === 'Difficulty' || fShown.has(g) ? 99 : 8, vis = live.filter(x => x[2]).slice(0, cap), rest = live.filter(x => x[2]).length - vis.length;
-    h += `<div class="fg"><h4>${esc(g)}</h4><div class="fc">${vis.map(([k, l, n]) => `<button class="fo" aria-pressed="false" data-fk="${k}">${esc(l)}<i>${n.toLocaleString()}</i></button>`).join('')}${rest > 0 ? `<button class="fmore" data-fg="${esc(g)}">… ${rest} more</button>` : ''}</div></div>`;
+    h += `<div class="fg"><h4>${esc(g)}</h4><div class="fc">${vis.map(([k, l, n]) => `<button class="fo" aria-pressed="false" data-fk="${k}">${esc(l)}<i>${NUM.format(n)}</i></button>`).join('')}${rest > 0 ? `<button class="fmore" data-fg="${esc(g)}">… ${rest} more</button>` : ''}</div></div>`;
   }
-  h += `<p class="fnote">Ingredient and difficulty info covers the ${FTAGS.size.toLocaleString()} most popular dishes, so the long tail drops out when you filter.</p></div>`;
+  h += `<p class="fnote">Ingredient and difficulty info covers the ${NUM.format(FTAGS.size)} most popular dishes, so the long tail drops out when you filter.</p></div>`;
   FSHEET.innerHTML = h;
   const fb = document.getElementById('fbtn'); fb.classList.toggle('on', !!fsel.length); const fn = document.getElementById('fn'); fn.hidden = !fsel.length; fn.textContent = fsel.length ? '· ' + fsel.length : '';
 }
@@ -3507,7 +3512,7 @@ function kitchenSentence() {
   const n = KITCHEN.size; if (!n) return '';
   const byC = new Map(), byR = new Map();
   for (const d of KITCHEN) { byC.set(d.cuisine, (byC.get(d.cuisine) || 0) + 1); byR.set(d.cuisine.region, (byR.get(d.cuisine.region) || 0) + 1); }
-  let s = `You cook <b>${n.toLocaleString()}</b> ${n === 1 ? 'dish' : 'dishes'} from <b>${byC.size}</b> ${byC.size === 1 ? 'cuisine' : 'cuisines'}.`;
+  let s = `You cook <b>${NUM.format(n)}</b> ${n === 1 ? 'dish' : 'dishes'} from <b>${byC.size}</b> ${byC.size === 1 ? 'cuisine' : 'cuisines'}.`;
   const size = o => o.cuisines ? o.cuisines.reduce((a, c) => a + c.dishes.length, 0) : o.dishes.length;
   const r = regions.filter(r => !byR.has(r)).sort((a, b) => size(b) - size(a))[0]; // the largest region with nothing cooked
   const c = r ? null : cuisines.filter(c => !byC.has(c)).sort((a, b) => b.dishes.length - a.dishes.length)[0]; // else the largest cuisine
@@ -3616,7 +3621,7 @@ function makeFacts() {
   for (const { l } of cousins) { const n = new Set(l.map(d => d.cuisine)).size; out.push({ id: 'cousins-' + l[0].id, html: `${B(l[0].name)}, ${B(l[1].name)} and ${B(l[2].name)} are cousins: one idea, cooked ${l.length} ways across ${n} cuisines.`, at: atD(l[0]), go: () => goDish(l[0]) }); }
   const big = dishRank[0]; out.push({ id: 'biggest', html: `The biggest tile on the plate is ${B(big.name)}. A tile's size follows how well known its dish is.`, at: atD(big), go: () => goDish(big) });
   const cm = [...cuisines].sort((a, b) => b.dishes.length - a.dishes.length)[0];
-  out.push({ id: 'most-dishes', html: `${B(cm.name)} cooking has the most dishes here: ${cm.dishes.length.toLocaleString()}.`, at: atC(cm), go: () => goCuisine(cm) });
+  out.push({ id: 'most-dishes', html: `${B(cm.name)} cooking has the most dishes here: ${NUM.format(cm.dishes.length)}.`, at: atC(cm), go: () => goCuisine(cm) });
   const fiery = dishes.filter(d => d.prof && d.prof.heat === 3);
   if (fiery.length) { const n = new Map(); for (const d of fiery) n.set(d.cuisine, (n.get(d.cuisine) || 0) + 1); const fc = [...n].sort((a, b) => b[1] - a[1])[0][0];
     out.push({ id: 'fiery', html: `Only ${fiery.length} dishes are rated fiery, and ${B(fc.name)} cooking has the most of them.`, at: atC(fc), go: () => { goCuisine(fc); setColor('heat', { user: true, history: 'replace' }); } }); }
@@ -3626,7 +3631,7 @@ function makeFacts() {
   if (game.length >= 5) out.push({ id: 'game', html: `${game.length} dishes are made with game and other less common meats, like ${B(game[0].name)}.`, at: atD(game[0]), go: () => goDish(game[0]) });
   const fe = families.map(f => [f, new Set(f.dishes.map(d => d.cuisine)).size]).sort((a, b) => b[1] - a[1])[0];
   if (fe) { const g = fe[0].groups.slice().sort((a, b) => b.weight - a.weight)[0]; out.push({ id: 'everywhere', html: `${B(fe[0].name)} turn up in ${fe[1]} of ${cuisines.length} cuisines, more than any other kind of dish.`, at: () => [g.lx, g.ly, g], go: () => goLens('family', fe[0]) }); }
-  out.push({ id: 'cooks', html: `${recipes.length.toLocaleString()} recipes from ${authors.size.toLocaleString()} cooks and sites. Each one links to the page it came from.`, at: null, go: () => document.getElementById('aboutbtn').click() });
+  out.push({ id: 'cooks', html: `${NUM.format(recipes.length)} recipes from ${NUM.format(authors.size)} cooks and sites. Each one links to the page it came from.`, at: null, go: () => document.getElementById('aboutbtn').click() });
   if (TODAY) out.push({ id: 'today', html: `Today's dish is ${B(TODAY.name)}, from ${esc(TODAY.cuisine.name)} cooking. There is a new one every day.`, at: atD(TODAY), go: () => goDish(TODAY) });
   { const desc = d => { const seen = new Set(), q = [d]; while (q.length) for (const k of q.shift().kids) if (!seen.has(k)) { seen.add(k); q.push(k); } return seen; }; // v45: the dish with the biggest family tree
     const best = dishes.filter(d => d.kids.length).map(d => [d, desc(d)]).sort((a, b) => b[1].size - a[1].size)[0];
@@ -3907,7 +3912,7 @@ async function tasteCard(ty) {
   for (const d of ty.dishes) { x.beginPath(); x.arc(cx + d.lx * sc, cy + d.ly * sc, 4.4, 0, 7); x.fillStyle = col[d.cuisine.region.id]; x.fill(); x.strokeStyle = TC.paper; x.lineWidth = 2; x.stroke(); }
   x.restore();
   x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = rgba(TC.ink, 0.35); x.lineWidth = 2; x.stroke();
-  x.textAlign = 'center'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText(`${ty.dishes.length} dishes lit, out of ${dishes.length.toLocaleString()}`, W / 2, cy + r + 52);
+  x.textAlign = 'center'; x.fillStyle = TC.graphite; x.font = `500 24px ${sans}`; x.fillText(`${ty.dishes.length} dishes lit, out of ${NUM.format(dishes.length)}`, W / 2, cy + r + 52);
   x.fillStyle = TC.ink; x.font = `400 36px ${serif}`; x.fillText('Most at home in ' + ty.corner.map(c => c.name).join(', '), W / 2, 1262, W - 2 * M);
   x.fillStyle = TC.faint; x.font = `500 26px ${sans}`; x.fillText('tryrecipedia.com', W / 2, 1318 - 4);
   return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
@@ -4653,7 +4658,7 @@ function tbHeight() { const t = document.getElementById('tabbar'); if (!tbOn() |
     CARD.innerHTML = `<div class="wkh"><p id="wkt">Your week</p>${st > 1 ? `<span class="wks">${st} day streak</span>` : ''}<button type="button" class="mkx" data-wk="close" aria-label="Close"><svg class="i" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`
       + `<div class="wkg"><div class="wkr wkdl"><span class="wkl"></span>${ds.map(x => `<b>${L[(x.dt.getDay() + 6) % 7]}</b>`).join('')}</div>${row('Played', e => e.p)}${row('Opened', e => e.o)}${row('Cooked', e => e.c)}</div>`
       + (gameOpen ? `<div class="wkplay"><span>${W[today] && W[today].p ? 'Finish today\'s game' : 'Today\'s game is still open'}</span><button type="button" class="btn ink" data-wk="play">Play</button></div>` : '')
-      + `<p class="wksum">This week: ${played.length} ${played.length === 1 ? 'game' : 'games'}${best ? `, best <b>${best.toLocaleString()}</b>` : ''} · ${nO} ${nO === 1 ? 'dish' : 'dishes'} opened · ${nC} cooked${cooked.length && cooked[cooked.length - 1].e.cn ? ` (${esc(cooked[cooked.length - 1].e.cn)})` : ''}</p>`;
+      + `<p class="wksum">This week: ${played.length} ${played.length === 1 ? 'game' : 'games'}${best ? `, best <b>${NUM.format(best)}</b>` : ''} · ${nO} ${nO === 1 ? 'dish' : 'dishes'} opened · ${nC} cooked${cooked.length && cooked[cooked.length - 1].e.cn ? ` (${esc(cooked[cooked.length - 1].e.cn)})` : ''}</p>`;
   }
   window.wkSync = () => {
     const ds = days(), active = ds.filter(x => any(x.e)).length;
