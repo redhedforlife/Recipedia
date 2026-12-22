@@ -75,7 +75,7 @@ def main():
                         f = os.path.join(docs, u.split('tryrecipedia.com/', 1)[-1])
                         if not os.path.exists(f):
                             errs.append(f'{rel}: image {u} is not built')
-            for h in re.findall(r'href="(/[^"#?]*)', t):
+            for h in re.findall(r'(?:href|src)="(/[^"#?]*)', t):
                 if h.startswith('//'):
                     continue
                 f = os.path.join(docs, h.lstrip('/'))
