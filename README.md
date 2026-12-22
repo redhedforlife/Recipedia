@@ -13,7 +13,7 @@ A free web app: a zoomable map (the "plate") of 11,534 dishes from 66 cuisines i
 | Path | What |
 |---|---|
 | `docs/` | Prod site: `index.html` (from UAT v56 the app's code is in `app.js` and `app.css` beside it), `data.json` (from UAT v55 the app loads `data-core.json` and `data-more.json`, split from it), `d3.min.js`, `globe.json`, `tweaks.json`, `review.html` (moderation queue), `preview.png` |
-| `docs/uat/` | UAT site. Same files, plus the generated dish pages (`dish/`, `cuisine/`, `dishes/`, `sitemap.xml`, `llms.txt`, `pages.css`) |
+| `docs/uat/` | UAT site. Same files, plus the generated dish pages (`dish/`, `cuisine/`, `dishes/`, `sitemap.xml`, `llms.txt`, `pages.css`, `pages.js`, `map/`) |
 | `data/source/` | The editable data. data.json and the dish pages are built from here |
 | `pipeline/` | Build scripts (`build_data.py`, `build_pages.py`, `export_sources.py`, `add_profiles.py`), worker briefs for bulk data jobs. See [pipeline/README.md](pipeline/README.md) |
 | `mcp/` | Public MCP server (read-only dish search for Claude and ChatGPT). Built, not deployed yet. See [mcp/README.md](mcp/README.md) |

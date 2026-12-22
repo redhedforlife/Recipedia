@@ -2,6 +2,15 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 22 2026: PROMOTED TO PROD, as Andrew asked: v72 below (recipe clicks counted on dish and cook pages, map card, "Open the map" in page headers). Only `build_pages.py --prod`; the app and the data did not change.
+- v72 (Dec 22 2026, UAT only): dish pages for people who arrive from Google. All in `pipeline/build_pages.py`; no app or data change. (v71 is the load speed work in PR 26.)
+  - Recipe clicks on dish and cook pages now send `Clicked out`, the event the app already sends, with `kind: 'recipe'`, `via: 'dish page'` or `'cook page'`, `site`, `dish` and, on dish pages, `cuisine`. Before, they only showed up as autocapture, so reports missed them. The code is one shared file, `pages.js` (`JS` in build_pages.py). Clicks made before PostHog has loaded are held and sent once it has. Like the rest of PostHog it only runs on prod.
+  - Recipe links on these pages open in a new tab, as they do in the app, so Recipedia is still open behind the recipe.
+  - A map card right under the recipes replaces the "See it on the plate" button: a small picture of the plate with the cuisine lit, a dot where the dish sits, and "Open the map". It opens the dish on the plate. The pictures are 66 small SVGs at `map/<cuisine>.svg` (about 7 KB each, light and dark). Code: `map_card()` and `map_svg()`.
+  - Every page header gets "Open the map" next to "All dishes". On a dish page it opens that dish, on a cook page that cook.
+  - New event: `Opened map` (`via`: which kind of page; `spot`: card, header, end, footer or link; `dish` and `cuisine` on dish pages).
+  - `tests/smoke.mjs` checks the events with a stand-in for PostHog; `tests/seo_check.py` also checks that pictures exist.
+  - On promote: `build_pages.py --prod`. It writes `docs/pages.js` and `docs/map/`.
 - v71 (Dec 21 2026, UAT only): faster start, mostly felt on phones. PostHog web vitals showed taps on the map waiting up to 1.3 s while the page was still busy starting up, and desktop LCP p75 going from 0.7 s in November to 3.9 s in December. In a throttled phone test (4x CPU, 9 Mbps) the map now shows at about 3.2 s instead of 5.4 s, and the startup freeze drops from 2.1 s to about 1 s. Changes, all in `docs/uat/app.js` and `docs/uat/index.html`:
   - `data-more.json` is fetched after `data-core.json` lands, not alongside it, so the plate's own data no longer shares a slow connection with recipe titles (the preload link for it is gone). Titles still fill in when it lands, as before (`MORE_P`).
   - One `Intl.NumberFormat` (`NUM`) replaces `toLocaleString()`, which built a new formatter on every call (about 25,000 calls while the search index was built).
