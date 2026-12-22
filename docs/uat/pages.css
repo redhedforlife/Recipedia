@@ -38,6 +38,18 @@ ul.two .mute{display:block;font-size:14px}
 .social a:hover{color:var(--ink)}
 .social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}
+.hl{display:flex;gap:18px}
+.map{display:flex;gap:20px;align-items:center;margin:1.8em 0 0;padding:16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;text-decoration:none}
+.map:hover{border-color:var(--mute)}
+.map .pl{position:relative;flex:0 0 136px;height:136px}
+.map img{display:block;width:100%;height:100%}
+.map i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}
+.map b{display:block;font:500 1.25rem/1.2 'Newsreader',Georgia,serif}
+.map .mt{display:block;margin:.35em 0 .8em;font-size:15px;line-height:1.4;color:var(--mute)}
+.map:hover .go{opacity:.88}
+@media(max-width:520px){.map{gap:14px;padding:14px}
+.map .pl{flex-basis:112px;height:112px}}
+
 @media(max-width:520px){h1{font-size:2rem}
 body{font-size:16px}
 dl{grid-template-columns:1fr;gap:0}

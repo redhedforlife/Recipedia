@@ -2,6 +2,15 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 22 2026: PROMOTED TO PROD, as Andrew asked: v72 below (recipe clicks counted on dish and cook pages, map card, "Open the map" in page headers). Only `build_pages.py --prod`; the app and the data did not change.
+- v72 (Dec 22 2026, UAT only): dish pages for people who arrive from Google. All in `pipeline/build_pages.py`; no app or data change. (v71 is the load speed work in PR 26.)
+  - Recipe clicks on dish and cook pages now send `Clicked out`, the event the app already sends, with `kind: 'recipe'`, `via: 'dish page'` or `'cook page'`, `site`, `dish` and, on dish pages, `cuisine`. Before, they only showed up as autocapture, so reports missed them. The code is one shared file, `pages.js` (`JS` in build_pages.py). Clicks made before PostHog has loaded are held and sent once it has. Like the rest of PostHog it only runs on prod.
+  - Recipe links on these pages open in a new tab, as they do in the app, so Recipedia is still open behind the recipe.
+  - A map card right under the recipes replaces the "See it on the plate" button: a small picture of the plate with the cuisine lit, a dot where the dish sits, and "Open the map". It opens the dish on the plate. The pictures are 66 small SVGs at `map/<cuisine>.svg` (about 7 KB each, light and dark). Code: `map_card()` and `map_svg()`.
+  - Every page header gets "Open the map" next to "All dishes". On a dish page it opens that dish, on a cook page that cook.
+  - New event: `Opened map` (`via`: which kind of page; `spot`: card, header, end, footer or link; `dish` and `cuisine` on dish pages).
+  - `tests/smoke.mjs` checks the events with a stand-in for PostHog; `tests/seo_check.py` also checks that pictures exist.
+  - On promote: `build_pages.py --prod`. It writes `docs/pages.js` and `docs/map/`.
 - Dec 18 2026: PROMOTED TO PROD, as Andrew asked: v70 below (social icons in page footers, sameAs markup). Copied index.html; `build_pages.py --prod` rewrote the dish, cuisine and cook pages and pages.css; `tests/seo_check.py docs` 0 errors. app.js, app.css and the data were already the same.
 - v70 (Dec 18 2026, UAT only): Recipedia's social accounts. Every dish, cuisine and cook page footer gets small Instagram, TikTok and X icons (instagram.com/tryrecipedia, tiktok.com/@try.recipedia, x.com/TryRecipedia), muted ink, 20px, `rel="me"`. The structured data names an `Organization` with those three as `sameAs` (the plate's JSON-LD in `docs/uat/index.html`, and the WebSite `publisher` on dish, cuisine and index pages) so search engines can tie the accounts to the site. Code: `SOCIAL` and `ORG` at the top of `pipeline/build_pages.py`, the `.social` rules in pages.css. The plate itself gets no visible icons, to stay clear of the feature removal in progress. No new events.
 - Dec 18 2026: PROMOTED TO PROD, as Andrew asked: v69 below. Copied index.html, app.js and play/index.html from UAT; `build_pages.py --prod` changed only sitemap.xml (no /play/). app.css and data unchanged.

@@ -9,7 +9,7 @@
 It reads data/source/ through build_data.load_sources, so it checks the data the same way the app build does.
 Styles live in one shared pages.css (written next to the pages) so each page stays small.
 Output is deterministic and files are only rewritten when their text changes. Pages for dishes or
-cuisines that no longer exist are deleted. No JavaScript, no PostHog.
+cuisines that no longer exist are deleted. The pages read fine without JavaScript. PostHog loads on prod only.
 
 v62: sitemap.xml lists only dishes with SITEMAP_MIN_RECIPES or more recipes, prod dish pages with no recipe get
 noindex, and dishes with CARD_MIN_RECIPES or more get their own preview image at og/dish/<id>.png, drawn by
@@ -19,6 +19,9 @@ on each build, so they grow as recipes are added.
 v68: titles and descriptions sized to what Google shows and aimed at real searches, links to more of the same family
 (here and in other cuisines) on dish pages, popular dishes and neighboring cuisines on cuisine pages. tests/seo_check.py
 checks the result.
+
+v72: pages.js (one shared file) counts recipe clicks and clicks into the map, and dish pages get a map card: a small
+picture of the plate with the cuisine lit (map/<cuisine>.svg, one per cuisine) and a dot where the dish sits.
 """
 import argparse
 import csv
@@ -50,6 +53,13 @@ DESC_MAX = 158            # meta descriptions are built from whole sentences up 
 NEAR_MAX = 8              # v68: "More <family> in <cuisine>" links on a dish page
 FAR_MAX = 8               # v68: "<family> in other cuisines" links on a dish page, at most FAR_PER_CUISINE from one cuisine
 FAR_PER_CUISINE = 2
+
+# v72: the small plate on a dish page's map card. Region colors are app.css :root, light and dark; washes at rest, more when lit.
+MAP_LIGHT = {'na': '#B04E27', 'latam': '#A0406C', 'eu': '#8C9A45', 'mena': '#93393F', 'ssa': '#2F4A7E',
+             'sa': '#C99A2B', 'ea': '#9C74B4', 'sea': '#1F6F74', 'oce': '#3E86A8'}
+MAP_DARK = {'na': '#D9774A', 'latam': '#CF6E97', 'eu': '#A9B862', 'mena': '#C9636B', 'ssa': '#7F98CC',
+            'sa': '#DDB24E', 'ea': '#B99AD3', 'sea': '#4FA6A9', 'oce': '#6FB0CF'}
+MAP_R = 1010              # half the picture's width in plate units; the plate's radius is 1000
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
 RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
@@ -110,9 +120,38 @@ CSS = (
     '.social{display:flex;gap:14px;margin-top:.8em}.social a{display:inline-flex;color:var(--mute)}.social a:hover{color:var(--ink)}'
     '.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}'
     'footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:1em}'
+    '.hl{display:flex;gap:18px}'
+    '.map{display:flex;gap:20px;align-items:center;margin:1.8em 0 0;padding:16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;text-decoration:none}'  # v72: the way into the map
+    '.map:hover{border-color:var(--mute)}.map .pl{position:relative;flex:0 0 136px;height:136px}.map img{display:block;width:100%;height:100%}'
+    '.map i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}'
+    ".map b{display:block;font:500 1.25rem/1.2 'Newsreader',Georgia,serif}.map .mt{display:block;margin:.35em 0 .8em;font-size:15px;line-height:1.4;color:var(--mute)}.map:hover .go{opacity:.88}"
+    '@media(max-width:520px){.map{gap:14px;padding:14px}.map .pl{flex-basis:112px;height:112px}}'
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
 )
 
+# v72: usage counts on the plain pages, with the same event the app sends. It does nothing where PostHog is not loaded (UAT, previews).
+JS = """// Written by pipeline/build_pages.py. Counts recipe clicks ('Clicked out', same as the app) and clicks into the map.
+(function () {
+  var q = [], main = document.querySelector('main'), d = main ? main.dataset : {};
+  function send(e, p) { posthog.capture(e, p, { send_instantly: true, transport: 'sendBeacon' }); } // the page may be closing
+  function track(e, p) { try { if (window.posthog && posthog.__loaded) send(e, p); else q.push([e, p]); } catch (x) {} }
+  window.phFlush = function () { q.splice(0).forEach(function (x) { send(x[0], x[1]); }); }; // called once PostHog has loaded
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var p = { via: d.page + ' page' }, li = a.closest('li');
+    if (d.dish) p.dish = d.dish;
+    if (d.cuisine) p.cuisine = d.cuisine;
+    if (a.target === '_blank') { // only recipe links open a new tab
+      p.kind = 'recipe'; p.site = a.hostname.replace(/^www\\./, '');
+      if (d.page === 'cook' && li) p.dish = li.querySelector('a').textContent; // on a cook's page each row starts with its dish
+      track('Clicked out', p);
+    } else if (a.origin === location.origin && /^\\/(uat\\/)?$/.test(a.pathname)) {
+      p.spot = a.dataset.spot || 'link';
+      track('Opened map', p);
+    }
+  }, true);
+})();
+"""
 
 NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 
@@ -300,7 +339,7 @@ class Site:
         return f'{a_an(c)} {c} {self.noun(i)}'
 
     # shared page shell
-    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True):
+    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True, data='', plate=''):
         canon = f'{SITE}{path}'
         if not self.prod:
             robots = '<meta name="robots" content="noindex">\n'  # all of UAT
@@ -324,13 +363,14 @@ class Site:
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500&display=swap">\n'
             f'<link rel="stylesheet" href="{self.base}/pages.css">\n'
             f'<script type="application/ld+json">{jsonld(ld)}</script>\n'
-            f'{self.head_scripts(path)}'
+            f'{self.head_scripts(path)}<script defer src="{self.base}/pages.js"></script>\n'
             '</head>\n<body>\n'
-            f'<header><a class="brand" href="{self.base}/">Recipedia</a><a href="{self.base}/dishes/">All dishes</a></header>\n'
-            f'<main>\n{crumbs}\n{body}\n</main>\n'
+            f'<header><a class="brand" href="{self.base}/">Recipedia</a><span class="hl"><a href="{self.base}/dishes/">All dishes</a>'
+            f'<a href="{self.plate(plate) if plate else self.base + "/"}" data-spot="header">Open the map</a></span></header>\n'
+            f'<main data-page="{path.split("/")[1]}"{data}>\n{crumbs}\n{body}\n</main>\n'
             f'<footer>Recipedia is a map of {self.n:,} dishes from {len(self.d["C"])} cuisines. '
             'We link to recipes on the cooks\' own sites and credit each one. '
-            f'<a href="{self.plate("")[:-1]}">Open the plate</a>.'
+            f'<a href="{self.plate("")[:-1]}" data-spot="footer">Open the map</a>.'
             '<div class="social">' + ''.join(f'<a href="{u}" rel="me noopener" aria-label="Recipedia on {n}" title="Recipedia on {n}">'
                                             f'<svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></a>' for n, u, svg in SOCIAL)
             + '</div></footer>\n</body>\n</html>\n'
@@ -348,7 +388,7 @@ class Site:
             out += ("<script>if(/(^|\\.)tryrecipedia\\.com$/.test(location.hostname)){var s=document.createElement('script');s.async=true;"
                     "s.crossOrigin='anonymous';s.src='https://us-assets.i.posthog.com/static/array.full.js';s.onload=function(){try{"
                     "posthog.init('phc_kuto2K4KFKg399SkqTB2GHyFBpuVDs7CChg8fChLqwpk',{api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',"
-                    "person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true})}catch(e){}};document.head.appendChild(s)}</script>\n")
+                    "person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true});window.phFlush&&phFlush()}catch(e){}};document.head.appendChild(s)}</script>\n")
         return out
 
     def breadcrumbs(self, trail):
@@ -470,7 +510,7 @@ class Site:
                 credit = f'<a href="{self.href_cook(cook)}">{esc(cook)}</a>' if cook_slug(cook) else ''  # v60: the cook's own page
                 if src.strip() and src.strip() != cook.strip():
                     credit = f'{credit}, {esc(src)}' if credit else esc(src)
-                li.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(t)}</a>'
+                li.append(f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(t)}</a>'
                           + (f' <span class="mute">by {credit}</span>' if credit else '')
                           + (f' <span class="mute">· {tm}</span>' if tm else '')
                           + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
@@ -480,7 +520,7 @@ class Site:
             out.append(f'<p>No recipe is linked for this dish yet. If you know a good one, you can '
                        f'<a href="{self.plate("d-" + did)}">add it on the plate</a>.</p>')
 
-        out.append(f'<p><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+        out.append(self.map_card(i))
 
         # intro: what it is, what it tastes like, when you'd eat it, in our own words (pipeline/intros/BRIEF.md)
         if did in self.intros:
@@ -556,7 +596,7 @@ class Site:
                        + ''.join(f'<li><a href="{self.href_dish(j)}">{esc(d["D"][j][1])}</a> '
                                  f'<span class="mute">{esc(self.cuisine[j][1])}</span></li>' for j in far) + '</ul>')
 
-        out.append(f'<p style="margin-top:2em"><a class="go" href="{self.plate("d-" + did)}">See it on the plate</a></p>')
+        out.append(f'<p style="margin-top:2em"><a class="go" href="{self.plate("d-" + did)}" data-spot="end">See {esc(name)} on the map</a></p>')
 
         path = f'/dish/{did}/'
         crumbs, bc = self.breadcrumbs([('Recipedia', '/'), ('Dishes', '/dishes/'), (cname, f'/cuisine/{cid}/'), (name, None)])
@@ -572,7 +612,37 @@ class Site:
             ld['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': img, 'width': 1200, 'height': 630}
         alt = f'{name}, {kind}, lit on the Recipedia plate' if img else ''
         return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
-                          image=img, image_alt=alt, index=self.indexable(i))
+                          image=img, image_alt=alt, index=self.indexable(i),
+                          data=f' data-dish="{esc(name)}" data-cuisine="{esc(cname)}"', plate='d-' + did)
+
+    # v72: the way from a dish page into the map
+    def map_card(self, i):
+        did, name, cell = self.d['D'][i][0], self.d['D'][i][1], self.d['D'][i][7]
+        cid, cname = self.cuisine[i][0], self.cuisine[i][1]
+        n = len(self.cuisine_dishes[cid])
+        dot = ''
+        if cell:
+            x, y = ((cell[k] / 10 + MAP_R) / (2 * MAP_R) * 100 for k in (1, 2))
+            dot = f'<i style="left:{x:.1f}%;top:{y:.1f}%"></i>'
+        return (f'<a class="map" href="{self.plate("d-" + did)}" data-spot="card"><span class="pl"><img src="{self.base}/map/{cid}.svg" width="136" height="136" alt="">{dot}</span>'
+                f'<span><b>Find your next dish on the map</b><span class="mt">{esc(name)} sits among {n:,} {esc(cname)} dishes. Zoom out for {self.n:,} from {len(self.d["C"])} cuisines.</span>'
+                '<span class="go">Open the map</span></span></a>')
+
+    def map_svg(self, cid):
+        """The whole plate, one shape per cuisine, with this cuisine lit. Shared by all its dish pages."""
+        d = self.d
+        css = ''.join(f'.{r[0]}{{fill:{MAP_LIGHT[r[0]]}}}' for r in d['R'])
+        dark = ''.join(f'.{r[0]}{{fill:{MAP_DARK[r[0]]}}}' for r in d['R'])
+        shapes = ''
+        for c in d['C']:
+            pts, x, y = [], 0, 0
+            flat = c[4][0]
+            for k in range(0, len(flat), 2):
+                x, y = x + flat[k], y + flat[k + 1]
+                pts.append(f'{round(x / 10)},{round(y / 10)}')
+            shapes += f'<polygon class="{d["R"][c[2]][0]}{" on" if c[0] == cid else ""}" points="{" ".join(pts)}"/>'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-MAP_R} {-MAP_R} {2 * MAP_R} {2 * MAP_R}"><style>polygon{{fill-opacity:.24;stroke:#FCFAF6;stroke-width:9}}'
+                f'.on{{fill-opacity:.75}}{css}@media(prefers-color-scheme:dark){{polygon{{stroke:#1D1A15}}{dark}}}</style>{shapes}</svg>\n')
 
     def card(self, cards, i):  # v62: the dish's preview image (PNG bytes)
         recs = self.recipes.get(i, [])
@@ -607,7 +677,7 @@ class Site:
             li = []
             for di, t, src, url, note in by_c[c]:
                 li.append(f'<li><a href="{self.href_dish(di)}">{esc(d["D"][di][1])}</a>: '
-                          f'<a href="{esc(url)}" rel="noopener">{esc(t) if t.strip() else esc(src)}</a>'
+                          f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(t) if t.strip() else esc(src)}</a>'
                           + (f' <span class="mute">{esc(src)}</span>' if src.strip() and src.strip() != name.strip() else '')
                           + (f'<span class="note">{esc(sentence(note))}</span>' if note.strip() else '') + '</li>')
             out.append((f'<h2>{esc(c)} <span class="mute small">({len(by_c[c])})</span></h2>\n' if multi else '<h2>Recipes</h2>\n')
@@ -618,7 +688,7 @@ class Site:
         ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': title, 'url': SITE + path, 'description': desc,
               'mainEntity': {'@type': 'Person' if ' ' in name and not any(w in name for w in ('Kitchen', 'Magazine', 'Eats', 'Food', 'Cooking')) else 'Organization', 'name': name},
               'breadcrumb': bc}
-        return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld, og_type='profile')
+        return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld, og_type='profile', plate='a-' + k)
 
     # cuisine page
     def cuisine_page(self, cid):
@@ -817,9 +887,12 @@ def main():
         changed += write(os.path.join(root, 'cook', k, 'index.html'), s.cook_page(k), keep)
     changed += write(os.path.join(root, 'dishes', 'index.html'), s.index_page(), keep)
     changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
+    changed += write(os.path.join(root, 'pages.js'), JS, keep)
+    for c in d['C']:
+        changed += write(os.path.join(root, 'map', c[0] + '.svg'), s.map_svg(c[0]), keep)
     changed += write(os.path.join(root, 'sitemap.xml'), s.sitemap(), keep)
     changed += write(os.path.join(root, 'llms.txt'), s.llms(), keep)
-    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook') + (('og',) if cards else ()))
+    removed = sum(prune(os.path.join(root, sub), keep) for sub in ('dish', 'cuisine', 'dishes', 'cook', 'map') + (('og',) if cards else ()))
 
     if prod:
         rp = os.path.join(root, 'robots.txt')
@@ -835,7 +908,7 @@ def main():
     in_map = sum(1 for i in range(s.n) if s.in_sitemap(i))
     no_index = sum(1 for i in range(s.n) if not s.indexable(i))
     print(f'{s.n:,} dish pages ({in_map:,} in the sitemap, {no_index:,} noindex), {n_cards:,} preview images, '
-          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, sitemap.xml, llms.txt under {root} '
+          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, pages.js, map pictures, sitemap.xml, llms.txt under {root} '
           f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
           f'{"" if prod else " | noindex (UAT)"}')
 

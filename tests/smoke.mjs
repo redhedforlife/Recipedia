@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..',
 const BASE = process.argv[2] || '/uat/';
 const OUT = path.resolve(path.dirname(new URL(import.meta.url).pathname), 'out');
 fs.mkdirSync(OUT, { recursive: true });
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -81,6 +81,27 @@ for (const p of ['dish/ramen/', 'cuisine/japanese/', 'dishes/', 'play/']) {
   if (!fs.existsSync(path.join(ROOT, BASE, p))) continue;
   const r = await page.goto(ORIGIN + BASE + p);
   check(r && r.ok(), `page ${BASE}${p} loads`);
+}
+// v72: dish and cook pages count recipe clicks and clicks into the map (PostHog itself is replaced by a list)
+if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
+  await ctx.route(u => !u.toString().startsWith(ORIGIN), r => r.abort()); // never open the cooks' sites
+  await page.addInitScript(() => { window.sent = []; window.posthog = { __loaded: true, capture: (e, p) => window.sent.push([e, p]) }; });
+  const clickAndRead = async (p, sel) => {
+    await page.goto(ORIGIN + BASE + p);
+    await page.evaluate(() => addEventListener('click', e => e.preventDefault())); // stay on the page
+    await page.click(sel);
+    return (await page.evaluate(() => window.sent)).filter(x => x[0] !== '$pageview');
+  };
+  const has = (got, ev, props) => got.length === 1 && got[0][0] === ev && Object.entries(props).every(([k, v]) => got[0][1][k] === v);
+  let got = await clickAndRead('dish/ramen/', 'main ul a[target=_blank]');
+  check(has(got, 'Clicked out', { kind: 'recipe', via: 'dish page', dish: 'Ramen', cuisine: 'Japanese' }) && !!got[0][1].site, 'dish page: a recipe click sends Clicked out');
+  got = await clickAndRead('dish/ramen/', 'a.map');
+  check(has(got, 'Opened map', { via: 'dish page', spot: 'card', dish: 'Ramen' }), 'dish page: the map card sends Opened map');
+  check(await page.evaluate(() => document.querySelector('.map img').naturalWidth > 0), 'dish page: the map picture loads');
+  got = await clickAndRead('dish/ramen/', 'main ul a[href*="/cook/"]');
+  check(got.length === 0, "dish page: a link to a cook's page is not counted as a click out");
+  got = await clickAndRead('cook/rick-bayless/', 'main ul a[target=_blank]');
+  check(has(got, 'Clicked out', { kind: 'recipe', via: 'cook page' }) && !!got[0][1].dish, 'cook page: a recipe click sends Clicked out');
 }
 await browser.close();
 server.close();
