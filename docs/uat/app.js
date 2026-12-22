@@ -177,9 +177,14 @@ if (!GAME_ON) document.querySelector('#vmenu [data-play]').hidden = true;
 if (!TABBAR_ON) { const t = document.getElementById('tabbar'); if (t) t.hidden = true; }
 /* v45: dish histories (RAW.H): roughly when a dish appeared, how sure that is (0 high, 1 medium, 2 low), the dishes it came
    from (the first is the main one) and one line on how. Written by cheaper models for six families as a pilot, then read. */
-for (const d of dishes) d.kids = [];
-for (const [i, year, when, conf, ps, story] of RAW.H || []) { const d = dishes[i]; if (d) d.hist = { year, when, conf, parents: ps.map(p => dishes[p]).filter(Boolean), story }; }
-for (const d of dishes) if (d.hist) for (const p of d.hist.parents) if (p.hist) p.kids.push(d);
+// v71: on the published page the histories come in data-more.json (see MORE_P below); the offline file has them inline
+function applyHist(Hs) {
+  for (const d of dishes) d.kids = [];
+  for (const [i, year, when, conf, ps, story] of Hs || []) { const d = dishes[i]; if (d) d.hist = { year, when, conf, parents: ps.map(p => dishes[p]).filter(Boolean), story }; }
+  for (const d of dishes) if (d.hist) for (const p of d.hist.parents) if (p.hist) p.kids.push(d);
+}
+applyHist(RAW.H);
+let histIn = !!RAW.H, treeWant = null; // treeWant: a family tree link that arrived before the histories did
 const hasTree = d => !!(d && d.hist && (d.hist.parents.length || d.kids.length));
 var treeOn = null, treeAsk = null; // the dish whose family tree is open; one a link asked for
 if (!KITCHEN_ON) document.body.classList.add('nokitchen');
@@ -372,6 +377,29 @@ const zoom = d3.zoom().clickDistance(5)
     if (v) startInertia(v); else settleTimer = setTimeout(settle, 200);
   });
 const sel = d3.select(canvas).call(zoom).on('dblclick.zoom', null);
+/* v71: a mouse wheel notch zooms 1.45x, eased over 180 ms, so getting from the whole plate to a dish takes about ten
+   notches instead of thirty. Notches that come quickly add up into one glide. Trackpads and pinch keep d3's own handling,
+   which follows the fingers; the globe keeps its own too. */
+const WHEEL_STEP = 1.45, WHEEL_MS = 180;
+let wz = null;
+canvas.addEventListener('wheel', e => {
+  if (VIEW3D || e.ctrlKey || e.deltaY === 0) return;
+  const notch = e.deltaMode === 1 || (e.deltaMode === 0 && e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+  if (!notch) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const steps = -e.deltaY / (e.deltaMode === 1 ? 3 : 100), p = d3.pointer(e, canvas), k = d3.zoomTransform(canvas).k, [lo, hi] = zoom.scaleExtent();
+  if (!wz) { stopInertia(); sel.interrupt(); renormZF(); wz = { to: k, raf: 0 }; hideHint(); }
+  clearTimeout(settleTimer);
+  wz.p = p; wz.from = k; wz.to = Math.max(lo, Math.min(hi, wz.to * Math.pow(WHEEL_STEP, steps))); wz.t0 = now();
+  if (reduceMotion) { sel.call(zoom.scaleTo, wz.to, p); wz = null; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 200); return; }
+  if (!wz.raf) wz.raf = requestAnimationFrame(wheelStep);
+}, { passive: false });
+function wheelStep() {
+  const u = Math.min(1, (now() - wz.t0) / WHEEL_MS), k = wz.from * Math.pow(wz.to / wz.from, easeOut(u));
+  sel.call(zoom.scaleTo, k, wz.p);
+  if (u < 1) { wz.raf = requestAnimationFrame(wheelStep); return; }
+  wz = null; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 200); // then open the level the view landed on, as after any gesture
+}
 function flingVelocity() {
   if (reduceMotion || SPIN.on || drag.length < 2) return null; /* v51: no fling while the plate spins */
   const a = drag[0], b = drag[drag.length - 1], dt = b[2] - a[2];
@@ -434,7 +462,7 @@ function fly() {
   if (HOME) homeJump();
   const t = HOME ? homeTarget() : GALAXY ? galTarget() : targetFor(), T0 = HOME ? HT : GALAXY ? GT : T;
   const p0 = [(W / 2 - T0.x) / T0.k, (H / 2 - T0.y) / T0.k, W / T0.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
-  const ms = reduceMotion ? 0 : Math.max(420, Math.min(860, d3.interpolateZoom(p0, p1).duration * 0.6));
+  const ms = reduceMotion ? 0 : Math.max(360, Math.min(700, d3.interpolateZoom(p0, p1).duration * 0.5)); // v71: was 420 to 860 ms
   stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
   sel.interrupt().transition().duration(ms).ease(easeEmph).call(zoom.transform, t);
 }
@@ -643,7 +671,7 @@ function parseHash(h) {
   if (p === 'w' && sites.has(id)) return lens('site', sites.get(id));
   if (p === 'b' && books[+id]) return lens('book', books[+id]);
   if (p === 'x') { const sel = id.split('+').filter(k => FLABEL.has(k)); if (sel.length) { fsel = sel; const m = fmatch(sel); if (m.length) return { mode: 'lens', lens: { type: 'filter', ref: { name: fname(sel), sel, dishes: m } }, members: new Set(m) }; } }
-  if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish && hasTree(s.dish)) treeAsk = s.dish; return s; } // v45: a family tree
+  if (p === 'h') { const s = parseHash('d-' + id); if (s && s.dish) { if (hasTree(s.dish)) treeAsk = s.dish; else if (!histIn) treeWant = s.dish; } return s; } // v45: a family tree
   if (p === 'y') { if (id === 'quiz' || !QUIZ_ON) return { mode: 'world' }; const code = TASTE_IDS.get(id); if (code) return lens('taste', tasteType(code)); } // v43: a taste type, or #y-quiz for the questions
   if (p === 't' && TOURS_ON && tourParse(id)) return tourParse(id); // v49: Guided tours (#t-<tour>, #t-<tour>.<stop>, #t-<tour>.end; a regional style is #t-<cuisine>.<style>)
   if (p === 't') { const [cid, ts] = id.split('.'); const t = cuisineById.get(cid)?.tags.find(t => slug(t.name) === ts); if (t) return lens('tag', t); }
@@ -2431,7 +2459,7 @@ function enter() {
   if (S.mode === 'sub') return goDish(S.sub.dishes[0]);
   if (S.mode === 'dish' && !S.recipe && S.dish.recipes.length) return goDish(S.dish, S.dish.recipes[0]);
 }
-const zoomBy = f => (renormZF(), VIEW3D) ? fly3d({ lon: G3.lon, lat: G3.lat, s: Math.max(s30 * 0.8, Math.min(s30 * 900, G3.s * f)) }, settle) : sel.transition().duration(reduceMotion ? 0 : 260).ease(easeEmph).call(zoom.scaleBy, f).on('end', () => settle());
+const zoomBy = f => (renormZF(), VIEW3D) ? fly3d({ lon: G3.lon, lat: G3.lat, s: Math.max(s30 * 0.8, Math.min(s30 * 900, G3.s * f)) }, settle) : sel.interrupt().transition().duration(reduceMotion ? 0 : 220).ease(easeEmph).call(zoom.scaleBy, f).on('end', () => settle());
 canvas.addEventListener('keydown', e => {
   const A = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (A) { e.preventDefault(); return stepArrow(...A); }
@@ -4682,6 +4710,9 @@ document.getElementById('boot').remove();
 MORE_P.then(m => {
   if (!m) return;
   for (let i = 0; i < MINE0 && i < m.t.length; i++) { recipes[i].title = m.t[i]; recipes[i].note = m.n[i]; }
+  if (m.g) for (let i = 0; i < dishes.length && i < m.g.length; i++) if (!dishes[i].gloss) dishes[i].gloss = m.g[i]; // v71: glosses and histories moved here from the core
+  if (m.H && !histIn) { applyHist(m.H); histIn = true; if (treeWant && S.mode === 'dish' && S.dish === treeWant && hasTree(treeWant)) { treeOn = treeWant; writeHash('replace'); syncTree(); } }
+  treeWant = null;
   Object.assign(CMP, m.X || {}); Object.assign(WORTH, m.W || {});
   const typing = [...P.querySelectorAll('input,textarea')].some(x => x.value && x.type !== 'hidden') || (P.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)); // never redraw under someone typing
   if (S.mode !== 'world' && !QUIZ && !typing) { const st = P.scrollTop; renderPanel(); P.scrollTop = st; }
