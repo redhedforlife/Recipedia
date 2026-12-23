@@ -2,6 +2,7 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 23 2026: PROMOTED TO PROD, as Andrew asked: v71 below (faster start, smaller startup data, snappier wheel zoom). Copied index.html and app.js from UAT; `build_data.py --prod` re-split data-core.json and data-more.json (data.json unchanged). app.css unchanged. Prod now matches UAT.
 - Dec 22 2026: PROMOTED TO PROD, as Andrew asked: v72 below (recipe clicks counted on dish and cook pages, map card, "Open the map" in page headers). Only `build_pages.py --prod`; the app and the data did not change.
 - v72 (Dec 22 2026, UAT only): dish pages for people who arrive from Google. All in `pipeline/build_pages.py`; no app or data change. (v71 is the load speed work in PR 26.)
   - Recipe clicks on dish and cook pages now send `Clicked out`, the event the app already sends, with `kind: 'recipe'`, `via: 'dish page'` or `'cook page'`, `site`, `dish` and, on dish pages, `cuisine`. Before, they only showed up as autocapture, so reports missed them. The code is one shared file, `pages.js` (`JS` in build_pages.py). Clicks made before PostHog has loaded are held and sent once it has. Like the rest of PostHog it only runs on prod.
