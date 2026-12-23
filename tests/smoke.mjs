@@ -95,19 +95,29 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   const has = (got, ev, props) => got.length === 1 && got[0][0] === ev && Object.entries(props).every(([k, v]) => got[0][1][k] === v);
   let got = await clickAndRead('dish/ramen/', 'main ul a[target=_blank]');
   check(has(got, 'Clicked out', { kind: 'recipe', via: 'dish page', dish: 'Ramen', cuisine: 'Japanese' }) && !!got[0][1].site, 'dish page: a recipe click sends Clicked out');
+  await page.setViewportSize({ width: 390, height: 664 }); // the map card is for phones
   got = await clickAndRead('dish/ramen/', 'a.map');
   check(has(got, 'Opened map', { via: 'dish page', spot: 'card', dish: 'Ramen' }), 'dish page: the map card sends Opened map');
   check(await page.evaluate(() => document.querySelector('.map img').naturalWidth > 0), 'dish page: the map picture loads');
-  got = await clickAndRead('dish/ramen/', 'a.top'); // v73: the plate at the top of the page
-  check(has(got, 'Opened map', { via: 'dish page', spot: 'top', dish: 'Ramen' }), 'dish page: the plate at the top sends Opened map');
+  got = await clickAndRead('dish/ramen/', 'a.top .go'); // v73: the plate on the page
+  check(has(got, 'Opened map', { via: 'dish page', spot: 'top', dish: 'Ramen' }), 'dish page: the plate sends Opened map');
   for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
     for (const id of ['ramen', 'bramborovy-salat']) {
       await page.goto(ORIGIN + BASE + 'dish/' + id + '/');
-      const at = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), wide = document.documentElement.scrollWidth; return { map: r('.top').bottom, on: r('.top .on').height, h1: r('h1').bottom, wide }; });
-      check(at.map < h && at.on > 40 && at.h1 < h && at.wide <= w, `${name}: ${id} page shows the dish on the plate and its name without scrolling`);
+      const at = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), wide = document.documentElement.scrollWidth; const on = r('.top .on'), sheet = r('.sheet'); return { clear: sheet.left > on.right || sheet.top > on.bottom, on: on.height, h1: r('h1').bottom, cook: r('.cook').bottom, wide }; });
+      check(at.clear && at.on > 40 && at.h1 < h && at.cook < h && at.wide <= w, `${name}: ${id} page shows the dish on the plate, its name and Cook it without scrolling`);
     }
   }
+  // v74: search engines lay pages out in a very tall window; the text must still start near the top
+  await page.setViewportSize({ width: 412, height: 12000 });
+  await page.goto(ORIGIN + BASE + 'dish/ramen/');
+  check(await page.evaluate(() => document.querySelector('h1').getBoundingClientRect().top < 520), 'dish page: the text starts near the top in a very tall window');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto(ORIGIN + BASE + 'dish/ramen/');
+  await page.click('.top path[data-d="udon"]');
+  await page.waitForURL(u => u.hash === '#d-udon', { timeout: 10000 }).catch(() => {});
+  check(page.url() === ORIGIN + BASE + '#d-udon', 'dish page: a tap on another dish in the picture opens that dish on the map');
   await page.goto(ORIGIN + BASE + 'dish/ramen/?utm_source=x&s=1&utm_medium=social');
   await page.waitForURL(u => u.hash === '#d-ramen', { timeout: 10000 }).catch(() => {});
   check(page.url() === ORIGIN + BASE + '?utm_source=x&utm_medium=social#d-ramen', 'a shared dish link opens the plate at the dish and keeps its tags');
