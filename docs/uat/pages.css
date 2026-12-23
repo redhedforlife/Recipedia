@@ -50,6 +50,38 @@ footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;bord
 @media(max-width:520px){.map{gap:14px;padding:14px}
 .map .pl{flex-basis:112px;height:112px}}
 
+.top{position:relative;display:block;height:250px;margin:10px 0 0;overflow:hidden;background:var(--card);border:1px solid var(--rule);border-radius:8px}
+.top:hover{border-color:var(--mute)}
+.top svg{display:block;width:100%;height:100%}
+.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}
+.top .b{fill-opacity:.27}
+.top .c{fill-opacity:.4}
+.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}
+.top text{font:400 13px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle;fill:var(--ink);stroke:var(--card);stroke-width:3px;stroke-opacity:.75;stroke-linejoin:round;paint-order:stroke}
+.top .me{font:500 19px 'Newsreader',Georgia,serif}
+.top .go{position:absolute;right:12px;bottom:12px;padding:.45em .9em;font-size:15px}
+.top:hover .go{opacity:.88}
+.top .na{fill:#B04E27}
+.top .latam{fill:#A0406C}
+.top .eu{fill:#8C9A45}
+.top .mena{fill:#93393F}
+.top .ssa{fill:#2F4A7E}
+.top .sa{fill:#C99A2B}
+.top .ea{fill:#9C74B4}
+.top .sea{fill:#1F6F74}
+.top .oce{fill:#3E86A8}
+@media(prefers-color-scheme:dark){.top .na{fill:#D9774A}
+.top .latam{fill:#CF6E97}
+.top .eu{fill:#A9B862}
+.top .mena{fill:#C9636B}
+.top .ssa{fill:#7F98CC}
+.top .sa{fill:#DDB24E}
+.top .ea{fill:#B99AD3}
+.top .sea{fill:#4FA6A9}
+.top .oce{fill:#6FB0CF}}
+
+@media(max-width:520px){.top{height:220px;margin:8px -20px 0;border-width:1px 0;border-radius:0}}
+
 @media(max-width:520px){h1{font-size:2rem}
 body{font-size:16px}
 dl{grid-template-columns:1fr;gap:0}

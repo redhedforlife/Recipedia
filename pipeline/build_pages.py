@@ -22,6 +22,9 @@ checks the result.
 
 v72: pages.js (one shared file) counts recipe clicks and clicks into the map, and dish pages get a map card: a small
 picture of the plate with the cuisine lit (map/<cuisine>.svg, one per cuisine) and a dot where the dish sits.
+
+v73: every dish page opens with the plate itself, zoomed to the dish: its tile lit among its neighbors, drawn into the page
+as a small SVG (plate_top). The words, titles and recipe links under it are the same as before.
 """
 import argparse
 import csv
@@ -60,6 +63,14 @@ MAP_LIGHT = {'na': '#B04E27', 'latam': '#A0406C', 'eu': '#8C9A45', 'mena': '#933
 MAP_DARK = {'na': '#D9774A', 'latam': '#CF6E97', 'eu': '#A9B862', 'mena': '#C9636B', 'ssa': '#7F98CC',
             'sa': '#DDB24E', 'ea': '#B99AD3', 'sea': '#4FA6A9', 'oce': '#6FB0CF'}
 MAP_R = 1010              # half the picture's width in plate units; the plate's radius is 1000
+
+# v73: the piece of plate at the top of a dish page. The picture is TOP_W x TOP_H; a phone shows the middle 440 or so of its width.
+TOP_W, TOP_H = 720, 250
+TOP_CY = 100              # the dish sits a little above the middle, clear of the button
+TOP_R = 50                # the dish's tile is drawn at about this radius, whatever its size on the plate
+TOP_TILE = (240, 170)     # and never larger than this
+TOP_LABELS = 16           # at most this many neighbors are named
+GRID = 250                # square size for finding a tile's neighbors, in tenths of a plate unit
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
 RICH = ['Light', 'Moderate', 'Rich', 'Very rich']
@@ -126,6 +137,13 @@ CSS = (
     '.map i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}'
     ".map b{display:block;font:500 1.25rem/1.2 'Newsreader',Georgia,serif}.map .mt{display:block;margin:.35em 0 .8em;font-size:15px;line-height:1.4;color:var(--mute)}.map:hover .go{opacity:.88}"
     '@media(max-width:520px){.map{gap:14px;padding:14px}.map .pl{flex-basis:112px;height:112px}}'
+    '.top{position:relative;display:block;height:250px;margin:10px 0 0;overflow:hidden;background:var(--card);border:1px solid var(--rule);border-radius:8px}.top:hover{border-color:var(--mute)}'  # v73: the plate, zoomed to the dish
+    '.top svg{display:block;width:100%;height:100%}.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}.top .b{fill-opacity:.27}.top .c{fill-opacity:.4}.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}'
+    ".top text{font:400 13px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle;fill:var(--ink);stroke:var(--card);stroke-width:3px;stroke-opacity:.75;stroke-linejoin:round;paint-order:stroke}.top .me{font:500 19px 'Newsreader',Georgia,serif}"
+    '.top .go{position:absolute;right:12px;bottom:12px;padding:.45em .9em;font-size:15px}.top:hover .go{opacity:.88}'
+    + ''.join(f'.top .{k}{{fill:{v}}}' for k, v in MAP_LIGHT.items())
+    + '@media(prefers-color-scheme:dark){' + ''.join(f'.top .{k}{{fill:{v}}}' for k, v in MAP_DARK.items()) + '}'
+    '@media(max-width:520px){.top{height:220px;margin:8px -20px 0;border-width:1px 0;border-radius:0}}'
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
 )
 
@@ -240,6 +258,30 @@ def pack(parts, n):
     return out
 
 
+def wraps(name):
+    """v73: a name on one line, then split into two as evenly as its spaces allow."""
+    yield [name]
+    w = name.split(' ')
+    if len(w) > 1:
+        k = min(range(1, len(w)), key=lambda k: max(len(' '.join(w[:k])), len(' '.join(w[k:]))))
+        yield [' '.join(w[:k]), ' '.join(w[k:])]
+
+
+def clip_box(pts, x0, y0, x1, y1):
+    """v73: the part of a convex tile inside a box (Sutherland-Hodgman)."""
+    for ax, lim, sign in ((0, x0, 1), (0, x1, -1), (1, y0, 1), (1, y1, -1)):
+        out = []
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            da, db = (a[ax] - lim) * sign, (b[ax] - lim) * sign
+            if da >= 0:
+                out.append(a)
+            if (da >= 0) != (db >= 0):
+                t = da / (da - db)
+                out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        pts = out
+    return pts
+
+
 def jsonld(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
@@ -276,7 +318,7 @@ class Site:
                 self.family_dishes.setdefault(self.family[i][0], []).append(i)
         for v in self.family_dishes.values():
             v.sort(key=self.sort_key)
-        self._near, self._far = {}, {}
+        self._near, self._far, self._tiles, self._grid = {}, {}, [], {}
         self.cooks = {}  # v60: slug -> {'name', 'recipes': [(dish idx, title, source, url, note)]}
         for di, t, cook, src, url, note in d['Rc']:
             k = cook_slug(cook)
@@ -383,7 +425,9 @@ class Site:
         if path.startswith('/dish/') or path.startswith('/cook/'):
             key = path.strip('/').split('/')[-1]
             frag = ('d-' if path.startswith('/dish/') else 'a-') + key  # v60: a shared cook link opens that cook's recipes on the plate
-            out += ("<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace(" + json.dumps(self.plate(frag)) + ")</script>\n")
+            # v73: the rest of the query goes along, so a tagged link (?s=1&utm_source=...) still says where the visit came from
+            out += ("<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace(" + json.dumps(self.base + '/')
+                    + "+location.search.replace(/[?&]s=1(?=&|$)/,'').replace(/^&/,'?')+" + json.dumps('#' + frag) + ")</script>\n")
         if self.prod:
             out += ("<script>if(/(^|\\.)tryrecipedia\\.com$/.test(location.hostname)){var s=document.createElement('script');s.async=true;"
                     "s.crossOrigin='anonymous';s.src='https://us-assets.i.posthog.com/static/array.full.js';s.onload=function(){try{"
@@ -487,7 +531,7 @@ class Site:
         title = self.dish_title(i, cooks)
         meta_desc = self.dish_desc(i, cooks)
 
-        out = [f'<h1>{esc(name)}</h1>']
+        out = [self.plate_top(i), f'<h1>{esc(name)}</h1>']  # v73: the map first, then the words
         lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
         lead = ''  # v61: the first line names the recipes and how long each takes, which is what a searcher wants
         if cooks:
@@ -614,6 +658,86 @@ class Site:
         return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
                           image=img, image_alt=alt, index=self.indexable(i),
                           data=f' data-dish="{esc(name)}" data-cuisine="{esc(cname)}"', plate='d-' + did)
+
+    # v73: the plate at the top of a dish page
+    def tiles(self):
+        """Every dish's tile in plate units (tenths): [(x0, y0, x1, y1, points)], and which tiles touch each GRID square. Worked out once."""
+        if not self._tiles:
+            for row in self.d['D']:
+                flat, x, y, pts = row[7][0], 0, 0, []
+                for k in range(0, len(flat), 2):
+                    x, y = x + flat[k], y + flat[k + 1]
+                    pts.append((x, y))
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                t = (min(xs), min(ys), max(xs), max(ys), pts)
+                for gx in range(int(t[0] // GRID), int(t[2] // GRID) + 1):
+                    for gy in range(int(t[1] // GRID), int(t[3] // GRID) + 1):
+                        self._grid.setdefault((gx, gy), []).append(len(self._tiles))
+                self._tiles.append(t)
+        return self._tiles
+
+    def plate_top(self, i):
+        """The plate zoomed to one dish: its tile lit, the tiles around it, and the names that fit. One link into the map.
+        data-nosnippet keeps the neighbors' names out of Google's snippet for this page."""
+        D, tiles = self.d['D'], self.tiles()
+        x0, y0, x1, y1, _ = tiles[i]
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        z = min(TOP_R / D[i][7][3], TOP_TILE[0] / (x1 - x0), TOP_TILE[1] / (y1 - y0))  # a long thin tile still shows whole
+        put = lambda x, y: ((x - cx) * z + TOP_W / 2, (y - cy) * z + TOP_CY)
+        hw, up, down = (TOP_W / 2 + 4) / z, (TOP_CY + 4) / z, (TOP_H - TOP_CY + 4) / z
+        near = {j for gx in range(int((cx - hw) // GRID), int((cx + hw) // GRID) + 1)
+                for gy in range(int((cy - up) // GRID), int((cy + down) // GRID) + 1) for j in self._grid.get((gx, gy), [])}
+        seen = [j for j in sorted(near) if j != i and tiles[j][2] > cx - hw and tiles[j][0] < cx + hw and tiles[j][3] > cy - up and tiles[j][1] < cy + down]
+        shapes, spot = [], {}  # spot: where a tile's name goes and the room it has
+        for j in seen + [i]:  # the dish last, so its outline is on top
+            pts = clip_box([put(x, y) for x, y in tiles[j][4]], -4, -4, TOP_W + 4, TOP_H + 4)
+            if len(pts) < 3:
+                continue
+            _, lx, ly, lr = D[j][7]
+            lx, ly = put(lx, ly)
+            if not (30 < lx < TOP_W - 30 and 14 < ly < TOP_H - 14):  # its middle is out of the picture: name the part that shows
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                lx, ly = sum(xs) / len(xs), sum(ys) / len(ys)
+                spot[j] = (lx, ly, min(max(xs) - min(xs), 2 * (max(ys) - min(ys))) * .4)
+            else:
+                spot[j] = (lx, ly, lr * z)
+            rid, score = self.d['R'][self.cuisine[j][2]][0], D[j][3]
+            tone = ' on' if j == i else ' c' if score >= 70 else ' b' if score >= 45 else ''
+            path, last = '', None
+            for x, y in pts:
+                x, y = round(x), round(y)
+                if last is None:
+                    path = f'M{x} {y}l'
+                elif (x, y) != last:
+                    path += f'{x - last[0]} {y - last[1]} '
+                last = (x, y)
+            shapes.append(f'<path class="{rid}{tone}" d="{path.strip().replace(" -", "-")}z"/>')
+        # names: this dish, then its neighbors, best known first, where the name fits its own tile
+        boxes, texts = [(TOP_W / 2 - 88, TOP_H - 52, TOP_W, TOP_H)], []  # the button's corner, on a phone and on a desktop
+
+        def name_at(j, size, wide, cls=''):
+            x, y, r = spot[j]
+            for lines in wraps(D[j][1]):
+                w, h = max(len(t) for t in lines) * size * .54, len(lines) * size * 1.15
+                box = (x - w / 2 - 3, y - h / 2 - 2, x + w / 2 + 3, y + h / 2 + 2)
+                if w > 2 * r * wide or box[0] < 4 or box[2] > TOP_W - 4 or box[1] < 4 or box[3] > TOP_H - 4:
+                    continue
+                if any(box[0] < b[2] and box[2] > b[0] and box[1] < b[3] and box[3] > b[1] for b in boxes):
+                    continue
+                boxes.append(box)
+                y0 = y - h / 2 + size * .9
+                texts.append(f'<text{cls} x="{x:.0f}" y="{y0:.0f}">' + (esc(lines[0]) if len(lines) == 1 else ''.join(
+                    f'<tspan x="{x:.0f}" y="{y0 + k * size * 1.15:.0f}">{esc(t)}</tspan>' for k, t in enumerate(lines))) + '</text>')
+                return True
+            return False
+        name_at(i, 19, 4, ' class="me"')
+        n = 0
+        for j in sorted((j for j in seen if j in spot), key=self.sort_key):
+            n += name_at(j, 13, 1.15)
+            if n >= TOP_LABELS:
+                break
+        return (f'<a class="top" href="{self.plate("d-" + D[i][0])}" data-spot="top" data-nosnippet><svg viewBox="0 0 {TOP_W} {TOP_H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+                f'{"".join(shapes)}{"".join(texts)}</svg><span class="go">Explore {self.n:,} dishes on the map</span></a>')
 
     # v72: the way from a dish page into the map
     def map_card(self, i):

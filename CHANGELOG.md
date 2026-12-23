@@ -2,6 +2,14 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- v73 (Dec 23 2026, UAT only): the map is the first thing on every dish page. Andrew: people coming to the site should know about the map, without hurting Google rankings. All in `pipeline/build_pages.py`; no app or data change.
+  - The top of a dish page is now a piece of the plate, zoomed to the dish: its tile lit and outlined, its neighbors named, with "Explore 11,534 dishes on the map" on it. The whole picture is one link that opens the dish on the plate. 220px tall on a phone, 250px on a desktop, so the dish name and the first lines still show without scrolling. Code: `plate_top()`, the `TOP_` constants, the `.top` rules in pages.css.
+  - It is a small SVG written into each page (about 1.7 KB, 25 MB over all pages), not the app, so there is no extra download, no script and nothing moves while the page loads. It follows light and dark.
+  - For Google: titles, descriptions, headings, text, links and structured data are the same as in v72. `data-nosnippet` keeps the neighbors' names out of the search snippet. Search visitors are not sent on to the map; they stay on the page they clicked.
+  - Shared links (`dish/<id>/?s=1`, what the Share button makes) already opened the plate at the dish. They now keep the rest of the address, so a tagged link (`?s=1&utm_source=...`) still says where the visit came from. Same for cook links.
+  - `Opened map` has a new `spot`: `top`. The v72 card under the recipes stays, so the two can be compared.
+  - `tests/smoke.mjs` checks that the map and the dish name show without scrolling on a phone and a desktop, the new spot, and the shared link.
+  - On promote: `build_pages.py --prod`.
 - Dec 23 2026 (UAT and prod, fix to v71): the new wheel zoom did not take effect. d3's own wheel listener on the canvas ran first, so a notch still zoomed 1.15x. The v71 listener now runs in the capture phase, ahead of d3's, and stops it: 8 notches now zoom about 19x (was 3x). One option in `app.js` (`capture: true`); app.js?v=72 on both. Checked on tryrecipedia.com after the v71 promote, which is how it was found.
 - Dec 23 2026: PROMOTED TO PROD, as Andrew asked: v71 below (faster start, smaller startup data, snappier wheel zoom). Copied index.html and app.js from UAT; `build_data.py --prod` re-split data-core.json and data-more.json (data.json unchanged). app.css unchanged. Prod now matches UAT.
 - Dec 22 2026: PROMOTED TO PROD, as Andrew asked: v72 below (recipe clicks counted on dish and cook pages, map card, "Open the map" in page headers). Only `build_pages.py --prod`; the app and the data did not change.
