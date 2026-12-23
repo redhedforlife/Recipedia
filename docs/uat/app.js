@@ -393,7 +393,7 @@ canvas.addEventListener('wheel', e => {
   wz.p = p; wz.from = k; wz.to = Math.max(lo, Math.min(hi, wz.to * Math.pow(WHEEL_STEP, steps))); wz.t0 = now();
   if (reduceMotion) { sel.call(zoom.scaleTo, wz.to, p); wz = null; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 200); return; }
   if (!wz.raf) wz.raf = requestAnimationFrame(wheelStep);
-}, { passive: false });
+}, { passive: false, capture: true }); // capture: runs before d3's own wheel listener on the canvas, which it then stops
 function wheelStep() {
   const u = Math.min(1, (now() - wz.t0) / WHEEL_MS), k = wz.from * Math.pow(wz.to / wz.from, easeOut(u));
   sel.call(zoom.scaleTo, k, wz.p);

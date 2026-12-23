@@ -2,6 +2,7 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 23 2026 (UAT and prod, fix to v71): the new wheel zoom did not take effect. d3's own wheel listener on the canvas ran first, so a notch still zoomed 1.15x. The v71 listener now runs in the capture phase, ahead of d3's, and stops it: 8 notches now zoom about 19x (was 3x). One option in `app.js` (`capture: true`); app.js?v=72 on both. Checked on tryrecipedia.com after the v71 promote, which is how it was found.
 - Dec 23 2026: PROMOTED TO PROD, as Andrew asked: v71 below (faster start, smaller startup data, snappier wheel zoom). Copied index.html and app.js from UAT; `build_data.py --prod` re-split data-core.json and data-more.json (data.json unchanged). app.css unchanged. Prod now matches UAT.
 - Dec 22 2026: PROMOTED TO PROD, as Andrew asked: v72 below (recipe clicks counted on dish and cook pages, map card, "Open the map" in page headers). Only `build_pages.py --prod`; the app and the data did not change.
 - v72 (Dec 22 2026, UAT only): dish pages for people who arrive from Google. All in `pipeline/build_pages.py`; no app or data change. (v71 is the load speed work in PR 26.)
