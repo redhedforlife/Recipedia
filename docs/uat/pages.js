@@ -10,6 +10,7 @@
     if (d.dish) p.dish = d.dish;
     if (d.cuisine) p.cuisine = d.cuisine;
     if (a.target === '_blank') { // only recipe links open a new tab
+      if (a.dataset.spot) p.spot = a.dataset.spot;
       p.kind = 'recipe'; p.site = a.hostname.replace(/^www\./, '');
       if (d.page === 'cook' && li) p.dish = li.querySelector('a').textContent; // on a cook's page each row starts with its dish
       track('Clicked out', p);
@@ -18,4 +19,21 @@
       track('Opened map', p);
     }
   }, true);
+  // v74: a dish page is a picture of the map with the dish open. A tap on another dish in the picture opens that one on the live map.
+  var top = document.querySelector('a.top'); if (!top) return;
+  var base = top.pathname;
+  top.addEventListener('click', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-d');
+    if (id && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); location.href = base + '#d-' + id; }
+  });
+  // and the live map's files are fetched once this page is done and idle, so opening it is quick. Not on slow or metered connections.
+  function ahead() {
+    var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    var get = function (u) { return fetch(base + u, { priority: 'low' }); };
+    get('').then(function (r) { return r.text(); }).then(function (t) {
+      (t.match(/(?:src|href)="(?:app|d3)[^"]+"/g) || []).map(function (x) { return x.split('"')[1]; }).concat('data-core.json')
+        .forEach(function (u) { get(u).then(function (r) { return r.blob(); }).catch(function () {}); });
+    }).catch(function () {});
+  }
+  addEventListener('load', function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(ahead); }, 1500); });
 })();

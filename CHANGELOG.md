@@ -2,6 +2,15 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- v74 (Dec 23 2026, UAT only): a dish page now looks like the app with a dish open (Andrew's idea). The map fills the screen, zoomed to the dish, and the page's text sits in the dish sheet over it: a bottom sheet on a phone, the 408px side panel on a desktop. Replaces the v73 strip on UAT.
+  - The map behind the sheet is a picture (an SVG in the page, about 5 KB, 75 MB over all pages), not the live map, so the page still shows in under half a second on a throttled phone test (4x CPU, 9 Mbps); the live map takes about 3 s there. Tapping it opens the live map on that dish; tapping another dish in the picture opens that one. Code: `plate_top()`, the `TOP_` constants and the `.dish`, `.top` and `.sheet` rules in `pipeline/build_pages.py`.
+  - Once a dish page is done and idle, `pages.js` fetches the live map's files (about 1.5 MB) so the tap opens it in about 1.4 s instead of 3.2 s in the same test. Skipped on slow connections and with data saver on.
+  - `app.js` (v=74): coming from a dish page, the map opens right at the dish. The fly-in from the whole plate stays for shared links (`fromPage`).
+  - New "Cook it" button in the sheet, the app's own: the first recipe, one tap from the top.
+  - For Google: titles, descriptions, headings, text and structured data are unchanged and all in the HTML; the only addition is the Cook it link. The sheet starts at most 400px down, so the text stays near the top in the very tall window search engines use.
+  - The map card under the recipes shows on phones only; a desktop always has the map in view. The header's "Open the map" is gone from dish pages, since the map is the page.
+  - Events: `Opened map` with `spot: top` as in v73; `Clicked out` gets `spot: 'cook it'` for the new button.
+  - On promote: copy index.html and app.js, then `build_pages.py --prod`.
 - v73 (Dec 23 2026, UAT only): the map is the first thing on every dish page. Andrew: people coming to the site should know about the map, without hurting Google rankings. All in `pipeline/build_pages.py`; no app or data change.
   - The top of a dish page is now a piece of the plate, zoomed to the dish: its tile lit and outlined, its neighbors named, with "Explore 11,534 dishes on the map" on it. The whole picture is one link that opens the dish on the plate. 220px tall on a phone, 250px on a desktop, so the dish name and the first lines still show without scrolling. Code: `plate_top()`, the `TOP_` constants, the `.top` rules in pages.css.
   - It is a small SVG written into each page (about 1.7 KB, 25 MB over all pages), not the app, so there is no extra download, no script and nothing moves while the page loads. It follows light and dark.

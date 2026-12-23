@@ -25,6 +25,10 @@ picture of the plate with the cuisine lit (map/<cuisine>.svg, one per cuisine) a
 
 v73: every dish page opens with the plate itself, zoomed to the dish: its tile lit among its neighbors, drawn into the page
 as a small SVG (plate_top). The words, titles and recipe links under it are the same as before.
+
+v74: the dish page looks like the app with a dish open: that picture fills the screen and the page's own text sits in the dish
+sheet over it (a side panel on a desktop). Tapping the picture opens the live map there; pages.js fetches the map's files
+ahead of time so the step is quick.
 """
 import argparse
 import csv
@@ -64,12 +68,14 @@ MAP_DARK = {'na': '#D9774A', 'latam': '#CF6E97', 'eu': '#A9B862', 'mena': '#C963
             'sa': '#DDB24E', 'ea': '#B99AD3', 'sea': '#4FA6A9', 'oce': '#6FB0CF'}
 MAP_R = 1010              # half the picture's width in plate units; the plate's radius is 1000
 
-# v73: the piece of plate at the top of a dish page. The picture is TOP_W x TOP_H; a phone shows the middle 440 or so of its width.
-TOP_W, TOP_H = 720, 250
-TOP_CY = 100              # the dish sits a little above the middle, clear of the button
+# v73, v74: the piece of plate behind a dish page. The picture is TOP_W x TOP_H with the dish in the middle. A phone shows the
+# middle 390 x 320 or so at full size; a desktop scales the whole picture up to fill the window beside the panel.
+TOP_W, TOP_H = 860, 600
 TOP_R = 50                # the dish's tile is drawn at about this radius, whatever its size on the plate
-TOP_TILE = (240, 170)     # and never larger than this
-TOP_LABELS = 16           # at most this many neighbors are named
+TOP_TILE = (240, 150)     # and never larger than this
+TOP_LABELS = 34           # at most this many neighbors are named
+TOP_KEEP = [(340, 376, 616, 424), (540, 548, 860, 600),  # no names under the button (phone, desktop) or the header (phone, desktop)
+            (235, 125, 385, 180), (520, 125, 625, 180), (50, 0, 250, 46), (640, 0, 860, 46)]
 GRID = 250                # square size for finding a tile's neighbors, in tenths of a plate unit
 
 HEAT = ['Mild', 'Warm', 'Hot', 'Fiery']
@@ -137,14 +143,28 @@ CSS = (
     '.map i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}'
     ".map b{display:block;font:500 1.25rem/1.2 'Newsreader',Georgia,serif}.map .mt{display:block;margin:.35em 0 .8em;font-size:15px;line-height:1.4;color:var(--mute)}.map:hover .go{opacity:.88}"
     '@media(max-width:520px){.map{gap:14px;padding:14px}.map .pl{flex-basis:112px;height:112px}}'
-    '.top{position:relative;display:block;height:250px;margin:10px 0 0;overflow:hidden;background:var(--card);border:1px solid var(--rule);border-radius:8px}.top:hover{border-color:var(--mute)}'  # v73: the plate, zoomed to the dish
-    '.top svg{display:block;width:100%;height:100%}.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}.top .b{fill-opacity:.27}.top .c{fill-opacity:.4}.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}'
-    ".top text{font:400 13px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle;fill:var(--ink);stroke:var(--card);stroke-width:3px;stroke-opacity:.75;stroke-linejoin:round;paint-order:stroke}.top .me{font:500 19px 'Newsreader',Georgia,serif}"
-    '.top .go{position:absolute;right:12px;bottom:12px;padding:.45em .9em;font-size:15px}.top:hover .go{opacity:.88}'
+    # v73, v74: a dish page is the map with the dish sheet open. --m: where the sheet starts on a phone (in px at most, so a very tall window, as search engines use, keeps the text near the top)
+    '.dish{--m:min(46vh,400px);--m:min(46svh,400px);background:var(--card)}'
+    '.top{position:fixed;z-index:0;left:0;right:0;top:0;height:calc(var(--m) + 14px);display:block;overflow:hidden;background:var(--card);-webkit-tap-highlight-color:transparent}'
+    '.top svg{position:absolute;width:860px;height:600px;left:50%;top:calc((var(--m) + 50px)/2 - 300px);margin-left:-430px}'
+    '.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}.top .b{fill-opacity:.27}.top .c{fill-opacity:.4}.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}'
+    ".top text{font:400 13px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle;pointer-events:none;fill:var(--ink);stroke:var(--card);stroke-width:.23em;stroke-opacity:.75;stroke-linejoin:round;paint-order:stroke}.top .me{font:500 19px 'Newsreader',Georgia,serif}"
+    '.top .go{position:absolute;right:12px;bottom:26px;padding:.45em .9em;font-size:15px}.top .go:hover{opacity:1}'
     + ''.join(f'.top .{k}{{fill:{v}}}' for k, v in MAP_LIGHT.items())
     + '@media(prefers-color-scheme:dark){' + ''.join(f'.top .{k}{{fill:{v}}}' for k, v in MAP_DARK.items()) + '}'
-    '@media(max-width:520px){.top{height:220px;margin:8px -20px 0;border-width:1px 0;border-radius:0}}'
+    '.dish header{position:fixed;z-index:1;left:0;right:0;top:0;max-width:none;margin:0;padding:12px 14px;align-items:center;pointer-events:none}'
+    '.dish header a{pointer-events:auto}.dish .brand{text-shadow:0 0 4px var(--card),0 0 4px var(--card),0 0 8px var(--card)}'
+    '.dish .hl a{background:var(--card);border:1px solid var(--mute);border-radius:6px;padding:.4em .8em;text-decoration:none}'
+    '.sheet{position:relative;z-index:2;margin-top:var(--m);min-height:calc(100vh - var(--m));background:var(--card);border-top:1px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(30,27,22,.12)}'
+    '.sheet::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--rule)}'
+    '.sheet main{padding-top:24px}.sheet .crumbs{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet h1{font-size:1.9rem;margin:.25em 0 .2em}'
+    '.sheet .lede{font-size:15px;line-height:1.45;color:var(--mute);margin:0}.sheet h2{font-size:1.25rem;margin-top:1.5em}.sheet .map{background:var(--paper)}'
+    '.cook{display:block;margin:14px 0 0;padding:10px 15px;background:var(--ink);color:var(--card);border-radius:5px;text-decoration:none;font-weight:500;line-height:1.35}.cook:hover{opacity:.92}'
+    '.cook small{display:block;font-size:14px;font-weight:400;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    '@media(min-width:761px){.dish .top{right:408px;height:auto;bottom:0}.top svg{width:100%;height:100%;left:0;top:0;margin:0}.top text{font-size:10.5px}.top .me{font-size:15px}.top .go{right:20px;bottom:20px}'
+    '.dish header{right:408px;padding:16px 20px}.sheet{width:408px;margin:0 0 0 auto;min-height:100vh;border:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:none}.sheet::before,.sheet .map{display:none}}'  # the map is always in view on a desktop, so no map card there
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
+    '.sheet dl{grid-template-columns:7.5em 1fr;gap:.35em 1em;font-size:15px}.sheet dt{margin:0}'
 )
 
 # v72: usage counts on the plain pages, with the same event the app sends. It does nothing where PostHog is not loaded (UAT, previews).
@@ -160,6 +180,7 @@ JS = """// Written by pipeline/build_pages.py. Counts recipe clicks ('Clicked ou
     if (d.dish) p.dish = d.dish;
     if (d.cuisine) p.cuisine = d.cuisine;
     if (a.target === '_blank') { // only recipe links open a new tab
+      if (a.dataset.spot) p.spot = a.dataset.spot;
       p.kind = 'recipe'; p.site = a.hostname.replace(/^www\\./, '');
       if (d.page === 'cook' && li) p.dish = li.querySelector('a').textContent; // on a cook's page each row starts with its dish
       track('Clicked out', p);
@@ -168,6 +189,23 @@ JS = """// Written by pipeline/build_pages.py. Counts recipe clicks ('Clicked ou
       track('Opened map', p);
     }
   }, true);
+  // v74: a dish page is a picture of the map with the dish open. A tap on another dish in the picture opens that one on the live map.
+  var top = document.querySelector('a.top'); if (!top) return;
+  var base = top.pathname;
+  top.addEventListener('click', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-d');
+    if (id && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); location.href = base + '#d-' + id; }
+  });
+  // and the live map's files are fetched once this page is done and idle, so opening it is quick. Not on slow or metered connections.
+  function ahead() {
+    var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    var get = function (u) { return fetch(base + u, { priority: 'low' }); };
+    get('').then(function (r) { return r.text(); }).then(function (t) {
+      (t.match(/(?:src|href)="(?:app|d3)[^"]+"/g) || []).map(function (x) { return x.split('"')[1]; }).concat('data-core.json')
+        .forEach(function (u) { get(u).then(function (r) { return r.blob(); }).catch(function () {}); });
+    }).catch(function () {});
+  }
+  addEventListener('load', function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(ahead); }, 1500); });
 })();
 """
 
@@ -381,7 +419,7 @@ class Site:
         return f'{a_an(c)} {c} {self.noun(i)}'
 
     # shared page shell
-    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True, data='', plate=''):
+    def shell(self, *, title, desc, path, body, crumbs, ld, og_type='website', image=None, image_alt='', index=True, data='', plate='', top=''):
         canon = f'{SITE}{path}'
         if not self.prod:
             robots = '<meta name="robots" content="noindex">\n'  # all of UAT
@@ -406,16 +444,17 @@ class Site:
             f'<link rel="stylesheet" href="{self.base}/pages.css">\n'
             f'<script type="application/ld+json">{jsonld(ld)}</script>\n'
             f'{self.head_scripts(path)}<script defer src="{self.base}/pages.js"></script>\n'
-            '</head>\n<body>\n'
+            + ('</head>\n<body class="dish">\n' + top + '\n' if top else '</head>\n<body>\n') +
             f'<header><a class="brand" href="{self.base}/">Recipedia</a><span class="hl"><a href="{self.base}/dishes/">All dishes</a>'
-            f'<a href="{self.plate(plate) if plate else self.base + "/"}" data-spot="header">Open the map</a></span></header>\n'
+            + (f'</span></header>\n<div class="sheet">\n' if top else  # v74: on a dish page the map itself is the way in
+               f'<a href="{self.plate(plate) if plate else self.base + "/"}" data-spot="header">Open the map</a></span></header>\n') +
             f'<main data-page="{path.split("/")[1]}"{data}>\n{crumbs}\n{body}\n</main>\n'
             f'<footer>Recipedia is a map of {self.n:,} dishes from {len(self.d["C"])} cuisines. '
             'We link to recipes on the cooks\' own sites and credit each one. '
             f'<a href="{self.plate("")[:-1]}" data-spot="footer">Open the map</a>.'
             '<div class="social">' + ''.join(f'<a href="{u}" rel="me noopener" aria-label="Recipedia on {n}" title="Recipedia on {n}">'
                                             f'<svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></a>' for n, u, svg in SOCIAL)
-            + '</div></footer>\n</body>\n</html>\n'
+            + '</div></footer>\n' + ('</div>\n' if top else '') + '</body>\n</html>\n'
         )
 
     def head_scripts(self, path):
@@ -531,7 +570,7 @@ class Site:
         title = self.dish_title(i, cooks)
         meta_desc = self.dish_desc(i, cooks)
 
-        out = [self.plate_top(i), f'<h1>{esc(name)}</h1>']  # v73: the map first, then the words
+        out = [f'<h1>{esc(name)}</h1>']
         lede = f'{kind[0].upper()}{kind[1:]} in the {fam[1]} family.'
         lead = ''  # v61: the first line names the recipes and how long each takes, which is what a searcher wants
         if cooks:
@@ -542,6 +581,13 @@ class Site:
                     + (', '.join(shown) + f' and {more} more' if more else join_words(shown)) + '. ')
         out.append(f'<p class="lede">{esc(lead)}{esc(lede)}'
                    + (f' {esc(sentence(desc))}' if desc else '') + '</p>')
+        if recs:  # v74: the app's Cook it button, first recipe
+            _, t0, cook0, src0, url0, note0 = recs[0]
+            v = self.d['X'].get(did, {}).get('r', {}).get(url0)
+            m = v[len(self.d['X'][did]['a'])] if v and len(v) > len(self.d['X'][did]['a']) else 0
+            sub = ' · '.join(x for x in (cmp_time(m) if isinstance(m, (int, float)) else '', note0.strip()) if x)
+            out.append(f'<a class="cook" href="{esc(url0)}" target="_blank" rel="noopener" data-spot="cook it">Cook it: {esc(cook0.strip() or src0)}\'s recipe &#8599;&#xFE0E;'
+                       + (f'<small>{esc(sub)}</small>' if sub else '') + '</a>')
         # recipes (v61: second, right under the lede)
         out.append(f'<h2>Recipes</h2>')
         if recs:
@@ -657,7 +703,7 @@ class Site:
         alt = f'{name}, {kind}, lit on the Recipedia plate' if img else ''
         return self.shell(title=title, desc=meta_desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld,
                           image=img, image_alt=alt, index=self.indexable(i),
-                          data=f' data-dish="{esc(name)}" data-cuisine="{esc(cname)}"', plate='d-' + did)
+                          data=f' data-dish="{esc(name)}" data-cuisine="{esc(cname)}"', plate='d-' + did, top=self.plate_top(i))
 
     # v73: the plate at the top of a dish page
     def tiles(self):
@@ -683,8 +729,8 @@ class Site:
         x0, y0, x1, y1, _ = tiles[i]
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         z = min(TOP_R / D[i][7][3], TOP_TILE[0] / (x1 - x0), TOP_TILE[1] / (y1 - y0))  # a long thin tile still shows whole
-        put = lambda x, y: ((x - cx) * z + TOP_W / 2, (y - cy) * z + TOP_CY)
-        hw, up, down = (TOP_W / 2 + 4) / z, (TOP_CY + 4) / z, (TOP_H - TOP_CY + 4) / z
+        put = lambda x, y: ((x - cx) * z + TOP_W / 2, (y - cy) * z + TOP_H / 2)
+        hw, up, down = (TOP_W / 2 + 4) / z, (TOP_H / 2 + 4) / z, (TOP_H - TOP_H / 2 + 4) / z
         near = {j for gx in range(int((cx - hw) // GRID), int((cx + hw) // GRID) + 1)
                 for gy in range(int((cy - up) // GRID), int((cy + down) // GRID) + 1) for j in self._grid.get((gx, gy), [])}
         seen = [j for j in sorted(near) if j != i and tiles[j][2] > cx - hw and tiles[j][0] < cx + hw and tiles[j][3] > cy - up and tiles[j][1] < cy + down]
@@ -711,9 +757,9 @@ class Site:
                 elif (x, y) != last:
                     path += f'{x - last[0]} {y - last[1]} '
                 last = (x, y)
-            shapes.append(f'<path class="{rid}{tone}" d="{path.strip().replace(" -", "-")}z"/>')
+            shapes.append(f'<path class="{rid}{tone}"{"" if j == i else f' data-d="{D[j][0]}"'} d="{path.strip().replace(" -", "-")}z"/>')
         # names: this dish, then its neighbors, best known first, where the name fits its own tile
-        boxes, texts = [(TOP_W / 2 - 88, TOP_H - 52, TOP_W, TOP_H)], []  # the button's corner, on a phone and on a desktop
+        boxes, texts = list(TOP_KEEP), []
 
         def name_at(j, size, wide, cls=''):
             x, y, r = spot[j]
@@ -725,9 +771,8 @@ class Site:
                 if any(box[0] < b[2] and box[2] > b[0] and box[1] < b[3] and box[3] > b[1] for b in boxes):
                     continue
                 boxes.append(box)
-                y0 = y - h / 2 + size * .9
-                texts.append(f'<text{cls} x="{x:.0f}" y="{y0:.0f}">' + (esc(lines[0]) if len(lines) == 1 else ''.join(
-                    f'<tspan x="{x:.0f}" y="{y0 + k * size * 1.15:.0f}">{esc(t)}</tspan>' for k, t in enumerate(lines))) + '</text>')
+                texts.append(f'<text{cls} x="{x:.0f}" y="{y:.0f}">' + (f'<tspan dy=".35em">{esc(lines[0])}</tspan>' if len(lines) == 1 else  # in em, so a desktop can set them smaller
+                             f'<tspan dy="-.22em">{esc(lines[0])}</tspan><tspan x="{x:.0f}" dy="1.15em">{esc(lines[1])}</tspan>') + '</text>')
                 return True
             return False
         name_at(i, 19, 4, ' class="me"')

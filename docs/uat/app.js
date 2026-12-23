@@ -4530,7 +4530,9 @@ lastHash = curHash();
 { let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] && (KITCHEN_ON || c0 !== 'kitchen') ? c0 : 'region'; } // a link's color wins; else the one last used here
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
 /* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
-const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
+// v74: coming from a dish page, which already shows this spot on the plate, the map opens right there (a shared ?s=1 link still flies in)
+const fromPage = document.referrer.startsWith(location.origin + '/') && /\/dish\/[^/?#]+\/(?:\?(?!(?:.*&)?s=1(?:&|$)).*)?$/.test(document.referrer);
+const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish' && !fromPage;
 sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
 arriving = arrive;
 if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
