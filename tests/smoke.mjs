@@ -98,6 +98,19 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   got = await clickAndRead('dish/ramen/', 'a.map');
   check(has(got, 'Opened map', { via: 'dish page', spot: 'card', dish: 'Ramen' }), 'dish page: the map card sends Opened map');
   check(await page.evaluate(() => document.querySelector('.map img').naturalWidth > 0), 'dish page: the map picture loads');
+  got = await clickAndRead('dish/ramen/', 'a.top'); // v73: the plate at the top of the page
+  check(has(got, 'Opened map', { via: 'dish page', spot: 'top', dish: 'Ramen' }), 'dish page: the plate at the top sends Opened map');
+  for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const id of ['ramen', 'bramborovy-salat']) {
+      await page.goto(ORIGIN + BASE + 'dish/' + id + '/');
+      const at = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), wide = document.documentElement.scrollWidth; return { map: r('.top').bottom, on: r('.top .on').height, h1: r('h1').bottom, wide }; });
+      check(at.map < h && at.on > 40 && at.h1 < h && at.wide <= w, `${name}: ${id} page shows the dish on the plate and its name without scrolling`);
+    }
+  }
+  await page.goto(ORIGIN + BASE + 'dish/ramen/?utm_source=x&s=1&utm_medium=social');
+  await page.waitForURL(u => u.hash === '#d-ramen', { timeout: 10000 }).catch(() => {});
+  check(page.url() === ORIGIN + BASE + '?utm_source=x&utm_medium=social#d-ramen', 'a shared dish link opens the plate at the dish and keeps its tags');
   got = await clickAndRead('dish/ramen/', 'main ul a[href*="/cook/"]');
   check(got.length === 0, "dish page: a link to a cook's page is not counted as a click out");
   got = await clickAndRead('cook/rick-bayless/', 'main ul a[target=_blank]');
