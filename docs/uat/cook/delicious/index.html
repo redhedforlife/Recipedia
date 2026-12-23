@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="/uat/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Delicious: 7 recipes | Recipedia","url":"https://tryrecipedia.com/cook/delicious/","description":"7 recipes by Delicious: Rice and peas, Tarta de Santiago and Sticky date pudding and more. Each links to the recipe on Delicious's own page.","mainEntity":{"@type":"Organization","name":"Delicious"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Recipedia","item":"https://tryrecipedia.com/"},{"@type":"ListItem","position":2,"name":"Delicious"}]}}</script>
-<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace("/uat/#a-delicious")</script>
+<script>if(/[?&]s=1(&|$)/.test(location.search))location.replace("/uat/"+location.search.replace(/[?&]s=1(?=&|$)/,'').replace(/^&/,'?')+"#a-delicious")</script>
 <script defer src="/uat/pages.js"></script>
 </head>
 <body>
