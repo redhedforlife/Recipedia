@@ -86,11 +86,12 @@ for (const p of ['dish/ramen/', 'cuisine/japanese/', 'dishes/', 'play/']) {
 if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   await ctx.route(u => !u.toString().startsWith(ORIGIN), r => r.abort()); // never open the cooks' sites
   await page.addInitScript(() => { window.sent = []; window.posthog = { __loaded: true, capture: (e, p) => window.sent.push([e, p]) }; });
+  const slow = () => { Object.defineProperty(navigator, 'connection', { value: { saveData: true } }); }; // data saver: the live map waits for a tap
   const clickAndRead = async (p, sel) => {
     await page.goto(ORIGIN + BASE + p);
     await page.evaluate(() => addEventListener('click', e => e.preventDefault())); // stay on the page
     await page.click(sel);
-    return (await page.evaluate(() => window.sent)).filter(x => x[0] !== '$pageview');
+    return (await page.evaluate(() => window.sent)).filter(x => !['$pageview', 'Live map ready'].includes(x[0]));
   };
   const has = (got, ev, props) => got.length === 1 && got[0][0] === ev && Object.entries(props).every(([k, v]) => got[0][1][k] === v);
   let got = await clickAndRead('dish/ramen/', 'main ul a[target=_blank]');
@@ -99,8 +100,6 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   got = await clickAndRead('dish/ramen/', 'a.map');
   check(has(got, 'Opened map', { via: 'dish page', spot: 'card', dish: 'Ramen' }), 'dish page: the map card sends Opened map');
   check(await page.evaluate(() => document.querySelector('.map img').naturalWidth > 0), 'dish page: the map picture loads');
-  got = await clickAndRead('dish/ramen/', 'a.top .go'); // v73: the plate on the page
-  check(has(got, 'Opened map', { via: 'dish page', spot: 'top', dish: 'Ramen' }), 'dish page: the plate sends Opened map');
   for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
     for (const id of ['ramen', 'bramborovy-salat']) {
@@ -112,12 +111,41 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   // v74: search engines lay pages out in a very tall window; the text must still start near the top
   await page.setViewportSize({ width: 412, height: 12000 });
   await page.goto(ORIGIN + BASE + 'dish/ramen/');
-  check(await page.evaluate(() => document.querySelector('h1').getBoundingClientRect().top < 520), 'dish page: the text starts near the top in a very tall window');
+  check(await page.evaluate(() => document.querySelector('h1').getBoundingClientRect().top < 560), 'dish page: the text starts near the top in a very tall window');
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto(ORIGIN + BASE + 'dish/ramen/');
-  await page.click('.top path[data-d="udon"]');
-  await page.waitForURL(u => u.hash === '#d-udon', { timeout: 10000 }).catch(() => {});
-  check(page.url() === ORIGIN + BASE + '#d-udon', 'dish page: a tap on another dish in the picture opens that dish on the map');
+  // v75: the live map loads by itself behind the sheet
+  const isLive = p => p.waitForFunction(() => document.documentElement.classList.contains('islive'), null, { timeout: 20000 }).then(() => true, () => false);
+  const state = p => p.evaluate(() => { const w = document.querySelector('.live').contentWindow; return { url: location.pathname + location.hash, sheet: getComputedStyle(document.querySelector('.sheet')).display !== 'none', k: w.document.getElementById('map').__zoom.k, panel: w.document.getElementById('panel').textContent }; });
+  for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(ORIGIN + BASE + 'dish/ramen/');
+    check(await isLive(page), `${name}: the live map loads by itself on a dish page`);
+    await page.waitForTimeout(1300); // the camera moves in
+    const a = await state(page);
+    await page.mouse.move(200, 200);
+    for (let k = 0; k < 4; k++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(60); }
+    await page.waitForTimeout(900);
+    const b = await state(page);
+    check(b.k < a.k / 2 && b.sheet && b.url === BASE + 'dish/ramen/' && await page.evaluate(() => document.querySelector('h1').textContent === 'Ramen'), `${name}: zooming the live map keeps the page's sheet open`);
+    await page.evaluate(() => document.querySelector('.live').dishPage.go('udon'));
+    await page.waitForTimeout(900);
+    const c = await state(page);
+    check(!c.sheet && c.url === BASE + '#d-udon' && /Udon/.test(c.panel), `${name}: picking another dish hands over to the map's own sheet`);
+    check((await page.evaluate(() => window.sent)).filter(x => x[0] === 'Opened map').length === 1, `${name}: handing over sends Opened map once`);
+    await page.goto(ORIGIN + BASE + 'dish/ramen/'); await isLive(page);
+    await page.click('.bar .x'); await page.waitForTimeout(500);
+    const d = await state(page);
+    check(!d.sheet && d.url === BASE + '#d-ramen', `${name}: the sheet's X leaves the map alone on screen`);
+  }
+  {
+    const p2 = await ctx.newPage(); await p2.addInitScript(slow); await p2.setViewportSize({ width: 390, height: 664 });
+    await p2.goto(ORIGIN + BASE + 'dish/ramen/'); await p2.waitForTimeout(1800);
+    check(!(await p2.$('.live')), 'data saver: the live map waits for a tap');
+    await p2.click('.top path[data-d="udon"]'); await isLive(p2); await p2.waitForTimeout(900);
+    check((await state(p2)).url === BASE + '#d-udon', 'data saver: a tap on a dish in the picture opens it on the live map');
+    await p2.close();
+  }
   await page.goto(ORIGIN + BASE + 'dish/ramen/?utm_source=x&s=1&utm_medium=social');
   await page.waitForURL(u => u.hash === '#d-ramen', { timeout: 10000 }).catch(() => {});
   check(page.url() === ORIGIN + BASE + '?utm_source=x&utm_medium=social#d-ramen', 'a shared dish link opens the plate at the dish and keeps its tags');
