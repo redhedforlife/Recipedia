@@ -836,3 +836,6 @@ body.treeon .mkcard{display:none!important}
 .wksum b{font:400 12px var(--mono);color:var(--ink)}
 @media (max-width:760px){.wkcard{left:12px;top:calc(140px + env(safe-area-inset-top,0px))} body.tabon.wkon #kline{display:none!important}}
 body.treeon .wkcard{display:none!important}
+/* v75: behind a dish page's own sheet, the app's panel keeps its place but stays out of sight until the page hands over */
+.behind .panel,.behind .coach,.behind .dyk,.behind .dykl{visibility:hidden}
+.unseen .top,.unseen .foot,.unseen .zoom,.unseen .viewsw,.unseen .boot{visibility:hidden} /* still under the page's picture: buttons settling into place don't count as the page jumping */

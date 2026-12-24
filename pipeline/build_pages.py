@@ -27,8 +27,10 @@ v73: every dish page opens with the plate itself, zoomed to the dish: its tile l
 as a small SVG (plate_top). The words, titles and recipe links under it are the same as before.
 
 v74: the dish page looks like the app with a dish open: that picture fills the screen and the page's own text sits in the dish
-sheet over it (a side panel on a desktop). Tapping the picture opens the live map there; pages.js fetches the map's files
-ahead of time so the step is quick.
+sheet over it (a side panel on a desktop). The picture is only there for the first moment.
+
+v75: pages.js loads the live map (the app itself, in a frame) behind the sheet and fades the picture out, so the map can be
+pinched and dragged with the sheet open. Picking another dish hands over to the app's own sheet.
 """
 import argparse
 import csv
@@ -144,7 +146,7 @@ CSS = (
     ".map b{display:block;font:500 1.25rem/1.2 'Newsreader',Georgia,serif}.map .mt{display:block;margin:.35em 0 .8em;font-size:15px;line-height:1.4;color:var(--mute)}.map:hover .go{opacity:.88}"
     '@media(max-width:520px){.map{gap:14px;padding:14px}.map .pl{flex-basis:112px;height:112px}}'
     # v73, v74: a dish page is the map with the dish sheet open. --m: where the sheet starts on a phone (in px at most, so a very tall window, as search engines use, keeps the text near the top)
-    '.dish{--m:min(46vh,400px);--m:min(46svh,400px);background:var(--card)}'
+    '.dish{--m:min(50vh,460px);--m:min(50svh,460px);background:var(--card)}'
     '.top{position:fixed;z-index:0;left:0;right:0;top:0;height:calc(var(--m) + 14px);display:block;overflow:hidden;background:var(--card);-webkit-tap-highlight-color:transparent}'
     '.top svg{position:absolute;width:860px;height:600px;left:50%;top:calc((var(--m) + 50px)/2 - 300px);margin-left:-430px}'
     '.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}.top .b{fill-opacity:.27}.top .c{fill-opacity:.4}.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}'
@@ -156,13 +158,18 @@ CSS = (
     '.dish header a{pointer-events:auto}.dish .brand{text-shadow:0 0 4px var(--card),0 0 4px var(--card),0 0 8px var(--card)}'
     '.dish .hl a{background:var(--card);border:1px solid var(--mute);border-radius:6px;padding:.4em .8em;text-decoration:none}'
     '.sheet{position:relative;z-index:2;margin-top:var(--m);min-height:calc(100vh - var(--m));background:var(--card);border-top:1px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(30,27,22,.12)}'
-    '.sheet::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--rule)}'
-    '.sheet main{padding-top:24px}.sheet .crumbs{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet h1{font-size:1.9rem;margin:.25em 0 .2em}'
+    # v75: the live map behind the page, the sheet's handle and X, and what goes when the map takes over
+    '.live{position:fixed;z-index:0;left:0;top:0;width:100%;height:100vh;height:100svh;border:0;background:var(--card)}.top{transition:opacity .25s,visibility 0s .25s}.top.wait .go{opacity:.8}'
+    '.islive .top,.islive .dish header{opacity:0;visibility:hidden}.left .sheet{display:none}.left .live{height:100dvh}.left body{overflow:hidden}'
+    '.bar{position:absolute;left:0;right:0;top:0;height:26px}.bar button{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;position:absolute}'
+    '.bar .grab{left:0;right:0;width:100%;height:26px;touch-action:none}.bar .grab::after{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--rule)}'
+    '.bar .x{display:none;right:10px;top:10px;width:40px;height:40px;background:var(--card);border:1px solid var(--mute);border-radius:6px}.islive .bar .x{display:block}.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;vertical-align:middle}'
+    '.sheet main{padding-top:26px}.sheet .crumbs{margin:0 44px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet h1{font-size:1.9rem;margin:.25em 0 .2em}'
     '.sheet .lede{font-size:15px;line-height:1.45;color:var(--mute);margin:0}.sheet h2{font-size:1.25rem;margin-top:1.5em}.sheet .map{background:var(--paper)}'
     '.cook{display:block;margin:14px 0 0;padding:10px 15px;background:var(--ink);color:var(--card);border-radius:5px;text-decoration:none;font-weight:500;line-height:1.35}.cook:hover{opacity:.92}'
     '.cook small{display:block;font-size:14px;font-weight:400;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     '@media(min-width:761px){.dish .top{right:408px;height:auto;bottom:0}.top svg{width:100%;height:100%;left:0;top:0;margin:0}.top text{font-size:10.5px}.top .me{font-size:15px}.top .go{right:20px;bottom:20px}'
-    '.dish header{right:408px;padding:16px 20px}.sheet{width:408px;margin:0 0 0 auto;min-height:100vh;border:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:none}.sheet::before,.sheet .map{display:none}}'  # the map is always in view on a desktop, so no map card there
+    '.dish header{right:408px;padding:16px 20px}.sheet{width:408px;margin:0 0 0 auto;min-height:100vh;border:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:none}.sheet main{padding-top:20px}.sheet .map,.bar .grab{display:none}}'  # the map is always in view on a desktop, so no map card there
     '@media(max-width:520px){h1{font-size:2rem}body{font-size:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:.6em}}'
     '.sheet dl{grid-template-columns:7.5em 1fr;gap:.35em 1em;font-size:15px}.sheet dt{margin:0}'
 )
@@ -189,23 +196,55 @@ JS = """// Written by pipeline/build_pages.py. Counts recipe clicks ('Clicked ou
       track('Opened map', p);
     }
   }, true);
-  // v74: a dish page is a picture of the map with the dish open. A tap on another dish in the picture opens that one on the live map.
-  var top = document.querySelector('a.top'); if (!top) return;
-  var base = top.pathname;
-  top.addEventListener('click', function (e) {
-    var id = e.target.getAttribute && e.target.getAttribute('data-d');
-    if (id && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); location.href = base + '#d-' + id; }
-  });
-  // and the live map's files are fetched once this page is done and idle, so opening it is quick. Not on slow or metered connections.
-  function ahead() {
-    var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
-    var get = function (u) { return fetch(base + u, { priority: 'low' }); };
-    get('').then(function (r) { return r.text(); }).then(function (t) {
-      (t.match(/(?:src|href)="(?:app|d3)[^"]+"/g) || []).map(function (x) { return x.split('"')[1]; }).concat('data-core.json')
-        .forEach(function (u) { get(u).then(function (r) { return r.blob(); }).catch(function () {}); });
-    }).catch(function () {});
+  // v75: a dish page is the live map with this page's text as the dish sheet. The page shows at once with a picture of the map;
+  // the live map loads behind it in a frame, starts from the same view, and the picture fades. dishPage is what the two share.
+  var top = document.querySelector('a.top'), sheet = document.querySelector('.sheet'); if (!top || !sheet) return;
+  var base = top.pathname, root = document.documentElement, frame = null, want = null, page = null, t0 = 0, label = top.querySelector('.go').textContent;
+  function live() {
+    if (frame) return;
+    frame = document.createElement('iframe'); frame.className = 'live'; frame.title = 'Recipedia map'; t0 = performance.now();
+    page = frame.dishPage = {
+      box: function () { return top.querySelector('.on').getBoundingClientRect(); },
+      sheet: function () { return Math.max(0, innerHeight - parseFloat(getComputedStyle(sheet).marginTop)); },
+      ready: function () {
+        root.classList.add('islive'); track('Live map ready', { via: 'dish page', dish: d.dish, ms: Math.round(performance.now() - t0) });
+        if (want) page.go(want);
+      },
+      failed: function () { frame.remove(); frame = page = null; top.classList.remove('wait'); top.querySelector('.go').textContent = label; }, // the picture stays; a tap tries again
+      left: function (how) { // the map's own sheet takes over: this page's sheet goes, and the address follows the map
+        track('Opened map', { via: 'dish page', spot: 'live', how: how, dish: d.dish });
+        scrollTo(0, 0); root.classList.add('left'); document.title = 'Recipedia'; follow();
+        frame.contentWindow.addEventListener('hashchange', follow); frame.focus();
+      }
+    };
+    frame.src = top.getAttribute('href'); document.body.insertBefore(frame, top);
   }
-  addEventListener('load', function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(ahead); }, 1500); });
+  function follow() { try { history.replaceState(null, '', base + frame.contentWindow.location.hash); } catch (e) {} }
+  // a tap on the picture before the live map is in: load it now and, if the tap was on another dish, go there
+  top.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); want = (e.target.getAttribute && e.target.getAttribute('data-d')) || want;
+    top.classList.add('wait'); top.querySelector('.go').textContent = 'Loading the map'; live();
+  });
+  // the sheet's handle and X. Down or X: the map takes over. Up or a tap: more of the text.
+  var bar = document.createElement('div'); bar.className = 'bar';
+  bar.innerHTML = '<button type="button" class="grab" aria-label="Show more of the text"></button><button type="button" class="x" aria-label="Close and see the map"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>';
+  sheet.insertBefore(bar, sheet.firstChild);
+  var grab = bar.firstChild, y0 = null, dy = 0;
+  var more = function () { scrollTo({ top: innerHeight * 0.4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  grab.addEventListener('pointerdown', function (e) { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); });
+  grab.addEventListener('pointermove', function (e) { if (y0 !== null) dy = e.clientY - y0; });
+  grab.addEventListener('pointerup', function () {
+    y0 = null; if (dy < 16) return; // a tap or a pull up is handled by click
+    if (scrollY > 40) scrollTo({ top: 0, behavior: 'smooth' }); else if (page && page.open) page.open();
+  });
+  grab.addEventListener('click', function () { if (dy < 16) more(); });
+  bar.lastChild.addEventListener('click', function () { if (page && page.close) page.close(); });
+  // load it by itself once the page is done, except on slow or metered connections, where a tap does it
+  addEventListener('load', function () {
+    var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    if (window.requestIdleCallback) requestIdleCallback(live, { timeout: 1000 }); else setTimeout(live, 200); // Safari has no requestIdleCallback
+  });
 })();
 """
 
