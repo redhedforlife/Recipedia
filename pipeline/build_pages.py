@@ -898,6 +898,28 @@ class Site:
               'breadcrumb': bc}
         return self.shell(title=title, desc=desc, path=path, body='\n'.join(out), crumbs=crumbs, ld=ld, og_type='profile', plate='a-' + k)
 
+    def cook_redirects(self, path):
+        """cook-aliases.csv: a cook once spelled another way. The old page sends people to the cook's one page,
+        keeping the rest of the address (utm tags in emails already written)."""
+        if not os.path.exists(path):
+            return {}
+        to = {}
+        with open(path, newline='', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                old, new = cook_slug(r['old_name']), cook_slug(r['cook'])
+                if old and old not in self.cooks and new in self.cooks:
+                    to.setdefault(old, set()).add(new)
+        return {old: new.pop() for old, new in to.items() if len(new) == 1}  # a first name two cooks shared goes nowhere
+
+    def cook_redirect_page(self, k):
+        name = self.cooks[k]['name']
+        href = f'{self.base}/cook/{k}/'
+        return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{esc(name)} | Recipedia</title>\n'
+                f'<meta name="robots" content="noindex, follow">\n<link rel="canonical" href="{SITE}/cook/{k}/">\n'
+                f'<script>location.replace("{href}"+location.search+location.hash)</script>\n'
+                f'<noscript><meta http-equiv="refresh" content="0;url={href}"></noscript>\n'
+                f'</head>\n<body><p><a href="{href}">{esc(name)}</a></p></body>\n</html>\n')
+
     # cuisine page
     def cuisine_page(self, cid):
         d = self.d
@@ -1093,6 +1115,9 @@ def main():
         changed += write(os.path.join(root, 'cuisine', c[0], 'index.html'), s.cuisine_page(c[0]), keep)
     for k in s.cooks:
         changed += write(os.path.join(root, 'cook', k, 'index.html'), s.cook_page(k), keep)
+    redirects = s.cook_redirects(os.path.join(a.src, 'cook-aliases.csv'))
+    for old, k in redirects.items():
+        changed += write(os.path.join(root, 'cook', old, 'index.html'), s.cook_redirect_page(k), keep)
     changed += write(os.path.join(root, 'dishes', 'index.html'), s.index_page(), keep)
     changed += write(os.path.join(root, 'pages.css'), CSS.replace('}', '}\n').replace('}\n}', '}}\n'), keep)
     changed += write(os.path.join(root, 'pages.js'), JS, keep)
@@ -1116,7 +1141,7 @@ def main():
     in_map = sum(1 for i in range(s.n) if s.in_sitemap(i))
     no_index = sum(1 for i in range(s.n) if not s.indexable(i))
     print(f'{s.n:,} dish pages ({in_map:,} in the sitemap, {no_index:,} noindex), {n_cards:,} preview images, '
-          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages, index, pages.css, pages.js, map pictures, sitemap.xml, llms.txt under {root} '
+          f'{len(d["C"])} cuisine pages, {len(s.cooks):,} cook pages (+{len(redirects):,} old spellings that redirect), index, pages.css, pages.js, map pictures, sitemap.xml, llms.txt under {root} '
           f'| {len(keep):,} files, {total / 1e6:.1f} MB | rewritten {changed:,}, removed {removed:,}'
           f'{"" if prod else " | noindex (UAT)"}')
 

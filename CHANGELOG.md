@@ -2,6 +2,12 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 25 2026 (UAT only, data and pages): one page per cook, and fewer links to print pages. Found while checking the outreach emails.
+  - Cook names: 504 recipes had their cook's name spelled another way (a first name only, the site's name, a missing accent), so one cook's recipes were split over several pages. Immaculate Bites showed 4 of its 20. `recipes.csv` now uses one name per cook on each site. The old and new names are in the new `data/source/cook-aliases.csv`. Guest cooks keep their own credit.
+  - 144 old cook pages (such as `/cook/imma/`) now send people to the cook's one page and keep the rest of the address, so tagged links in emails still work. A first name shared by two cooks gets no redirect. Code: `cook_redirects()` and `cook_redirect_page()` in `pipeline/build_pages.py`. They are noindex and not in the sitemap.
+  - Print pages: 372 recipe links opened a site's print page. 126 now open the normal recipe page; about 240 are still to do. Comparisons and Worth it rows are keyed by recipe link, so they moved too.
+  - No app code or events changed. On promote: `build_data.py --prod`, then `build_pages.py --prod`.
+
 - Dec 24 2026: PROMOTED TO PROD, as Andrew asked: v73 to v76 below (the live map behind the dish sheet on every dish page, with the pinch hint). Copied index.html, app.js and app.css from UAT, then `build_pages.py --prod`. The data did not change. Prod now matches UAT.
 - v76 (Dec 24 2026, UAT and prod): the pinch hint shows on dish pages too (Andrew: "make sure the pinching animation shows up").
   - Before, the hint only showed on the whole plate, so people landing on a dish page never saw it. Now it shows over the map, above the sheet, once the camera has settled on the dish: "Pinch or drag to explore the map" on a touch screen, "Scroll or drag to explore the map" on a desktop.
