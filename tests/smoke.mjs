@@ -104,8 +104,8 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
     await page.setViewportSize({ width: w, height: h });
     for (const id of ['ramen', 'bramborovy-salat']) {
       await page.goto(ORIGIN + BASE + 'dish/' + id + '/');
-      const at = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), wide = document.documentElement.scrollWidth; const on = r('.top .on'), sheet = r('.sheet'); return { clear: sheet.left > on.right || sheet.top > on.bottom, on: on.height, h1: r('h1').bottom, cook: r('.cook').bottom, wide }; });
-      check(at.clear && at.on > 40 && at.h1 < h && at.cook < h && at.wide <= w, `${name}: ${id} page shows the dish on the plate, its name and Cook it without scrolling`);
+      const at = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), wide = document.documentElement.scrollWidth; const on = r('.top .pl'), sheet = r('.sheet'); return { clear: sheet.left > on.right || sheet.top > on.bottom, on: on.height, h1: r('h1').bottom, cook: r('.cook').bottom, wide, dot: !!document.querySelector('.top .pl i') && document.querySelector('.top img').naturalWidth > 0 }; });
+      check(at.clear && at.on > 180 && at.dot && at.h1 < h && at.cook < h && at.wide <= w, `${name}: ${id} page shows the whole plate, the dish's name and Cook it without scrolling`);
     }
   }
   // v74: search engines lay pages out in a very tall window; the text must still start near the top
@@ -119,13 +119,16 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
   const state = p => p.evaluate(() => { const w = document.querySelector('.live').contentWindow; return { url: location.pathname + location.hash, sheet: getComputedStyle(document.querySelector('.sheet')).display !== 'none', k: w.document.getElementById('map').__zoom.k, panel: w.document.getElementById('panel').textContent }; });
   for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
+    await page.evaluate(() => sessionStorage.clear()); // a new visit: the hint shows once per visit
     await page.goto(ORIGIN + BASE + 'dish/ramen/');
     check(await isLive(page), `${name}: the live map loads by itself on a dish page`);
     // v76: the hint that shows the map can be pinched or scrolled
     const hint = () => page.evaluate(() => { const c = document.querySelector('.live').contentWindow.document.getElementById('coach'), s = document.querySelector('.sheet').getBoundingClientRect(), r = c.getBoundingClientRect(); return !c.hidden && getComputedStyle(c).visibility === 'visible' && r.top >= 0 && (r.bottom <= s.top || r.right <= s.left || r.left >= s.right); });
-    let hinted = false; for (let i = 0; i < 20 && !hinted; i++) { await page.waitForTimeout(150); hinted = await hint(); }
+    // v80: the map starts as the whole plate and flies down to the dish
+    const zoomK = () => page.evaluate(() => document.querySelector('.live').contentWindow.document.getElementById('map').__zoom.k), k0 = await zoomK();
+    let hinted = false; for (let i = 0; i < 40 && !hinted; i++) { await page.waitForTimeout(150); hinted = await hint(); }
     check(hinted, `${name}: the pinch or scroll hint shows on a dish page's map, clear of the sheet`);
-    await page.waitForTimeout(1300); // the camera moves in
+    check((await zoomK()) > k0 * 5, `${name}: the map flies from the whole plate to the dish`);
     const a = await state(page);
     await page.mouse.move(200, 200);
     for (let k = 0; k < 4; k++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(60); }
@@ -142,12 +145,21 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
     const d = await state(page);
     check(!d.sheet && d.url === BASE + '#d-ramen', `${name}: the sheet's X leaves the map alone on screen`);
   }
+  // v80: a cook page is the live map too, with their dishes lit
+  for (const [name, w, h] of [['phone', 390, 664], ['desktop', 1280, 720]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(ORIGIN + BASE + 'cook/namiko-chen/?utm_source=test');
+    check(await isLive(page), `${name}: the live map loads by itself on a cook page`);
+    await page.waitForTimeout(3600);
+    const s = await page.evaluate(() => { const f = document.querySelector('.live').contentWindow; return { hash: f.location.hash, url: location.search, h1: document.querySelector('h1').getBoundingClientRect().bottom, sheet: getComputedStyle(document.querySelector('.sheet')).display }; });
+    check(s.hash === '#a-namiko-chen' && s.url === '?utm_source=test' && s.h1 < h && s.sheet !== 'none', `${name}: a cook page shows that cook's dishes on the map and keeps its address`);
+  }
   {
     const p2 = await ctx.newPage(); await p2.addInitScript(slow); await p2.setViewportSize({ width: 390, height: 664 });
     await p2.goto(ORIGIN + BASE + 'dish/ramen/'); await p2.waitForTimeout(1800);
     check(!(await p2.$('.live')), 'data saver: the live map waits for a tap');
-    await p2.click('.top path[data-d="udon"]'); await isLive(p2); await p2.waitForTimeout(900);
-    check((await state(p2)).url === BASE + '#d-udon', 'data saver: a tap on a dish in the picture opens it on the live map');
+    await p2.waitForTimeout(1800); await p2.click('.top .go'); await isLive(p2);
+    check((await state(p2)).url === BASE + 'dish/ramen/', 'data saver: a tap on the picture loads the live map');
     await p2.close();
   }
   await page.goto(ORIGIN + BASE + 'dish/ramen/?utm_source=x&s=1&utm_medium=social');

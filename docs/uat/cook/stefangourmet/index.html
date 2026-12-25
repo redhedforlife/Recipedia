@@ -23,13 +23,14 @@
 <script>if(/[?&]s=1(&|$)/.test(location.search))location.replace("/uat/"+location.search.replace(/[?&]s=1(?=&|$)/,'').replace(/^&/,'?')+"#a-stefangourmet")</script>
 <script defer src="/uat/pages.js"></script>
 </head>
-<body>
-<header><a class="brand" href="/uat/">Recipedia</a><span class="hl"><a href="/uat/dishes/">All dishes</a><a href="/uat/#a-stefangourmet" data-spot="header">Open the map</a></span></header>
-<main data-page="cook">
+<body class="dish">
+<a class="top" href="/uat/#a-stefangourmet" data-spot="top" data-nosnippet><span class="pl"><img src="/uat/map/plate.svg" alt="" fetchpriority="high"><i style="left:31.1%;top:25.0%"></i><i style="left:43.5%;top:43.1%"></i><i style="left:37.6%;top:22.7%"></i><i style="left:31.8%;top:21.4%"></i><i style="left:47.9%;top:45.2%"></i><i style="left:46.6%;top:45.3%"></i></span><span class="go">Explore 11,534 dishes on the map</span></a>
+<header><a class="brand" href="/uat/">Recipedia</a><span class="hl"><a href="/uat/dishes/">All dishes</a></span></header>
+<div class="sheet">
+<main data-page="cook" data-cook="StefanGourmet">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/uat/">Recipedia</a> &rsaquo; StefanGourmet</nav>
 <h1>StefanGourmet</h1>
 <p class="lede">6 recipes on Recipedia, across 2 cuisines. Recipedia maps 11,534 dishes from 66 cuisines and links to recipes on the cooks' own sites.</p>
-<p><a class="go" href="/uat/#a-stefangourmet">See them on the plate</a></p>
 <h2>Belgian &amp; Dutch <span class="mute small">(3)</span></h2>
 <ul class="plain"><li><a href="/uat/dish/poffertjes/">Poffertjes</a>: <a href="https://stefangourmet.com/2014/01/03/poffertjes/" target="_blank" rel="noopener">Poffertjes</a> <span class="mute">Stefan&#x27;s Gourmet Blog</span><span class="note">Yeasted batter with buckwheat and all-purpose flour.</span></li><li><a href="/uat/dish/erwtensoep/">Erwtensoep</a>: <a href="https://stefangourmet.com/2012/01/23/classic-dutch-pea-soup-erwtensoep-snert/" target="_blank" rel="noopener">Classic Dutch pea soup (erwtensoep, snert)</a> <span class="mute">Stefan&#x27;s Gourmet Blog</span><span class="note">Made a day ahead, then chilled in cold water to thicken.</span></li><li><a href="/uat/dish/frikandel/">Frikandel</a>: <a href="https://stefangourmet.com/2017/05/26/frikandellen-dutch-deep-fried-hot-dog/" target="_blank" rel="noopener">Frikandellen (Dutch Deep Fried Hot Dog)</a> <span class="mute">Stefan&#x27;s Gourmet Blog</span><span class="note">Equal parts beef, pork and chicken, not mechanically separated meat.</span></li></ul>
 <h2>Italian <span class="mute small">(3)</span></h2>
@@ -37,5 +38,6 @@
 <p class="mute small">These recipes are on the cook's own site. Recipedia does not host or copy them.</p>
 </main>
 <footer>Recipedia is a map of 11,534 dishes from 66 cuisines. We link to recipes on the cooks' own sites and credit each one. <a href="/uat/" data-spot="footer">Open the map</a>.<div class="social"><a href="https://www.instagram.com/tryrecipedia/" rel="me noopener" aria-label="Recipedia on Instagram" title="Recipedia on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@try.recipedia" rel="me noopener" aria-label="Recipedia on TikTok" title="Recipedia on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/></svg></a><a href="https://x.com/TryRecipedia" rel="me noopener" aria-label="Recipedia on X" title="Recipedia on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M20 4l-6.6 7.4M4 20l6.6-7.4"/></svg></a></div></footer>
+</div>
 </body>
 </html>
