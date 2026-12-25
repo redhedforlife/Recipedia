@@ -2,6 +2,11 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- v77 (Dec 25 2026, UAT only): more dish pages for Google. The app itself did not change.
+  - `sitemap.xml` now also lists dishes with one recipe when they have a written intro in `data/source/dish-intros.csv`. That is 1,119 popular dishes (popularity 30 and up) whose pages already have their own text. Dishes with one recipe and no intro stay out, as do dishes with no recipe. Code: `SITEMAP_MIN_WITH_INTRO` and `in_sitemap()` in `pipeline/build_pages.py`. Writing an intro for a one-recipe dish now also puts it in the sitemap.
+  - 68 dishes with one recipe got a second one, from a different cook on a different site. The first ones are dishes Google visitors landed on last week (bramborovy salat, bagna cauda, focaccia barese, frittelle di baccala, mohnstrudel, arni souvlas, mushroom barley soup), then the most popular. Every page was opened and checked to be a full recipe for that dish. Rows are at the end of `data/source/recipes.csv`. These dishes also get their own preview image.
+  - Events: none new.
+  - On promote: `build_data.py --prod`, then `build_pages.py --prod`. Google rereads the sitemap by itself; sending it again in Search Console is optional.
 - Dec 24 2026: PROMOTED TO PROD, as Andrew asked: v73 to v76 below (the live map behind the dish sheet on every dish page, with the pinch hint). Copied index.html, app.js and app.css from UAT, then `build_pages.py --prod`. The data did not change. Prod now matches UAT.
 - v76 (Dec 24 2026, UAT and prod): the pinch hint shows on dish pages too (Andrew: "make sure the pinching animation shows up").
   - Before, the hint only showed on the whole plate, so people landing on a dish page never saw it. Now it shows over the map, above the sheet, once the camera has settled on the dish: "Pinch or drag to explore the map" on a touch screen, "Scroll or drag to explore the map" on a desktop.

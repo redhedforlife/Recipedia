@@ -139,6 +139,7 @@ No secret keys are recorded in any of Recipedia's docs, and none should go in th
 - As of Dec 12 2026, the site was not verified in either. Andrew does this with his own accounts.
 - Plan: Google as a Domain property for `tryrecipedia.com`, verified by a TXT record at Namecheap (Advanced DNS, host `@`). Nothing goes in the repo. Bing: "Import from Google Search Console" once Google is verified.
 - Submit `sitemap.xml` only after the v62 trimmed sitemap is on prod (2,954 URLs, not 12,984). Grow it only while Search Console shows the last batch being indexed.
+- Since v77 (Dec 25 2026) it lists dishes with 2 or more recipes, plus dishes with 1 recipe and a written intro. Indexed pages in Search Console had gone from about 200 to 576 before that change.
 - If a meta tag or HTML file is ever used instead, it goes in `docs/` (prod) and `docs/uat/`, and it is fine for it to be public.
 
 ### Kit (weekly "One new dish a week" email)
