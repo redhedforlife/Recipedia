@@ -2,8 +2,16 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- v78 (Dec 25 2026, UAT only): an "About" paragraph for 6,771 more dish pages. The app itself did not change.
+  - 9,778 dishes now have an intro in `data/source/dish-intros.csv`, up from 3,007: every dish with a recipe except 20 that the writer did not know well enough. Dishes with no recipe still have none.
+  - Written by Claude from its own knowledge with `pipeline/intros/BRIEF.md`, 50 dishes a batch. Nothing was looked up, so they are unchecked claims like the first 3,007. Every batch passed the script checks, about 190 were read (the ones the writers were least sure of, the food safety notes, and a random set), and 37 that shared a long phrase with another dish were reworded.
+  - Dishes eaten raw, home canning, and foods that are toxic when raw say so in the intro.
+  - `sitemap.xml` does not take all of them at once. A one-recipe dish with an intro is listed from popularity 30 up: `SITEMAP_INTRO_MIN_POP` in `pipeline/build_pages.py`. Lower it in steps (25, 20, 15) as Search Console shows the last step indexed. Pages not in the sitemap are still open to Google through links.
+  - `pipeline/intros/tools.py batches --with-recipe` leaves out dishes with no recipe.
+  - Events: none new.
+  - On promote: `build_pages.py --prod`.
 - v77 (Dec 25 2026, UAT only): more dish pages for Google. The app itself did not change.
-  - `sitemap.xml` now also lists dishes with one recipe when they have a written intro in `data/source/dish-intros.csv`. That is 1,119 popular dishes (popularity 30 and up) whose pages already have their own text. Dishes with one recipe and no intro stay out, as do dishes with no recipe. Code: `SITEMAP_MIN_WITH_INTRO` and `in_sitemap()` in `pipeline/build_pages.py`. Writing an intro for a one-recipe dish now also puts it in the sitemap.
+  - `sitemap.xml` now also lists dishes with one recipe when they have a written intro in `data/source/dish-intros.csv`. That is 1,119 popular dishes (popularity 30 and up) whose pages already have their own text. Dishes with one recipe and no intro stay out, as do dishes with no recipe. Code: `SITEMAP_MIN_WITH_INTRO` and `in_sitemap()` in `pipeline/build_pages.py`. (v78 adds a popularity floor.)
   - 68 dishes with one recipe got a second one, from a different cook on a different site. The first ones are dishes Google visitors landed on last week (bramborovy salat, bagna cauda, focaccia barese, frittelle di baccala, mohnstrudel, arni souvlas, mushroom barley soup), then the most popular. Every page was opened and checked to be a full recipe for that dish. Rows are at the end of `data/source/recipes.csv`. These dishes also get their own preview image.
   - Events: none new.
   - On promote: `build_data.py --prod`, then `build_pages.py --prod`. Google rereads the sitemap by itself; sending it again in Search Console is optional.

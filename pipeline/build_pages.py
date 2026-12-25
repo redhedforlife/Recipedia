@@ -30,6 +30,7 @@ v74: the dish page looks like the app with a dish open: that picture fills the s
 sheet over it (a side panel on a desktop). The picture is only there for the first moment.
 
 v77: sitemap.xml also lists dishes with one recipe when they have a written intro (SITEMAP_MIN_WITH_INTRO).
+v78: only from popularity SITEMAP_INTRO_MIN_POP up, now that nearly every dish with a recipe has an intro.
 
 v75: pages.js loads the live map (the app itself, in a frame) behind the sheet and fades the picture out, so the map can be
 pinched and dragged with the sheet open. Picking another dish hands over to the app's own sheet.
@@ -54,7 +55,8 @@ SITE = 'https://tryrecipedia.com'
 
 # v62: which dish pages we ask search engines for. Counted from the data on every build, so the lists grow as recipes land.
 SITEMAP_MIN_RECIPES = 2   # sitemap.xml lists dishes with at least this many recipes (plus cuisines, the index and cooks with 2+)
-SITEMAP_MIN_WITH_INTRO = 1  # v77: a dish with a written intro (dish-intros.csv) is listed from this many recipes
+SITEMAP_MIN_WITH_INTRO = 1  # v77: a dish with a written intro (dish-intros.csv) is listed from this many recipes...
+SITEMAP_INTRO_MIN_POP = 30  # v78: ...if it is at least this popular. Lower it in steps as Search Console shows the last step indexed
 INDEX_MIN_RECIPES = 1     # dish pages with fewer recipes than this get noindex (they are still built and linked)
 CARD_MIN_RECIPES = 2      # dishes with at least this many recipes get their own preview image; the rest use preview.png
 
@@ -410,7 +412,9 @@ class Site:
         return len(self.recipes.get(i, []))
 
     def in_sitemap(self, i):
-        return self.n_recipes(i) >= (SITEMAP_MIN_WITH_INTRO if self.ids[i] in self.intros else SITEMAP_MIN_RECIPES)
+        n = self.n_recipes(i)
+        by_intro = self.ids[i] in self.intros and self.d['D'][i][3] >= SITEMAP_INTRO_MIN_POP
+        return n >= (SITEMAP_MIN_WITH_INTRO if by_intro else SITEMAP_MIN_RECIPES)
 
     def indexable(self, i):
         return self.n_recipes(i) >= INDEX_MIN_RECIPES
