@@ -1,6 +1,6 @@
 """Dish page intros: make worker batches, check a worker's output, merge it into data/source/dish-intros.csv.
 
-  python3 pipeline/intros/tools.py batches [--size 50] [--limit N]   # work/intros/in/bNNN.json
+  python3 pipeline/intros/tools.py batches [--size 50] [--limit N] [--with-recipe]   # work/intros/in/bNNN.json; --with-recipe leaves out dishes with no recipe
   python3 pipeline/intros/tools.py check bNNN                         # checks work/intros/out/bNNN.jsonl
   python3 pipeline/intros/tools.py merge                              # adds every checked batch to the CSV, then applies fix*.jsonl rewrites
   python3 pipeline/intros/tools.py global                             # 7-word runs repeated across dishes
@@ -64,7 +64,7 @@ def order(D, rec):
     return sorted(two, key=k) + sorted(rest, key=k)
 
 
-def cmd_batches(size=50, limit=None):
+def cmd_batches(size=50, limit=None, with_recipe=False):
     D, cu, rg, fa, prof, rec, links = tables()
     have = existing()
     os.makedirs(os.path.join(WORK, 'in'), exist_ok=True)
@@ -72,7 +72,8 @@ def cmd_batches(size=50, limit=None):
     taken = set()
     for f in glob.glob(os.path.join(WORK, 'in', 'b*.json')):
         taken |= {x['dish_id'] for x in json.load(open(f, encoding='utf-8'))}
-    cand = [d for d in order(D, rec) if d['dish_id'] not in have and d['dish_id'] not in taken]
+    cand = [d for d in order(D, rec) if d['dish_id'] not in have and d['dish_id'] not in taken
+            and (rec.get(d['dish_id']) or not with_recipe)]
     if limit:
         cand = cand[:limit]
     n0 = len(glob.glob(os.path.join(WORK, 'in', 'b*.json')))
@@ -269,7 +270,7 @@ if __name__ == '__main__':
     elif a[0] == 'batches':
         size = int(a[a.index('--size') + 1]) if '--size' in a else 50
         limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
-        cmd_batches(size, limit)
+        cmd_batches(size, limit, '--with-recipe' in a)
     elif a[0] == 'check':
         sys.exit(0 if cmd_check(a[1]) else 1)
     elif a[0] == 'merge':
