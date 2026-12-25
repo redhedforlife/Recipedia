@@ -50,8 +50,78 @@ footer{margin-top:3em;padding-bottom:2.5em;color:var(--mute);font-size:14px;bord
 @media(max-width:520px){.map{gap:14px;padding:14px}
 .map .pl{flex-basis:112px;height:112px}}
 
+.dish{--m:min(50vh,460px);--m:min(50svh,460px);background:var(--card)}
+.top{position:fixed;z-index:0;left:0;right:0;top:0;height:calc(var(--m) + 14px);display:block;overflow:hidden;background:var(--card);-webkit-tap-highlight-color:transparent}
+.top svg{position:absolute;width:860px;height:600px;left:50%;top:calc((var(--m) + 50px)/2 - 300px);margin-left:-430px}
+.top path{stroke:var(--card);stroke-width:1.2;fill-opacity:.16}
+.top .b{fill-opacity:.27}
+.top .c{fill-opacity:.4}
+.top .on{fill-opacity:.75;stroke:var(--ink);stroke-width:2.5}
+.top text{font:400 13px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle;pointer-events:none;fill:var(--ink);stroke:var(--card);stroke-width:.23em;stroke-opacity:.75;stroke-linejoin:round;paint-order:stroke}
+.top .me{font:500 19px 'Newsreader',Georgia,serif}
+.top .go{position:absolute;right:12px;bottom:26px;padding:.45em .9em;font-size:15px}
+.top .go:hover{opacity:1}
+.top .na{fill:#B04E27}
+.top .latam{fill:#A0406C}
+.top .eu{fill:#8C9A45}
+.top .mena{fill:#93393F}
+.top .ssa{fill:#2F4A7E}
+.top .sa{fill:#C99A2B}
+.top .ea{fill:#9C74B4}
+.top .sea{fill:#1F6F74}
+.top .oce{fill:#3E86A8}
+@media(prefers-color-scheme:dark){.top .na{fill:#D9774A}
+.top .latam{fill:#CF6E97}
+.top .eu{fill:#A9B862}
+.top .mena{fill:#C9636B}
+.top .ssa{fill:#7F98CC}
+.top .sa{fill:#DDB24E}
+.top .ea{fill:#B99AD3}
+.top .sea{fill:#4FA6A9}
+.top .oce{fill:#6FB0CF}}
+
+.dish header{position:fixed;z-index:1;left:0;right:0;top:0;max-width:none;margin:0;padding:12px 14px;align-items:center;pointer-events:none}
+.dish header a{pointer-events:auto}
+.dish .brand{text-shadow:0 0 4px var(--card),0 0 4px var(--card),0 0 8px var(--card)}
+.dish .hl a{background:var(--card);border:1px solid var(--mute);border-radius:6px;padding:.4em .8em;text-decoration:none}
+.sheet{position:relative;z-index:2;margin-top:var(--m);min-height:calc(100vh - var(--m));background:var(--card);border-top:1px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(30,27,22,.12)}
+.live{position:fixed;z-index:0;left:0;top:0;width:100%;height:100vh;height:100svh;border:0;background:var(--card)}
+.top{transition:opacity .25s,visibility 0s .25s}
+.top.wait .go{opacity:.8}
+.islive .top,.islive .dish header{opacity:0;visibility:hidden}
+.left .sheet{display:none}
+.left .live{height:100dvh}
+.left body{overflow:hidden}
+.bar{position:absolute;left:0;right:0;top:0;height:26px}
+.bar button{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;position:absolute}
+.bar .grab{left:0;right:0;width:100%;height:26px;touch-action:none}
+.bar .grab::after{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--rule)}
+.bar .x{display:none;right:10px;top:10px;width:40px;height:40px;background:var(--card);border:1px solid var(--mute);border-radius:6px}
+.islive .bar .x{display:block}
+.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;vertical-align:middle}
+.sheet main{padding-top:26px}
+.sheet .crumbs{margin:0 44px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet h1{font-size:1.9rem;margin:.25em 0 .2em}
+.sheet .lede{font-size:15px;line-height:1.45;color:var(--mute);margin:0}
+.sheet h2{font-size:1.25rem;margin-top:1.5em}
+.sheet .map{background:var(--paper)}
+.cook{display:block;margin:14px 0 0;padding:10px 15px;background:var(--ink);color:var(--card);border-radius:5px;text-decoration:none;font-weight:500;line-height:1.35}
+.cook:hover{opacity:.92}
+.cook small{display:block;font-size:14px;font-weight:400;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:761px){.dish .top{right:408px;height:auto;bottom:0}
+.top svg{width:100%;height:100%;left:0;top:0;margin:0}
+.top text{font-size:10.5px}
+.top .me{font-size:15px}
+.top .go{right:20px;bottom:20px}
+.dish header{right:408px;padding:16px 20px}
+.sheet{width:408px;margin:0 0 0 auto;min-height:100vh;border:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:none}
+.sheet main{padding-top:20px}
+.sheet .map,.bar .grab{display:none}}
+
 @media(max-width:520px){h1{font-size:2rem}
 body{font-size:16px}
 dl{grid-template-columns:1fr;gap:0}
 dt{margin-top:.6em}}
 
+.sheet dl{grid-template-columns:7.5em 1fr;gap:.35em 1em;font-size:15px}
+.sheet dt{margin:0}

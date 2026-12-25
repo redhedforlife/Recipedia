@@ -12,7 +12,9 @@ async function loadJSON(id, url) {
 const inlined = (document.getElementById('data') || {}).textContent || '';
 const RAW = await loadJSON('data', 'data-core.json');
 // v71: data-more.json is asked for once the plate's own data is in, so on a slow phone connection the two no longer share the line
-const MORE_P = inlined.trim()[0] === '{' ? Promise.resolve(null) : fetch('data-more.json').then(r => r.ok ? r.json() : null).catch(() => null);
+// v75: behind a dish page it waits for the first touch, since the page has its own text; many visitors never need it
+const getMore = () => fetch('data-more.json').then(r => r.ok ? r.json() : null).catch(() => null);
+const MORE_P = inlined.trim()[0] === '{' ? Promise.resolve(null) : PAGE ? new Promise(r => { for (const ev of ['pointerdown', 'wheel', 'keydown', 'dishpageleft']) addEventListener(ev, () => r(getMore()), { capture: true, once: true, passive: true }); }) : getMore();
 const HEAT = window.HEAT_MODE ? await fetch('heat.json').then(r => r.ok ? r.json() : null).catch(() => null) : null; // the private heatmap copy only
 const R = 1000, TOP = 5;
 const NUM = new Intl.NumberFormat(); // v71: one formatter; toLocaleString() builds a new one every call, which cost ~0.2s at boot
@@ -545,7 +547,16 @@ const depthOf = s => s.mode === 'world' ? 0 : s.mode === 'lens' || s.mode === 'c
 // the plate opens alone; the panel slides in once something is picked, and closes with its X
 let fList = false; // the filter's list panel, opened from the filter
 let panelShut = false, worldPanel = false, openDish = null, aboutFirst = false; // aboutFirst: the About button puts the about text at the top // the panel opens for a dish you picked, never for one you only zoomed onto
+let behind = !!PAGE; // v75: this map sits behind a dish page's sheet
+if (behind) document.body.classList.remove('nopanel'); // the map keeps the panel's room free, which is where the page's sheet is
+function leavePage(how) { // v75: the map's own sheet takes over from the page's: someone picked another place on the map, or used one of its buttons
+  if (!behind) return; behind = false; hideCoach();
+  document.documentElement.classList.remove('behind');
+  syncPanel(); placeSearch(); applyInsets(); resize(); lastInset = insetBottom; lastW = W;
+  dispatchEvent(new Event('dishpageleft')); PAGE.left(how);
+}
 function syncPanel() {
+  if (behind) return; // the page's sheet is the one showing, wherever the map has been zoomed to
   const want = ((S.mode === 'lens' && (S.lens.type !== 'filter' || fList)) || (S.mode === 'dish' && S.dish === openDish) || HOME || worldPanel || QUIZ) && !panelShut && !tourOn; // v49: the tour card stands in for the panel
   if (document.body.classList.contains('nopanel') === !want) return;
   document.body.classList.toggle('nopanel', !want);
@@ -556,13 +567,14 @@ function syncPanel() {
 function placeSearch() { // desktop: the search sits atop the open panel, so a long breadcrumb keeps the header; otherwise it floats in the header
   const ps = document.querySelector('.psearch'), top = document.querySelector('.top'), pn = document.getElementById('panel');
   if (!ps || !top || !pn) return;
-  const inPanel = !document.body.classList.contains('nopanel') && !matchMedia('(max-width:760px)').matches;
+  const inPanel = !behind && !document.body.classList.contains('nopanel') && !matchMedia('(max-width:760px)').matches;
   if (inPanel && ps.parentNode !== pn) pn.insertBefore(ps, document.getElementById('pbody'));
   else if (!inPanel && ps.parentNode !== top) top.appendChild(ps);
 }
 addEventListener('resize', () => placeSearch());
 function setState(next, { camera = true, history = 'push', auto = false } = {}) {
   if (SPIN.on && !SPIN.landing) spinCancel(); /* v51 */
+  if (behind && booted && !auto) leavePage('pick'); // v75
   const before = depthOf(S), prevGroup = S.group;
   if (!diving && dives.length) clearDives(); // going anywhere else commits you to the frame you are in
   Object.assign(S, { cuisine: null, kc: null, group: null, sub: null, dish: null, recipe: null, lens: null, members: null }, next);
@@ -3469,17 +3481,19 @@ hint.textContent = hintText('plate');
 let hinted = false;
 function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-to line stays */ if (!hinted) { hinted = true; if (document.activeElement === canvas && canvas.matches(':focus-visible')) return; hint.classList.add('gone'); setTimeout(() => { hint.hidden = true; measureChrome(); }, 400); } }
 /* Zoom coach: on a first visit, a small animation in the middle of the plate shows how to zoom (a scroll wheel on desktop,
-   a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most. */
+   a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most.
+   v76: it also shows on a dish page's map, with its own words and its own count of two. */
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
-  let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
+  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || (S.mode !== 'world' && !behind) || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
+  const key = behind ? 'recipedia.coach.page' : 'recipedia.coach';
+  let n = 0; try { n = +localStorage.getItem(key) || 0; localStorage.setItem(key, n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
-  document.getElementById('coacht').textContent = touchOnly ? 'Pinch to zoom in, or tap a cuisine' : 'Scroll to zoom in, or click a cuisine';
+  document.getElementById('coacht').textContent = behind ? (touchOnly ? 'Pinch or drag to explore the map' : 'Scroll or drag to explore the map') : touchOnly ? 'Pinch to zoom in, or tap a cuisine' : 'Scroll to zoom in, or click a cuisine';
   COACH.hidden = false; requestAnimationFrame(() => COACH.classList.add('on'));
-  coachT = setTimeout(hideCoach, 8000); track('Saw zoom hint', { touch: touchOnly });
+  coachT = setTimeout(hideCoach, 8000); track('Saw zoom hint', { touch: touchOnly, dish_page: behind });
 }
 for (const ev of ['wheel', 'pointerdown', 'touchstart', 'keydown']) addEventListener(ev, () => { if (!COACH.hidden) hideCoach(); }, { passive: true, capture: true });
 // keyboard users get the keys spelled out while the map has focus
@@ -4510,7 +4524,8 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   const fc = document.getElementById('fchip'), kh = document.body.classList.contains('deep') ? (fc && !fc.hidden ? 44 : 0) : FOOT.querySelector('.key').offsetHeight, hn = document.getElementById('hint'), hh = hn && hn.parentElement === FOOT && !hn.hidden && !hn.classList.contains('gone') ? hn.offsetHeight + 8 : 0, pk = document.getElementById('pkey'), ph = (pk && !pk.hidden ? pk.offsetHeight + 8 : 0) + ((ck => ck && !ck.hidden ? ck.offsetHeight + 8 : 0)(document.getElementById('ckey')));
   const footRoom = mobile() ? Math.max(44, kh + hh + ph + 24) : 0; // the toolbar (and the hint above it, while it shows) take room from the bottom of the map
   if (!mobile()) PANEL.classList.remove('peek');
-  if (mobile() && document.body.classList.contains('nopanel')) { const tb = tbHeight(); insetBottom = footRoom + tb; stage.style.setProperty('--inset', tb + 'px'); } // v62: the bottom bar lifts the key and zoom buttons
+  if (mobile() && behind) { const sheet = PAGE.sheet(); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; } // v75
+  else if (mobile() && document.body.classList.contains('nopanel')) { const tb = tbHeight(); insetBottom = footRoom + tb; stage.style.setProperty('--inset', tb + 'px'); } // v62: the bottom bar lifts the key and zoom buttons
   else if (mobile()) { PANEL.classList.toggle('peek', snap === 0); const v = snaps()[snap]; PANEL.style.setProperty('--sheet', v + 'px'); const sheet = Math.min(v, snaps()[1]); stage.style.setProperty('--inset', sheet + 'px'); insetBottom = sheet + footRoom; }
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
   if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
@@ -4530,7 +4545,9 @@ lastHash = curHash();
 { let c0 = colorOfHash(lastHash); if (c0 === 'region') { try { c0 = localStorage.getItem('recipedia.color') || 'region'; } catch (e) {} } COLOR = LENSES[c0] && (KITCHEN_ON || c0 !== 'kitchen') ? c0 : 'region'; } // a link's color wins; else the one last used here
 setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'none' });
 /* arriving from a shared dish or recipe link: show the whole plate first, then fly down to the dish (any touch, scroll or key takes over) */
-const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish';
+// v74: coming from a dish page, which already shows this spot on the plate, the map opens right there (a shared ?s=1 link still flies in)
+const fromPage = document.referrer.startsWith(location.origin + '/') && /\/dish\/[^/?#]+\/(?:\?(?!(?:.*&)?s=1(?:&|$)).*)?$/.test(document.referrer);
+const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish' && !fromPage && !PAGE;
 sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
 arriving = arrive;
 if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
@@ -4539,7 +4556,7 @@ if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
 threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
-if (tourOn) v0 = 'plate'; // v49: a tour link opens on the plate
+if (tourOn || PAGE) v0 = 'plate'; // v49: a tour link opens on the plate
 if (arrive && v0 !== 'plate') { arriving = false; sel.call(zoom.transform, targetFor()); threadsStart(0); } // the fly-in is a plate thing; other views start where they always did
 setView(v0, { save: false }); syncColorUI();
 if (arrive && VIEW === 'plate') setTimeout(() => flyInNow('Flew in from link'), 900);
@@ -4717,7 +4734,23 @@ MORE_P.then(m => {
   const typing = [...P.querySelectorAll('input,textarea')].some(x => x.value && x.type !== 'hidden') || (P.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)); // never redraw under someone typing
   if (S.mode !== 'world' && !QUIZ && !typing) { const st = P.scrollTop; renderPanel(); P.scrollTop = st; }
 }).catch(() => {});
-{ const e = performance.getEntriesByType('resource').find(r => /\/data(-core)?\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive }); } // load health
-setTimeout(showCoach, 1200);
+/* v75: behind a dish page. The camera starts exactly where the page's picture of the plate is, the page fades the picture
+   away, and the camera moves in to where a dish normally sits. Zooming and dragging leave the page's sheet open; picking
+   another place, or any button but the zoom ones, hands over to the app's own sheet (leavePage). */
+if (PAGE) {
+  placeSearch(); applyInsets(); resize(); lastInset = insetBottom;
+  const b = PAGE.box(), d = S.dish;
+  let touched = false; for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { touched = true; }, { capture: true, once: true, passive: true });
+  if (d && b && b.width) { const k = b.width / (d.bb[2] - d.bb[0]); camTo(d3.zoomIdentity.translate(b.left - d.bb[0] * k, b.top - d.bb[1] * k).scale(k)); }
+  document.addEventListener('click', e => { if (behind && e.target.closest('button,a,input') && !e.target.closest('.zoom,.pkey,.ckey')) leavePage('button'); }, true);
+  PAGE.go = id => { const x = dishById.get(id); if (x) goDish(x); };
+  PAGE.close = () => { leavePage('close'); panelShut = true; syncPanel(); };
+  PAGE.open = () => { leavePage('sheet'); setSnap(0); };
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const t = T; document.documentElement.classList.remove('unseen'); PAGE.ready(); setTimeout(() => { if (behind && T === t) { fly(); setTimeout(() => { if (behind && !touched) showCoach(); }, 900); } }, 260); // unless someone has already moved it
+  }));
+}
+{ const e = performance.getEntriesByType('resource').find(r => /\/data(-core)?\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive, dish_page: !!PAGE }); } // load health
+if (!PAGE) setTimeout(showCoach, 1200);
 dykArm();
 })().catch(e => bootFail(e.message || String(e)));

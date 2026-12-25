@@ -2,6 +2,12 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 24 2026: PROMOTED TO PROD, as Andrew asked: v73 to v76 below (the live map behind the dish sheet on every dish page, with the pinch hint). Copied index.html, app.js and app.css from UAT, then `build_pages.py --prod`. The data did not change. Prod now matches UAT.
+- v76 (Dec 24 2026, UAT and prod): the pinch hint shows on dish pages too (Andrew: "make sure the pinching animation shows up").
+  - Before, the hint only showed on the whole plate, so people landing on a dish page never saw it. Now it shows over the map, above the sheet, once the camera has settled on the dish: "Pinch or drag to explore the map" on a touch screen, "Scroll or drag to explore the map" on a desktop.
+  - It goes away on the first touch of the map or after 8 seconds, and is skipped if someone has already touched the map. It shows on a person's first two dish pages (`recipedia.coach.page`), counted apart from the plate's own hint.
+  - Code: `showCoach()` and the `PAGE` block in app.js. app.js?v=76, app.css?v=76.
+  - Events: `Saw zoom hint` gets `dish_page`.
 - v75 (Dec 24 2026, UAT only): the map on a dish page is the real map (Andrew: "it's still not the real map, just an image"). It loads by itself behind the dish sheet, no tap needed, and can be pinched, dragged and zoomed with the sheet open.
   - How: the page still shows at once with the v74 picture and its own text. Once the page is done, `pages.js` loads the app in a frame behind the sheet. The live map starts from exactly the view in the picture, the picture fades, and the camera moves in to the dish.
   - Zooming and dragging leave the page's sheet open. Picking another dish, or using one of the map's buttons, hands over to the app's own sheet, and the address changes to match, so Back, reload and Share work as in the app. The sheet has the app's X (map alone) and its handle (up: more text, down: the map takes over).

@@ -121,6 +121,10 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto(ORIGIN + BASE + 'dish/ramen/');
     check(await isLive(page), `${name}: the live map loads by itself on a dish page`);
+    // v76: the hint that shows the map can be pinched or scrolled
+    const hint = () => page.evaluate(() => { const c = document.querySelector('.live').contentWindow.document.getElementById('coach'), s = document.querySelector('.sheet').getBoundingClientRect(), r = c.getBoundingClientRect(); return !c.hidden && getComputedStyle(c).visibility === 'visible' && r.top >= 0 && (r.bottom <= s.top || r.right <= s.left || r.left >= s.right); });
+    let hinted = false; for (let i = 0; i < 20 && !hinted; i++) { await page.waitForTimeout(150); hinted = await hint(); }
+    check(hinted, `${name}: the pinch or scroll hint shows on a dish page's map, clear of the sheet`);
     await page.waitForTimeout(1300); // the camera moves in
     const a = await state(page);
     await page.mouse.move(200, 200);

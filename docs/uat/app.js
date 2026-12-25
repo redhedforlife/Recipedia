@@ -550,7 +550,7 @@ let panelShut = false, worldPanel = false, openDish = null, aboutFirst = false; 
 let behind = !!PAGE; // v75: this map sits behind a dish page's sheet
 if (behind) document.body.classList.remove('nopanel'); // the map keeps the panel's room free, which is where the page's sheet is
 function leavePage(how) { // v75: the map's own sheet takes over from the page's: someone picked another place on the map, or used one of its buttons
-  if (!behind) return; behind = false;
+  if (!behind) return; behind = false; hideCoach();
   document.documentElement.classList.remove('behind');
   syncPanel(); placeSearch(); applyInsets(); resize(); lastInset = insetBottom; lastW = W;
   dispatchEvent(new Event('dishpageleft')); PAGE.left(how);
@@ -3481,17 +3481,19 @@ hint.textContent = hintText('plate');
 let hinted = false;
 function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-to line stays */ if (!hinted) { hinted = true; if (document.activeElement === canvas && canvas.matches(':focus-visible')) return; hint.classList.add('gone'); setTimeout(() => { hint.hidden = true; measureChrome(); }, 400); } }
 /* Zoom coach: on a first visit, a small animation in the middle of the plate shows how to zoom (a scroll wheel on desktop,
-   a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most. */
+   a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most.
+   v76: it also shows on a dish page's map, with its own words and its own count of two. */
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
-  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || S.mode !== 'world' || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
-  let n = 0; try { n = +localStorage.getItem('recipedia.coach') || 0; localStorage.setItem('recipedia.coach', n + 1); } catch (e) {}
+  if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || (S.mode !== 'world' && !behind) || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
+  const key = behind ? 'recipedia.coach.page' : 'recipedia.coach';
+  let n = 0; try { n = +localStorage.getItem(key) || 0; localStorage.setItem(key, n + 1); } catch (e) {}
   if (n >= 2) return;
   COACH.classList.toggle('touch', touchOnly);
-  document.getElementById('coacht').textContent = touchOnly ? 'Pinch to zoom in, or tap a cuisine' : 'Scroll to zoom in, or click a cuisine';
+  document.getElementById('coacht').textContent = behind ? (touchOnly ? 'Pinch or drag to explore the map' : 'Scroll or drag to explore the map') : touchOnly ? 'Pinch to zoom in, or tap a cuisine' : 'Scroll to zoom in, or click a cuisine';
   COACH.hidden = false; requestAnimationFrame(() => COACH.classList.add('on'));
-  coachT = setTimeout(hideCoach, 8000); track('Saw zoom hint', { touch: touchOnly });
+  coachT = setTimeout(hideCoach, 8000); track('Saw zoom hint', { touch: touchOnly, dish_page: behind });
 }
 for (const ev of ['wheel', 'pointerdown', 'touchstart', 'keydown']) addEventListener(ev, () => { if (!COACH.hidden) hideCoach(); }, { passive: true, capture: true });
 // keyboard users get the keys spelled out while the map has focus
@@ -4738,16 +4740,17 @@ MORE_P.then(m => {
 if (PAGE) {
   placeSearch(); applyInsets(); resize(); lastInset = insetBottom;
   const b = PAGE.box(), d = S.dish;
+  let touched = false; for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { touched = true; }, { capture: true, once: true, passive: true });
   if (d && b && b.width) { const k = b.width / (d.bb[2] - d.bb[0]); camTo(d3.zoomIdentity.translate(b.left - d.bb[0] * k, b.top - d.bb[1] * k).scale(k)); }
   document.addEventListener('click', e => { if (behind && e.target.closest('button,a,input') && !e.target.closest('.zoom,.pkey,.ckey')) leavePage('button'); }, true);
   PAGE.go = id => { const x = dishById.get(id); if (x) goDish(x); };
   PAGE.close = () => { leavePage('close'); panelShut = true; syncPanel(); };
   PAGE.open = () => { leavePage('sheet'); setSnap(0); };
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    const t = T; document.documentElement.classList.remove('unseen'); PAGE.ready(); setTimeout(() => { if (behind && T === t) fly(); }, 260); // unless someone has already moved it
+    const t = T; document.documentElement.classList.remove('unseen'); PAGE.ready(); setTimeout(() => { if (behind && T === t) { fly(); setTimeout(() => { if (behind && !touched) showCoach(); }, 900); } }, 260); // unless someone has already moved it
   }));
 }
 { const e = performance.getEntriesByType('resource').find(r => /\/data(-core)?\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive, dish_page: !!PAGE }); } // load health
-setTimeout(showCoach, 1200);
+if (!PAGE) setTimeout(showCoach, 1200);
 dykArm();
 })().catch(e => bootFail(e.message || String(e)));
