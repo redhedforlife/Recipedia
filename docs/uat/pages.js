@@ -9,6 +9,7 @@
     var p = { via: d.page + ' page' }, li = a.closest('li');
     if (d.dish) p.dish = d.dish;
     if (d.cuisine) p.cuisine = d.cuisine;
+    if (d.cook) p.cook = d.cook;
     if (a.target === '_blank') { // only recipe links open a new tab
       if (a.dataset.spot) p.spot = a.dataset.spot;
       p.kind = 'recipe'; p.site = a.hostname.replace(/^www\./, '');
@@ -19,23 +20,22 @@
       track('Opened map', p);
     }
   }, true);
-  // v75: a dish page is the live map with this page's text as the dish sheet. The page shows at once with a picture of the map;
-  // the live map loads behind it in a frame, starts from the same view, and the picture fades. dishPage is what the two share.
+  // v75, v80: a dish or cook page is the live map with this page's text as the sheet. The page shows at once with a picture of the whole
+  // plate; the live map loads behind it in a frame, starts from the same view, the picture fades, and the map flies to the dish or dishes. dishPage is what the two share.
   var top = document.querySelector('a.top'), sheet = document.querySelector('.sheet'); if (!top || !sheet) return;
-  var base = top.pathname, root = document.documentElement, frame = null, want = null, page = null, t0 = 0, label = top.querySelector('.go').textContent;
+  var base = top.pathname, root = document.documentElement, frame = null, page = null, t0 = 0, label = top.querySelector('.go').textContent, via = d.page + ' page';
   function live() {
     if (frame) return;
     frame = document.createElement('iframe'); frame.className = 'live'; frame.title = 'Recipedia map'; t0 = performance.now();
     page = frame.dishPage = {
-      box: function () { return top.querySelector('.on').getBoundingClientRect(); },
+      box: function () { return top.querySelector('.pl').getBoundingClientRect(); },
       sheet: function () { return Math.max(0, innerHeight - parseFloat(getComputedStyle(sheet).marginTop)); },
       ready: function () {
-        root.classList.add('islive'); track('Live map ready', { via: 'dish page', dish: d.dish, ms: Math.round(performance.now() - t0) });
-        if (want) page.go(want);
+        root.classList.add('islive'); track('Live map ready', { via: via, dish: d.dish, cook: d.cook, ms: Math.round(performance.now() - t0), since_open: Math.round(performance.now()) });
       },
       failed: function () { frame.remove(); frame = page = null; top.classList.remove('wait'); top.querySelector('.go').textContent = label; }, // the picture stays; a tap tries again
       left: function (how) { // the map's own sheet takes over: this page's sheet goes, and the address follows the map
-        track('Opened map', { via: 'dish page', spot: 'live', how: how, dish: d.dish });
+        track('Opened map', { via: via, spot: 'live', how: how, dish: d.dish, cook: d.cook });
         scrollTo(0, 0); root.classList.add('left'); document.title = 'Recipedia'; follow();
         frame.contentWindow.addEventListener('hashchange', follow); frame.focus();
       }
@@ -43,10 +43,10 @@
     frame.src = top.getAttribute('href'); document.body.insertBefore(frame, top);
   }
   function follow() { try { history.replaceState(null, '', base + frame.contentWindow.location.hash); } catch (e) {} }
-  // a tap on the picture before the live map is in: load it now and, if the tap was on another dish, go there
+  // a tap on the picture before the live map is in loads it now
   top.addEventListener('click', function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); want = (e.target.getAttribute && e.target.getAttribute('data-d')) || want;
+    e.preventDefault();
     top.classList.add('wait'); top.querySelector('.go').textContent = 'Loading the map'; live();
   });
   // the sheet's handle and X. Down or X: the map takes over. Up or a tap: more of the text.
@@ -63,9 +63,7 @@
   });
   grab.addEventListener('click', function () { if (dy < 16) more(); });
   bar.lastChild.addEventListener('click', function () { if (page && page.close) page.close(); });
-  // load it by itself once the page is done, except on slow or metered connections, where a tap does it
-  addEventListener('load', function () {
-    var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
-    if (window.requestIdleCallback) requestIdleCallback(live, { timeout: 1000 }); else setTimeout(live, 200); // Safari has no requestIdleCallback
-  });
+  // load it by itself as soon as the page's text is on screen (v75 waited for the whole page), except on slow or metered connections, where a tap does it
+  var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+  requestAnimationFrame(function () { setTimeout(live, 0); }); setTimeout(live, 1000); // the second is for a tab opened in the background, where frames don't run
 })();
