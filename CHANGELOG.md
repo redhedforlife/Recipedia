@@ -2,6 +2,16 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- v80 (Dec 25 2026, UAT only): dish pages open on the whole plate and fly down to the dish, and cook pages are the live map too. Andrew: the map looked like a still image until touched, the pinch animation did not show, and cook names opened a plain page.
+  - Why it looked still: the live map did load by itself, but it came in over a picture of the same spot, so nothing seemed to happen. The pinch hint stopped after two dish pages per device, so anyone testing had used it up.
+  - Dish pages: the first picture is now the whole plate, the cuisine lit and a dot on the dish. The live map takes over from the same circle and flies down to the dish (about 2 s). Then the pinch hint shows, on the first dish or cook page of every visit. Under reduced motion there is no flight.
+  - The live map starts loading as soon as the page's text is on screen, not after everything else on the page has loaded. Throttled phone test (4x CPU, 9 Mbps): text at 0.3 s, live map at 3.7 s; desktop 2.4 s. Layout shift 0.
+  - Cook pages: the same layout as dish pages. The cook's dishes are lit on the live plate with the cook's name set over them, and the cook's recipes are in the sheet. The address and its utm tags stay. The name also shows on the cook view in the app. The "See them on the plate" button is gone, since the plate is there.
+  - The neighborhood picture in each dish page (v74) is gone, which makes the pages about 75 MB smaller in all. The new picture is the map card's shared one, `map/<cuisine>.svg`, plus `map/plate.svg` for cooks.
+  - For Google: titles, descriptions, headings, text and structured data did not change.
+  - Code: `plate_pic()`, `dot()` and `cook_page()` in `pipeline/build_pages.py`; `pageView()`, `cookName()`, `showCoach()`, `flyInNow()` and the `PAGE` block in app.js. app.js?v=80, app.css?v=80.
+  - Events: new `Flew in from page` (`dish` or `cook`). `Live map ready` and `Opened map` get `cook`, `via` says dish page or cook page, and `Live map ready` gets `since_open` (ms from opening the page).
+  - On promote: copy index.html, app.js and app.css, then `build_pages.py --prod`.
 - Dec 25 2026: PROMOTED TO PROD, as Andrew asked: v77 and v78 below (6,771 more intros, second recipes for 68 dishes, 3,755 dishes in the sitemap). `build_data.py --prod`, then `build_pages.py --prod`. The app files did not change. Prod now matches UAT.
 - v78 (Dec 25 2026, UAT and prod): an "About" paragraph for 6,771 more dish pages. The app itself did not change.
   - 9,778 dishes now have an intro in `data/source/dish-intros.csv`, up from 3,007: every dish with a recipe except 20 that the writer did not know well enough. Dishes with no recipe still have none.
