@@ -6,7 +6,7 @@
 
 - Dish pages: https://tryrecipedia.com/uat/dish/<dish-id>/ (11,534 pages). Each has cuisine, region, family, description, flavor profile, recipe links (9,750 dishes have at least one), a "Through time" history where we have one, and related dishes.
 - Cuisine pages: https://tryrecipedia.com/uat/cuisine/<cuisine-id>/ (66 pages). Each lists the cuisine's dishes by family.
-- Cook pages: https://tryrecipedia.com/uat/cook/<cook-id>/ (4,473 pages). Each lists one cook's or site's recipes on Recipedia, by cuisine.
+- Cook pages: https://tryrecipedia.com/uat/cook/<cook-id>/ (4,484 pages). Each lists one cook's or site's recipes on Recipedia, by cuisine.
 - Index: https://tryrecipedia.com/uat/dishes/ lists every cuisine by world region.
 - The interactive map: https://tryrecipedia.com/uat/ . Every dish page links to its spot on the map.
 
