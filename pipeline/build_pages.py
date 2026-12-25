@@ -915,6 +915,7 @@ class Site:
         name = self.cooks[k]['name']
         href = f'{self.base}/cook/{k}/'
         return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{esc(name)} | Recipedia</title>\n'
+                f'<meta name="description" content="{esc(pack([f"The recipes by {name} on Recipedia."], DESC_MAX))}">\n'
                 f'<meta name="robots" content="noindex, follow">\n<link rel="canonical" href="{SITE}/cook/{k}/">\n'
                 f'<script>location.replace("{href}"+location.search+location.hash)</script>\n'
                 f'<noscript><meta http-equiv="refresh" content="0;url={href}"></noscript>\n'
