@@ -2,6 +2,11 @@
 
 Newest first. Every version and data change gets an entry here.
 
+- Dec 25 2026 (UAT only, data and pages): one page per cook, and no more links to print pages. Found while checking the outreach emails.
+  - Cook names: 504 recipes had their cook's name spelled another way (a first name only, the site's name, a missing accent), so one cook's recipes were split over several pages. Immaculate Bites showed 4 of its 20. `recipes.csv` now uses one name per cook on each site. The old and new names are in the new `data/source/cook-aliases.csv`. Guest cooks keep their own credit.
+  - 144 old cook pages (such as `/cook/imma/`) now send people to the cook's one page and keep the rest of the address, so tagged links in emails still work. A first name shared by two cooks gets no redirect. Code: `cook_redirects()` and `cook_redirect_page()` in `pipeline/build_pages.py`. They are noindex and not in the sitemap.
+  - Print pages: 394 recipe links opened a site's print page. 391 now open the normal recipe page. The normal page could not be found for the other 3 (douban fish, bean sprouts chicken, serunding), so they stay as they are. Comparisons and Worth it rows are keyed by recipe link, so they moved too.
+  - No app code or events changed. On promote: `build_data.py --prod`, then `build_pages.py --prod`.
 - v80 (Dec 25 2026, UAT only): dish pages open on the whole plate and fly down to the dish, and cook pages are the live map too. Andrew: the map looked like a still image until touched, the pinch animation did not show, and cook names opened a plain page.
   - Why it looked still: the live map did load by itself, but it came in over a picture of the same spot, so nothing seemed to happen. The pinch hint stopped after two dish pages per device, so anyone testing had used it up.
   - Dish pages: the first picture is now the whole plate, the cuisine lit and a dot on the dish. The live map takes over from the same circle and flies down to the dish (about 2 s). Then the pinch hint shows, on the first dish or cook page of every visit. Under reduced motion there is no flight.
