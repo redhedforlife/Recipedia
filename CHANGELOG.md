@@ -2,7 +2,8 @@
 
 Newest first. Every version and data change gets an entry here.
 
-- v80 (Dec 25 2026, UAT only): dish pages open on the whole plate and fly down to the dish, and cook pages are the live map too. Andrew: the map looked like a still image until touched, the pinch animation did not show, and cook names opened a plain page.
+- Dec 25 2026: PROMOTED TO PROD, as Andrew asked: v80 below (dish pages fly in from the whole plate, cook pages on the live map, the pinch hint once per visit). Copied index.html, app.js and app.css from UAT, then `build_pages.py --prod`. The data did not change. Prod now matches UAT.
+- v80 (Dec 25 2026, UAT and prod): dish pages open on the whole plate and fly down to the dish, and cook pages are the live map too. Andrew: the map looked like a still image until touched, the pinch animation did not show, and cook names opened a plain page.
   - Why it looked still: the live map did load by itself, but it came in over a picture of the same spot, so nothing seemed to happen. The pinch hint stopped after two dish pages per device, so anyone testing had used it up.
   - Dish pages: the first picture is now the whole plate, the cuisine lit and a dot on the dish. The live map takes over from the same circle and flies down to the dish (about 2 s). Then the pinch hint shows, on the first dish or cook page of every visit. Under reduced motion there is no flight.
   - The live map starts loading as soon as the page's text is on screen, not after everything else on the page has loaded. Throttled phone test (4x CPU, 9 Mbps): text at 0.3 s, live map at 3.7 s; desktop 2.4 s. Layout shift 0.
