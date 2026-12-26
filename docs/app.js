@@ -455,7 +455,7 @@ function targetFor() {
     const k = Math.min(want, t.k * (many ? 4.5 : 2.6));
     return d3.zoomIdentity.translate(W / 2 - d.lx * k, insetTop + (H - insetTop - insetBottom) / 2 - d.ly * k).scale(k);
   }
-  if (S.mode === 'lens' && S.members.size) return fitBox(unionBox([...S.members]), 60, Infinity, k0 * 0.98, mobile() ? 0 : 44); // lit dishes and their names stay clear of the key and zoom buttons
+  if (S.mode === 'lens' && S.members.size) return fitBox(unionBox([...S.members]), 60, Infinity, behind && mobile() ? 0 : k0 * 0.98, mobile() ? 0 : 44); // lit dishes and their names stay clear of the key and zoom buttons
   return fitBox(plateBox, 16);
 }
 function fly() {
@@ -751,6 +751,22 @@ const overlaps = b => {
   for (const o of placed) { if (o.own && o.own === ownBox) continue; if (b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) return true; } return false; };
 // lit dishes too small to name on their cell: their dots are kept clear of every label
 function dotObstacles(lit, at) { for (const d of lit) { const p = at(d); if (!p) continue; const rr = Math.max(3.5, p[2]) + 1.5; placed.push({ x: p[0] - rr, y: p[1] - rr, w: rr * 2, h: rr * 2, own: d }); } }
+/* v80: a cook's name, set large over the cuisine where most of their dishes are. It goes above their lit dishes, else below or
+   beside them, and the other names make room for it. */
+function cookName(lit) {
+  const by = new Map(); for (const d of lit) { const gd = geom(d); if (gd && onScreen(gd.bb)) { const l = by.get(d.cuisine) || []; l.push(gd); by.set(d.cuisine, l); } }
+  const most = [...by.values()].sort((a, b) => b.length - a.length)[0]; if (!most) return;
+  const bb = unionBox(most), x0 = T.applyX(bb[0]), x1 = T.applyX(bb[2]), y0 = T.applyY(bb[1]), y1 = T.applyY(bb[3]), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, name = S.lens.ref.name;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const size of [26, 21, 17]) {
+    ctx.font = `500 ${size}px ${FONT.serif}`; const w = ctx.measureText(name).width, h = size * 1.15, clampX = x => Math.max(w / 2 + 10, Math.min(W - w / 2 - 10, x));
+    for (const [x, y] of [[clampX(cx), y0 - h / 2 - 8], [clampX(cx), y1 + h / 2 + 8], [x0 - w / 2 - 10, cy], [x1 + w / 2 + 10, cy]]) {
+      const box = { x: x - w / 2 - 4, y: y - h / 2 - 2, w: w + 8, h: h + 4 };
+      if (box.y < insetTop || overlaps(box)) continue;
+      halo(name, x, y, C.ink, 5); placed.push(box); return;
+    }
+  }
+}
 const NAME_SPOTS = [[0, 0], [0, -1], [0, 1], [-0.35, 0], [0.35, 0], [-0.35, -1], [0.35, -1], [-0.35, 1], [0.35, 1], [0, -2], [0, 2], [-0.35, -2], [0.35, -2], [-0.35, 2], [0.35, 2], [0, -3], [0, 3]], NAME_HERE = [[0, 0]];
 function cuisineName(o, x, y, r, size, n, fill, fit, dys) { // dys: where to try, in label widths across and heights down // spaced capitals on one line, else broken at the '&' (or a space) onto two
   ctx.font = `600 ${size}px ${FONT.sans}`;
@@ -1054,6 +1070,7 @@ function paint() {
   let budget = ia > 0 ? 80 : 0; ctx.globalAlpha = ia;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const perC = new Map(); // in the lens, names spread across the plate: each cuisine's top member (top two where it has many) gets a try, and no lower one takes its place
+  if (lens && !portalDepth && S.lens.type === 'author') cookName(lit); // v80
   if (lens) dotObstacles(lit, d => { const gd = geom(d); if (!gd || !onScreen(gd.bb)) return null; const r = px(gd); return r < 14 ? [T.applyX(gd.lx), T.applyY(gd.ly), r] : null; });
   for (const { o, level } of cands) {
     if (budget <= 0) break;
@@ -3482,14 +3499,14 @@ let hinted = false;
 function hideHint() { hideCoach(); if (HOME) return; /* in Your kitchen the how-to line stays */ if (!hinted) { hinted = true; if (document.activeElement === canvas && canvas.matches(':focus-visible')) return; hint.classList.add('gone'); setTimeout(() => { hint.hidden = true; measureChrome(); }, 400); } }
 /* Zoom coach: on a first visit, a small animation in the middle of the plate shows how to zoom (a scroll wheel on desktop,
    a pinch on touch screens). It goes away on the first zoom, tap or click, or after 8 seconds, and shows on two visits at most.
-   v76: it also shows on a dish page's map, with its own words and its own count of two. */
+   v76, v80: it also shows on the map of a dish or cook page, with its own words, on the first such page of every visit. */
 const COACH = document.getElementById('coach'); let coachT = 0;
 function hideCoach() { if (COACH.hidden) return; clearTimeout(coachT); COACH.classList.remove('on'); setTimeout(() => { COACH.hidden = true; }, 450); }
 function showCoach() {
   if (window.HEAT_MODE || HOME || tourOn || wantView !== 'plate' || (S.mode !== 'world' && !behind) || INTRO || (introRan && INTRO_FLY_ON)) return; // v43: a first visit has the opener instead (Dec 18: without the flight, the hint follows the opener)
   const key = behind ? 'recipedia.coach.page' : 'recipedia.coach';
-  let n = 0; try { n = +localStorage.getItem(key) || 0; localStorage.setItem(key, n + 1); } catch (e) {}
-  if (n >= 2) return;
+  let n = 0; try { const st = behind ? sessionStorage : localStorage; n = +st.getItem(key) || 0; st.setItem(key, n + 1); } catch (e) {}
+  if (n >= (behind ? 1 : 2)) return;
   COACH.classList.toggle('touch', touchOnly);
   document.getElementById('coacht').textContent = behind ? (touchOnly ? 'Pinch or drag to explore the map' : 'Scroll or drag to explore the map') : touchOnly ? 'Pinch to zoom in, or tap a cuisine' : 'Scroll to zoom in, or click a cuisine';
   COACH.hidden = false; requestAnimationFrame(() => COACH.classList.add('on'));
@@ -3591,12 +3608,12 @@ document.getElementById('pkeyx').onclick = () => { pkeyOff = true; try { localSt
 /* the whole plate first, then a slow flight down to the dish: a shared dish link, or a first visit's today's dish */
 function flyInNow(ev) {
   if (!arriving) return; arriving = false;
-  if (S.mode !== 'dish' || VIEW !== 'plate') return threadsStart(0);
+  if ((S.mode !== 'dish' && !behind) || VIEW !== 'plate') return threadsStart(0);
   const t = targetFor(), p0 = [(W / 2 - T.x) / T.k, (H / 2 - T.y) / T.k, W / T.k], p1 = [(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k, W / t.k];
   const ms = Math.max(1600, Math.min(2800, d3.interpolateZoom(p0, p1).duration * 1.1));
   stopInertia(); clearTimeout(settleTimer); lastFlyMs = ms;
   sel.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, t); threadsStart(ms);
-  track(ev, { dish: S.dish.name });
+  track(ev, S.dish ? { dish: S.dish.name } : { cook: S.lens && S.lens.ref.name });
 }
 /* A first visit: the plate sets itself, cuisine by cuisine clockwise from the top (each tile drops in with a small overshoot),
    the names fade in once the tiles are down, then the camera flies to today's dish and its panel opens. About four seconds.
@@ -4530,10 +4547,11 @@ function applyInsets() { // phone: the sheet and the map key both take room from
   else { insetBottom = 0; stage.style.setProperty('--inset', '0px'); }
   if (tourOn) tourInsets(); // v49: the tour card takes room from the bottom of the map
 }
+const pageView = () => { const b = PAGE.box(), k = b.width / (2.02 * R); return d3.zoomIdentity.translate(b.left + b.width / 2, b.top + b.height / 2).scale(k); }; // v80: the whole plate, exactly where the page's picture of it is
 let lastInset = -1, lastW = 0, arriving = false; // arriving: holding the whole plate before a shared link's fly-in
 new ResizeObserver(() => {
   applyInsets(); resize(); renderCrumbs();
-  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : arriving ? fitBox(plateBox, 16) : targetFor()); }
+  if (booted && (insetBottom !== lastInset || Math.abs(W - lastW) > 40)) { if (VIEW3D) { resize3(); Object.assign(G3, target3d()); draw(); } else camTo(HOME ? homeTarget() : GALAXY ? galTarget() : arriving ? (PAGE ? pageView() : fitBox(plateBox, 16)) : targetFor()); }
   lastInset = insetBottom; lastW = W;
 }).observe(stage);
 applyInsets(); resize(); lastInset = insetBottom; lastW = W;
@@ -4549,11 +4567,11 @@ setState(parseHash(lastHash) || { mode: 'world' }, { camera: false, history: 'no
 const fromPage = document.referrer.startsWith(location.origin + '/') && /\/dish\/[^/?#]+\/(?:\?(?!(?:.*&)?s=1(?:&|$)).*)?$/.test(document.referrer);
 const arrive = !reduceMotion && !window.HEAT_MODE && S.mode === 'dish' && !fromPage && !PAGE;
 sel.call(zoom.transform, arrive ? fitBox(plateBox, 16) : targetFor());
-arriving = arrive;
-if (arrive) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
+arriving = arrive || (!!PAGE && !reduceMotion);
+if (arriving) for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }, { passive: true, capture: true, once: true }); // touching the map before the fly-in just goes straight there
 booted = true;
 if (COLOR !== 'region' && colorOfHash(lastHash) !== COLOR) writeHash('replace');
-threadsStart(arrive ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
+threadsStart(arriving ? 6e4 : 0); // a shared link holds the dotted lines back until the fly-in lands
 let v0 = 'plate'; try { v0 = localStorage.getItem('recipedia.view2') || 'plate'; } catch (e) {}
 const qv = new URLSearchParams(location.search).get('view'); if (VIEWS[qv]) v0 = qv;
 if (tourOn || PAGE) v0 = 'plate'; // v49: a tour link opens on the plate
@@ -4734,20 +4752,23 @@ MORE_P.then(m => {
   const typing = [...P.querySelectorAll('input,textarea')].some(x => x.value && x.type !== 'hidden') || (P.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)); // never redraw under someone typing
   if (S.mode !== 'world' && !QUIZ && !typing) { const st = P.scrollTop; renderPanel(); P.scrollTop = st; }
 }).catch(() => {});
-/* v75: behind a dish page. The camera starts exactly where the page's picture of the plate is, the page fades the picture
-   away, and the camera moves in to where a dish normally sits. Zooming and dragging leave the page's sheet open; picking
-   another place, or any button but the zoom ones, hands over to the app's own sheet (leavePage). */
+/* v75: behind a dish page, and since v80 a cook page. The camera starts exactly where the page's picture of the plate is, the page
+   fades the picture away, and (v80) the camera flies from the whole plate down to the dish, or to the cook's lit dishes.
+   Zooming and dragging leave the page's sheet open; picking another place, or any button but the zoom ones, hands over to the app's own sheet (leavePage). */
 if (PAGE) {
   placeSearch(); applyInsets(); resize(); lastInset = insetBottom;
-  const b = PAGE.box(), d = S.dish;
   let touched = false; for (const ev of ['wheel', 'pointerdown', 'keydown']) addEventListener(ev, () => { touched = true; }, { capture: true, once: true, passive: true });
-  if (d && b && b.width) { const k = b.width / (d.bb[2] - d.bb[0]); camTo(d3.zoomIdentity.translate(b.left - d.bb[0] * k, b.top - d.bb[1] * k).scale(k)); }
+  camTo(arriving ? pageView() : targetFor());
   document.addEventListener('click', e => { if (behind && e.target.closest('button,a,input') && !e.target.closest('.zoom,.pkey,.ckey')) leavePage('button'); }, true);
+  const land = () => { if (arriving) { arriving = false; fly(); threadsStart(lastFlyMs); } }; // the map was taken over before the flight
   PAGE.go = id => { const x = dishById.get(id); if (x) goDish(x); };
-  PAGE.close = () => { leavePage('close'); panelShut = true; syncPanel(); };
-  PAGE.open = () => { leavePage('sheet'); setSnap(0); };
+  PAGE.close = () => { leavePage('close'); panelShut = true; syncPanel(); land(); };
+  PAGE.open = () => { leavePage('sheet'); setSnap(0); land(); };
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    const t = T; document.documentElement.classList.remove('unseen'); PAGE.ready(); setTimeout(() => { if (behind && T === t) { fly(); setTimeout(() => { if (behind && !touched) showCoach(); }, 900); } }, 260); // unless someone has already moved it
+    document.documentElement.classList.remove('unseen'); PAGE.ready();
+    const hint = () => { if (behind && !touched) showCoach(); };
+    if (!arriving) return setTimeout(hint, 600); // reduced motion, or already touched
+    setTimeout(() => { if (!arriving) return; flyInNow('Flew in from page'); setTimeout(hint, lastFlyMs + 250); }, 550); // a beat on the whole plate, then down
   }));
 }
 { const e = performance.getEntriesByType('resource').find(r => /\/data(-core)?\.json$/.test(r.name)); track('Map ready', { ms: Math.round(performance.now()), data_ms: e ? Math.round(e.duration) : null, data_kb: e && e.transferSize ? Math.round(e.transferSize / 1024) : null, view: VIEW, from_link: !!arrive, dish_page: !!PAGE }); } // load health
