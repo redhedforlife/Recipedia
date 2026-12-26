@@ -236,8 +236,9 @@ JS = """// Written by pipeline/build_pages.py. Counts recipe clicks ('Clicked ou
   });
   grab.addEventListener('click', function () { if (dy < 16) more(); });
   bar.lastChild.addEventListener('click', function () { if (page && page.close) page.close(); });
-  // load it by itself as soon as the page's text is on screen (v75 waited for the whole page), except on slow or metered connections, where a tap does it
-  var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+  // load it by itself as soon as the page's text is on screen (v75 waited for the whole page), except with data saver on or on a 2g connection, where a tap does it.
+  // v81: 3g no longer waits. Chrome and Edge guess the speed, and on a first visit they can call a fine connection 3g
+  var c = navigator.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || '')) return;
   requestAnimationFrame(function () { setTimeout(live, 0); }); setTimeout(live, 1000); // the second is for a tab opened in the background, where frames don't run
 })();
 """
