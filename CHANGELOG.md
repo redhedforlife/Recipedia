@@ -2,7 +2,8 @@
 
 Newest first. Every version and data change gets an entry here.
 
-- v81 (Dec 25 2026, UAT only): the live map no longer waits for a tap when the browser calls the connection 3g. Found on tryrecipedia.com right after the v80 promote.
+- Dec 26 2026: PROMOTED TO PROD, as Andrew asked: v81 below. Only `docs/pages.js` changed. Prod now matches UAT.
+- v81 (Dec 25 2026, UAT and prod): the live map no longer waits for a tap when the browser calls the connection 3g. Found on tryrecipedia.com right after the v80 promote.
   - On the first page opened in a fresh browser the map never started, and the picture stayed until a tap. The next pages were fine. The likely cause is the speed check in `pages.js`: Chrome and Edge guess the speed, and the first guess can be 3g on a fine connection. Safari has no such check, so iPhones were not affected. Data saver and 2g still wait for a tap.
   - Only `pages.js` changed (`JS` in `pipeline/build_pages.py`). Events: none new.
   - On promote: `build_pages.py --prod`, which rewrites only `docs/pages.js`.
