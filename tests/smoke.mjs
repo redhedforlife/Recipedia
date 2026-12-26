@@ -154,6 +154,11 @@ if (fs.existsSync(path.join(ROOT, BASE, 'pages.js'))) {
     const s = await page.evaluate(() => { const f = document.querySelector('.live').contentWindow; return { hash: f.location.hash, url: location.search, h1: document.querySelector('h1').getBoundingClientRect().bottom, sheet: getComputedStyle(document.querySelector('.sheet')).display }; });
     check(s.hash === '#a-namiko-chen' && s.url === '?utm_source=test' && s.h1 < h && s.sheet !== 'none', `${name}: a cook page shows that cook's dishes on the map and keeps its address`);
   }
+  { // v81: Chrome's first guess at the speed is often 3g; the map must not wait for a tap then
+    const p3 = await ctx.newPage(); await p3.addInitScript(() => { Object.defineProperty(navigator, 'connection', { value: { effectiveType: '3g', saveData: false } }); });
+    await p3.goto(ORIGIN + BASE + 'dish/ramen/');
+    check(await isLive(p3), 'a connection the browser calls 3g: the live map still loads by itself'); await p3.close();
+  }
   {
     const p2 = await ctx.newPage(); await p2.addInitScript(slow); await p2.setViewportSize({ width: 390, height: 664 });
     await p2.goto(ORIGIN + BASE + 'dish/ramen/'); await p2.waitForTimeout(1800);
